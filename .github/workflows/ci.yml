@@ -1,7 +1,7 @@
-name: MergeFlow AI Local Release CI
+name: MergeFlow AI CI
 
-# Note: Main repository remains local/unpublished (`REMOTE_CI_NOT_RUN`).
-# Actions use explicit pinned major versions; review supply-chain SHA pinning prior to public activation.
+# Published repository: https://github.com/Mithran-07/Merge-Flow-AI
+# Actions use explicit pinned major versions; review supply-chain SHA pinning prior to production release.
 
 on:
   workflow_dispatch:
@@ -24,8 +24,8 @@ jobs:
           python-version: "3.11"
       - name: Install locked development dependencies and editable package
         run: |
-          python -m pip install --upgrade pip
-          python -m pip install -r requirements/dev.lock.txt
+          python -m pip install --upgrade pip setuptools wheel
+          python -m pip install -r requirements/full.lock.txt
           python -m pip install --no-deps --no-build-isolation -e .
       - name: Ruff format & lint
         run: |
