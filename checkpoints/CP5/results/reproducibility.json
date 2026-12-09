@@ -1,0 +1,231 @@
+{
+  "reproducibility_version": "cp5-reproducibility-v1",
+  "verified_components_count": 11,
+  "all_11_deterministic_checks_passed": true,
+  "excluded_variable_fields": [
+    "utc_timestamps",
+    "temp_workspace_paths",
+    "wall_clock_seconds"
+  ],
+  "components": {
+    "source_anchor_identity": {
+      "tasks_checked": [
+        "MF-001",
+        "MF-009",
+        "MF-010"
+      ],
+      "run_1": {
+        "MF-001": "aff384c798b53fd51fed361048c333e6203354895ada3557309f8dba980145c9",
+        "MF-009": "ba12b010b65078d3af6e3e419aae0e56b9deef9e05d1a199ff5b74761596c95e",
+        "MF-010": "1e511d77270a94998d4e1b6113de9afbe55f375e341ada95febfbcec55d06c19"
+      },
+      "run_2": {
+        "MF-001": "aff384c798b53fd51fed361048c333e6203354895ada3557309f8dba980145c9",
+        "MF-009": "ba12b010b65078d3af6e3e419aae0e56b9deef9e05d1a199ff5b74761596c95e",
+        "MF-010": "1e511d77270a94998d4e1b6113de9afbe55f375e341ada95febfbcec55d06c19"
+      },
+      "match": true
+    },
+    "ast_transformation": {
+      "run_1": {
+        "MF-001": {
+          "valid": true,
+          "diff_sha256": "15b84eea458b9fab17d9e8020570f3961975e2ae6e94fba088cdc759e1973849"
+        },
+        "MF-010": {
+          "valid": true,
+          "diff_sha256": "3335061eaf839624421f18708a6d2ead3d38261478e8ca29d62017f8dbb817e0"
+        }
+      },
+      "run_2": {
+        "MF-001": {
+          "valid": true,
+          "diff_sha256": "15b84eea458b9fab17d9e8020570f3961975e2ae6e94fba088cdc759e1973849"
+        },
+        "MF-010": {
+          "valid": true,
+          "diff_sha256": "3335061eaf839624421f18708a6d2ead3d38261478e8ca29d62017f8dbb817e0"
+        }
+      },
+      "match": true
+    },
+    "candidate_content_hash": {
+      "run_1": {
+        "MF-001": {
+          "patch_hash": "15b84eea458b9fab17d9e8020570f3961975e2ae6e94fba088cdc759e1973849",
+          "content_hash": "fd7279fe21482a1e893d14269a4e4a4fededd27eac62218261d5a25e8abd8ffa"
+        },
+        "MF-010": {
+          "patch_hash": "3335061eaf839624421f18708a6d2ead3d38261478e8ca29d62017f8dbb817e0",
+          "content_hash": "3eb62b4230aa4b22a181a663daeb3979323f04d026742fbf951505a42148d4e1"
+        }
+      },
+      "run_2": {
+        "MF-001": {
+          "patch_hash": "15b84eea458b9fab17d9e8020570f3961975e2ae6e94fba088cdc759e1973849",
+          "content_hash": "fd7279fe21482a1e893d14269a4e4a4fededd27eac62218261d5a25e8abd8ffa"
+        },
+        "MF-010": {
+          "patch_hash": "3335061eaf839624421f18708a6d2ead3d38261478e8ca29d62017f8dbb817e0",
+          "content_hash": "3eb62b4230aa4b22a181a663daeb3979323f04d026742fbf951505a42148d4e1"
+        }
+      },
+      "match": true
+    },
+    "task_export": {
+      "task_id": "MF-010",
+      "run_1_sha256": "693e65f5b0b89ddce16b162ade31c0a05f64e5a3c000c363b7da7e2ef346048f",
+      "run_2_sha256": "693e65f5b0b89ddce16b162ade31c0a05f64e5a3c000c363b7da7e2ef346048f",
+      "match": true
+    },
+    "dataset_manifest": {
+      "dataset_id": "mergeflow-bench",
+      "run_1_sha256": "9edcf5c55f6039d9c4df8297cbe7eb2d9568a57f76c41476f61f1c4fb36bb2ca",
+      "run_2_sha256": "9edcf5c55f6039d9c4df8297cbe7eb2d9568a57f76c41476f61f1c4fb36bb2ca",
+      "match": true
+    },
+    "git_fixture_initialization": {
+      "run_1": {
+        "MF-007": {
+          "base": "1da2f76b6993ee2647d8c64f6e341557455f7e56",
+          "branch_x": "5ea8be18fb86cb1bdabf6f76f39d565674813466",
+          "branch_y": "73ffa0f343a135d81a9bf6cb7b11e038b3f7a095",
+          "combined": "00705f5facab2a45fda2af3df08f5da39c68da73",
+          "merge_clean": true
+        },
+        "MF-010": {
+          "base": "65b53b486e23290bf74b2d92e916ccad83f1ac1f",
+          "branch_x": "db4e622b00d953d70ccd69cd6f4e7d6e40d0b61a",
+          "branch_y": "10eca14e0b546dbf4c158777b573443694232dbd",
+          "combined": "a3a735b60bf9fb11da5989f8ec5146ea4aec15cf",
+          "merge_clean": true
+        },
+        "MF-018": {
+          "base": "a9402087f13574686680ea20fd4cd92730e05d23",
+          "branch_x": "308eafe3403b0eca1b731e9788251938327d91e8",
+          "branch_y": "1337e53105ea308022ab689067db6d3a2c332ac4",
+          "combined": null,
+          "merge_clean": false
+        }
+      },
+      "run_2": {
+        "MF-007": {
+          "base": "1da2f76b6993ee2647d8c64f6e341557455f7e56",
+          "branch_x": "5ea8be18fb86cb1bdabf6f76f39d565674813466",
+          "branch_y": "73ffa0f343a135d81a9bf6cb7b11e038b3f7a095",
+          "combined": "00705f5facab2a45fda2af3df08f5da39c68da73",
+          "merge_clean": true
+        },
+        "MF-010": {
+          "base": "65b53b486e23290bf74b2d92e916ccad83f1ac1f",
+          "branch_x": "db4e622b00d953d70ccd69cd6f4e7d6e40d0b61a",
+          "branch_y": "10eca14e0b546dbf4c158777b573443694232dbd",
+          "combined": "a3a735b60bf9fb11da5989f8ec5146ea4aec15cf",
+          "merge_clean": true
+        },
+        "MF-018": {
+          "base": "a9402087f13574686680ea20fd4cd92730e05d23",
+          "branch_x": "308eafe3403b0eca1b731e9788251938327d91e8",
+          "branch_y": "1337e53105ea308022ab689067db6d3a2c332ac4",
+          "combined": null,
+          "merge_clean": false
+        }
+      },
+      "match": true
+    },
+    "correctness_results": {
+      "run_1": {
+        "MF-010_NEG_dev": {
+          "all_passed": true,
+          "passed": [
+            "mf010_exact_dup",
+            "mf010_canon_single",
+            "mf010_batch_dedupe"
+          ],
+          "failed": []
+        },
+        "MF-010_REF_final": {
+          "all_passed": true,
+          "passed": [
+            "mf010_final_mixed_case"
+          ],
+          "failed": []
+        }
+      },
+      "run_2": {
+        "MF-010_NEG_dev": {
+          "all_passed": true,
+          "passed": [
+            "mf010_exact_dup",
+            "mf010_canon_single",
+            "mf010_batch_dedupe"
+          ],
+          "failed": []
+        },
+        "MF-010_REF_final": {
+          "all_passed": true,
+          "passed": [
+            "mf010_final_mixed_case"
+          ],
+          "failed": []
+        }
+      },
+      "match": true
+    },
+    "authoritative_resource_counts": {
+      "run_1": {
+        "MF-010_REF_final": 2,
+        "MF-001_C5_dev": 5
+      },
+      "run_2": {
+        "MF-010_REF_final": 2,
+        "MF-001_C5_dev": 5
+      },
+      "match": true
+    },
+    "campaign_scheduling": {
+      "protocol_id": "cp5-held-out-v1.0.0",
+      "scheduled_count": 26,
+      "run_1_sha256": "1f02b42f92c3ad563f34f55baec32a39c1afd19adea0927a2dc48fc5d4b9c788",
+      "run_2_sha256": "1f02b42f92c3ad563f34f55baec32a39c1afd19adea0927a2dc48fc5d4b9c788",
+      "match": true
+    },
+    "statistical_calculations": {
+      "run_1_sha256": "47b09765411a9ece433cc221e069943fe468359fc8af883bae59673055a68997",
+      "run_2_sha256": "47b09765411a9ece433cc221e069943fe468359fc8af883bae59673055a68997",
+      "match": true
+    },
+    "receipt_verification": {
+      "run_1": {
+        "rcpt-MF-001_graph-joint_231914a4-XY_try1": {
+          "status": "RECEIPT_VALID",
+          "valid": true,
+          "recomputed_verified": true
+        },
+        "rcpt-MF-001_graph-joint_50618226-new_candidate": {
+          "status": "RECEIPT_VALID",
+          "valid": true,
+          "recomputed_verified": true
+        }
+      },
+      "run_2": {
+        "rcpt-MF-001_graph-joint_231914a4-XY_try1": {
+          "status": "RECEIPT_VALID",
+          "valid": true,
+          "recomputed_verified": true
+        },
+        "rcpt-MF-001_graph-joint_50618226-new_candidate": {
+          "status": "RECEIPT_VALID",
+          "valid": true,
+          "recomputed_verified": true
+        }
+      },
+      "match": true
+    }
+  },
+  "live_model_variation_disclosure": {
+    "model_identifier": "qwen2.5-coder:7b",
+    "model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+    "note": "Live LLM inference exhibits bounded stochastic/runtime variation even under seed=42 and temperature=0.0, including stagnation escalation to temperature=0.2, occasional JSON truncation or duplicate loops, and host-latency timing variance (e.g., Run 12 180s Ollama timeout and Run 15 connection interruption). Deterministic components exclude stochastic model outputs and remain 100% invariant across repeated runs."
+  }
+}

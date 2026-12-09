@@ -1,0 +1,27 @@
+{
+  "checkpoint_baseline": "CP5",
+  "verified_utc": "2026-12-03T13:19:10Z",
+  "pytest": {
+    "returncode": 0,
+    "passed": 170,
+    "failed": 0,
+    "skipped": 0,
+    "duration_seconds": 329.63,
+    "summary_line": "170 passed in 329.48s (0:05:29)"
+  },
+  "ruff_check": "All checks passed!",
+  "ruff_format_check": "173 files already formatted",
+  "doctor_overall_status": "ok",
+  "agent_doctor_live_execution_ready": true,
+  "providers_count": 2,
+  "docker_version": "29.6.1 / 29.6.1",
+  "ollama_version": "0.40.19",
+  "installed_models": [
+    "qwen2.5-coder:7b",
+    "qwen2.5:3b-instruct"
+  ],
+  "node_version": "v24.22.1",
+  "npm_version": "11.19.1",
+  "snapshot_dir": "tmp/cp6_pre_snapshot",
+  "source_manifest_path": "checkpoints/CP6/source_manifest.json"
+}

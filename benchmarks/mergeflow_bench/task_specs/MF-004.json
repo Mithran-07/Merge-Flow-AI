@@ -1,0 +1,46 @@
+{
+  "author_exposure_note": "CP1 development task preserved; inspected during prompt development.",
+  "authorized_production_paths": [
+    "app/accounts.py"
+  ],
+  "dataset_split": "development",
+  "development_check_identity": [
+    "mf004_get_user",
+    "mf004_active_users",
+    "mf004_audit_log"
+  ],
+  "development_resource_budget": 6,
+  "development_workload_identity": "mf004_dev_wl_v1",
+  "development_workload_metric": "dml_queries",
+  "difficulty_label": "control",
+  "execution_adapter": "builtin_mf004_users",
+  "is_negative_control": true,
+  "is_repair_eligible": false,
+  "known_limitations": [
+    "Synthetic Python+SQLite single-connection fixture."
+  ],
+  "measurement_convention": "cp4-broker-query-count-v1",
+  "mechanism_summary": "Orthogonal active-user query (X) and audit logging (Y) integrate cleanly with zero interference.",
+  "protected_final_resource_budget_identity": "protected-final-budget:42580b3197ad04d1",
+  "protected_final_spec_identity": "protected-final-spec:c1cf22a11cfb4f33",
+  "protected_final_workload_identity": "mf004_final_wl_v1",
+  "revisions": {
+    "base": "0bab4b0fbe3ce51ad23c371267d56b707f1ab315",
+    "branch_x": "48a611398a6377beaf5706914c21444e3f748310",
+    "branch_y": "12e9de342064780e0d572a2826cd633075176f14",
+    "merged": "3fd3f160856b285aed6cb073b19ce114007f184f"
+  },
+  "scenario_classification": "CLEAN_INTEGRATION",
+  "supported_execution_backends": [
+    "hardened-docker"
+  ],
+  "task_family": "clean_integration_control",
+  "task_id": "MF-004",
+  "task_version": "1.0.0",
+  "title": "Clean Integration Control",
+  "visible_feature_requirements": [
+    "mf004_get_user: User lookup and count work",
+    "mf004_active_users: Active user listing works",
+    "mf004_audit_log: Audit recording and counting work"
+  ]
+}

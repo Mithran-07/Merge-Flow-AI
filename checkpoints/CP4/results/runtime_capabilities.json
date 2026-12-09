@@ -1,0 +1,183 @@
+{
+  "checkpoint": "CP4",
+  "host": {
+    "os": "macOS 27.0.1",
+    "arch": "arm64",
+    "hw_memsize_bytes": 17179869184,
+    "unified_memory_gb": 16.0,
+    "disk": [
+      "Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on",
+      "/dev/disk3s5   460Gi   314Gi   121Gi    73%    2.9M  1.3G    0%   /System/Volumes/Data"
+    ]
+  },
+  "docker": {
+    "client_version": "29.6.1",
+    "server_version": "29.6.1",
+    "context": "desktop-linux",
+    "cgroup_version": "2",
+    "storage_driver": "overlayfs",
+    "immutable_image_ref": "python@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34",
+    "image_verified": true,
+    "image_details": {
+      "image_ls_fallback": [
+        "python:3.11-slim|python@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34|sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34",
+        "autoheal-sandbox:cp2|autoheal-sandbox@sha256:5423696839eee10b17f0b719c77528fc97665ee537cf53f5f8fae1f70c41b46e|sha256:5423696839eee10b17f0b719c77528fc97665ee537cf53f5f8fae1f70c41b46e",
+        "python:3.12-slim-bookworm|python@sha256:935c3c5b12357a7e10caa9c1e6ca5692344d97cf229832ef584be2cec9fc03df|sha256:935c3c5b12357a7e10caa9c1e6ca5692344d97cf229832ef584be2cec9fc03df",
+        "python:3.12-slim|python@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b|sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b",
+        "dsa-forge-python:local|dsa-forge-python@sha256:695e9ee39e0626fceb2e41cd163de5bd836aeb2efc1518566005caa43e016a82|sha256:695e9ee39e0626fceb2e41cd163de5bd836aeb2efc1518566005caa43e016a82",
+        "postgres:16-alpine|postgres@sha256:cf78e76683b9ca8c5733cbbdce6c9262b45b6767934dd0a95e671f9a0fc20685|sha256:cf78e76683b9ca8c5733cbbdce6c9262b45b6767934dd0a95e671f9a0fc20685",
+        "redis:7-alpine|redis@sha256:e7723ff73d963f5cc6d9c4643ea3d989527a402a319239054e9472a7fb9219a2|sha256:e7723ff73d963f5cc6d9c4643ea3d989527a402a319239054e9472a7fb9219a2"
+      ]
+    }
+  },
+  "ollama": {
+    "provider_name": "ollama",
+    "is_mock": false,
+    "available": true,
+    "endpoint": "http://127.0.0.1:11434",
+    "executable_found": true,
+    "version": "0.40.13",
+    "installed_models": [
+      "qwen2.5-coder:7b",
+      "qwen2.5:3b-instruct"
+    ],
+    "disk_manifest_models": [
+      "qwen2.5:3b-instruct",
+      "qwen2.5-coder:7b"
+    ],
+    "recommended_model": "qwen2.5-coder:7b",
+    "blocker_reason": null,
+    "manual_setup_commands": [],
+    "metadata": [
+      [
+        "manifest_dir_scanned",
+        "~/.ollama/models/manifests"
+      ],
+      [
+        "executable_detected",
+        "yes"
+      ],
+      [
+        "api_version",
+        "0.40.13"
+      ]
+    ]
+  },
+  "ollama_list_output": "NAME                   ID              SIZE      MODIFIED       \nqwen2.5-coder:7b       dae161e27b0e    4.7 GB    14 seconds ago    \nqwen2.5:3b-instruct    357c53fb659c    1.9 GB    4 weeks ago",
+  "qwen2_5_3b_preserved": true,
+  "qwen2_5_coder_7b_details": {
+    "model_id": "qwen2.5-coder:7b",
+    "endpoint": "http://127.0.0.1:11434",
+    "available": true,
+    "details": {
+      "parent_model": "",
+      "format": "gguf",
+      "family": "qwen2",
+      "families": [
+        "qwen2"
+      ],
+      "parameter_size": "7.6B",
+      "quantization_level": "Q4_K_M"
+    },
+    "parameters": null,
+    "capabilities": [
+      "completion",
+      "tools",
+      "insert"
+    ],
+    "model_info_summary": {
+      "general.architecture": "qwen2",
+      "general.parameter_count": 7615616512,
+      "general.quantization_version": 2,
+      "qwen2.context_length": 32768
+    },
+    "error": null
+  },
+  "docker_execution": {
+    "backend_kind": "restricted_container",
+    "executable_path": "/usr/local/bin/docker",
+    "docker_version": "Docker version 29.6.1, build 8900f1d",
+    "daemon_running": true,
+    "server_version": "29.6.1",
+    "configured_image": "python@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34",
+    "image_available": true,
+    "image_id": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34",
+    "app_bundle_present": true,
+    "policy_valid": true,
+    "ready_for_live_execution": true,
+    "blocker_reason": null,
+    "manual_setup_commands": [],
+    "residual_limitations": [
+      "Evaluates candidate modules inside a restricted container with guarded SQLite connection proxy + trace canary; valid only within constrained pilot threat model.",
+      "Host kernel and Docker VM remain shared container runtime boundaries."
+    ]
+  },
+  "agent_doctor_cp4_checks": [
+    {
+      "id": 1,
+      "name": "docker_daemon_and_cli",
+      "ok": true,
+      "detail": "Docker version 29.6.1, build 8900f1d"
+    },
+    {
+      "id": 2,
+      "name": "pinned_container_image",
+      "ok": true,
+      "detail": "python@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34 (id=sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34)"
+    },
+    {
+      "id": 3,
+      "name": "hardened_trusted_evaluator",
+      "ok": true,
+      "detail": "hardened_trusted_evaluator"
+    },
+    {
+      "id": 4,
+      "name": "worker_ipc_runtime_script",
+      "ok": true,
+      "detail": "candidate_worker.py"
+    },
+    {
+      "id": 5,
+      "name": "sqlite_resource_broker",
+      "ok": true,
+      "detail": "SQLite 3.53.4 authorizer+trace host broker"
+    },
+    {
+      "id": 6,
+      "name": "ollama_provider_and_api",
+      "ok": true,
+      "detail": "models=['qwen2.5-coder:7b', 'qwen2.5:3b-instruct']"
+    },
+    {
+      "id": 7,
+      "name": "selected_model_ready",
+      "ok": true,
+      "detail": "model=qwen2.5-coder:7b, live=True, disk=True"
+    },
+    {
+      "id": 8,
+      "name": "independent_final_grader",
+      "ok": true,
+      "detail": "registered_scenarios=6"
+    },
+    {
+      "id": 9,
+      "name": "verification_receipts",
+      "ok": true,
+      "detail": "cp4-verification-receipt-v1 canonical SHA-256 receipts & verifier"
+    },
+    {
+      "id": 10,
+      "name": "statistical_benchmarking",
+      "ok": true,
+      "detail": "paired bootstrap benchmark & practical equivalence gate ready"
+    },
+    {
+      "id": 11,
+      "name": "legacy_cp3_compatibility",
+      "ok": true,
+      "detail": "restricted_container"
+    }
+  ]
+}

@@ -1,0 +1,190 @@
+{
+  "schema_version": "cp7-ux-dependency-audit-v1",
+  "npm_audit": {
+    "command": "cd apps/studio-web && npm audit --json",
+    "metadata": {
+      "vulnerabilities": {
+        "info": 0,
+        "low": 0,
+        "moderate": 4,
+        "high": 2,
+        "critical": 2,
+        "total": 8
+      },
+      "dependencies": {
+        "prod": 144,
+        "dev": 358,
+        "optional": 79,
+        "peer": 8,
+        "peerOptional": 0,
+        "total": 501
+      }
+    },
+    "severity_counts": {
+      "moderate": 4,
+      "high": 2,
+      "critical": 2
+    },
+    "total_advisories": 8,
+    "runtime_dependency_advisories": [],
+    "vulnerabilities": [
+      {
+        "package": "@vitest/mocker",
+        "severity": "moderate",
+        "isDirect": false,
+        "range": "<=4.1.11",
+        "via": [
+          "Vitest: Path Traversal / Arbitrary File Read via @vitest/mocker Redirect Mock",
+          "Vitest: Code injection via unauthenticated manual mock registration",
+          "vite"
+        ],
+        "effects": [
+          "vitest"
+        ],
+        "fixAvailable": {
+          "name": "vitest",
+          "version": "5.1.2",
+          "isSemVerMajor": true
+        }
+      },
+      {
+        "package": "esbuild",
+        "severity": "moderate",
+        "isDirect": false,
+        "range": "<=0.24.2",
+        "via": [
+          "esbuild enables any website to send any requests to the development server and read the response"
+        ],
+        "effects": [
+          "vite"
+        ],
+        "fixAvailable": {
+          "name": "vitest",
+          "version": "5.1.2",
+          "isSemVerMajor": true
+        }
+      },
+      {
+        "package": "react-router",
+        "severity": "high",
+        "isDirect": false,
+        "range": "6.0.0 - 7.18.2",
+        "via": [
+          "React Router: Open redirect via backslash in <Link> and useNavigate (CVE-2025-68470 bypass)",
+          "React Router: Arbitrary Constructor Injection via deserializeErrors() in React Router SSR Hydration",
+          "React Router: Open redirect via tab character in redirect() paths \u2014 bypass of the CVE-2026-53669 / CVE-2026-40181 normalization",
+          "React Router: Polynomial-time ReDoS in matchPath and matchRoutes trailing-slash handling"
+        ],
+        "effects": [
+          "react-router-dom"
+        ],
+        "fixAvailable": {
+          "name": "react-router-dom",
+          "version": "7.18.7",
+          "isSemVerMajor": true
+        }
+      },
+      {
+        "package": "react-router-dom",
+        "severity": "moderate",
+        "isDirect": true,
+        "range": "6.0.0-alpha.0 - 7.17.0",
+        "via": [
+          "react-router"
+        ],
+        "effects": [],
+        "fixAvailable": {
+          "name": "react-router-dom",
+          "version": "7.18.7",
+          "isSemVerMajor": true
+        }
+      },
+      {
+        "package": "tinypool",
+        "severity": "critical",
+        "isDirect": false,
+        "range": "<=2.1.1",
+        "via": [
+          "Tinypool: Prototype Pollution gadget in worker options leads to Remote Code Execution",
+          "Tinypool: Prototype Pollution Gadget to RCE in run() options"
+        ],
+        "effects": [
+          "vitest"
+        ],
+        "fixAvailable": {
+          "name": "vitest",
+          "version": "5.1.2",
+          "isSemVerMajor": true
+        }
+      },
+      {
+        "package": "vite",
+        "severity": "high",
+        "isDirect": false,
+        "range": "<=6.4.3",
+        "via": [
+          "Vite Vulnerable to Path Traversal in Optimized Deps `.map` Handling",
+          "launch-editor: NTLMv2 hash disclosure via UNC path handling on Windows",
+          "launch-editor: escapeCmdArgs() omits % escaping on Windows",
+          "launch-editor: Editor CLI flag misinterpretation causing arbitrary command execution for some editors",
+          "launch-editor: `fs.existsSync()` existence check can be bypassed on Windows",
+          "Vite: Cross origin script execution through Vite custom middleware",
+          "Vite: Files outside `server.fs.allow` could be served when project paths match system paths on non-Windows machine",
+          "vite: `server.fs.deny` bypass on Windows alternate paths",
+          "esbuild"
+        ],
+        "effects": [
+          "@vitest/mocker",
+          "vite-node",
+          "vitest"
+        ],
+        "fixAvailable": {
+          "name": "vitest",
+          "version": "5.1.2",
+          "isSemVerMajor": true
+        }
+      },
+      {
+        "package": "vite-node",
+        "severity": "moderate",
+        "isDirect": false,
+        "range": "<=2.2.0-beta.2",
+        "via": [
+          "vite"
+        ],
+        "effects": [
+          "vitest"
+        ],
+        "fixAvailable": {
+          "name": "vitest",
+          "version": "5.1.2",
+          "isSemVerMajor": true
+        }
+      },
+      {
+        "package": "vitest",
+        "severity": "critical",
+        "isDirect": true,
+        "range": "<=4.1.10",
+        "via": [
+          "@vitest/mocker",
+          "When Vitest UI server is listening, arbitrary file can be read and executed",
+          "Vitest: Path Traversal / Arbitrary File Read via @vitest/mocker Redirect Mock",
+          "tinypool",
+          "vite",
+          "vite-node"
+        ],
+        "effects": [],
+        "fixAvailable": {
+          "name": "vitest",
+          "version": "5.1.2",
+          "isSemVerMajor": true
+        }
+      }
+    ]
+  },
+  "pip_audit": {
+    "status": "NOT_RUN",
+    "reason": "pip-audit package is not installed in the offline .venv; Python packages remain bounded to existing CP7 stdlib/FastAPI/Uvicorn/AST environment."
+  }
+}

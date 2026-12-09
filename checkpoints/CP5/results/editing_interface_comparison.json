@@ -1,0 +1,284 @@
+{
+  "comparison_design": "Matched MF-001 and MF-003 under graph-joint (S4), ollama qwen2.5-coder:7b, hardened Docker, seed=42, wall_clock=360s.",
+  "matched_v1_1_0_comparison": {
+    "ast_guided_v1": {
+      "runs": [
+        {
+          "batch_label": "cp5_phase_b_v1.1.0",
+          "run_id": "MF-001_graph-joint_1cb47ac7",
+          "scenario_id": "MF-001",
+          "strategy": "graph-joint",
+          "provider": "ollama",
+          "model_id": "qwen2.5-coder:7b",
+          "repair_representation": "ast-guided-v1",
+          "prompt_version": "cp5-prompts-v1.1.0",
+          "schema_version": "cp5-schemas-v1.0.0",
+          "final_state": "BUDGET_EXHAUSTED",
+          "outcome": "BUDGET_EXHAUSTED",
+          "termination_reason": "candidate_attempt_budget_exhausted",
+          "verified_for_scope": false,
+          "candidate_proposals": 4,
+          "applicable_proposals": 1,
+          "applicability_rate": 0.25,
+          "duplicate_proposals": 0,
+          "refinement_count": 0,
+          "max_lineage_depth": 1,
+          "dev_correctness_passed_count": 1,
+          "measured_dev_cost": null,
+          "measured_final_cost": null,
+          "receipt_id": null,
+          "receipt_verified": null,
+          "elapsed_seconds": 278.226,
+          "model_calls": 5,
+          "validation_retries": 0,
+          "reported_input_tokens": 24806,
+          "reported_output_tokens": 2080,
+          "validation_error_categories": {
+            "no_op_ast_edit": 3
+          },
+          "ast_operations_used": {
+            "replace_method": 4
+          },
+          "observed_failures": [
+            "XY_try1: performance_budget_exceeded",
+            "XY_try2: no_op_ast_edit:app/store.py",
+            "XY_try3: no_op_ast_edit:app/store.py",
+            "XY_try4: no_op_ast_edit:app/store.py",
+            "candidate_attempt_budget_exhausted (4/4)"
+          ]
+        },
+        {
+          "batch_label": "cp5_phase_b_v1.1.0",
+          "run_id": "MF-003_graph-joint_19903700",
+          "scenario_id": "MF-003",
+          "strategy": "graph-joint",
+          "provider": "ollama",
+          "model_id": "qwen2.5-coder:7b",
+          "repair_representation": "ast-guided-v1",
+          "prompt_version": "cp5-prompts-v1.1.0",
+          "schema_version": "cp5-schemas-v1.0.0",
+          "final_state": "BUDGET_EXHAUSTED",
+          "outcome": "BUDGET_EXHAUSTED",
+          "termination_reason": "wall_clock_deadline",
+          "verified_for_scope": false,
+          "candidate_proposals": 3,
+          "applicable_proposals": 1,
+          "applicability_rate": 0.3333,
+          "duplicate_proposals": 0,
+          "refinement_count": 0,
+          "max_lineage_depth": 1,
+          "dev_correctness_passed_count": 0,
+          "measured_dev_cost": null,
+          "measured_final_cost": null,
+          "receipt_id": null,
+          "receipt_verified": null,
+          "elapsed_seconds": 426.176,
+          "model_calls": 4,
+          "validation_retries": 0,
+          "reported_input_tokens": 18757,
+          "reported_output_tokens": 3335,
+          "validation_error_categories": {
+            "no_op_ast_edit": 2
+          },
+          "ast_operations_used": {
+            "replace_method": 6
+          },
+          "observed_failures": [
+            "XY_try1: correctness_failure, performance_budget_exceeded",
+            "XY_try2: no_op_ast_edit:app/catalog.py",
+            "XY_optimized: no_op_ast_edit:app/catalog.py",
+            "wall_clock_deadline (426.18s > 360.00s)"
+          ]
+        }
+      ],
+      "aggregate": {
+        "runs_count": 2,
+        "verified_for_scope_count": 0,
+        "total_proposals": 7,
+        "applicable_proposals": 2,
+        "applicability_rate": 0.2857,
+        "duplicate_proposals": 0,
+        "validation_error_categories": {
+          "no_op_ast_edit": 5
+        }
+      }
+    },
+    "structured_edits_v1": {
+      "runs": [
+        {
+          "batch_label": "cp5_phase_b_structured_v1.1.0",
+          "run_id": "MF-001_graph-joint_50618226",
+          "scenario_id": "MF-001",
+          "strategy": "graph-joint",
+          "provider": "ollama",
+          "model_id": "qwen2.5-coder:7b",
+          "repair_representation": "structured_edits",
+          "prompt_version": "cp3-prompts-v2.0.0",
+          "schema_version": "cp3-schemas-v2.0.0",
+          "final_state": "VERIFIED_FOR_SCOPE",
+          "outcome": "VERIFIED_FOR_SCOPE",
+          "termination_reason": "verified_for_scope",
+          "verified_for_scope": true,
+          "candidate_proposals": 1,
+          "applicable_proposals": 1,
+          "applicability_rate": 1.0,
+          "duplicate_proposals": 0,
+          "refinement_count": 0,
+          "max_lineage_depth": 1,
+          "dev_correctness_passed_count": 1,
+          "measured_dev_cost": 5,
+          "measured_final_cost": 10,
+          "receipt_id": "rcpt-MF-001_graph-joint_50618226-new_candidate",
+          "receipt_verified": true,
+          "elapsed_seconds": 129.724,
+          "model_calls": 2,
+          "validation_retries": 0,
+          "reported_input_tokens": 11737,
+          "reported_output_tokens": 632,
+          "validation_error_categories": {},
+          "ast_operations_used": {},
+          "observed_failures": []
+        },
+        {
+          "batch_label": "cp5_phase_b_structured_v1.1.0",
+          "run_id": "MF-003_graph-joint_b62cf5e4",
+          "scenario_id": "MF-003",
+          "strategy": "graph-joint",
+          "provider": "ollama",
+          "model_id": "qwen2.5-coder:7b",
+          "repair_representation": "structured_edits",
+          "prompt_version": "cp3-prompts-v2.0.0",
+          "schema_version": "cp3-schemas-v2.0.0",
+          "final_state": "BUDGET_EXHAUSTED",
+          "outcome": "BUDGET_EXHAUSTED",
+          "termination_reason": "candidate_attempt_budget_exhausted",
+          "verified_for_scope": false,
+          "candidate_proposals": 4,
+          "applicable_proposals": 0,
+          "applicability_rate": 0.0,
+          "duplicate_proposals": 0,
+          "refinement_count": 0,
+          "max_lineage_depth": 0,
+          "dev_correctness_passed_count": 0,
+          "measured_dev_cost": null,
+          "measured_final_cost": null,
+          "receipt_id": null,
+          "receipt_verified": null,
+          "elapsed_seconds": 348.902,
+          "model_calls": 5,
+          "validation_retries": 0,
+          "reported_input_tokens": 30649,
+          "reported_output_tokens": 3023,
+          "validation_error_categories": {
+            "missing_source_match": 4
+          },
+          "ast_operations_used": {},
+          "observed_failures": [
+            "new_candidate: missing_source_match:app/catalog.py",
+            "new_candidate_try2: missing_source_match:app/catalog.py",
+            "new_candidate_try3: missing_source_match:app/catalog.py",
+            "new_candidate_try4: missing_source_match:app/catalog.py",
+            "candidate_attempt_budget_exhausted (4/4)"
+          ]
+        }
+      ],
+      "aggregate": {
+        "runs_count": 2,
+        "verified_for_scope_count": 1,
+        "total_proposals": 5,
+        "applicable_proposals": 1,
+        "applicability_rate": 0.2,
+        "duplicate_proposals": 0,
+        "validation_error_categories": {
+          "missing_source_match": 4
+        }
+      }
+    }
+  },
+  "reference_v1_0_0_ast_guided": {
+    "runs": [
+      {
+        "batch_label": "cp5_phase_b_v1.0.0",
+        "run_id": "MF-001_graph-joint_231914a4",
+        "scenario_id": "MF-001",
+        "strategy": "graph-joint",
+        "provider": "ollama",
+        "model_id": "qwen2.5-coder:7b",
+        "repair_representation": "ast-guided-v1",
+        "prompt_version": "cp5-prompts-v1.0.0",
+        "schema_version": "cp5-schemas-v1.0.0",
+        "final_state": "VERIFIED_FOR_SCOPE",
+        "outcome": "VERIFIED_FOR_SCOPE",
+        "termination_reason": "verified_for_scope",
+        "verified_for_scope": true,
+        "candidate_proposals": 1,
+        "applicable_proposals": 1,
+        "applicability_rate": 1.0,
+        "duplicate_proposals": 0,
+        "refinement_count": 0,
+        "max_lineage_depth": 1,
+        "dev_correctness_passed_count": 1,
+        "measured_dev_cost": 5,
+        "measured_final_cost": 10,
+        "receipt_id": "rcpt-MF-001_graph-joint_231914a4-XY_try1",
+        "receipt_verified": true,
+        "elapsed_seconds": 162.927,
+        "model_calls": 2,
+        "validation_retries": 0,
+        "reported_input_tokens": 12544,
+        "reported_output_tokens": 850,
+        "validation_error_categories": {},
+        "ast_operations_used": {
+          "replace_method": 1
+        },
+        "observed_failures": []
+      },
+      {
+        "batch_label": "cp5_phase_b_v1.0.0",
+        "run_id": "MF-003_graph-joint_18c9a715",
+        "scenario_id": "MF-003",
+        "strategy": "graph-joint",
+        "provider": "ollama",
+        "model_id": "qwen2.5-coder:7b",
+        "repair_representation": "ast-guided-v1",
+        "prompt_version": "cp5-prompts-v1.0.0",
+        "schema_version": "cp5-schemas-v1.0.0",
+        "final_state": "PROVIDER_FAILURE",
+        "outcome": "INFRASTRUCTURE_ERROR",
+        "termination_reason": "provider_unavailable",
+        "verified_for_scope": false,
+        "candidate_proposals": 0,
+        "applicable_proposals": 0,
+        "applicability_rate": null,
+        "duplicate_proposals": 0,
+        "refinement_count": 0,
+        "max_lineage_depth": 0,
+        "dev_correctness_passed_count": 0,
+        "measured_dev_cost": null,
+        "measured_final_cost": null,
+        "receipt_id": null,
+        "receipt_verified": null,
+        "elapsed_seconds": 180.229,
+        "model_calls": 1,
+        "validation_retries": 0,
+        "reported_input_tokens": 4914,
+        "reported_output_tokens": 257,
+        "validation_error_categories": {},
+        "ast_operations_used": {},
+        "observed_failures": [
+          "Ollama request timed out after 120.0s"
+        ]
+      }
+    ],
+    "aggregate": {
+      "runs_count": 2,
+      "verified_for_scope_count": 1,
+      "total_proposals": 1,
+      "applicable_proposals": 1,
+      "applicability_rate": 1.0,
+      "duplicate_proposals": 0,
+      "validation_error_categories": {}
+    }
+  },
+  "key_observation": "On MF-003, structured-edits produced 0/4 applicable patches (all 4 failed missing_source_match due to verbatim text matching), whereas ast-guided v1.1.0 eliminated missing_source_match completely (1/3 applicable, 0 anchor mismatches); however, ast-guided v1.1.0 exhibited no_op_ast_edit loops on 7B refinement/repeat attempts while structured-edits MF-001 and ast-guided v1.0.0 MF-001 both achieved RECEIPT_VALID VERIFIED_FOR_SCOPE on attempt 1."
+}

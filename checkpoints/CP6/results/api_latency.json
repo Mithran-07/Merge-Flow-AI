@@ -1,0 +1,60 @@
+{
+  "schema_version": "cp6-api-latency-v1",
+  "measurement_mode": "localhost_uvicorn_warm_10_requests_per_endpoint",
+  "endpoints": {
+    "/api/v1/health": {
+      "samples": 10,
+      "median_ms": 0.75,
+      "p95_ms": 2.6,
+      "max_ms": 2.6
+    },
+    "/api/v1/readiness": {
+      "samples": 10,
+      "median_ms": 0.67,
+      "p95_ms": 0.86,
+      "max_ms": 0.86
+    },
+    "/api/v1/overview": {
+      "samples": 10,
+      "median_ms": 5.78,
+      "p95_ms": 7.04,
+      "max_ms": 7.04
+    },
+    "/api/v1/repositories": {
+      "samples": 10,
+      "median_ms": 1.22,
+      "p95_ms": 1.46,
+      "max_ms": 1.46
+    },
+    "/api/v1/analyses": {
+      "samples": 10,
+      "median_ms": 1.15,
+      "p95_ms": 1.35,
+      "max_ms": 1.35
+    },
+    "/api/v1/agent-runs": {
+      "samples": 10,
+      "median_ms": 1.69,
+      "p95_ms": 1.97,
+      "max_ms": 1.97
+    },
+    "/api/v1/performance/comparisons": {
+      "samples": 10,
+      "median_ms": 1.96,
+      "p95_ms": 2.64,
+      "max_ms": 2.64
+    },
+    "/api/v1/benchmarks/dataset": {
+      "samples": 10,
+      "median_ms": 2.43,
+      "p95_ms": 2.76,
+      "max_ms": 2.76
+    },
+    "/api/v1/evidence/receipts": {
+      "samples": 10,
+      "median_ms": 1.2,
+      "p95_ms": 1.9,
+      "max_ms": 1.9
+    }
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "checkpoint": "CP4",
+  "convention_id": "cp4-broker-query-count-v1",
+  "all_passed": true,
+  "checks_passed": 11,
+  "checks_total": 11,
+  "checks": [
+    {
+      "name": "valid_parameterized_select",
+      "passed": true
+    },
+    {
+      "name": "blocks_pragma",
+      "passed": true
+    },
+    {
+      "name": "blocks_attach",
+      "passed": true
+    },
+    {
+      "name": "blocks_alter_table",
+      "passed": true
+    },
+    {
+      "name": "blocks_drop_table",
+      "passed": true
+    },
+    {
+      "name": "blocks_ddl_outside_setup",
+      "passed": true
+    },
+    {
+      "name": "blocks_counter_reset",
+      "passed": true
+    },
+    {
+      "name": "blocks_phase_switch",
+      "passed": true
+    },
+    {
+      "name": "enforces_max_sql_bytes",
+      "passed": true
+    },
+    {
+      "name": "enforces_max_result_rows",
+      "passed": true
+    },
+    {
+      "name": "enforces_max_resource_requests",
+      "passed": true
+    }
+  ],
+  "sample_snapshot": {
+    "convention_id": "cp4-broker-query-count-v1",
+    "metric_type": "read_queries",
+    "primary_cost": 1,
+    "reads": 1,
+    "inserts": 0,
+    "updates": 0,
+    "deletes": 0,
+    "writes": 0,
+    "transactions": 0,
+    "ddl_or_pragma": 0,
+    "other": 0,
+    "total_measured_statements": 1,
+    "setup_statements": 5,
+    "warmup_statements": 0,
+    "resource_requests_total": 8,
+    "measured_resource_requests": 8,
+    "rejected_requests": 7,
+    "failed_executions": 0,
+    "rows_returned": 1,
+    "phase_breakdown": [
+      [
+        "measured",
+        1
+      ],
+      [
+        "setup",
+        5
+      ]
+    ]
+  }
+}

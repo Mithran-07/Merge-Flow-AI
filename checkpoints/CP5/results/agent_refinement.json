@@ -1,0 +1,64 @@
+{
+  "historical_baseline": {
+    "source": "checkpoints/CP5/results/historical_failure_analysis.json",
+    "cp3_cp4_verified_repairs": 0,
+    "cp4_live_applicability_summary": {}
+  },
+  "cp5_phase_b_progression": {
+    "cp5_v1_0_0_ast_guided": {
+      "repair_scenarios_count": 4,
+      "verified_repairs_count": 1,
+      "total_candidate_proposals": 9,
+      "total_applicable_proposals": 4,
+      "overall_applicability_rate": 0.4444,
+      "total_duplicate_proposals": 1,
+      "total_dev_correctness_passed_candidates": 1,
+      "control_accuracy": "2/2"
+    },
+    "cp5_v1_1_0_ast_guided": {
+      "repair_scenarios_count": 4,
+      "verified_repairs_count": 0,
+      "total_candidate_proposals": 15,
+      "total_applicable_proposals": 2,
+      "overall_applicability_rate": 0.1333,
+      "total_duplicate_proposals": 0,
+      "total_dev_correctness_passed_candidates": 1,
+      "control_accuracy": "2/2"
+    },
+    "cp5_v1_1_0_structured_edits": {
+      "runs_count": 2,
+      "verified_for_scope_count": 1,
+      "total_proposals": 5,
+      "applicable_proposals": 1,
+      "applicability_rate": 0.2,
+      "duplicate_proposals": 0,
+      "validation_error_categories": {
+        "missing_source_match": 4
+      }
+    }
+  },
+  "readiness_gate": {
+    "criterion": ">= 1 original LLM-generated candidate repair achieves VERIFIED_FOR_SCOPE with RECEIPT_VALID independent receipt.",
+    "verified_original_llm_repairs_total": 2,
+    "verified_ast_guided_repairs": 1,
+    "verified_structured_edits_repairs": 1,
+    "readiness_decision": "PROCEED_PRIMARY_BLOCK",
+    "diagnostic_notes": [
+      "MF-001 achieved VERIFIED_FOR_SCOPE with RECEIPT_VALID under both ast-guided v1.0.0 (dev Q=5/6, final Q=10/10) and structured-edits v1.1.0 (dev Q=5/6, final Q=10/10).",
+      "v1.1.0 eliminated MF-003 120s timeout and eliminated 64-char expected_source_sha256 mismatches (0 anchor sha mismatches in v1.1.0 vs 2 in v1.0.0 MF-002).",
+      "v1.1.0 exposed no_op_ast_edit stagnation: 7B re-emitted unchanged parent method when deterministic temperature=0.0 repeated after non-duplicate validation rejections.",
+      "Planner review recommended before Phase C/D to decide whether to treat no_op_ast_edit stagnation as a duplicate-escape trigger or proceed directly with held-out diagnostic/primary selection."
+    ]
+  },
+  "post_phase_b_generic_stagnation_fix": {
+    "prompt_version": "cp5-prompts-v1.2.0",
+    "applied_before_protocol_freeze": true,
+    "historical_phase_b_runs_preserved_untouched": true,
+    "changes": [
+      "Reconciler AST-guided rule (2) explicitly forbids verbatim no_op_ast_edit copies.",
+      "controller.py tracks repeated no_op_ast_edit / identical invalid payloads via consecutive_stagnation and seen_invalid_payload_hashes.",
+      "BoundedRepairPlanner.plan_next escalates sampling_temperature=0.2 + shifted seed on stagnation=1 and falls back from stuck parent refinement to REPLACEMENT_FROM_XY on stagnation>=2.",
+      "controller.py short-circuits non-clean textual conflicts as UNSUPPORTED_TEXTUAL_CONFLICT and preexisting_base_failure controls as PREEXISTING_FAILURE."
+    ]
+  }
+}

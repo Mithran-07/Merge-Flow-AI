@@ -1,0 +1,36 @@
+{
+  "schema_version": "cp7-ux-warm-minimalism-metrics-v1",
+  "returncode": 0,
+  "duration_s": 10.62,
+  "playwright_stats": {
+    "startTime": "2026-12-05T05:47:48.310Z",
+    "duration": 10086.548,
+    "expected": 2,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "screenshots_count": 12,
+  "screenshots": [
+    "01_overview_cream_1440.png",
+    "02_repositories.png",
+    "03_intelligence_2d.png",
+    "04_agents.png",
+    "05_repairs.png",
+    "06_performance.png",
+    "07_verification.png",
+    "08_benchmarks.png",
+    "09_evidence.png",
+    "10_settings.png",
+    "11_mobile_overview_390.png",
+    "12_settings_unavailable.png"
+  ],
+  "dist_assets": {
+    "total_js_bytes": 931587,
+    "total_css_bytes": 91401,
+    "total_font_asset_bytes": 1178144,
+    "asset_files_count": 101,
+    "largest_js_chunk_bytes": 648944,
+    "banned_3d_font_hits": []
+  }
+}

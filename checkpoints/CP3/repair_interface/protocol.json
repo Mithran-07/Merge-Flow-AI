@@ -1,0 +1,70 @@
+{
+  "protocol_id": "cp3-repair-interface-v1.0.0",
+  "separately_versioned_from": "cp3-live-activation-v1.0.0",
+  "source_manifest": "checkpoints/CP3/repair_interface/source_manifest.json",
+  "source_manifest_sha256": "4ed9ab3884cb6ea2942a4fe322ea5e2c7f27f36f3b06892757902ef621507103",
+  "prompt_version": "cp3-prompts-v2.0.0",
+  "response_schema_version": "cp3-schemas-v2.0.0",
+  "repair_representation": "structured_edits",
+  "model_identity": {
+    "provider": "ollama",
+    "ollama_version": "0.40.13",
+    "model_id": "qwen2.5:3b-instruct",
+    "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "parameter_size": "3.1B",
+    "quantization_level": "Q4_K_M"
+  },
+  "container_image": {
+    "tag": "python:3.11-slim",
+    "immutable_ref": "python@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34",
+    "architecture": "arm64",
+    "docker_server_version": "29.6.1"
+  },
+  "context_configuration": {
+    "num_ctx": 12288,
+    "temperature": 0.0,
+    "seed": 42,
+    "max_output_tokens": 1200,
+    "request_timeout_seconds": 90.0
+  },
+  "resource_limits": {
+    "agent_budget": {
+      "name": "cp3_repair_interface_v1",
+      "max_candidates": 4,
+      "max_model_calls": 12,
+      "max_validation_retries": 4,
+      "max_correctness_runs": 4,
+      "max_workload_runs": 4,
+      "max_total_units": 8,
+      "max_diagnostic_runs": 2,
+      "max_tool_calls": 24,
+      "max_duplicate_proposals": 2,
+      "max_wall_clock_seconds": 360.0,
+      "correctness_unit_cost": 1,
+      "workload_unit_cost": 1
+    },
+    "container_policy": {
+      "non_root_user": "65534:65534",
+      "cpu_limit": "1.0",
+      "memory_limit": "256m",
+      "pids_limit": 64,
+      "timeout_seconds": 15.0,
+      "max_output_bytes": 65536,
+      "network_disabled": true,
+      "read_only_root_fs": true,
+      "allow_host_fallback": false
+    }
+  },
+  "evaluation_requirements": {
+    "scenario_id": "MF-001",
+    "strategy_name": "graph-joint",
+    "required_dev_checks": [
+      "mf001_base_rw",
+      "mf001_cache_hits",
+      "mf001_bulk_visibility"
+    ],
+    "dev_workload_metric": "read_queries",
+    "dev_query_budget": 6,
+    "single_shot_hidden_final": true
+  }
+}

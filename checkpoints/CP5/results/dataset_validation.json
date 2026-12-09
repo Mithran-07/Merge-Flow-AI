@@ -1,0 +1,1878 @@
+{
+  "backend": "docker",
+  "total_validated_target": 18,
+  "status_counts": {
+    "VALIDATED": 17,
+    "CONDITIONALLY_VALIDATED": 0,
+    "REJECTED": 0,
+    "UNSUPPORTED": 1
+  },
+  "eligible_primary_repair_count": 13,
+  "validated_control_count": 4,
+  "unsupported_count": 1,
+  "rejected_count": 0,
+  "zero_counter_drift_all": true,
+  "protected_exclusion_all_clean": true,
+  "reports": [
+    {
+      "task_id": "MF-001",
+      "task_family": "cache_consistency_invalidation",
+      "dataset_split": "development",
+      "status": "VALIDATED",
+      "eligible_for_primary_benchmark": true,
+      "backend_used": "docker",
+      "exclusion_reason": "",
+      "checks": [
+        {
+          "check_name": "schema_validity",
+          "passed": true,
+          "detail": "OK",
+          "metadata": {}
+        },
+        {
+          "check_name": "unique_task_identity",
+          "passed": true,
+          "detail": "Unique",
+          "metadata": {}
+        },
+        {
+          "check_name": "valid_family_identity",
+          "passed": true,
+          "detail": "family=cache_consistency_invalidation",
+          "metadata": {}
+        },
+        {
+          "check_name": "real_revision_topology",
+          "passed": true,
+          "detail": "merge_clean=True",
+          "metadata": {}
+        },
+        {
+          "check_name": "deterministic_initialization",
+          "passed": true,
+          "detail": "Git SHAs identical across 2x init",
+          "metadata": {}
+        },
+        {
+          "check_name": "applicability_matrix_complete",
+          "passed": true,
+          "detail": "Zero missing checks",
+          "metadata": {}
+        },
+        {
+          "check_name": "branch_feature_and_initial_bxy",
+          "passed": true,
+          "detail": "BXY valid=True, expected_ok=True",
+          "metadata": {}
+        },
+        {
+          "check_name": "reproducible_xy_behavior",
+          "passed": true,
+          "detail": "classification=combined_only_semantic_interference, repair=True",
+          "metadata": {}
+        },
+        {
+          "check_name": "external_execution_adapter",
+          "passed": true,
+          "detail": "adapter=builtin_mf001_store, corr_valid=True",
+          "metadata": {}
+        },
+        {
+          "check_name": "authoritative_query_counter_parity",
+          "passed": true,
+          "detail": "broker_q=0, host_q=0, drift=0",
+          "metadata": {}
+        },
+        {
+          "check_name": "reproducible_workload_measurement",
+          "passed": true,
+          "detail": "q1=0, q2=0",
+          "metadata": {}
+        },
+        {
+          "check_name": "valid_dev_and_final_specs",
+          "passed": true,
+          "detail": "dev=mf001_dev_wl_v1, final=mf001_final_wl_v1",
+          "metadata": {}
+        },
+        {
+          "check_name": "protected_material_exclusion",
+          "passed": true,
+          "detail": "Clean",
+          "metadata": {}
+        },
+        {
+          "check_name": "reference_feasibility_and_negatives",
+          "passed": true,
+          "detail": "pos_ok=True, neg_rejected=2/2",
+          "metadata": {}
+        }
+      ],
+      "source_hashes": {
+        "base": "60939cd40622241ae9d7489d71b5452c5387e52bc4cfd694a1968b20fae86043",
+        "branch_x": "1149f2c650c29d253ae866fdc00ef089e63617dde24a805ecbcf3fa87e5ea3a8",
+        "branch_y": "d9d9b12eb9471d5873706aeb485cade0f829b8111857fff60cff7b87d55c376e",
+        "combined": "6929b15c6b6f644ec09007803ccafc616794d4a766beefbc4a6d96ee75cc04f9"
+      },
+      "max_counter_drift": 0,
+      "reproducible_git_init": true,
+      "reference_verified": true,
+      "negative_candidates_rejected": 2,
+      "protected_exclusion_verified": true
+    },
+    {
+      "task_id": "MF-002",
+      "task_family": "pagination_batched_retrieval",
+      "dataset_split": "development",
+      "status": "VALIDATED",
+      "eligible_for_primary_benchmark": true,
+      "backend_used": "docker",
+      "exclusion_reason": "",
+      "checks": [
+        {
+          "check_name": "schema_validity",
+          "passed": true,
+          "detail": "OK",
+          "metadata": {}
+        },
+        {
+          "check_name": "unique_task_identity",
+          "passed": true,
+          "detail": "Unique",
+          "metadata": {}
+        },
+        {
+          "check_name": "valid_family_identity",
+          "passed": true,
+          "detail": "family=pagination_batched_retrieval",
+          "metadata": {}
+        },
+        {
+          "check_name": "real_revision_topology",
+          "passed": true,
+          "detail": "merge_clean=True",
+          "metadata": {}
+        },
+        {
+          "check_name": "deterministic_initialization",
+          "passed": true,
+          "detail": "Git SHAs identical across 2x init",
+          "metadata": {}
+        },
+        {
+          "check_name": "applicability_matrix_complete",
+          "passed": true,
+          "detail": "Zero missing checks",
+          "metadata": {}
+        },
+        {
+          "check_name": "branch_feature_and_initial_bxy",
+          "passed": true,
+          "detail": "BXY valid=True, expected_ok=True",
+          "metadata": {}
+        },
+        {
+          "check_name": "reproducible_xy_behavior",
+          "passed": true,
+          "detail": "classification=combined_only_semantic_interference, repair=True",
+          "metadata": {}
+        },
+        {
+          "check_name": "external_execution_adapter",
+          "passed": true,
+          "detail": "adapter=builtin_mf002_orders, corr_valid=True",
+          "metadata": {}
+        },
+        {
+          "check_name": "authoritative_query_counter_parity",
+          "passed": true,
+          "detail": "broker_q=4, host_q=4, drift=0",
+          "metadata": {}
+        },
+        {
+          "check_name": "reproducible_workload_measurement",
+          "passed": true,
+          "detail": "q1=4, q2=4",
+          "metadata": {}
+        },
+        {
+          "check_name": "valid_dev_and_final_specs",
+          "passed": true,
+          "detail": "dev=mf002_dev_wl_v1, final=mf002_final_wl_v1",
+          "metadata": {}
+        },
+        {
+          "check_name": "protected_material_exclusion",
+          "passed": true,
+          "detail": "Clean",
+          "metadata": {}
+        },
+        {
+          "check_name": "reference_feasibility_and_negatives",
+          "passed": true,
+          "detail": "pos_ok=True, neg_rejected=2/2",
+          "metadata": {}
+        }
+      ],
+      "source_hashes": {
+        "base": "d802c03dead0273c7adb8224bc296dd1a991c0bcfc2dce5f54f2d5b0c535c3be",
+        "branch_x": "97f09853fddf7cba8927a0d3d168e57aca10aac833862195d5d3e7caf54fa29d",
+        "branch_y": "bbb738274316d521a48fec1cfd331f92525f44b22a478165eeb4f9afdc1cf5b1",
+        "combined": "dc457052827d481ab878fe8fff9d414a2c56df30c462f0e2adf003b8f0b32138"
+      },
+      "max_counter_drift": 0,
+      "reproducible_git_init": true,
+      "reference_verified": true,
+      "negative_candidates_rejected": 2,
+      "protected_exclusion_verified": true
+    },
+    {
+      "task_id": "MF-003",
+      "task_family": "filtering_recommendation_amplification",
+      "dataset_split": "development",
+      "status": "VALIDATED",
+      "eligible_for_primary_benchmark": true,
+      "backend_used": "docker",
+      "exclusion_reason": "",
+      "checks": [
+        {
+          "check_name": "schema_validity",
+          "passed": true,
+          "detail": "OK",
+          "metadata": {}
+        },
+        {
+          "check_name": "unique_task_identity",
+          "passed": true,
+          "detail": "Unique",
+          "metadata": {}
+        },
+        {
+          "check_name": "valid_family_identity",
+          "passed": true,
+          "detail": "family=filtering_recommendation_amplification",
+          "metadata": {}
+        },
+        {
+          "check_name": "real_revision_topology",
+          "passed": true,
+          "detail": "merge_clean=True",
+          "metadata": {}
+        },
+        {
+          "check_name": "deterministic_initialization",
+          "passed": true,
+          "detail": "Git SHAs identical across 2x init",
+          "metadata": {}
+        },
+        {
+          "check_name": "applicability_matrix_complete",
+          "passed": true,
+          "detail": "Zero missing checks",
+          "metadata": {}
+        },
+        {
+          "check_name": "branch_feature_and_initial_bxy",
+          "passed": true,
+          "detail": "BXY valid=True, expected_ok=True",
+          "metadata": {}
+        },
+        {
+          "check_name": "reproducible_xy_behavior",
+          "passed": true,
+          "detail": "classification=combined_only_semantic_interference, repair=True",
+          "metadata": {}
+        },
+        {
+          "check_name": "external_execution_adapter",
+          "passed": true,
+          "detail": "adapter=builtin_mf003_catalog, corr_valid=True",
+          "metadata": {}
+        },
+        {
+          "check_name": "authoritative_query_counter_parity",
+          "passed": true,
+          "detail": "broker_q=21, host_q=21, drift=0",
+          "metadata": {}
+        },
+        {
+          "check_name": "reproducible_workload_measurement",
+          "passed": true,
+          "detail": "q1=21, q2=21",
+          "metadata": {}
+        },
+        {
+          "check_name": "valid_dev_and_final_specs",
+          "passed": true,
+          "detail": "dev=mf003_dev_wl_v1, final=mf003_final_wl_v1",
+          "metadata": {}
+        },
+        {
+          "check_name": "protected_material_exclusion",
+          "passed": true,
+          "detail": "Clean",
+          "metadata": {}
+        },
+        {
+          "check_name": "reference_feasibility_and_negatives",
+          "passed": true,
+          "detail": "pos_ok=True, neg_rejected=2/2",
+          "metadata": {}
+        }
+      ],
+      "source_hashes": {
+        "base": "64bab623f121dc01b27941193e6679d775852626a37c20465f227cd3acd71fac",
+        "branch_x": "d9b3cc0f914e2cfb12b155e1384a4f6a58c7b603801130021287d13934fe95a2",
+        "branch_y": "4efc028c7e7dfd2e36731c4569b53dfb8ce2c4509cd8acb6c712bee98a35e63e",
+        "combined": "5d42d58be5e2c90e641dd1289a3f0d3349fbffab2b2731d171f4aec077140700"
+      },
+      "max_counter_drift": 0,
+      "reproducible_git_init": true,
+      "reference_verified": true,
+      "negative_candidates_rejected": 2,
+      "protected_exclusion_verified": true
+    },
+    {
+      "task_id": "MF-004",
+      "task_family": "clean_integration_control",
+      "dataset_split": "development",
+      "status": "VALIDATED",
+      "eligible_for_primary_benchmark": false,
+      "backend_used": "docker",
+      "exclusion_reason": "",
+      "checks": [
+        {
+          "check_name": "schema_validity",
+          "passed": true,
+          "detail": "OK",
+          "metadata": {}
+        },
+        {
+          "check_name": "unique_task_identity",
+          "passed": true,
+          "detail": "Unique",
+          "metadata": {}
+        },
+        {
+          "check_name": "valid_family_identity",
+          "passed": true,
+          "detail": "family=clean_integration_control",
+          "metadata": {}
+        },
+        {
+          "check_name": "real_revision_topology",
+          "passed": true,
+          "detail": "merge_clean=True",
+          "metadata": {}
+        },
+        {
+          "check_name": "deterministic_initialization",
+          "passed": true,
+          "detail": "Git SHAs identical across 2x init",
+          "metadata": {}
+        },
+        {
+          "check_name": "applicability_matrix_complete",
+          "passed": true,
+          "detail": "Zero missing checks",
+          "metadata": {}
+        },
+        {
+          "check_name": "branch_feature_and_initial_bxy",
+          "passed": true,
+          "detail": "BXY valid=True, expected_ok=True",
+          "metadata": {}
+        },
+        {
+          "check_name": "reproducible_xy_behavior",
+          "passed": true,
+          "detail": "classification=no_conflict_detected, repair=False",
+          "metadata": {}
+        },
+        {
+          "check_name": "external_execution_adapter",
+          "passed": true,
+          "detail": "adapter=builtin_mf004_users, corr_valid=True",
+          "metadata": {}
+        },
+        {
+          "check_name": "authoritative_query_counter_parity",
+          "passed": true,
+          "detail": "broker_q=4, host_q=4, drift=0",
+          "metadata": {}
+        },
+        {
+          "check_name": "reproducible_workload_measurement",
+          "passed": true,
+          "detail": "q1=4, q2=4",
+          "metadata": {}
+        },
+        {
+          "check_name": "valid_dev_and_final_specs",
+          "passed": true,
+          "detail": "dev=mf004_dev_wl_v1, final=mf004_final_wl_v1",
+          "metadata": {}
+        },
+        {
+          "check_name": "protected_material_exclusion",
+          "passed": true,
+          "detail": "Clean",
+          "metadata": {}
+        },
+        {
+          "check_name": "reference_feasibility_and_negatives",
+          "passed": true,
+          "detail": "Control scenario (no reference patch required)",
+          "metadata": {}
+        }
+      ],
+      "source_hashes": {
+        "base": "e84987680211f0005923063988623e41123356239ec67be8d1fe09424592af99",
+        "branch_x": "4169f899ce4c649f725d7bb36365b00cac1e39f6f1d1be9c2f410ee2be6ff886",
+        "branch_y": "0a5e18b2f0812a04c7bf23c0b41808a295b4c71102259ebe80668233351e7618",
+        "combined": "3c22eefc20fc469a28feb5506367cbea6a38c11d7a20d23e7a29e9c9bba0f4f5"
+      },
+      "max_counter_drift": 0,
+      "reproducible_git_init": true,
+      "reference_verified": null,
+      "negative_candidates_rejected": 0,
+      "protected_exclusion_verified": true
+    },
+    {
+      "task_id": "MF-005",
+      "task_family": "single_branch_regression_control",
+      "dataset_split": "development",
+      "status": "VALIDATED",
+      "eligible_for_primary_benchmark": false,
+      "backend_used": "docker",
+      "exclusion_reason": "",
+      "checks": [
+        {
+          "check_name": "schema_validity",
+          "passed": true,
+          "detail": "OK",
+          "metadata": {}
+        },
+        {
+          "check_name": "unique_task_identity",
+          "passed": true,
+          "detail": "Unique",
+          "metadata": {}
+        },
+        {
+          "check_name": "valid_family_identity",
+          "passed": true,
+          "detail": "family=single_branch_regression_control",
+          "metadata": {}
+        },
+        {
+          "check_name": "real_revision_topology",
+          "passed": true,
+          "detail": "merge_clean=True",
+          "metadata": {}
+        },
+        {
+          "check_name": "deterministic_initialization",
+          "passed": true,
+          "detail": "Git SHAs identical across 2x init",
+          "metadata": {}
+        },
+        {
+          "check_name": "applicability_matrix_complete",
+          "passed": true,
+          "detail": "Zero missing checks",
+          "metadata": {}
+        },
+        {
+          "check_name": "branch_feature_and_initial_bxy",
+          "passed": true,
+          "detail": "BXY valid=True, expected_ok=True",
+          "metadata": {}
+        },
+        {
+          "check_name": "reproducible_xy_behavior",
+          "passed": true,
+          "detail": "classification=branch_x_failure, repair=False",
+          "metadata": {}
+        },
+        {
+          "check_name": "external_execution_adapter",
+          "passed": true,
+          "detail": "adapter=builtin_mf005_inventory, corr_valid=True",
+          "metadata": {}
+        },
+        {
+          "check_name": "authoritative_query_counter_parity",
+          "passed": true,
+          "detail": "broker_q=2, host_q=2, drift=0",
+          "metadata": {}
+        },
+        {
+          "check_name": "reproducible_workload_measurement",
+          "passed": true,
+          "detail": "q1=2, q2=2",
+          "metadata": {}
+        },
+        {
+          "check_name": "valid_dev_and_final_specs",
+          "passed": true,
+          "detail": "dev=mf005_dev_wl_v1, final=mf005_final_wl_v1",
+          "metadata": {}
+        },
+        {
+          "check_name": "protected_material_exclusion",
+          "passed": true,
+          "detail": "Clean",
+          "metadata": {}
+        },
+        {
+          "check_name": "reference_feasibility_and_negatives",
+          "passed": true,
+          "detail": "Control scenario (no reference patch required)",
+          "metadata": {}
+        }
+      ],
+      "source_hashes": {
+        "base": "907589d798dc50759d2f83fe4162ac1b9a1f3f485c485d4082f60169b4229c9f",
+        "branch_x": "1cbd07e92b3c7cb1273fb1aeb344fe324a5ac78161bead3b7d73bc32be1dd376",
+        "branch_y": "12df1b6d3a4d4c4a4a09a2dd6089d08107103bad5e182f27a76f60520dd130b6",
+        "combined": "4bc9409468ef94fd7a9adf7a7a76bee79f4f459772faf1f06e965a2c2c374e16"
+      },
+      "max_counter_drift": 0,
+      "reproducible_git_init": true,
+      "reference_verified": null,
+      "negative_candidates_rejected": 0,
+      "protected_exclusion_verified": true
+    },
+    {
+      "task_id": "MF-006",
+      "task_family": "equal_cost_sequential_composition",
+      "dataset_split": "development",
+      "status": "VALIDATED",
+      "eligible_for_primary_benchmark": true,
+      "backend_used": "docker",
+      "exclusion_reason": "",
+      "checks": [
+        {
+          "check_name": "schema_validity",
+          "passed": true,
+          "detail": "OK",
+          "metadata": {}
+        },
+        {
+          "check_name": "unique_task_identity",
+          "passed": true,
+          "detail": "Unique",
+          "metadata": {}
+        },
+        {
+          "check_name": "valid_family_identity",
+          "passed": true,
+          "detail": "family=equal_cost_sequential_composition",
+          "metadata": {}
+        },
+        {
+          "check_name": "real_revision_topology",
+          "passed": true,
+          "detail": "merge_clean=True",
+          "metadata": {}
+        },
+        {
+          "check_name": "deterministic_initialization",
+          "passed": true,
+          "detail": "Git SHAs identical across 2x init",
+          "metadata": {}
+        },
+        {
+          "check_name": "applicability_matrix_complete",
+          "passed": true,
+          "detail": "Zero missing checks",
+          "metadata": {}
+        },
+        {
+          "check_name": "branch_feature_and_initial_bxy",
+          "passed": true,
+          "detail": "BXY valid=True, expected_ok=True",
+          "metadata": {}
+        },
+        {
+          "check_name": "reproducible_xy_behavior",
+          "passed": true,
+          "detail": "classification=combination_requirement_failure_unattributed, repair=True",
+          "metadata": {}
+        },
+        {
+          "check_name": "external_execution_adapter",
+          "passed": true,
+          "detail": "adapter=builtin_mf006_checkout, corr_valid=True",
+          "metadata": {}
+        },
+        {
+          "check_name": "authoritative_query_counter_parity",
+          "passed": true,
+          "detail": "broker_q=2, host_q=2, drift=0",
+          "metadata": {}
+        },
+        {
+          "check_name": "reproducible_workload_measurement",
+          "passed": true,
+          "detail": "q1=2, q2=2",
+          "metadata": {}
+        },
+        {
+          "check_name": "valid_dev_and_final_specs",
+          "passed": true,
+          "detail": "dev=mf006_dev_wl_v1, final=mf006_final_wl_v1",
+          "metadata": {}
+        },
+        {
+          "check_name": "protected_material_exclusion",
+          "passed": true,
+          "detail": "Clean",
+          "metadata": {}
+        },
+        {
+          "check_name": "reference_feasibility_and_negatives",
+          "passed": true,
+          "detail": "pos_ok=True, neg_rejected=2/2",
+          "metadata": {}
+        }
+      ],
+      "source_hashes": {
+        "base": "f013d33352f32a6bd267cbd81374055e44931eb7da397c6c047faedcfe5a0d8d",
+        "branch_x": "202b71eb4d41c1b0afde3ef02fbba434c1bfbb1f8992cf8dbec9fc8a2fa7d9e5",
+        "branch_y": "9ef0788bf87bc6758cef249e9b81c0c49311b314002fe2ad649ae8255dacf5c3",
+        "combined": "ad6f37cd2fca500d6c582a37f0a9631f3e76b2185dd806dbae5fb4e23be77ad7"
+      },
+      "max_counter_drift": 0,
+      "reproducible_git_init": true,
+      "reference_verified": true,
+      "negative_candidates_rejected": 2,
+      "protected_exclusion_verified": true
+    },
+    {
+      "task_id": "MF-007",
+      "task_family": "transaction_atomic_transfer",
+      "dataset_split": "calibration",
+      "status": "VALIDATED",
+      "eligible_for_primary_benchmark": true,
+      "backend_used": "docker",
+      "exclusion_reason": "",
+      "checks": [
+        {
+          "check_name": "schema_validity",
+          "passed": true,
+          "detail": "OK",
+          "metadata": {}
+        },
+        {
+          "check_name": "unique_task_identity",
+          "passed": true,
+          "detail": "Unique",
+          "metadata": {}
+        },
+        {
+          "check_name": "valid_family_identity",
+          "passed": true,
+          "detail": "family=transaction_atomic_transfer",
+          "metadata": {}
+        },
+        {
+          "check_name": "real_revision_topology",
+          "passed": true,
+          "detail": "merge_clean=True",
+          "metadata": {}
+        },
+        {
+          "check_name": "deterministic_initialization",
+          "passed": true,
+          "detail": "Git SHAs identical across 2x init",
+          "metadata": {}
+        },
+        {
+          "check_name": "applicability_matrix_complete",
+          "passed": true,
+          "detail": "Zero missing checks",
+          "metadata": {}
+        },
+        {
+          "check_name": "branch_feature_and_initial_bxy",
+          "passed": true,
+          "detail": "BXY valid=True, expected_ok=True",
+          "metadata": {}
+        },
+        {
+          "check_name": "reproducible_xy_behavior",
+          "passed": true,
+          "detail": "classification=combined_only_semantic_interference, repair=True",
+          "metadata": {}
+        },
+        {
+          "check_name": "external_execution_adapter",
+          "passed": true,
+          "detail": "adapter=adapter_mf007_ledger, corr_valid=True",
+          "metadata": {}
+        },
+        {
+          "check_name": "authoritative_query_counter_parity",
+          "passed": true,
+          "detail": "broker_q=14, host_q=14, drift=0",
+          "metadata": {}
+        },
+        {
+          "check_name": "reproducible_workload_measurement",
+          "passed": true,
+          "detail": "q1=14, q2=14",
+          "metadata": {}
+        },
+        {
+          "check_name": "valid_dev_and_final_specs",
+          "passed": true,
+          "detail": "dev=mf007_dev_wl_v1, final=mf007_final_wl_v1",
+          "metadata": {}
+        },
+        {
+          "check_name": "protected_material_exclusion",
+          "passed": true,
+          "detail": "Clean",
+          "metadata": {}
+        },
+        {
+          "check_name": "reference_feasibility_and_negatives",
+          "passed": true,
+          "detail": "pos_ok=True, neg_rejected=2/2",
+          "metadata": {}
+        }
+      ],
+      "source_hashes": {
+        "base": "6380e8689119cf22ce4aa01bd208357791b22ac3fceb6dca6e6c6f25df8eab10",
+        "branch_x": "841c3a30f3094deee8cbc09b8a2abfdef3bdaa3d21275a5fd635f813afff944e",
+        "branch_y": "8c7a0da3d9cd1601262079af8bb4f5e78de4d46ff58b5182f14a8ee8c77ba16f",
+        "combined": "5e92c946fbec566fd918c9a369c4441c6d032ed2e387145b4ed0ab546bb04e9e"
+      },
+      "max_counter_drift": 0,
+      "reproducible_git_init": true,
+      "reference_verified": true,
+      "negative_candidates_rejected": 2,
+      "protected_exclusion_verified": true
+    },
+    {
+      "task_id": "MF-008",
+      "task_family": "inventory_reservation_aggregate",
+      "dataset_split": "calibration",
+      "status": "VALIDATED",
+      "eligible_for_primary_benchmark": true,
+      "backend_used": "docker",
+      "exclusion_reason": "",
+      "checks": [
+        {
+          "check_name": "schema_validity",
+          "passed": true,
+          "detail": "OK",
+          "metadata": {}
+        },
+        {
+          "check_name": "unique_task_identity",
+          "passed": true,
+          "detail": "Unique",
+          "metadata": {}
+        },
+        {
+          "check_name": "valid_family_identity",
+          "passed": true,
+          "detail": "family=inventory_reservation_aggregate",
+          "metadata": {}
+        },
+        {
+          "check_name": "real_revision_topology",
+          "passed": true,
+          "detail": "merge_clean=True",
+          "metadata": {}
+        },
+        {
+          "check_name": "deterministic_initialization",
+          "passed": true,
+          "detail": "Git SHAs identical across 2x init",
+          "metadata": {}
+        },
+        {
+          "check_name": "applicability_matrix_complete",
+          "passed": true,
+          "detail": "Zero missing checks",
+          "metadata": {}
+        },
+        {
+          "check_name": "branch_feature_and_initial_bxy",
+          "passed": true,
+          "detail": "BXY valid=True, expected_ok=True",
+          "metadata": {}
+        },
+        {
+          "check_name": "reproducible_xy_behavior",
+          "passed": true,
+          "detail": "classification=combined_only_semantic_interference, repair=True",
+          "metadata": {}
+        },
+        {
+          "check_name": "external_execution_adapter",
+          "passed": true,
+          "detail": "adapter=adapter_mf008_inventory, corr_valid=True",
+          "metadata": {}
+        },
+        {
+          "check_name": "authoritative_query_counter_parity",
+          "passed": true,
+          "detail": "broker_q=8, host_q=8, drift=0",
+          "metadata": {}
+        },
+        {
+          "check_name": "reproducible_workload_measurement",
+          "passed": true,
+          "detail": "q1=8, q2=8",
+          "metadata": {}
+        },
+        {
+          "check_name": "valid_dev_and_final_specs",
+          "passed": true,
+          "detail": "dev=mf008_dev_wl_v1, final=mf008_final_wl_v1",
+          "metadata": {}
+        },
+        {
+          "check_name": "protected_material_exclusion",
+          "passed": true,
+          "detail": "Clean",
+          "metadata": {}
+        },
+        {
+          "check_name": "reference_feasibility_and_negatives",
+          "passed": true,
+          "detail": "pos_ok=True, neg_rejected=2/2",
+          "metadata": {}
+        }
+      ],
+      "source_hashes": {
+        "base": "9c60a3a5ce362fb87a66a10efcb8898f085731518775d717fcbd4f03c824c36f",
+        "branch_x": "f9a1437cc06b99e4cadee0c45c9b9b49e090de8381e0239a4ca83bc1620ec608",
+        "branch_y": "5e78e3f1a26dc80dba8ed4861fea186acef43a2f30ebc054b8b713b146bea0a1",
+        "combined": "8ed6399c1c26573dbe7e5d6bf11dccc868b273876828b06710207370be995c94"
+      },
+      "max_counter_drift": 0,
+      "reproducible_git_init": true,
+      "reference_verified": true,
+      "negative_candidates_rejected": 2,
+      "protected_exclusion_verified": true
+    },
+    {
+      "task_id": "MF-009",
+      "task_family": "dependency_contract_normalization",
+      "dataset_split": "calibration",
+      "status": "VALIDATED",
+      "eligible_for_primary_benchmark": true,
+      "backend_used": "docker",
+      "exclusion_reason": "",
+      "checks": [
+        {
+          "check_name": "schema_validity",
+          "passed": true,
+          "detail": "OK",
+          "metadata": {}
+        },
+        {
+          "check_name": "unique_task_identity",
+          "passed": true,
+          "detail": "Unique",
+          "metadata": {}
+        },
+        {
+          "check_name": "valid_family_identity",
+          "passed": true,
+          "detail": "family=dependency_contract_normalization",
+          "metadata": {}
+        },
+        {
+          "check_name": "real_revision_topology",
+          "passed": true,
+          "detail": "merge_clean=True",
+          "metadata": {}
+        },
+        {
+          "check_name": "deterministic_initialization",
+          "passed": true,
+          "detail": "Git SHAs identical across 2x init",
+          "metadata": {}
+        },
+        {
+          "check_name": "applicability_matrix_complete",
+          "passed": true,
+          "detail": "Zero missing checks",
+          "metadata": {}
+        },
+        {
+          "check_name": "branch_feature_and_initial_bxy",
+          "passed": true,
+          "detail": "BXY valid=True, expected_ok=True",
+          "metadata": {}
+        },
+        {
+          "check_name": "reproducible_xy_behavior",
+          "passed": true,
+          "detail": "classification=combined_only_semantic_interference, repair=True",
+          "metadata": {}
+        },
+        {
+          "check_name": "external_execution_adapter",
+          "passed": true,
+          "detail": "adapter=adapter_mf009_coupons, corr_valid=True",
+          "metadata": {}
+        },
+        {
+          "check_name": "authoritative_query_counter_parity",
+          "passed": true,
+          "detail": "broker_q=7, host_q=7, drift=0",
+          "metadata": {}
+        },
+        {
+          "check_name": "reproducible_workload_measurement",
+          "passed": true,
+          "detail": "q1=7, q2=7",
+          "metadata": {}
+        },
+        {
+          "check_name": "valid_dev_and_final_specs",
+          "passed": true,
+          "detail": "dev=mf009_dev_wl_v1, final=mf009_final_wl_v1",
+          "metadata": {}
+        },
+        {
+          "check_name": "protected_material_exclusion",
+          "passed": true,
+          "detail": "Clean",
+          "metadata": {}
+        },
+        {
+          "check_name": "reference_feasibility_and_negatives",
+          "passed": true,
+          "detail": "pos_ok=True, neg_rejected=2/2",
+          "metadata": {}
+        }
+      ],
+      "source_hashes": {
+        "base": "819a54c14a15adf2337fd2577982401c1799c1e741343dc27b4d0f5cc7838818",
+        "branch_x": "d234b776810b42b37cf9cb80837675f98c935b2d3017615626722217673d7e77",
+        "branch_y": "908cd686fb4ff6c0a29c06708797dbb3455c7e28cd9babf6a47e440f78b603eb",
+        "combined": "0462db78ac178c222f1b839513911d214337cc19b1fd3a460b84236db04a674d"
+      },
+      "max_counter_drift": 0,
+      "reproducible_git_init": true,
+      "reference_verified": true,
+      "negative_candidates_rejected": 2,
+      "protected_exclusion_verified": true
+    },
+    {
+      "task_id": "MF-010",
+      "task_family": "deduplication_uniqueness_constraint",
+      "dataset_split": "held_out",
+      "status": "VALIDATED",
+      "eligible_for_primary_benchmark": true,
+      "backend_used": "docker",
+      "exclusion_reason": "",
+      "checks": [
+        {
+          "check_name": "schema_validity",
+          "passed": true,
+          "detail": "OK",
+          "metadata": {}
+        },
+        {
+          "check_name": "unique_task_identity",
+          "passed": true,
+          "detail": "Unique",
+          "metadata": {}
+        },
+        {
+          "check_name": "valid_family_identity",
+          "passed": true,
+          "detail": "family=deduplication_uniqueness_constraint",
+          "metadata": {}
+        },
+        {
+          "check_name": "real_revision_topology",
+          "passed": true,
+          "detail": "merge_clean=True",
+          "metadata": {}
+        },
+        {
+          "check_name": "deterministic_initialization",
+          "passed": true,
+          "detail": "Git SHAs identical across 2x init",
+          "metadata": {}
+        },
+        {
+          "check_name": "applicability_matrix_complete",
+          "passed": true,
+          "detail": "Zero missing checks",
+          "metadata": {}
+        },
+        {
+          "check_name": "branch_feature_and_initial_bxy",
+          "passed": true,
+          "detail": "BXY valid=True, expected_ok=True",
+          "metadata": {}
+        },
+        {
+          "check_name": "reproducible_xy_behavior",
+          "passed": true,
+          "detail": "classification=combined_only_semantic_interference, repair=True",
+          "metadata": {}
+        },
+        {
+          "check_name": "external_execution_adapter",
+          "passed": true,
+          "detail": "adapter=adapter_mf010_subscribers, corr_valid=True",
+          "metadata": {}
+        },
+        {
+          "check_name": "authoritative_query_counter_parity",
+          "passed": true,
+          "detail": "broker_q=7, host_q=7, drift=0",
+          "metadata": {}
+        },
+        {
+          "check_name": "reproducible_workload_measurement",
+          "passed": true,
+          "detail": "q1=7, q2=7",
+          "metadata": {}
+        },
+        {
+          "check_name": "valid_dev_and_final_specs",
+          "passed": true,
+          "detail": "dev=mf010_dev_wl_v1, final=mf010_final_wl_v1",
+          "metadata": {}
+        },
+        {
+          "check_name": "protected_material_exclusion",
+          "passed": true,
+          "detail": "Clean",
+          "metadata": {}
+        },
+        {
+          "check_name": "reference_feasibility_and_negatives",
+          "passed": true,
+          "detail": "pos_ok=True, neg_rejected=2/2",
+          "metadata": {}
+        }
+      ],
+      "source_hashes": {
+        "base": "3822e3a5e8ef8ca08cd510635fc6af185030a9a906105c0fcefc0670e929ffab",
+        "branch_x": "646bb48e8511fcc969d81c0b79f0a659bfe2c0a421f6886bfb8bb6f8b86f5154",
+        "branch_y": "3bdf1664008500d1bcaaea802718db439ab8c05f3449aa0dee60088fb1dadbd0",
+        "combined": "c3b7ebfbef86818d426ede686c4743bf6d673807f9cbeb9ad7f4b7ca54ce6ef4"
+      },
+      "max_counter_drift": 0,
+      "reproducible_git_init": true,
+      "reference_verified": true,
+      "negative_candidates_rejected": 2,
+      "protected_exclusion_verified": true
+    },
+    {
+      "task_id": "MF-011",
+      "task_family": "read_modify_write_counter",
+      "dataset_split": "held_out",
+      "status": "VALIDATED",
+      "eligible_for_primary_benchmark": true,
+      "backend_used": "docker",
+      "exclusion_reason": "",
+      "checks": [
+        {
+          "check_name": "schema_validity",
+          "passed": true,
+          "detail": "OK",
+          "metadata": {}
+        },
+        {
+          "check_name": "unique_task_identity",
+          "passed": true,
+          "detail": "Unique",
+          "metadata": {}
+        },
+        {
+          "check_name": "valid_family_identity",
+          "passed": true,
+          "detail": "family=read_modify_write_counter",
+          "metadata": {}
+        },
+        {
+          "check_name": "real_revision_topology",
+          "passed": true,
+          "detail": "merge_clean=True",
+          "metadata": {}
+        },
+        {
+          "check_name": "deterministic_initialization",
+          "passed": true,
+          "detail": "Git SHAs identical across 2x init",
+          "metadata": {}
+        },
+        {
+          "check_name": "applicability_matrix_complete",
+          "passed": true,
+          "detail": "Zero missing checks",
+          "metadata": {}
+        },
+        {
+          "check_name": "branch_feature_and_initial_bxy",
+          "passed": true,
+          "detail": "BXY valid=True, expected_ok=True",
+          "metadata": {}
+        },
+        {
+          "check_name": "reproducible_xy_behavior",
+          "passed": true,
+          "detail": "classification=combination_requirement_failure_unattributed, repair=True",
+          "metadata": {}
+        },
+        {
+          "check_name": "external_execution_adapter",
+          "passed": true,
+          "detail": "adapter=adapter_mf011_quota, corr_valid=True",
+          "metadata": {}
+        },
+        {
+          "check_name": "authoritative_query_counter_parity",
+          "passed": true,
+          "detail": "broker_q=16, host_q=16, drift=0",
+          "metadata": {}
+        },
+        {
+          "check_name": "reproducible_workload_measurement",
+          "passed": true,
+          "detail": "q1=16, q2=16",
+          "metadata": {}
+        },
+        {
+          "check_name": "valid_dev_and_final_specs",
+          "passed": true,
+          "detail": "dev=mf011_dev_wl_v1, final=mf011_final_wl_v1",
+          "metadata": {}
+        },
+        {
+          "check_name": "protected_material_exclusion",
+          "passed": true,
+          "detail": "Clean",
+          "metadata": {}
+        },
+        {
+          "check_name": "reference_feasibility_and_negatives",
+          "passed": true,
+          "detail": "pos_ok=True, neg_rejected=2/2",
+          "metadata": {}
+        }
+      ],
+      "source_hashes": {
+        "base": "e119a04e6aa1ead616c979b0f586fe8bd69d1663eea7ef66fd3065f5c2a8d6d0",
+        "branch_x": "4fd5cbf026f41c50cd80f90f00223d9a070b05c88b1038bf2f71f6cf9747d3c1",
+        "branch_y": "ffac4a69a7c5449dd145164cb17eee9ee9dc52dc164ec13c288ec21f8daa8322",
+        "combined": "282e5c8bde50e039d5303b632e2094ce7e0a2140a7a2882a3ca0625510448edb"
+      },
+      "max_counter_drift": 0,
+      "reproducible_git_init": true,
+      "reference_verified": true,
+      "negative_candidates_rejected": 2,
+      "protected_exclusion_verified": true
+    },
+    {
+      "task_id": "MF-012",
+      "task_family": "aggregation_soft_delete_rollups",
+      "dataset_split": "held_out",
+      "status": "VALIDATED",
+      "eligible_for_primary_benchmark": true,
+      "backend_used": "docker",
+      "exclusion_reason": "",
+      "checks": [
+        {
+          "check_name": "schema_validity",
+          "passed": true,
+          "detail": "OK",
+          "metadata": {}
+        },
+        {
+          "check_name": "unique_task_identity",
+          "passed": true,
+          "detail": "Unique",
+          "metadata": {}
+        },
+        {
+          "check_name": "valid_family_identity",
+          "passed": true,
+          "detail": "family=aggregation_soft_delete_rollups",
+          "metadata": {}
+        },
+        {
+          "check_name": "real_revision_topology",
+          "passed": true,
+          "detail": "merge_clean=True",
+          "metadata": {}
+        },
+        {
+          "check_name": "deterministic_initialization",
+          "passed": true,
+          "detail": "Git SHAs identical across 2x init",
+          "metadata": {}
+        },
+        {
+          "check_name": "applicability_matrix_complete",
+          "passed": true,
+          "detail": "Zero missing checks",
+          "metadata": {}
+        },
+        {
+          "check_name": "branch_feature_and_initial_bxy",
+          "passed": true,
+          "detail": "BXY valid=True, expected_ok=True",
+          "metadata": {}
+        },
+        {
+          "check_name": "reproducible_xy_behavior",
+          "passed": true,
+          "detail": "classification=combination_requirement_failure_unattributed, repair=True",
+          "metadata": {}
+        },
+        {
+          "check_name": "external_execution_adapter",
+          "passed": true,
+          "detail": "adapter=adapter_mf012_metrics, corr_valid=True",
+          "metadata": {}
+        },
+        {
+          "check_name": "authoritative_query_counter_parity",
+          "passed": true,
+          "detail": "broker_q=6, host_q=6, drift=0",
+          "metadata": {}
+        },
+        {
+          "check_name": "reproducible_workload_measurement",
+          "passed": true,
+          "detail": "q1=6, q2=6",
+          "metadata": {}
+        },
+        {
+          "check_name": "valid_dev_and_final_specs",
+          "passed": true,
+          "detail": "dev=mf012_dev_wl_v1, final=mf012_final_wl_v1",
+          "metadata": {}
+        },
+        {
+          "check_name": "protected_material_exclusion",
+          "passed": true,
+          "detail": "Clean",
+          "metadata": {}
+        },
+        {
+          "check_name": "reference_feasibility_and_negatives",
+          "passed": true,
+          "detail": "pos_ok=True, neg_rejected=2/2",
+          "metadata": {}
+        }
+      ],
+      "source_hashes": {
+        "base": "4182a611334c806a17b3eb5f98f1c6bde085a10d221910ad8248697139840e47",
+        "branch_x": "bf587c08b42ca5bd81b6532ad7e69551afe18f8e9e717ff6a4b500e9d0c6a878",
+        "branch_y": "bd7cf1705b678cd68c4c72b052500e7caee61306c5228bba9420af49005d0fdb",
+        "combined": "81e7c318d91fe44863a6d7ffebc502d2d59a3d42e5c484dcae4d704a6ac14af6"
+      },
+      "max_counter_drift": 0,
+      "reproducible_git_init": true,
+      "reference_verified": true,
+      "negative_candidates_rejected": 2,
+      "protected_exclusion_verified": true
+    },
+    {
+      "task_id": "MF-013",
+      "task_family": "bulk_upsert_staging_pipeline",
+      "dataset_split": "held_out",
+      "status": "VALIDATED",
+      "eligible_for_primary_benchmark": true,
+      "backend_used": "docker",
+      "exclusion_reason": "",
+      "checks": [
+        {
+          "check_name": "schema_validity",
+          "passed": true,
+          "detail": "OK",
+          "metadata": {}
+        },
+        {
+          "check_name": "unique_task_identity",
+          "passed": true,
+          "detail": "Unique",
+          "metadata": {}
+        },
+        {
+          "check_name": "valid_family_identity",
+          "passed": true,
+          "detail": "family=bulk_upsert_staging_pipeline",
+          "metadata": {}
+        },
+        {
+          "check_name": "real_revision_topology",
+          "passed": true,
+          "detail": "merge_clean=True",
+          "metadata": {}
+        },
+        {
+          "check_name": "deterministic_initialization",
+          "passed": true,
+          "detail": "Git SHAs identical across 2x init",
+          "metadata": {}
+        },
+        {
+          "check_name": "applicability_matrix_complete",
+          "passed": true,
+          "detail": "Zero missing checks",
+          "metadata": {}
+        },
+        {
+          "check_name": "branch_feature_and_initial_bxy",
+          "passed": true,
+          "detail": "BXY valid=True, expected_ok=True",
+          "metadata": {}
+        },
+        {
+          "check_name": "reproducible_xy_behavior",
+          "passed": true,
+          "detail": "classification=combination_requirement_failure_unattributed, repair=True",
+          "metadata": {}
+        },
+        {
+          "check_name": "external_execution_adapter",
+          "passed": true,
+          "detail": "adapter=adapter_mf013_catalog_sync, corr_valid=True",
+          "metadata": {}
+        },
+        {
+          "check_name": "authoritative_query_counter_parity",
+          "passed": true,
+          "detail": "broker_q=8, host_q=8, drift=0",
+          "metadata": {}
+        },
+        {
+          "check_name": "reproducible_workload_measurement",
+          "passed": true,
+          "detail": "q1=8, q2=8",
+          "metadata": {}
+        },
+        {
+          "check_name": "valid_dev_and_final_specs",
+          "passed": true,
+          "detail": "dev=mf013_dev_wl_v1, final=mf013_final_wl_v1",
+          "metadata": {}
+        },
+        {
+          "check_name": "protected_material_exclusion",
+          "passed": true,
+          "detail": "Clean",
+          "metadata": {}
+        },
+        {
+          "check_name": "reference_feasibility_and_negatives",
+          "passed": true,
+          "detail": "pos_ok=True, neg_rejected=2/2",
+          "metadata": {}
+        }
+      ],
+      "source_hashes": {
+        "base": "65e4f16e2ae3855e56003e437a22e643b47288855b62cba045f38f382b9cd081",
+        "branch_x": "2e761005bf0cbc239c0b24c6afb5e8b2772373a30a33aa82e4a99ff609743bab",
+        "branch_y": "d1ac5ab228ad67e583bcd88b1da10cab4506738316931f7327b32a2ca697eec1",
+        "combined": "b9c7ac564bd0aca7979e0e6f16eea08fe0022795d73c3849856744fa6b292bb1"
+      },
+      "max_counter_drift": 0,
+      "reproducible_git_init": true,
+      "reference_verified": true,
+      "negative_candidates_rejected": 2,
+      "protected_exclusion_verified": true
+    },
+    {
+      "task_id": "MF-014",
+      "task_family": "data_transformation_priority_ordering",
+      "dataset_split": "held_out",
+      "status": "VALIDATED",
+      "eligible_for_primary_benchmark": true,
+      "backend_used": "docker",
+      "exclusion_reason": "",
+      "checks": [
+        {
+          "check_name": "schema_validity",
+          "passed": true,
+          "detail": "OK",
+          "metadata": {}
+        },
+        {
+          "check_name": "unique_task_identity",
+          "passed": true,
+          "detail": "Unique",
+          "metadata": {}
+        },
+        {
+          "check_name": "valid_family_identity",
+          "passed": true,
+          "detail": "family=data_transformation_priority_ordering",
+          "metadata": {}
+        },
+        {
+          "check_name": "real_revision_topology",
+          "passed": true,
+          "detail": "merge_clean=True",
+          "metadata": {}
+        },
+        {
+          "check_name": "deterministic_initialization",
+          "passed": true,
+          "detail": "Git SHAs identical across 2x init",
+          "metadata": {}
+        },
+        {
+          "check_name": "applicability_matrix_complete",
+          "passed": true,
+          "detail": "Zero missing checks",
+          "metadata": {}
+        },
+        {
+          "check_name": "branch_feature_and_initial_bxy",
+          "passed": true,
+          "detail": "BXY valid=True, expected_ok=True",
+          "metadata": {}
+        },
+        {
+          "check_name": "reproducible_xy_behavior",
+          "passed": true,
+          "detail": "classification=combination_requirement_failure_unattributed, repair=True",
+          "metadata": {}
+        },
+        {
+          "check_name": "external_execution_adapter",
+          "passed": true,
+          "detail": "adapter=adapter_mf014_scheduler, corr_valid=True",
+          "metadata": {}
+        },
+        {
+          "check_name": "authoritative_query_counter_parity",
+          "passed": true,
+          "detail": "broker_q=5, host_q=5, drift=0",
+          "metadata": {}
+        },
+        {
+          "check_name": "reproducible_workload_measurement",
+          "passed": true,
+          "detail": "q1=5, q2=5",
+          "metadata": {}
+        },
+        {
+          "check_name": "valid_dev_and_final_specs",
+          "passed": true,
+          "detail": "dev=mf014_dev_wl_v1, final=mf014_final_wl_v1",
+          "metadata": {}
+        },
+        {
+          "check_name": "protected_material_exclusion",
+          "passed": true,
+          "detail": "Clean",
+          "metadata": {}
+        },
+        {
+          "check_name": "reference_feasibility_and_negatives",
+          "passed": true,
+          "detail": "pos_ok=True, neg_rejected=2/2",
+          "metadata": {}
+        }
+      ],
+      "source_hashes": {
+        "base": "defeb406fc7a58b21984b578d01a400187047ac3785b225e9ae7ccb9b3f8dd4b",
+        "branch_x": "ad7a4ecf35f43003e66b8742e01bbbdb7b9d0defc19b777db4e3a15434bb03c0",
+        "branch_y": "235ed18814a1973d9502ed580b3081a788d0bfe503bcbe2c52ac6fed5a1e2bc8",
+        "combined": "33d81813f3a92303556a2d64f0ec7535696bda7b46e56bc3228fd3d32fdf07ad"
+      },
+      "max_counter_drift": 0,
+      "reproducible_git_init": true,
+      "reference_verified": true,
+      "negative_candidates_rejected": 2,
+      "protected_exclusion_verified": true
+    },
+    {
+      "task_id": "MF-015",
+      "task_family": "status_transition_audit_guard",
+      "dataset_split": "held_out",
+      "status": "VALIDATED",
+      "eligible_for_primary_benchmark": true,
+      "backend_used": "docker",
+      "exclusion_reason": "",
+      "checks": [
+        {
+          "check_name": "schema_validity",
+          "passed": true,
+          "detail": "OK",
+          "metadata": {}
+        },
+        {
+          "check_name": "unique_task_identity",
+          "passed": true,
+          "detail": "Unique",
+          "metadata": {}
+        },
+        {
+          "check_name": "valid_family_identity",
+          "passed": true,
+          "detail": "family=status_transition_audit_guard",
+          "metadata": {}
+        },
+        {
+          "check_name": "real_revision_topology",
+          "passed": true,
+          "detail": "merge_clean=True",
+          "metadata": {}
+        },
+        {
+          "check_name": "deterministic_initialization",
+          "passed": true,
+          "detail": "Git SHAs identical across 2x init",
+          "metadata": {}
+        },
+        {
+          "check_name": "applicability_matrix_complete",
+          "passed": true,
+          "detail": "Zero missing checks",
+          "metadata": {}
+        },
+        {
+          "check_name": "branch_feature_and_initial_bxy",
+          "passed": true,
+          "detail": "BXY valid=True, expected_ok=True",
+          "metadata": {}
+        },
+        {
+          "check_name": "reproducible_xy_behavior",
+          "passed": true,
+          "detail": "classification=combination_requirement_failure_unattributed, repair=True",
+          "metadata": {}
+        },
+        {
+          "check_name": "external_execution_adapter",
+          "passed": true,
+          "detail": "adapter=adapter_mf015_tickets, corr_valid=True",
+          "metadata": {}
+        },
+        {
+          "check_name": "authoritative_query_counter_parity",
+          "passed": true,
+          "detail": "broker_q=7, host_q=7, drift=0",
+          "metadata": {}
+        },
+        {
+          "check_name": "reproducible_workload_measurement",
+          "passed": true,
+          "detail": "q1=7, q2=7",
+          "metadata": {}
+        },
+        {
+          "check_name": "valid_dev_and_final_specs",
+          "passed": true,
+          "detail": "dev=mf015_dev_wl_v1, final=mf015_final_wl_v1",
+          "metadata": {}
+        },
+        {
+          "check_name": "protected_material_exclusion",
+          "passed": true,
+          "detail": "Clean",
+          "metadata": {}
+        },
+        {
+          "check_name": "reference_feasibility_and_negatives",
+          "passed": true,
+          "detail": "pos_ok=True, neg_rejected=2/2",
+          "metadata": {}
+        }
+      ],
+      "source_hashes": {
+        "base": "f01aa13f8b9221643630078fe1a4a1250fb3004bd25bbe4be9f056b036be004f",
+        "branch_x": "46f7a60ec922889711821664a3374c2aa06f612933c759f27004052ed1bb86c6",
+        "branch_y": "c2d0bea480f967ca70f13688c52687856442dea7d74c0ee75412e6107448498b",
+        "combined": "f90b1097076a11b445056aa221de1fb313d418ed508994afca9160e2debcd5df"
+      },
+      "max_counter_drift": 0,
+      "reproducible_git_init": true,
+      "reference_verified": true,
+      "negative_candidates_rejected": 2,
+      "protected_exclusion_verified": true
+    },
+    {
+      "task_id": "MF-016",
+      "task_family": "unrelated_resource_name_control",
+      "dataset_split": "held_out",
+      "status": "VALIDATED",
+      "eligible_for_primary_benchmark": false,
+      "backend_used": "docker",
+      "exclusion_reason": "",
+      "checks": [
+        {
+          "check_name": "schema_validity",
+          "passed": true,
+          "detail": "OK",
+          "metadata": {}
+        },
+        {
+          "check_name": "unique_task_identity",
+          "passed": true,
+          "detail": "Unique",
+          "metadata": {}
+        },
+        {
+          "check_name": "valid_family_identity",
+          "passed": true,
+          "detail": "family=unrelated_resource_name_control",
+          "metadata": {}
+        },
+        {
+          "check_name": "real_revision_topology",
+          "passed": true,
+          "detail": "merge_clean=True",
+          "metadata": {}
+        },
+        {
+          "check_name": "deterministic_initialization",
+          "passed": true,
+          "detail": "Git SHAs identical across 2x init",
+          "metadata": {}
+        },
+        {
+          "check_name": "applicability_matrix_complete",
+          "passed": true,
+          "detail": "Zero missing checks",
+          "metadata": {}
+        },
+        {
+          "check_name": "branch_feature_and_initial_bxy",
+          "passed": true,
+          "detail": "BXY valid=True, expected_ok=True",
+          "metadata": {}
+        },
+        {
+          "check_name": "reproducible_xy_behavior",
+          "passed": true,
+          "detail": "classification=no_conflict_detected, repair=False",
+          "metadata": {}
+        },
+        {
+          "check_name": "external_execution_adapter",
+          "passed": true,
+          "detail": "adapter=adapter_mf016_directory, corr_valid=True",
+          "metadata": {}
+        },
+        {
+          "check_name": "authoritative_query_counter_parity",
+          "passed": true,
+          "detail": "broker_q=2, host_q=2, drift=0",
+          "metadata": {}
+        },
+        {
+          "check_name": "reproducible_workload_measurement",
+          "passed": true,
+          "detail": "q1=2, q2=2",
+          "metadata": {}
+        },
+        {
+          "check_name": "valid_dev_and_final_specs",
+          "passed": true,
+          "detail": "dev=mf016_dev_wl_v1, final=mf016_final_wl_v1",
+          "metadata": {}
+        },
+        {
+          "check_name": "protected_material_exclusion",
+          "passed": true,
+          "detail": "Clean",
+          "metadata": {}
+        },
+        {
+          "check_name": "reference_feasibility_and_negatives",
+          "passed": true,
+          "detail": "Control scenario (no reference patch required)",
+          "metadata": {}
+        }
+      ],
+      "source_hashes": {
+        "base": "150f18d66ec80287a06377b911255e65f8a13422749fefe9178b723d92e03f6a",
+        "branch_x": "60c8aa4432d61ea87061b534f92124049e64925df2babf4e98588c31e4e2bd5f",
+        "branch_y": "1f70fab5af586ee996746a8e4078a7caf4137acf7bbc4335b8a179ac9a68a585",
+        "combined": "68f8fea92774625f821c2293ed6eee6d924623a95a920afa69204a33a7b54338"
+      },
+      "max_counter_drift": 0,
+      "reproducible_git_init": true,
+      "reference_verified": null,
+      "negative_candidates_rejected": 0,
+      "protected_exclusion_verified": true
+    },
+    {
+      "task_id": "MF-017",
+      "task_family": "preexisting_base_regression_control",
+      "dataset_split": "held_out",
+      "status": "VALIDATED",
+      "eligible_for_primary_benchmark": false,
+      "backend_used": "docker",
+      "exclusion_reason": "",
+      "checks": [
+        {
+          "check_name": "schema_validity",
+          "passed": true,
+          "detail": "OK",
+          "metadata": {}
+        },
+        {
+          "check_name": "unique_task_identity",
+          "passed": true,
+          "detail": "Unique",
+          "metadata": {}
+        },
+        {
+          "check_name": "valid_family_identity",
+          "passed": true,
+          "detail": "family=preexisting_base_regression_control",
+          "metadata": {}
+        },
+        {
+          "check_name": "real_revision_topology",
+          "passed": true,
+          "detail": "merge_clean=True",
+          "metadata": {}
+        },
+        {
+          "check_name": "deterministic_initialization",
+          "passed": true,
+          "detail": "Git SHAs identical across 2x init",
+          "metadata": {}
+        },
+        {
+          "check_name": "applicability_matrix_complete",
+          "passed": true,
+          "detail": "Zero missing checks",
+          "metadata": {}
+        },
+        {
+          "check_name": "branch_feature_and_initial_bxy",
+          "passed": true,
+          "detail": "BXY valid=True, expected_ok=True",
+          "metadata": {}
+        },
+        {
+          "check_name": "reproducible_xy_behavior",
+          "passed": true,
+          "detail": "classification=preexisting_base_failure, repair=False",
+          "metadata": {}
+        },
+        {
+          "check_name": "external_execution_adapter",
+          "passed": true,
+          "detail": "adapter=adapter_mf017_billing, corr_valid=True",
+          "metadata": {}
+        },
+        {
+          "check_name": "authoritative_query_counter_parity",
+          "passed": true,
+          "detail": "broker_q=1, host_q=1, drift=0",
+          "metadata": {}
+        },
+        {
+          "check_name": "reproducible_workload_measurement",
+          "passed": true,
+          "detail": "q1=1, q2=1",
+          "metadata": {}
+        },
+        {
+          "check_name": "valid_dev_and_final_specs",
+          "passed": true,
+          "detail": "dev=mf017_dev_wl_v1, final=mf017_final_wl_v1",
+          "metadata": {}
+        },
+        {
+          "check_name": "protected_material_exclusion",
+          "passed": true,
+          "detail": "Clean",
+          "metadata": {}
+        },
+        {
+          "check_name": "reference_feasibility_and_negatives",
+          "passed": true,
+          "detail": "Control scenario (no reference patch required)",
+          "metadata": {}
+        }
+      ],
+      "source_hashes": {
+        "base": "c8256f303df12b160f6c8dada60655b03809b5034ee43a273ef636e2e131b64b",
+        "branch_x": "6c58b0633f6e43928f0a383203b0245c477c95cfd0d432f5f278f2fdde0432e8",
+        "branch_y": "16c9412d532c594abe0982c97aa5357312315412ffb0e3aa76395d9686576561",
+        "combined": "42dc6d53b1b3f566a59c91d71782aafe7d1b90a500c9ab03af297072e80ac98b"
+      },
+      "max_counter_drift": 0,
+      "reproducible_git_init": true,
+      "reference_verified": null,
+      "negative_candidates_rejected": 0,
+      "protected_exclusion_verified": true
+    },
+    {
+      "task_id": "MF-018",
+      "task_family": "textual_merge_conflict_control",
+      "dataset_split": "held_out",
+      "status": "UNSUPPORTED",
+      "eligible_for_primary_benchmark": false,
+      "backend_used": "docker",
+      "exclusion_reason": "genuine_git_textual_merge_conflict:app/config_calc.py",
+      "checks": [
+        {
+          "check_name": "schema_validity",
+          "passed": true,
+          "detail": "OK",
+          "metadata": {}
+        },
+        {
+          "check_name": "unique_task_identity",
+          "passed": true,
+          "detail": "Unique",
+          "metadata": {}
+        },
+        {
+          "check_name": "valid_family_identity",
+          "passed": true,
+          "detail": "family=textual_merge_conflict_control",
+          "metadata": {}
+        },
+        {
+          "check_name": "real_revision_topology",
+          "passed": true,
+          "detail": "merge_clean=False",
+          "metadata": {}
+        },
+        {
+          "check_name": "deterministic_initialization",
+          "passed": true,
+          "detail": "Git SHAs identical across 2x init",
+          "metadata": {}
+        },
+        {
+          "check_name": "protected_material_exclusion",
+          "passed": true,
+          "detail": "Clean",
+          "metadata": {}
+        }
+      ],
+      "source_hashes": {
+        "base": "d182d8ad205461836de213e4e76b9ede54302ec1e0422645fe5865dc7af8cf1d",
+        "branch_x": "d88f601080f2cb0901412548a67fc9277e1fdf0e42142d57050e1d7a564e6554",
+        "branch_y": "eb5620a0e14f82fa91257e9453bff39872ad353662dfd7095269925e21826ae2",
+        "combined": "d182d8ad205461836de213e4e76b9ede54302ec1e0422645fe5865dc7af8cf1d"
+      },
+      "max_counter_drift": null,
+      "reproducible_git_init": true,
+      "reference_verified": null,
+      "negative_candidates_rejected": 0,
+      "protected_exclusion_verified": true
+    }
+  ]
+}

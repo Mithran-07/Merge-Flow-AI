@@ -1,0 +1,398 @@
+{
+  "analysis_version": "cp5-historical-failure-analysis-v1",
+  "created_utc": "2026-12-02T17:09:53Z",
+  "scope": "CP3 (live_activation + repair_interface) and CP4 live hardened runs",
+  "summary_counts_by_category": {
+    "response_schema_failure": 9,
+    "source_anchor_failure": 8,
+    "patch_synthesis_failure": 8,
+    "syntax_failure": 1,
+    "duplicate_proposal": 7,
+    "functional_repair_failure": 1,
+    "performance_repair_failure": 2,
+    "insufficient_exploration": 2,
+    "invalid_measurement": 1,
+    "infrastructure_failure": 1,
+    "budget_exhaustion": 5,
+    "unresolved_interaction": 1
+  },
+  "root_causes_identified": [
+    "Exact-text old_text reproduction in structured_edits caused 4/4 missing_source_match failures in CP4 MF-003 and 3/4 edit/syntax failures in CP3 repair_interface (confusion between XY authorized_sources and Branch X/Y diffs containing -/+ markers).",
+    "Unified-diff syntax mechanics in qwen2.5:3b-instruct caused 9/12 corrupt/headerless diffs prior to container execution in CP3 live_activation.",
+    "Correct-but-expensive CAND-001 in CP4 MF-001 (3/3 dev correctness via full cache.clear() at dev Q=12 > 6) had no candidate lineage parent retention and no workload-step resource attribution explaining why Q=12 occurred.",
+    "Deterministic greedy decoding with identical prompt/seed on retries caused CAND-002 and CAND-003 in CP4 MF-001 to emit identical duplicate_patch_hash proposals followed by early termination.",
+    "Redundant initial context (embedding expected_schema alongside native Ollama format JSON schema + authorized_sources + Branch X/Y diffs) consumed ~5.1k-7.0k input tokens per model call."
+  ],
+  "runs": [
+    {
+      "checkpoint": "CP3_live_activation",
+      "run_id": "MF-001_graph-joint_fe797786",
+      "scenario_id": "MF-001",
+      "strategy": "graph-joint",
+      "model_id": "qwen2.5:3b-instruct",
+      "repair_representation": "unified_diff",
+      "final_state": "BUDGET_EXHAUSTED",
+      "termination_reason": "candidate_attempt_budget_exhausted",
+      "model_calls": 5,
+      "reported_input_tokens": 33530,
+      "reported_output_tokens": 3193,
+      "proposals": [
+        {
+          "candidate_id": "repair-INT-001",
+          "rejected_reason": "missing_unified_diff_file_headers; invalid_patch_paths: No target file paths found inside candidate patch diff.",
+          "categories": [
+            "patch_synthesis_failure"
+          ]
+        },
+        {
+          "candidate_id": "repair-INT-001",
+          "rejected_reason": "missing_unified_diff_file_headers; invalid_patch_paths: No target file paths found inside candidate patch diff.",
+          "categories": [
+            "patch_synthesis_failure"
+          ]
+        },
+        {
+          "candidate_id": "repair-INT-001",
+          "rejected_reason": "duplicate_patch_hash",
+          "categories": [
+            "duplicate_proposal"
+          ]
+        },
+        {
+          "candidate_id": "repair-INT-002",
+          "rejected_reason": "Failed to apply candidate patch: Git command failed (rc=128): apply --check - \u2014 error: corrupt patch at <stdin>:12",
+          "categories": [
+            "patch_synthesis_failure"
+          ]
+        }
+      ]
+    },
+    {
+      "checkpoint": "CP3_live_activation",
+      "run_id": "MF-003_graph-joint_38de5614",
+      "scenario_id": "MF-003",
+      "strategy": "graph-joint",
+      "model_id": "qwen2.5:3b-instruct",
+      "repair_representation": "unified_diff",
+      "final_state": "BUDGET_EXHAUSTED",
+      "termination_reason": "candidate_attempt_budget_exhausted",
+      "model_calls": 6,
+      "reported_input_tokens": 39619,
+      "reported_output_tokens": 5917,
+      "proposals": [
+        {
+          "candidate_id": "repair-INT-001",
+          "rejected_reason": "Failed to apply candidate patch: Git command failed (rc=1): apply --check - \u2014 error: patch failed: app/catalog.py:40\nerror: app/catalog.py: patch does not apply",
+          "categories": [
+            "source_anchor_failure"
+          ]
+        },
+        {
+          "candidate_id": "repair-INT-002",
+          "rejected_reason": "duplicate_patch_hash",
+          "categories": [
+            "duplicate_proposal"
+          ]
+        },
+        {
+          "candidate_id": "repair-INT-002",
+          "rejected_reason": "missing_unified_diff_file_headers; invalid_patch_paths: No target file paths found inside candidate patch diff.",
+          "categories": [
+            "patch_synthesis_failure"
+          ]
+        },
+        {
+          "candidate_id": "repair-INT-003",
+          "rejected_reason": "missing_unified_diff_file_headers; invalid_patch_paths: No target file paths found inside candidate patch diff.",
+          "categories": [
+            "patch_synthesis_failure"
+          ]
+        }
+      ]
+    },
+    {
+      "checkpoint": "CP3_live_activation",
+      "run_id": "MF-001_graph-sequential_069e5f0f",
+      "scenario_id": "MF-001",
+      "strategy": "graph-sequential",
+      "model_id": "qwen2.5:3b-instruct",
+      "repair_representation": "unified_diff",
+      "final_state": "BUDGET_EXHAUSTED",
+      "termination_reason": "candidate_attempt_budget_exhausted",
+      "model_calls": 5,
+      "reported_input_tokens": 32107,
+      "reported_output_tokens": 3587,
+      "proposals": [
+        {
+          "candidate_id": "INT-001",
+          "rejected_reason": "missing_unified_diff_file_headers; invalid_patch_paths: No target file paths found inside candidate patch diff.",
+          "categories": [
+            "patch_synthesis_failure"
+          ]
+        },
+        {
+          "candidate_id": "INT-001",
+          "rejected_reason": "missing_unified_diff_file_headers; invalid_patch_paths: No target file paths found inside candidate patch diff.",
+          "categories": [
+            "patch_synthesis_failure"
+          ]
+        },
+        {
+          "candidate_id": "INT-001",
+          "rejected_reason": "missing_unified_diff_file_headers; invalid_patch_paths: No target file paths found inside candidate patch diff.",
+          "categories": [
+            "patch_synthesis_failure"
+          ]
+        },
+        {
+          "candidate_id": "INT-001",
+          "rejected_reason": "duplicate_patch_hash",
+          "categories": [
+            "duplicate_proposal"
+          ]
+        }
+      ]
+    },
+    {
+      "checkpoint": "CP3_live_activation_pre_fix",
+      "run_id": "MF-001_graph-joint_432cba9e",
+      "scenario_id": "MF-001",
+      "strategy": "graph-joint",
+      "model_id": "qwen2.5:3b-instruct",
+      "repair_representation": "unified_diff",
+      "final_state": "INVALID_EVIDENCE",
+      "termination_reason": "repeated_invalid_outputs",
+      "model_calls": 7,
+      "reported_input_tokens": 14350,
+      "reported_output_tokens": 6839,
+      "diagnostic_note": "Pre-fix run 2: Ollama default num_ctx=2048 truncated ~5.2k prompt to 2050 tokens, losing source/history tails.",
+      "categories": [
+        "response_schema_failure",
+        "source_anchor_failure"
+      ]
+    },
+    {
+      "checkpoint": "CP3_live_activation_pre_fix",
+      "run_id": "MF-001_graph-joint_76aba79e",
+      "scenario_id": "MF-001",
+      "strategy": "graph-joint",
+      "model_id": "qwen2.5:3b-instruct",
+      "repair_representation": "unified_diff",
+      "final_state": "INVALID_EVIDENCE",
+      "termination_reason": "repeated_invalid_outputs",
+      "model_calls": 5,
+      "reported_input_tokens": 10250,
+      "reported_output_tokens": 10,
+      "diagnostic_note": "Pre-fix run 1: unconstrained format=json + identical prompt retries caused 5x {} schema_error.",
+      "categories": [
+        "response_schema_failure"
+      ]
+    },
+    {
+      "checkpoint": "CP3_live_activation_pre_fix",
+      "run_id": "MF-001_graph-sequential_12c48bc2",
+      "scenario_id": "MF-001",
+      "strategy": "graph-sequential",
+      "model_id": "qwen2.5:3b-instruct",
+      "repair_representation": "unified_diff",
+      "final_state": "EXECUTION_UNAVAILABLE",
+      "termination_reason": "execution_unavailable",
+      "model_calls": 1,
+      "reported_input_tokens": 5337,
+      "reported_output_tokens": 261,
+      "diagnostic_note": "Pre-fix run 3: docker image inspect python@sha256:... intermittently failed under containerd snapshotter despite local image presence; fixed via docker image ls --digests fallback.",
+      "categories": [
+        "infrastructure_failure"
+      ]
+    },
+    {
+      "checkpoint": "CP3_repair_interface",
+      "run_id": "MF-001_graph-joint_9d07b5c2",
+      "scenario_id": "MF-001",
+      "strategy": "graph-joint",
+      "model_id": "qwen2.5:3b-instruct",
+      "repair_representation": "structured_edits",
+      "final_state": "BUDGET_EXHAUSTED",
+      "termination_reason": "candidate_attempt_budget_exhausted",
+      "model_calls": 5,
+      "reported_input_tokens": 33944,
+      "reported_output_tokens": 2143,
+      "proposals": [
+        {
+          "candidate_id": "candidate_001",
+          "rejected_reason": "infrastructure_failure, protected_feature_violation, correctness_failure, invalid_workload",
+          "categories": [
+            "functional_repair_failure"
+          ]
+        },
+        {
+          "candidate_id": "candidate_002",
+          "rejected_reason": "missing_source_match:app/store.py",
+          "categories": [
+            "source_anchor_failure"
+          ]
+        },
+        {
+          "candidate_id": "candidate_003",
+          "rejected_reason": "post_edit_workspace_invalid:python syntax error in app/store.py:29: expected an indented block after function definition on line 28",
+          "categories": [
+            "syntax_failure"
+          ]
+        },
+        {
+          "candidate_id": "candidate_004",
+          "rejected_reason": "missing_source_match:app/store.py",
+          "categories": [
+            "source_anchor_failure"
+          ]
+        }
+      ]
+    },
+    {
+      "checkpoint": "CP3_repair_interface_pre_fix",
+      "run_id": "MF-001_graph-joint_dc13acaa",
+      "final_state": "INVALID_EVIDENCE",
+      "termination_reason": "invalid_evidence",
+      "model_calls": 2,
+      "categories": [
+        "invalid_measurement"
+      ],
+      "note": "candidate_001 generated valid structured edits that triggered a runtime KeyError on cache miss during Docker dev_workload; worker.py caught the candidate exception before executing the second instrumentation canary read and returned canary_verified=False, causing runner.py/controller.py to abort immediately with INVALID_EVIDENCE and leave candidates.json/experiments.json empty ([])."
+    },
+    {
+      "checkpoint": "CP4_hardened_live",
+      "run_id": "MF-001_graph-joint_68718bfa",
+      "scenario_id": "MF-001",
+      "strategy": "graph-joint",
+      "model_id": "qwen2.5-coder:7b",
+      "repair_representation": "structured_edits",
+      "final_state": "ESCALATED",
+      "termination_reason": "repeated_duplicate_proposals",
+      "model_calls": 4,
+      "reported_input_tokens": 25935,
+      "reported_output_tokens": 1260,
+      "proposals": [
+        {
+          "candidate_id": "CAND-001",
+          "validation_passed": true,
+          "rejected_reason": "performance_budget_exceeded",
+          "measured_q": 12,
+          "categories": [
+            "performance_repair_failure"
+          ]
+        },
+        {
+          "candidate_id": "CAND-002",
+          "validation_passed": false,
+          "rejected_reason": "duplicate_patch_hash",
+          "measured_q": null,
+          "categories": [
+            "duplicate_proposal"
+          ]
+        },
+        {
+          "candidate_id": "CAND-003",
+          "validation_passed": false,
+          "rejected_reason": "duplicate_patch_hash",
+          "measured_q": null,
+          "categories": [
+            "duplicate_proposal"
+          ]
+        }
+      ]
+    },
+    {
+      "checkpoint": "CP4_hardened_live",
+      "run_id": "MF-001_graph-sequential_c496c6fe",
+      "scenario_id": "MF-001",
+      "strategy": "graph-sequential",
+      "model_id": "qwen2.5-coder:7b",
+      "repair_representation": "structured_edits",
+      "final_state": "ESCALATED",
+      "termination_reason": "repeated_duplicate_proposals",
+      "model_calls": 4,
+      "reported_input_tokens": 25938,
+      "reported_output_tokens": 1260,
+      "proposals": [
+        {
+          "candidate_id": "CAND-001",
+          "validation_passed": true,
+          "rejected_reason": "performance_budget_exceeded",
+          "measured_q": 12,
+          "categories": [
+            "performance_repair_failure"
+          ]
+        },
+        {
+          "candidate_id": "CAND-002",
+          "validation_passed": false,
+          "rejected_reason": "duplicate_patch_hash",
+          "measured_q": null,
+          "categories": [
+            "duplicate_proposal"
+          ]
+        },
+        {
+          "candidate_id": "CAND-003",
+          "validation_passed": false,
+          "rejected_reason": "duplicate_patch_hash",
+          "measured_q": null,
+          "categories": [
+            "duplicate_proposal"
+          ]
+        }
+      ]
+    },
+    {
+      "checkpoint": "CP4_hardened_live",
+      "run_id": "MF-003_graph-joint_c54adf2f",
+      "scenario_id": "MF-003",
+      "strategy": "graph-joint",
+      "model_id": "qwen2.5-coder:7b",
+      "repair_representation": "structured_edits",
+      "final_state": "BUDGET_EXHAUSTED",
+      "termination_reason": "candidate_attempt_budget_exhausted",
+      "model_calls": 5,
+      "reported_input_tokens": 30801,
+      "reported_output_tokens": 3126,
+      "proposals": [
+        {
+          "candidate_id": "c54adf2f",
+          "validation_passed": false,
+          "rejected_reason": "missing_source_match:app/catalog.py",
+          "measured_q": null,
+          "categories": [
+            "source_anchor_failure"
+          ]
+        },
+        {
+          "candidate_id": "c54adf2f",
+          "validation_passed": false,
+          "rejected_reason": "missing_source_match:app/catalog.py",
+          "measured_q": null,
+          "categories": [
+            "source_anchor_failure"
+          ]
+        },
+        {
+          "candidate_id": "c54adf2f",
+          "validation_passed": false,
+          "rejected_reason": "missing_source_match:app/catalog.py",
+          "measured_q": null,
+          "categories": [
+            "source_anchor_failure"
+          ]
+        },
+        {
+          "candidate_id": "c54adf2f",
+          "validation_passed": false,
+          "rejected_reason": "missing_source_match:app/catalog.py",
+          "measured_q": null,
+          "categories": [
+            "source_anchor_failure"
+          ]
+        }
+      ]
+    }
+  ]
+}

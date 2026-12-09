@@ -1,0 +1,9 @@
+{
+  "schema_version": "cp7-clean-install-frontend-v1",
+  "npm_ci_rc": 0,
+  "typecheck_rc": 0,
+  "vitest_rc": 0,
+  "build_rc": 0,
+  "dist_index_exists": true,
+  "isolated_from_source_node_modules": true
+}

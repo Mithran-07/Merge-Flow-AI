@@ -1,0 +1,72 @@
+{
+  "checkpoint": "CP7",
+  "all_valid": true,
+  "held_out_receipts_count": 0,
+  "held_out_note": "0/24 CP5 held-out runs emitted final verification receipts.",
+  "verified_receipts": {
+    "cp4_controlled_mf001_c5": {
+      "receipt": "checkpoints/CP4/receipts/controlled/mf001_c5_receipt.json",
+      "returncode": 0,
+      "parsed": {
+        "status": "RECEIPT_VALID",
+        "valid": true,
+        "receipt_id": "rcpt-controlled-mf-001-c5-MF-001-C5",
+        "expected_digest": "6e1d8aa0000a880b7376c67a43a98cbbc3652ef52a0fe9adf92c90fb4a276af5",
+        "computed_digest": "6e1d8aa0000a880b7376c67a43a98cbbc3652ef52a0fe9adf92c90fb4a276af5",
+        "recomputed_verified_for_scope": true,
+        "stored_verified_for_scope": true,
+        "failures": [],
+        "checked_artifacts": {}
+      },
+      "stderr": ""
+    },
+    "cp4_controlled_mf002_c5": {
+      "receipt": "checkpoints/CP4/receipts/controlled/mf002_c5_receipt.json",
+      "returncode": 0,
+      "parsed": {
+        "status": "RECEIPT_VALID",
+        "valid": true,
+        "receipt_id": "rcpt-controlled-mf-002-c5-MF-002-C5",
+        "expected_digest": "237f1fe3d9e2999bf07bb9d952a2a3209a059822496ed8b99d21d65f0b7f6856",
+        "computed_digest": "237f1fe3d9e2999bf07bb9d952a2a3209a059822496ed8b99d21d65f0b7f6856",
+        "recomputed_verified_for_scope": true,
+        "stored_verified_for_scope": true,
+        "failures": [],
+        "checked_artifacts": {}
+      },
+      "stderr": ""
+    },
+    "cp5_dev_phase_b_v1_mf001": {
+      "receipt": "checkpoints/CP5/runs/dev_phase_b_v1/MF-001_graph-joint_231914a4/receipt.json",
+      "returncode": 0,
+      "parsed": {
+        "status": "RECEIPT_VALID",
+        "valid": true,
+        "receipt_id": "rcpt-MF-001_graph-joint_231914a4-XY_try1",
+        "expected_digest": "a0f6e3f0704b3056987db965da6c695211ac4b9ede5d9a9d09b16c1b919500de",
+        "computed_digest": "a0f6e3f0704b3056987db965da6c695211ac4b9ede5d9a9d09b16c1b919500de",
+        "recomputed_verified_for_scope": true,
+        "stored_verified_for_scope": true,
+        "failures": [],
+        "checked_artifacts": {}
+      },
+      "stderr": ""
+    },
+    "cp5_dev_phase_b_structured_mf001": {
+      "receipt": "checkpoints/CP5/runs/dev_phase_b_structured/MF-001_graph-joint_50618226/receipt.json",
+      "returncode": 0,
+      "parsed": {
+        "status": "RECEIPT_VALID",
+        "valid": true,
+        "receipt_id": "rcpt-MF-001_graph-joint_50618226-new_candidate",
+        "expected_digest": "6c72d70f93b861c1c05173c4ab84c3c41af3ab5820d84a996ddab5aec9317c2a",
+        "computed_digest": "6c72d70f93b861c1c05173c4ab84c3c41af3ab5820d84a996ddab5aec9317c2a",
+        "recomputed_verified_for_scope": true,
+        "stored_verified_for_scope": true,
+        "failures": [],
+        "checked_artifacts": {}
+      },
+      "stderr": ""
+    }
+  }
+}

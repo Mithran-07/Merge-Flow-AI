@@ -1,0 +1,36 @@
+{
+  "schema_version": "cp7-ux-browser-verification-v1",
+  "returncode": 0,
+  "duration_s": 14.99,
+  "main_url": "http://127.0.0.1:8427",
+  "unavailable_url": "http://127.0.0.1:8428",
+  "screenshots_count": 18,
+  "screenshots": [
+    "01_overview_dark_1440.png",
+    "02_overview_dark_1920.png",
+    "03_repositories.png",
+    "04_intelligence_2d.png",
+    "05_intelligence_3d.png",
+    "06_agents_mission_control.png",
+    "07_agent_timeline_focus.png",
+    "08_repairs_diff_lineage.png",
+    "09_candidate_lineage_top.png",
+    "10_performance_lab.png",
+    "11_verification_chamber.png",
+    "12_benchmarks_heldout.png",
+    "13_evidence_receipts.png",
+    "14_settings_dark.png",
+    "15_settings_unavailable.png",
+    "16_overview_light_1440.png",
+    "17_mobile_overview_390.png",
+    "18_overview_reduced_svg_fallback.png"
+  ],
+  "playwright_stats": {
+    "startTime": "2026-12-05T05:22:12.923Z",
+    "duration": 14467.404,
+    "expected": 2,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

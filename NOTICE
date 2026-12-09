@@ -1,0 +1,16 @@
+MergeFlow AI
+Copyright (c) 2026 Mithran A
+
+The original MergeFlow AI source code, documentation, benchmark definitions, and
+project-created visual assets in this public snapshot are covered by the MIT
+license in LICENSE.
+
+Python ([studio]/[dev]) and JavaScript packages are installed separately from
+their lockfiles. Their upstream licenses and notices apply to those packages;
+see docs/THIRD_PARTY_NOTICES.md for the dependency and asset inventory.
+
+Docker base images (python:3.11-slim), Ollama, and evaluated model weights
+(qwen2.5-coder:7b, qwen2.5:3b-instruct) are external dependencies subject to
+their respective upstream terms. This snapshot contains no model weights,
+installed dependency trees, compiled wheel/dist archives, or local video/audio
+production masters (including Remotion project files kept locally).

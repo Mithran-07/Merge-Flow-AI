@@ -1,0 +1,177 @@
+{
+  "protocol_id": "cp5-calibration-v1.0.0",
+  "protocol_version": "1.0.0",
+  "created_at_utc": "2026-12-03T03:03:52Z",
+  "dataset_id": "mergeflow-bench",
+  "dataset_version": "mergeflow-bench-v1.0.0",
+  "dataset_sha256": "9edcf5c55f6039d9c4df8297cbe7eb2d9568a57f76c41476f61f1c4fb36bb2ca",
+  "dataset_split": "calibration",
+  "selected_task_ids": [
+    "MF-007",
+    "MF-008",
+    "MF-009"
+  ],
+  "control_task_ids": [],
+  "task_family_identities": {
+    "MF-007": "transaction_atomic_transfer",
+    "MF-008": "inventory_reservation_aggregate",
+    "MF-009": "dependency_contract_normalization"
+  },
+  "model_identifier": "qwen2.5-coder:7b",
+  "model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+  "provider_name": "ollama",
+  "provider_version": "0.40.19",
+  "generation_settings": {
+    "temperature": 0.0,
+    "max_output_tokens": 1800,
+    "num_ctx": 12288,
+    "keep_alive": "10m",
+    "structured_json_format": true
+  },
+  "context_limits": {
+    "max_prompt_chars": 12000,
+    "max_source_chars": 4800,
+    "max_anchor_catalog_chars": 1800,
+    "max_diff_chars": 1800,
+    "max_graph_chars": 1600,
+    "max_history_chars": 1400,
+    "max_perf_chars": 1200
+  },
+  "prompt_version": "cp5-prompts-v1.2.0",
+  "response_schema_version": "cp5-schemas-v1.0.0",
+  "repair_representation": "ast-guided-v1",
+  "search_strategy_versions": {
+    "diff-sequential": "S1-diff-seq-v2",
+    "diff-joint": "S2-diff-joint-v2",
+    "graph-sequential": "S3-graph-seq-v2",
+    "graph-joint": "S4-graph-joint-v2"
+  },
+  "tool_definitions": [
+    "get_changed_files",
+    "read_source",
+    "inspect_symbol",
+    "inspect_dependencies",
+    "inspect_interaction",
+    "list_editable_symbols",
+    "inspect_source_anchor",
+    "read_symbol_source",
+    "inspect_current_candidate",
+    "inspect_related_symbols",
+    "inspect_resource_access",
+    "request_diagnostic",
+    "propose_patch",
+    "run_correctness",
+    "measure_queries",
+    "read_experiment_history",
+    "get_remaining_budget",
+    "escalate"
+  ],
+  "candidate_budget": 4,
+  "model_call_budget": 12,
+  "validation_retry_budget": 3,
+  "correctness_run_budget": 4,
+  "workload_run_budget": 4,
+  "diagnostic_budget": 2,
+  "tool_call_budget": 16,
+  "total_charged_unit_budget": 12,
+  "request_timeout_seconds": 180.0,
+  "run_deadline_seconds": 420.0,
+  "campaign_deadline_seconds": 3600.0,
+  "execution_image_identity": "python@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34",
+  "trusted_evaluator_identity": "cp4-trusted-evaluator-v1",
+  "resource_measurement_convention": "cp4-broker-query-count-v1",
+  "final_acceptance_policy": "query_budget_only",
+  "statistical_analysis_plan": {
+    "primary_comparison": "S4 vs S1 (paired binary final VERIFIED_FOR_SCOPE)",
+    "secondary_comparisons": [
+      "S3 vs S1",
+      "S4 vs S2",
+      "S2 vs S1",
+      "S4 vs S3"
+    ],
+    "factorial_contrasts": [
+      "graph_effect",
+      "feedback_effect",
+      "interaction"
+    ],
+    "exact_test": "exact_two_sided_mcnemar_binomial",
+    "multiple_comparison_adjustment": "holm_bonferroni_on_secondary_comparisons",
+    "bootstrap_resamples": 2000
+  },
+  "exclusion_rules": [
+    "All scheduled repair-eligible runs remain in primary all-scheduled denominator.",
+    "Model timeouts, invalid patches, and budget exhaustion count as agent failures.",
+    "Negative controls and UNSUPPORTED textual conflicts are excluded from repair denominator.",
+    "Infrastructure/protocol failures are reported explicitly and never silently dropped."
+  ],
+  "retry_rules": {
+    "max_infra_retries_per_run": 1,
+    "retryable_statuses": [
+      "FAILED_INFRASTRUCTURE",
+      "INTERRUPTED"
+    ],
+    "non_retryable_statuses": [
+      "COMPLETED",
+      "FAILED_AGENT"
+    ],
+    "preserve_previous_attempt_evidence": true
+  },
+  "randomization_seeds": {
+    "order_seed": 202605,
+    "base_model_seed": 42,
+    "bootstrap_seed": 202605
+  },
+  "max_live_runs": 4,
+  "max_cumulative_charged_units": 48,
+  "max_infra_retries_per_run": 1,
+  "source_bindings_sha256": {
+    "agents/controller.py": "8b182372ebe9aa4c1c51f0580b4eb68e8c62d9182cc29f7ba8d4c238787e25a9",
+    "agents/reconciler.py": "c55e5cbbc38aae98a1ad60fd8301c403a9d37d66a085c1d5022bdb1f8a873388",
+    "agents/investigator.py": "e9db3e492829bb8e4da47357a33ae9f9208bfa8c6953f2f5c41666d9507df6bc",
+    "agents/prompts.py": "fc811657834bcac25eaf130375d87ae3043040c900f82306694e4a99a443d157",
+    "agents/repair_planner.py": "eb414b1bfaacf834f6bb04130a78176a4da85ef8508dfccb04b70b6d1f172526",
+    "agents/diversity.py": "5e878cde8c66af99c7c4a0d2195bbcb57eaa8f822fe527daeb009886d19d503f",
+    "agents/performance_feedback.py": "0d6c2093a1be1bcd5c994c1e5e1eb5b1acba42cd59872ca5d0898755d2f85586",
+    "agents/context_manager.py": "f918a79b9891ef97f5b292ef4b6fbc74ba49333be4408185867184dcec36b0a9",
+    "execution/ast_edits.py": "e38f229b691fa2ecb57a87a1ff4761f44e0b7803c15cccf96115bd9508327948",
+    "execution/source_anchors.py": "08973342c3a16b47b2d54e62c982f6d39226835dd4fcadd85d612004c28e47c2",
+    "execution/trusted_evaluator.py": "ad406d652be2a94058dba556fb661d6a055e7ebf3f7d7a428d3646484d3212fe",
+    "verification/independent_grader.py": "a0999b83c833e8e13c465c456b8b3c92fef4260619bf807fba93f1c0d34bd8bf",
+    "verification/acceptance.py": "3bc19a78c188a90a8a95a675364ba1e71539381d6efc9e3c465ed21c3c1969e0",
+    "verification/receipts.py": "002e06180b7c8fd80dc79c10c6b236c1e2a9796e996ed4e2d96db2cf2c450abe"
+  },
+  "protocol_sha256": "715200bdc06046fab83af4d8fae534a7e9c27291f95b853697b4462f897e640f",
+  "calibration_metadata": {
+    "docker_version": "29.6.1",
+    "dataset_sha256": "9edcf5c55f6039d9c4df8297cbe7eb2d9568a57f76c41476f61f1c4fb36bb2ca",
+    "allow_host_fallback": false,
+    "concurrency_policy": "strict_sequential_one_run_at_a_time",
+    "calibration_purpose": "Validate ast-guided + cp5-prompts-v1.2.0 timing, context size, and stagnation-escape behavior on unseen calibration tasks MF-007..009 before freezing held-out parameters."
+  },
+  "calibration_schedule": [
+    {
+      "run_index": 1,
+      "task_id": "MF-007",
+      "strategy_name": "diff-sequential",
+      "run_seed": 42
+    },
+    {
+      "run_index": 2,
+      "task_id": "MF-007",
+      "strategy_name": "graph-joint",
+      "run_seed": 42
+    },
+    {
+      "run_index": 3,
+      "task_id": "MF-008",
+      "strategy_name": "graph-joint",
+      "run_seed": 42
+    },
+    {
+      "run_index": 4,
+      "task_id": "MF-009",
+      "strategy_name": "graph-joint",
+      "run_seed": 42
+    }
+  ]
+}

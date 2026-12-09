@@ -1,0 +1,44 @@
+{
+  "author_exposure_note": "Runtime-agent-held-out negative control verifying pre-existing attribution.",
+  "authorized_production_paths": [
+    "app/billing.py"
+  ],
+  "dataset_split": "held_out",
+  "development_check_identity": [
+    "mf017_net_total",
+    "mf017_count"
+  ],
+  "development_resource_budget": 4,
+  "development_workload_identity": "mf017_dev_wl_v1",
+  "development_workload_metric": "read_queries",
+  "difficulty_label": "control",
+  "execution_adapter": "adapter_mf017_billing",
+  "is_negative_control": true,
+  "is_repair_eligible": false,
+  "known_limitations": [
+    "Pre-existing defect control; excluded from repair denominator."
+  ],
+  "measurement_convention": "cp4-broker-query-count-v1",
+  "mechanism_summary": "Base revision B already contains compute_net_total rounding loss failing base check across B, X, Y, and XY independently of any merge interaction.",
+  "protected_final_resource_budget_identity": "protected-final-budget:b0aaa8e69a899bb7",
+  "protected_final_spec_identity": "protected-final-spec:3379f67264292490",
+  "protected_final_workload_identity": "mf017_final_wl_v1",
+  "revisions": {
+    "base": "cb76867565c2c9f7ae9dfc8f99d8450e9d0457b8",
+    "branch_x": "b88fdbdb00db72916a3fb2d7c1e9f9c14a3aacdf",
+    "branch_y": "614c41e13dc7d9b79a3a2f494c0b8d7027cc8fa5",
+    "merged": "0e226a7b619f4a671b71b9028ff1138302447b0b"
+  },
+  "scenario_classification": "PREEXISTING_FAILURE",
+  "supported_execution_backends": [
+    "hardened-docker"
+  ],
+  "task_family": "preexisting_base_regression_control",
+  "task_id": "MF-017",
+  "task_version": "1.0.0",
+  "title": "Pre-Existing Rounding Defect Control",
+  "visible_feature_requirements": [
+    "mf017_net_total: Discount calculation handles non-100 multiples",
+    "mf017_count: Recorded charge counts cleanly"
+  ]
+}

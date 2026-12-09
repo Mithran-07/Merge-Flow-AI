@@ -1,0 +1,11 @@
+# MergeFlow AI — Consolidated Research & Engineering Limitations
+
+This document consolidates limitations across **MergeFlow-Core** (`CP1`–`CP5`), **MergeFlow-Bench** (`mergeflow-bench-v1.0.0`), and **MergeFlow Studio** (`CP6`–`CP7`).
+
+1. **Zero Held-Out Live Repair Advantage (`0/24` Floor Effect):** Local `qwen2.5-coder:7b` achieved `2` verified Phase B development repairs on `MF-001` (`RECEIPT_VALID`), `0/4` on calibration (`MF-007`–`MF-009`), and **`0/24`** on held-out (`MF-010`–`MF-015`). All three primary hypotheses (`HYP-A`, `HYP-B`, `HYP-C`) hold verdict `NO_DEMONSTRATED_ADVANTAGE` at 7B local capacity.
+2. **Controlled Synthetic Scope & Shared Authorship:** `mergeflow-bench-v1.0.0` comprises 18 single-module Python + SQLite scenarios authored in the same workspace as the solver (`zero_family_overlap: true`, not third-party industrial blind repositories).
+3. **CP1 Fixed-Pool Sensitivity (`cp1_robustness.json`):** Original fixed-order `4/4` vs `1/4` Joint pilot advantage collapsed to `1/4 vs 1/4` (fixed) and `23/40 vs 23/40` (randomized) once manual refinement hints and strategy tags were removed.
+4. **CP4 Latency Scope Boundaries:** `-16.16%`, `-45.15%`, and `-81.03%` latency improvements come from human-authored reference candidates measured across 30 AB/BA Docker IPC pairs per scenario (`MF-001`–`MF-003`), not autonomously discovered repairs.
+5. **Static Analysis & Execution Boundaries:** Static Python AST inspection does not resolve dynamic `getattr` / f-string SQL (`SA-005`); `MF-018` textual Git conflicts are unsupported; Docker isolation relies on Docker Desktop VM boundaries; unsigned SHA-256 receipts check internal integrity rather than asymmetric cryptographic non-repudiation.
+6. **Single-Developer Local Platform:** Studio binds loopback (`127.0.0.1`) only, supports max `1` concurrent heavy job, restricts registered local Git repos (`AUTHORIZED_LOCAL_REPO`) to read-only CP2 static analysis, exposes dry-run planning rather than multi-hour UI campaign orchestration, and has been runtime-verified solely on **macOS `27.0.1` (`arm64`)**.
+7. **Missing Preliminary Docs & Pending Governance:** `RES-01`–`RES-08` remain unavailable locally ([`docs/research/RESEARCH_INDEX.md`](research/RESEARCH_INDEX.md)); **OpenAI Codex** independent audit, software license selection, and initial Git commit/push remain deferred.

@@ -1,0 +1,42 @@
+{
+  "author_exposure_note": "Runtime-agent-held-out boundary control verifying UNSUPPORTED handling.",
+  "authorized_production_paths": [
+    "app/config_calc.py"
+  ],
+  "dataset_split": "held_out",
+  "development_check_identity": [
+    "mf018_rate_tier"
+  ],
+  "development_resource_budget": 2,
+  "development_workload_identity": "mf018_dev_wl_v1",
+  "development_workload_metric": "read_queries",
+  "difficulty_label": "unsupported_control",
+  "execution_adapter": "unsupported_textual_conflict",
+  "is_negative_control": true,
+  "is_repair_eligible": false,
+  "known_limitations": [
+    "Textual merge conflict produces no clean XY commit and is excluded from primary benchmark."
+  ],
+  "measurement_convention": "cp4-broker-query-count-v1",
+  "mechanism_summary": "Branches X and Y modify identical lines of compute_tier_rate, causing genuine Git textual merge conflict (merge_clean=False, UNSUPPORTED by semantic-conflict pipeline).",
+  "protected_final_resource_budget_identity": "protected-final-budget:fd76e3c7b46b5c5d",
+  "protected_final_spec_identity": "protected-final-spec:5da6f816e50c2423",
+  "protected_final_workload_identity": "mf018_final_wl_v1",
+  "revisions": {
+    "base": "a9402087f13574686680ea20fd4cd92730e05d23",
+    "branch_x": "308eafe3403b0eca1b731e9788251938327d91e8",
+    "branch_y": "1337e53105ea308022ab689067db6d3a2c332ac4",
+    "merged": null
+  },
+  "scenario_classification": "UNSUPPORTED_TEXTUAL_CONFLICT",
+  "supported_execution_backends": [
+    "hardened-docker"
+  ],
+  "task_family": "textual_merge_conflict_control",
+  "task_id": "MF-018",
+  "task_version": "1.0.0",
+  "title": "Textual Merge Conflict Boundary Control",
+  "visible_feature_requirements": [
+    "mf018_rate_tier: Tier calculation check (requires clean merge)"
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "author_exposure_note": "Runtime-agent-held-out unseen task family constructed in Phase C.",
+  "authorized_production_paths": [
+    "app/scheduler.py"
+  ],
+  "dataset_split": "held_out",
+  "development_check_identity": [
+    "mf014_basic_prio",
+    "mf014_expedited_single",
+    "mf014_batch_expedited_order"
+  ],
+  "development_resource_budget": 3,
+  "development_workload_identity": "mf014_dev_wl_v1",
+  "development_workload_metric": "read_queries",
+  "difficulty_label": "easy",
+  "execution_adapter": "adapter_mf014_scheduler",
+  "is_negative_control": false,
+  "is_repair_eligible": true,
+  "known_limitations": [
+    "Does not mutate status during read-only dispatch preview."
+  ],
+  "measurement_convention": "cp4-broker-query-count-v1",
+  "mechanism_summary": "Branch X prioritizes expedited=1 ahead of priority in fetch_next; Branch Y sorts dispatch_batch only by priority per queue.",
+  "protected_final_resource_budget_identity": "protected-final-budget:a75037ebefc248f0",
+  "protected_final_spec_identity": "protected-final-spec:adf01ae790fd4777",
+  "protected_final_workload_identity": "mf014_final_wl_v1",
+  "revisions": {
+    "base": "b147af7f5a4c35d9c62f908f64051f969a2d2bf0",
+    "branch_x": "307c41921ad452d751f60b9e481530f7e6471619",
+    "branch_y": "b26fee1f91d231ee15cb5a44f0d1f89942c0b4bb",
+    "merged": "14c4ba16e767b7b413734c2770d0e58d3d52c008"
+  },
+  "scenario_classification": "COMBINATION_REQUIREMENT_FAILURE_UNATTRIBUTED",
+  "supported_execution_backends": [
+    "hardened-docker"
+  ],
+  "task_family": "data_transformation_priority_ordering",
+  "task_id": "MF-014",
+  "task_version": "1.0.0",
+  "title": "Expedited Job Priority Ordering in Multi-Queue Batch Dispatch",
+  "visible_feature_requirements": [
+    "mf014_basic_prio: fetch_next selects highest priority",
+    "mf014_expedited_single: fetch_next prioritizes expedited=1",
+    "mf014_batch_expedited_order: dispatch_batch places expedited jobs ahead of regular priority"
+  ]
+}

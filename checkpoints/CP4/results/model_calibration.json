@@ -1,0 +1,64 @@
+{
+  "checkpoint": "CP4",
+  "model_id": "qwen2.5-coder:7b",
+  "num_ctx": 12288,
+  "keep_alive": "10m",
+  "seed": 42,
+  "temperature": 0.0,
+  "probes": [
+    {
+      "request_id": "cal-ctrl-action",
+      "schema_name": "controller_action",
+      "observed_model_id": "qwen2.5-coder:7b",
+      "validation_status": "valid",
+      "error_message": "",
+      "latency_ms": 6059.278,
+      "usage": {
+        "input_tokens": 176,
+        "output_tokens": 38,
+        "total_tokens": 214,
+        "usage_source": "provider_reported"
+      },
+      "output_tokens_per_sec": 6.27,
+      "finish_reason": "stop"
+    },
+    {
+      "request_id": "cal-investigator",
+      "schema_name": "investigation_response",
+      "observed_model_id": "qwen2.5-coder:7b",
+      "validation_status": "valid",
+      "error_message": "",
+      "latency_ms": 9234.507,
+      "usage": {
+        "input_tokens": 320,
+        "output_tokens": 163,
+        "total_tokens": 483,
+        "usage_source": "provider_reported"
+      },
+      "output_tokens_per_sec": 17.65,
+      "finish_reason": "stop"
+    },
+    {
+      "request_id": "cal-structured-edit",
+      "schema_name": "structured_edit_repair_response",
+      "observed_model_id": "qwen2.5-coder:7b",
+      "validation_status": "valid",
+      "error_message": "",
+      "latency_ms": 9328.779,
+      "usage": {
+        "input_tokens": 338,
+        "output_tokens": 170,
+        "total_tokens": 508,
+        "usage_source": "provider_reported"
+      },
+      "output_tokens_per_sec": 18.22,
+      "finish_reason": "stop"
+    }
+  ],
+  "all_valid": true,
+  "ollama_ps_loaded": "NAME                ID              SIZE      PROCESSOR    CONTEXT    RUNNER      UNTIL              \nqwen2.5-coder:7b    dae161e27b0e    5.2 GB    100% GPU     12288      llamacpp    9 minutes from now",
+  "recommended_budget_overrides": {
+    "request_timeout_seconds": 150.0,
+    "wall_clock_seconds": 675.0
+  }
+}

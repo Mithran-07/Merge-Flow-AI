@@ -1,0 +1,2841 @@
+{
+  "checkpoint": "CP4",
+  "benchmark_protocol_version": "cp4-bench-proto-v1",
+  "benchmark_protocol_sha256": "43b72312b6a8b582391f0d5b47eeea7f70cc0a2701a3365734d36dcae5223c52",
+  "ollama_idle_verified": true,
+  "container_image": "python@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34",
+  "scenarios": [
+    {
+      "scenario_id": "MF-001",
+      "workload_id": "mf001_dev_wl_v1",
+      "reference_id": "MF-001-C1",
+      "candidate_id": "MF-001-C5",
+      "comparable_correctness_verified": true,
+      "environment_metadata": {
+        "platform": "macOS-27.0.1-arm64-arm-64bit",
+        "machine": "arm64",
+        "container_image": "python@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34",
+        "docker_server_version": "29.6.1",
+        "ollama_idle": "True"
+      },
+      "spec": {
+        "scenario_id": "MF-001",
+        "workload_id": "mf001_dev_wl_v1",
+        "workload_hash": "ce73fdeedc86a45b49be1dc34c1026c42ea258c2cbca2610d249324741948c61",
+        "dataset_id": "mf001_seed_12_products",
+        "dataset_size": "12 products across 3 categories (electronics, books, home)",
+        "required_operations": [
+          "8 pre-bulk get_price reads",
+          "apply_bulk_adjustment(electronics, 200)",
+          "2 rounds x 12 get_price reads preserving consistency & unrelated hits"
+        ],
+        "expected_semantics": "Immediate price visibility on updated category; cache hits kept elsewhere.",
+        "initialization_rules": "Fresh container + fresh host :memory: SQLite DB + init_schema + 12 seeded rows.",
+        "cache_state": "Pre-warmed with products 1..12 before entering measured phase.",
+        "warmup_procedure": "5 unmeasured reference/candidate warmup pairs + internal 12-item warmup.",
+        "measured_boundaries": "Includes IPC + host SQLiteResourceBroker measured phase across fresh session; excludes container spawn, schema/seed setup, cache warmup, and teardown.",
+        "timing_source": "time.perf_counter_ns",
+        "benchmark_protocol_version": "cp4-bench-proto-v1",
+        "warmup_pairs": 5,
+        "repetitions": 30,
+        "min_valid_pairs": 20,
+        "seed": 4204,
+        "tolerance_ratio": 0.1,
+        "bootstrap_resamples": 5000,
+        "confidence_level": 0.95,
+        "includes_broker_ipc_overhead": true,
+        "excludes_container_startup_and_teardown": true,
+        "note": "Small synthetic SQLite workload (~ms) measured over Docker IPC on Apple silicon; interpret latency ratios alongside IPC overhead rather than production TPS."
+      },
+      "raw_observations": [
+        {
+          "pair_index": 1,
+          "execution_order": "BA",
+          "reference_id": "MF-001-C1",
+          "candidate_id": "MF-001-C5",
+          "workload_id": "mf001_dev_wl_v1",
+          "reference_valid": true,
+          "candidate_valid": true,
+          "reference_measured_ns": 11019583,
+          "candidate_measured_ns": 9362792,
+          "reference_timings": {
+            "startup_ns": 113438583,
+            "init_ns": 153302583,
+            "warmup_ns": 6604459,
+            "measured_ns": 11019583,
+            "cleanup_ns": 48222000
+          },
+          "candidate_timings": {
+            "startup_ns": 108982041,
+            "init_ns": 148086958,
+            "warmup_ns": 6139083,
+            "measured_ns": 9362792,
+            "cleanup_ns": 48651375
+          },
+          "reference_query_cost": 12,
+          "candidate_query_cost": 5,
+          "reference_error": "",
+          "candidate_error": "",
+          "exclusion_reason": ""
+        },
+        {
+          "pair_index": 2,
+          "execution_order": "BA",
+          "reference_id": "MF-001-C1",
+          "candidate_id": "MF-001-C5",
+          "workload_id": "mf001_dev_wl_v1",
+          "reference_valid": true,
+          "candidate_valid": true,
+          "reference_measured_ns": 12837750,
+          "candidate_measured_ns": 8878667,
+          "reference_timings": {
+            "startup_ns": 110974167,
+            "init_ns": 154836750,
+            "warmup_ns": 6057583,
+            "measured_ns": 12837750,
+            "cleanup_ns": 48637042
+          },
+          "candidate_timings": {
+            "startup_ns": 111131791,
+            "init_ns": 150706833,
+            "warmup_ns": 6078791,
+            "measured_ns": 8878667,
+            "cleanup_ns": 49892083
+          },
+          "reference_query_cost": 12,
+          "candidate_query_cost": 5,
+          "reference_error": "",
+          "candidate_error": "",
+          "exclusion_reason": ""
+        },
+        {
+          "pair_index": 3,
+          "execution_order": "BA",
+          "reference_id": "MF-001-C1",
+          "candidate_id": "MF-001-C5",
+          "workload_id": "mf001_dev_wl_v1",
+          "reference_valid": true,
+          "candidate_valid": true,
+          "reference_measured_ns": 10868333,
+          "candidate_measured_ns": 8909083,
+          "reference_timings": {
+            "startup_ns": 112023833,
+            "init_ns": 149589833,
+            "warmup_ns": 6553708,
+            "measured_ns": 10868333,
+            "cleanup_ns": 54160291
+          },
+          "candidate_timings": {
+            "startup_ns": 116119792,
+            "init_ns": 173957291,
+            "warmup_ns": 6606459,
+            "measured_ns": 8909083,
+            "cleanup_ns": 48716125
+          },
+          "reference_query_cost": 12,
+          "candidate_query_cost": 5,
+          "reference_error": "",
+          "candidate_error": "",
+          "exclusion_reason": ""
+        },
+        {
+          "pair_index": 4,
+          "execution_order": "BA",
+          "reference_id": "MF-001-C1",
+          "candidate_id": "MF-001-C5",
+          "workload_id": "mf001_dev_wl_v1",
+          "reference_valid": true,
+          "candidate_valid": true,
+          "reference_measured_ns": 10048958,
+          "candidate_measured_ns": 8231292,
+          "reference_timings": {
+            "startup_ns": 115826125,
+            "init_ns": 146763500,
+            "warmup_ns": 5960042,
+            "measured_ns": 10048958,
+            "cleanup_ns": 47534458
+          },
+          "candidate_timings": {
+            "startup_ns": 114125041,
+            "init_ns": 154017208,
+            "warmup_ns": 8856583,
+            "measured_ns": 8231292,
+            "cleanup_ns": 48711500
+          },
+          "reference_query_cost": 12,
+          "candidate_query_cost": 5,
+          "reference_error": "",
+          "candidate_error": "",
+          "exclusion_reason": ""
+        },
+        {
+          "pair_index": 5,
+          "execution_order": "AB",
+          "reference_id": "MF-001-C1",
+          "candidate_id": "MF-001-C5",
+          "workload_id": "mf001_dev_wl_v1",
+          "reference_valid": true,
+          "candidate_valid": true,
+          "reference_measured_ns": 11210500,
+          "candidate_measured_ns": 9011709,
+          "reference_timings": {
+            "startup_ns": 116332542,
+            "init_ns": 147768334,
+            "warmup_ns": 6789084,
+            "measured_ns": 11210500,
+            "cleanup_ns": 50765417
+          },
+          "candidate_timings": {
+            "startup_ns": 118526500,
+            "init_ns": 150997667,
+            "warmup_ns": 6329833,
+            "measured_ns": 9011709,
+            "cleanup_ns": 48891375
+          },
+          "reference_query_cost": 12,
+          "candidate_query_cost": 5,
+          "reference_error": "",
+          "candidate_error": "",
+          "exclusion_reason": ""
+        },
+        {
+          "pair_index": 6,
+          "execution_order": "AB",
+          "reference_id": "MF-001-C1",
+          "candidate_id": "MF-001-C5",
+          "workload_id": "mf001_dev_wl_v1",
+          "reference_valid": true,
+          "candidate_valid": true,
+          "reference_measured_ns": 11026416,
+          "candidate_measured_ns": 9005625,
+          "reference_timings": {
+            "startup_ns": 120696542,
+            "init_ns": 138649583,
+            "warmup_ns": 6145208,
+            "measured_ns": 11026416,
+            "cleanup_ns": 50196500
+          },
+          "candidate_timings": {
+            "startup_ns": 117201000,
+            "init_ns": 169759750,
+            "warmup_ns": 6102541,
+            "measured_ns": 9005625,
+            "cleanup_ns": 54605834
+          },
+          "reference_query_cost": 12,
+          "candidate_query_cost": 5,
+          "reference_error": "",
+          "candidate_error": "",
+          "exclusion_reason": ""
+        },
+        {
+          "pair_index": 7,
+          "execution_order": "BA",
+          "reference_id": "MF-001-C1",
+          "candidate_id": "MF-001-C5",
+          "workload_id": "mf001_dev_wl_v1",
+          "reference_valid": true,
+          "candidate_valid": true,
+          "reference_measured_ns": 10361417,
+          "candidate_measured_ns": 9596709,
+          "reference_timings": {
+            "startup_ns": 121177083,
+            "init_ns": 150682208,
+            "warmup_ns": 6551792,
+            "measured_ns": 10361417,
+            "cleanup_ns": 51064583
+          },
+          "candidate_timings": {
+            "startup_ns": 126999167,
+            "init_ns": 156507292,
+            "warmup_ns": 6068417,
+            "measured_ns": 9596709,
+            "cleanup_ns": 50027666
+          },
+          "reference_query_cost": 12,
+          "candidate_query_cost": 5,
+          "reference_error": "",
+          "candidate_error": "",
+          "exclusion_reason": ""
+        },
+        {
+          "pair_index": 8,
+          "execution_order": "AB",
+          "reference_id": "MF-001-C1",
+          "candidate_id": "MF-001-C5",
+          "workload_id": "mf001_dev_wl_v1",
+          "reference_valid": true,
+          "candidate_valid": true,
+          "reference_measured_ns": 10441542,
+          "candidate_measured_ns": 9350084,
+          "reference_timings": {
+            "startup_ns": 114591750,
+            "init_ns": 163480750,
+            "warmup_ns": 5774208,
+            "measured_ns": 10441542,
+            "cleanup_ns": 48433209
+          },
+          "candidate_timings": {
+            "startup_ns": 115363458,
+            "init_ns": 151755541,
+            "warmup_ns": 6106875,
+            "measured_ns": 9350084,
+            "cleanup_ns": 48745541
+          },
+          "reference_query_cost": 12,
+          "candidate_query_cost": 5,
+          "reference_error": "",
+          "candidate_error": "",
+          "exclusion_reason": ""
+        },
+        {
+          "pair_index": 9,
+          "execution_order": "BA",
+          "reference_id": "MF-001-C1",
+          "candidate_id": "MF-001-C5",
+          "workload_id": "mf001_dev_wl_v1",
+          "reference_valid": true,
+          "candidate_valid": true,
+          "reference_measured_ns": 11042042,
+          "candidate_measured_ns": 9209583,
+          "reference_timings": {
+            "startup_ns": 115556125,
+            "init_ns": 146357042,
+            "warmup_ns": 6162459,
+            "measured_ns": 11042042,
+            "cleanup_ns": 47484666
+          },
+          "candidate_timings": {
+            "startup_ns": 126943500,
+            "init_ns": 157719750,
+            "warmup_ns": 5918209,
+            "measured_ns": 9209583,
+            "cleanup_ns": 50773958
+          },
+          "reference_query_cost": 12,
+          "candidate_query_cost": 5,
+          "reference_error": "",
+          "candidate_error": "",
+          "exclusion_reason": ""
+        },
+        {
+          "pair_index": 10,
+          "execution_order": "AB",
+          "reference_id": "MF-001-C1",
+          "candidate_id": "MF-001-C5",
+          "workload_id": "mf001_dev_wl_v1",
+          "reference_valid": true,
+          "candidate_valid": true,
+          "reference_measured_ns": 10760542,
+          "candidate_measured_ns": 8516750,
+          "reference_timings": {
+            "startup_ns": 122474875,
+            "init_ns": 147433209,
+            "warmup_ns": 5981417,
+            "measured_ns": 10760542,
+            "cleanup_ns": 51454667
+          },
+          "candidate_timings": {
+            "startup_ns": 117802459,
+            "init_ns": 154724125,
+            "warmup_ns": 6557791,
+            "measured_ns": 8516750,
+            "cleanup_ns": 47727875
+          },
+          "reference_query_cost": 12,
+          "candidate_query_cost": 5,
+          "reference_error": "",
+          "candidate_error": "",
+          "exclusion_reason": ""
+        },
+        {
+          "pair_index": 11,
+          "execution_order": "BA",
+          "reference_id": "MF-001-C1",
+          "candidate_id": "MF-001-C5",
+          "workload_id": "mf001_dev_wl_v1",
+          "reference_valid": true,
+          "candidate_valid": true,
+          "reference_measured_ns": 11008792,
+          "candidate_measured_ns": 10389917,
+          "reference_timings": {
+            "startup_ns": 118755416,
+            "init_ns": 175841542,
+            "warmup_ns": 6080208,
+            "measured_ns": 11008792,
+            "cleanup_ns": 51459292
+          },
+          "candidate_timings": {
+            "startup_ns": 112806084,
+            "init_ns": 159694084,
+            "warmup_ns": 6675375,
+            "measured_ns": 10389917,
+            "cleanup_ns": 49517958
+          },
+          "reference_query_cost": 12,
+          "candidate_query_cost": 5,
+          "reference_error": "",
+          "candidate_error": "",
+          "exclusion_reason": ""
+        },
+        {
+          "pair_index": 12,
+          "execution_order": "AB",
+          "reference_id": "MF-001-C1",
+          "candidate_id": "MF-001-C5",
+          "workload_id": "mf001_dev_wl_v1",
+          "reference_valid": true,
+          "candidate_valid": true,
+          "reference_measured_ns": 10430750,
+          "candidate_measured_ns": 8750625,
+          "reference_timings": {
+            "startup_ns": 123216500,
+            "init_ns": 161171459,
+            "warmup_ns": 6382708,
+            "measured_ns": 10430750,
+            "cleanup_ns": 50431625
+          },
+          "candidate_timings": {
+            "startup_ns": 119484125,
+            "init_ns": 157308209,
+            "warmup_ns": 5769250,
+            "measured_ns": 8750625,
+            "cleanup_ns": 46800750
+          },
+          "reference_query_cost": 12,
+          "candidate_query_cost": 5,
+          "reference_error": "",
+          "candidate_error": "",
+          "exclusion_reason": ""
+        },
+        {
+          "pair_index": 13,
+          "execution_order": "BA",
+          "reference_id": "MF-001-C1",
+          "candidate_id": "MF-001-C5",
+          "workload_id": "mf001_dev_wl_v1",
+          "reference_valid": true,
+          "candidate_valid": true,
+          "reference_measured_ns": 10777583,
+          "candidate_measured_ns": 11018416,
+          "reference_timings": {
+            "startup_ns": 133203167,
+            "init_ns": 155042666,
+            "warmup_ns": 6368166,
+            "measured_ns": 10777583,
+            "cleanup_ns": 49348750
+          },
+          "candidate_timings": {
+            "startup_ns": 126689000,
+            "init_ns": 155571209,
+            "warmup_ns": 6304166,
+            "measured_ns": 11018416,
+            "cleanup_ns": 50320583
+          },
+          "reference_query_cost": 12,
+          "candidate_query_cost": 5,
+          "reference_error": "",
+          "candidate_error": "",
+          "exclusion_reason": ""
+        },
+        {
+          "pair_index": 14,
+          "execution_order": "AB",
+          "reference_id": "MF-001-C1",
+          "candidate_id": "MF-001-C5",
+          "workload_id": "mf001_dev_wl_v1",
+          "reference_valid": true,
+          "candidate_valid": true,
+          "reference_measured_ns": 10873542,
+          "candidate_measured_ns": 9038250,
+          "reference_timings": {
+            "startup_ns": 120395292,
+            "init_ns": 184722750,
+            "warmup_ns": 6520583,
+            "measured_ns": 10873542,
+            "cleanup_ns": 58188125
+          },
+          "candidate_timings": {
+            "startup_ns": 108473166,
+            "init_ns": 151400542,
+            "warmup_ns": 6458959,
+            "measured_ns": 9038250,
+            "cleanup_ns": 51654500
+          },
+          "reference_query_cost": 12,
+          "candidate_query_cost": 5,
+          "reference_error": "",
+          "candidate_error": "",
+          "exclusion_reason": ""
+        },
+        {
+          "pair_index": 15,
+          "execution_order": "BA",
+          "reference_id": "MF-001-C1",
+          "candidate_id": "MF-001-C5",
+          "workload_id": "mf001_dev_wl_v1",
+          "reference_valid": true,
+          "candidate_valid": true,
+          "reference_measured_ns": 10419583,
+          "candidate_measured_ns": 8849083,
+          "reference_timings": {
+            "startup_ns": 116612250,
+            "init_ns": 147292042,
+            "warmup_ns": 6055333,
+            "measured_ns": 10419583,
+            "cleanup_ns": 50014792
+          },
+          "candidate_timings": {
+            "startup_ns": 116283459,
+            "init_ns": 150345375,
+            "warmup_ns": 6567000,
+            "measured_ns": 8849083,
+            "cleanup_ns": 48092542
+          },
+          "reference_query_cost": 12,
+          "candidate_query_cost": 5,
+          "reference_error": "",
+          "candidate_error": "",
+          "exclusion_reason": ""
+        },
+        {
+          "pair_index": 16,
+          "execution_order": "BA",
+          "reference_id": "MF-001-C1",
+          "candidate_id": "MF-001-C5",
+          "workload_id": "mf001_dev_wl_v1",
+          "reference_valid": true,
+          "candidate_valid": true,
+          "reference_measured_ns": 10732625,
+          "candidate_measured_ns": 8853333,
+          "reference_timings": {
+            "startup_ns": 118365333,
+            "init_ns": 154335542,
+            "warmup_ns": 6114833,
+            "measured_ns": 10732625,
+            "cleanup_ns": 48021750
+          },
+          "candidate_timings": {
+            "startup_ns": 110130292,
+            "init_ns": 142829917,
+            "warmup_ns": 6030375,
+            "measured_ns": 8853333,
+            "cleanup_ns": 53882292
+          },
+          "reference_query_cost": 12,
+          "candidate_query_cost": 5,
+          "reference_error": "",
+          "candidate_error": "",
+          "exclusion_reason": ""
+        },
+        {
+          "pair_index": 17,
+          "execution_order": "BA",
+          "reference_id": "MF-001-C1",
+          "candidate_id": "MF-001-C5",
+          "workload_id": "mf001_dev_wl_v1",
+          "reference_valid": true,
+          "candidate_valid": true,
+          "reference_measured_ns": 10113042,
+          "candidate_measured_ns": 9342584,
+          "reference_timings": {
+            "startup_ns": 119518250,
+            "init_ns": 138764875,
+            "warmup_ns": 6059750,
+            "measured_ns": 10113042,
+            "cleanup_ns": 48712333
+          },
+          "candidate_timings": {
+            "startup_ns": 114424500,
+            "init_ns": 176986000,
+            "warmup_ns": 6075334,
+            "measured_ns": 9342584,
+            "cleanup_ns": 48189916
+          },
+          "reference_query_cost": 12,
+          "candidate_query_cost": 5,
+          "reference_error": "",
+          "candidate_error": "",
+          "exclusion_reason": ""
+        },
+        {
+          "pair_index": 18,
+          "execution_order": "AB",
+          "reference_id": "MF-001-C1",
+          "candidate_id": "MF-001-C5",
+          "workload_id": "mf001_dev_wl_v1",
+          "reference_valid": true,
+          "candidate_valid": true,
+          "reference_measured_ns": 10551125,
+          "candidate_measured_ns": 8389250,
+          "reference_timings": {
+            "startup_ns": 110892667,
+            "init_ns": 147261000,
+            "warmup_ns": 5842792,
+            "measured_ns": 10551125,
+            "cleanup_ns": 48002500
+          },
+          "candidate_timings": {
+            "startup_ns": 109067458,
+            "init_ns": 142612750,
+            "warmup_ns": 5757167,
+            "measured_ns": 8389250,
+            "cleanup_ns": 47248750
+          },
+          "reference_query_cost": 12,
+          "candidate_query_cost": 5,
+          "reference_error": "",
+          "candidate_error": "",
+          "exclusion_reason": ""
+        },
+        {
+          "pair_index": 19,
+          "execution_order": "BA",
+          "reference_id": "MF-001-C1",
+          "candidate_id": "MF-001-C5",
+          "workload_id": "mf001_dev_wl_v1",
+          "reference_valid": true,
+          "candidate_valid": true,
+          "reference_measured_ns": 10785125,
+          "candidate_measured_ns": 8244208,
+          "reference_timings": {
+            "startup_ns": 118371167,
+            "init_ns": 151094208,
+            "warmup_ns": 6138958,
+            "measured_ns": 10785125,
+            "cleanup_ns": 47474041
+          },
+          "candidate_timings": {
+            "startup_ns": 111234458,
+            "init_ns": 152936292,
+            "warmup_ns": 5882625,
+            "measured_ns": 8244208,
+            "cleanup_ns": 52030667
+          },
+          "reference_query_cost": 12,
+          "candidate_query_cost": 5,
+          "reference_error": "",
+          "candidate_error": "",
+          "exclusion_reason": ""
+        },
+        {
+          "pair_index": 20,
+          "execution_order": "AB",
+          "reference_id": "MF-001-C1",
+          "candidate_id": "MF-001-C5",
+          "workload_id": "mf001_dev_wl_v1",
+          "reference_valid": true,
+          "candidate_valid": true,
+          "reference_measured_ns": 9599833,
+          "candidate_measured_ns": 8738458,
+          "reference_timings": {
+            "startup_ns": 113160000,
+            "init_ns": 139902375,
+            "warmup_ns": 5677125,
+            "measured_ns": 9599833,
+            "cleanup_ns": 48062625
+          },
+          "candidate_timings": {
+            "startup_ns": 114175916,
+            "init_ns": 151342792,
+            "warmup_ns": 6271292,
+            "measured_ns": 8738458,
+            "cleanup_ns": 50695541
+          },
+          "reference_query_cost": 12,
+          "candidate_query_cost": 5,
+          "reference_error": "",
+          "candidate_error": "",
+          "exclusion_reason": ""
+        },
+        {
+          "pair_index": 21,
+          "execution_order": "BA",
+          "reference_id": "MF-001-C1",
+          "candidate_id": "MF-001-C5",
+          "workload_id": "mf001_dev_wl_v1",
+          "reference_valid": true,
+          "candidate_valid": true,
+          "reference_measured_ns": 10328125,
+          "candidate_measured_ns": 8509750,
+          "reference_timings": {
+            "startup_ns": 111769417,
+            "init_ns": 158026875,
+            "warmup_ns": 5966292,
+            "measured_ns": 10328125,
+            "cleanup_ns": 48012417
+          },
+          "candidate_timings": {
+            "startup_ns": 114589250,
+            "init_ns": 149826208,
+            "warmup_ns": 5954959,
+            "measured_ns": 8509750,
+            "cleanup_ns": 49659542
+          },
+          "reference_query_cost": 12,
+          "candidate_query_cost": 5,
+          "reference_error": "",
+          "candidate_error": "",
+          "exclusion_reason": ""
+        },
+        {
+          "pair_index": 22,
+          "execution_order": "AB",
+          "reference_id": "MF-001-C1",
+          "candidate_id": "MF-001-C5",
+          "workload_id": "mf001_dev_wl_v1",
+          "reference_valid": true,
+          "candidate_valid": true,
+          "reference_measured_ns": 9999167,
+          "candidate_measured_ns": 9177000,
+          "reference_timings": {
+            "startup_ns": 113439416,
+            "init_ns": 136477167,
+            "warmup_ns": 5692625,
+            "measured_ns": 9999167,
+            "cleanup_ns": 47402958
+          },
+          "candidate_timings": {
+            "startup_ns": 117404667,
+            "init_ns": 152344209,
+            "warmup_ns": 6245250,
+            "measured_ns": 9177000,
+            "cleanup_ns": 47473292
+          },
+          "reference_query_cost": 12,
+          "candidate_query_cost": 5,
+          "reference_error": "",
+          "candidate_error": "",
+          "exclusion_reason": ""
+        },
+        {
+          "pair_index": 23,
+          "execution_order": "AB",
+          "reference_id": "MF-001-C1",
+          "candidate_id": "MF-001-C5",
+          "workload_id": "mf001_dev_wl_v1",
+          "reference_valid": true,
+          "candidate_valid": true,
+          "reference_measured_ns": 9119583,
+          "candidate_measured_ns": 9074667,
+          "reference_timings": {
+            "startup_ns": 114581375,
+            "init_ns": 148229666,
+            "warmup_ns": 5253167,
+            "measured_ns": 9119583,
+            "cleanup_ns": 47838333
+          },
+          "candidate_timings": {
+            "startup_ns": 112069542,
+            "init_ns": 162594541,
+            "warmup_ns": 5983583,
+            "measured_ns": 9074667,
+            "cleanup_ns": 54825333
+          },
+          "reference_query_cost": 12,
+          "candidate_query_cost": 5,
+          "reference_error": "",
+          "candidate_error": "",
+          "exclusion_reason": ""
+        },
+        {
+          "pair_index": 24,
+          "execution_order": "AB",
+          "reference_id": "MF-001-C1",
+          "candidate_id": "MF-001-C5",
+          "workload_id": "mf001_dev_wl_v1",
+          "reference_valid": true,
+          "candidate_valid": true,
+          "reference_measured_ns": 10357042,
+          "candidate_measured_ns": 9351250,
+          "reference_timings": {
+            "startup_ns": 119279167,
+            "init_ns": 151684167,
+            "warmup_ns": 6033667,
+            "measured_ns": 10357042,
+            "cleanup_ns": 47611125
+          },
+          "candidate_timings": {
+            "startup_ns": 109531041,
+            "init_ns": 141995708,
+            "warmup_ns": 6336083,
+            "measured_ns": 9351250,
+            "cleanup_ns": 52702833
+          },
+          "reference_query_cost": 12,
+          "candidate_query_cost": 5,
+          "reference_error": "",
+          "candidate_error": "",
+          "exclusion_reason": ""
+        },
+        {
+          "pair_index": 25,
+          "execution_order": "AB",
+          "reference_id": "MF-001-C1",
+          "candidate_id": "MF-001-C5",
+          "workload_id": "mf001_dev_wl_v1",
+          "reference_valid": true,
+          "candidate_valid": true,
+          "reference_measured_ns": 10625792,
+          "candidate_measured_ns": 9219125,
+          "reference_timings": {
+            "startup_ns": 111229833,
+            "init_ns": 148800125,
+            "warmup_ns": 6009542,
+            "measured_ns": 10625792,
+            "cleanup_ns": 51337541
+          },
+          "candidate_timings": {
+            "startup_ns": 116920042,
+            "init_ns": 144467458,
+            "warmup_ns": 6059250,
+            "measured_ns": 9219125,
+            "cleanup_ns": 52035000
+          },
+          "reference_query_cost": 12,
+          "candidate_query_cost": 5,
+          "reference_error": "",
+          "candidate_error": "",
+          "exclusion_reason": ""
+        },
+        {
+          "pair_index": 26,
+          "execution_order": "AB",
+          "reference_id": "MF-001-C1",
+          "candidate_id": "MF-001-C5",
+          "workload_id": "mf001_dev_wl_v1",
+          "reference_valid": true,
+          "candidate_valid": true,
+          "reference_measured_ns": 10323500,
+          "candidate_measured_ns": 8848666,
+          "reference_timings": {
+            "startup_ns": 118913666,
+            "init_ns": 149252833,
+            "warmup_ns": 5804917,
+            "measured_ns": 10323500,
+            "cleanup_ns": 51446666
+          },
+          "candidate_timings": {
+            "startup_ns": 116376291,
+            "init_ns": 143711375,
+            "warmup_ns": 6061625,
+            "measured_ns": 8848666,
+            "cleanup_ns": 49151000
+          },
+          "reference_query_cost": 12,
+          "candidate_query_cost": 5,
+          "reference_error": "",
+          "candidate_error": "",
+          "exclusion_reason": ""
+        },
+        {
+          "pair_index": 27,
+          "execution_order": "AB",
+          "reference_id": "MF-001-C1",
+          "candidate_id": "MF-001-C5",
+          "workload_id": "mf001_dev_wl_v1",
+          "reference_valid": true,
+          "candidate_valid": true,
+          "reference_measured_ns": 10410042,
+          "candidate_measured_ns": 8268792,
+          "reference_timings": {
+            "startup_ns": 118523250,
+            "init_ns": 152413667,
+            "warmup_ns": 5971083,
+            "measured_ns": 10410042,
+            "cleanup_ns": 50350500
+          },
+          "candidate_timings": {
+            "startup_ns": 110524791,
+            "init_ns": 157291250,
+            "warmup_ns": 5902916,
+            "measured_ns": 8268792,
+            "cleanup_ns": 47304458
+          },
+          "reference_query_cost": 12,
+          "candidate_query_cost": 5,
+          "reference_error": "",
+          "candidate_error": "",
+          "exclusion_reason": ""
+        },
+        {
+          "pair_index": 28,
+          "execution_order": "AB",
+          "reference_id": "MF-001-C1",
+          "candidate_id": "MF-001-C5",
+          "workload_id": "mf001_dev_wl_v1",
+          "reference_valid": true,
+          "candidate_valid": true,
+          "reference_measured_ns": 10679209,
+          "candidate_measured_ns": 8697250,
+          "reference_timings": {
+            "startup_ns": 109593834,
+            "init_ns": 147123500,
+            "warmup_ns": 5939917,
+            "measured_ns": 10679209,
+            "cleanup_ns": 49166375
+          },
+          "candidate_timings": {
+            "startup_ns": 121081459,
+            "init_ns": 161136208,
+            "warmup_ns": 5878959,
+            "measured_ns": 8697250,
+            "cleanup_ns": 47403334
+          },
+          "reference_query_cost": 12,
+          "candidate_query_cost": 5,
+          "reference_error": "",
+          "candidate_error": "",
+          "exclusion_reason": ""
+        },
+        {
+          "pair_index": 29,
+          "execution_order": "BA",
+          "reference_id": "MF-001-C1",
+          "candidate_id": "MF-001-C5",
+          "workload_id": "mf001_dev_wl_v1",
+          "reference_valid": true,
+          "candidate_valid": true,
+          "reference_measured_ns": 10513916,
+          "candidate_measured_ns": 8897625,
+          "reference_timings": {
+            "startup_ns": 114574792,
+            "init_ns": 141956167,
+            "warmup_ns": 6303875,
+            "measured_ns": 10513916,
+            "cleanup_ns": 51848291
+          },
+          "candidate_timings": {
+            "startup_ns": 108847084,
+            "init_ns": 149358083,
+            "warmup_ns": 5880000,
+            "measured_ns": 8897625,
+            "cleanup_ns": 48186541
+          },
+          "reference_query_cost": 12,
+          "candidate_query_cost": 5,
+          "reference_error": "",
+          "candidate_error": "",
+          "exclusion_reason": ""
+        },
+        {
+          "pair_index": 30,
+          "execution_order": "BA",
+          "reference_id": "MF-001-C1",
+          "candidate_id": "MF-001-C5",
+          "workload_id": "mf001_dev_wl_v1",
+          "reference_valid": true,
+          "candidate_valid": true,
+          "reference_measured_ns": 10400250,
+          "candidate_measured_ns": 8713417,
+          "reference_timings": {
+            "startup_ns": 106073917,
+            "init_ns": 145859708,
+            "warmup_ns": 6164584,
+            "measured_ns": 10400250,
+            "cleanup_ns": 54315000
+          },
+          "candidate_timings": {
+            "startup_ns": 115466834,
+            "init_ns": 148873375,
+            "warmup_ns": 5936417,
+            "measured_ns": 8713417,
+            "cleanup_ns": 49830333
+          },
+          "reference_query_cost": 12,
+          "candidate_query_cost": 5,
+          "reference_error": "",
+          "candidate_error": "",
+          "exclusion_reason": ""
+        }
+      ]
+    },
+    {
+      "scenario_id": "MF-002",
+      "workload_id": "mf002_dev_wl_v1",
+      "reference_id": "MF-002-C1",
+      "candidate_id": "MF-002-C5",
+      "comparable_correctness_verified": true,
+      "environment_metadata": {
+        "platform": "macOS-27.0.1-arm64-arm-64bit",
+        "machine": "arm64",
+        "container_image": "python@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34",
+        "docker_server_version": "29.6.1",
+        "ollama_idle": "True"
+      },
+      "spec": {
+        "scenario_id": "MF-002",
+        "workload_id": "mf002_dev_wl_v1",
+        "workload_hash": "dbaf46ea8e1f76962b2074687d7069ad8e03e74677828dbf830e95424626477e",
+        "dataset_id": "mf002_seed_8_orders_6_items",
+        "dataset_size": "8 orders (priority 1..5), 6 order items (3 zero-item orders)",
+        "required_operations": [
+          "list_orders_page(page=1, page_size=4)",
+          "list_orders_page(page=2, page_size=4)"
+        ],
+        "expected_semantics": "Pages ordered by priority DESC, id ASC keeping all items and zero-item orders.",
+        "initialization_rules": "Fresh container + host :memory: SQLite DB + init_schema + 8 orders/6 items.",
+        "cache_state": "Stateless per query connection (no app read cache).",
+        "warmup_procedure": "5 unmeasured reference/candidate warmup pairs.",
+        "measured_boundaries": "Includes IPC + host SQLiteResourceBroker measured phase across fresh session; excludes container spawn, schema/seed setup, cache warmup, and teardown.",
+        "timing_source": "time.perf_counter_ns",
+        "benchmark_protocol_version": "cp4-bench-proto-v1",
+        "warmup_pairs": 5,
+        "repetitions": 30,
+        "min_valid_pairs": 20,
+        "seed": 4204,
+        "tolerance_ratio": 0.1,
+        "bootstrap_resamples": 5000,
+        "confidence_level": 0.95,
+        "includes_broker_ipc_overhead": true,
+        "excludes_container_startup_and_teardown": true,
+        "note": "Small synthetic SQLite workload (~ms) measured over Docker IPC on Apple silicon; interpret latency ratios alongside IPC overhead rather than production TPS."
+      },
+      "raw_observations": [
+        {
+          "pair_index": 1,
+          "execution_order": "BA",
+          "reference_id": "MF-002-C1",
+          "candidate_id": "MF-002-C5",
+          "workload_id": "mf002_dev_wl_v1",
+          "reference_valid": true,
+          "candidate_valid": true,
+          "reference_measured_ns": 3426000,
+          "candidate_measured_ns": 1861209,
+          "reference_timings": {
+            "startup_ns": 113767583,
+            "init_ns": 156543166,
+            "warmup_ns": 0,
+            "measured_ns": 3426000,
+            "cleanup_ns": 48824417
+          },
+          "candidate_timings": {
+            "startup_ns": 116015750,
+            "init_ns": 146102542,
+            "warmup_ns": 0,
+            "measured_ns": 1861209,
+            "cleanup_ns": 53104542
+          },
+          "reference_query_cost": 10,
+          "candidate_query_cost": 4,
+          "reference_error": "",
+          "candidate_error": "",
+          "exclusion_reason": ""
+        },
+        {
+          "pair_index": 2,
+          "execution_order": "BA",
+          "reference_id": "MF-002-C1",
+          "candidate_id": "MF-002-C5",
+          "workload_id": "mf002_dev_wl_v1",
+          "reference_valid": true,
+          "candidate_valid": true,
+          "reference_measured_ns": 3203375,
+          "candidate_measured_ns": 1783250,
+          "reference_timings": {
+            "startup_ns": 113802292,
+            "init_ns": 160896791,
+            "warmup_ns": 0,
+            "measured_ns": 3203375,
+            "cleanup_ns": 47628875
+          },
+          "candidate_timings": {
+            "startup_ns": 115494209,
+            "init_ns": 148388292,
+            "warmup_ns": 0,
+            "measured_ns": 1783250,
+            "cleanup_ns": 48031750
+          },
+          "reference_query_cost": 10,
+          "candidate_query_cost": 4,
+          "reference_error": "",
+          "candidate_error": "",
+          "exclusion_reason": ""
+        },
+        {
+          "pair_index": 3,
+          "execution_order": "BA",
+          "reference_id": "MF-002-C1",
+          "candidate_id": "MF-002-C5",
+          "workload_id": "mf002_dev_wl_v1",
+          "reference_valid": true,
+          "candidate_valid": true,
+          "reference_measured_ns": 3688625,
+          "candidate_measured_ns": 1841541,
+          "reference_timings": {
+            "startup_ns": 112278583,
+            "init_ns": 158140541,
+            "warmup_ns": 0,
+            "measured_ns": 3688625,
+            "cleanup_ns": 47972791
+          },
+          "candidate_timings": {
+            "startup_ns": 116037375,
+            "init_ns": 152178125,
+            "warmup_ns": 0,
+            "measured_ns": 1841541,
+            "cleanup_ns": 47663708
+          },
+          "reference_query_cost": 10,
+          "candidate_query_cost": 4,
+          "reference_error": "",
+          "candidate_error": "",
+          "exclusion_reason": ""
+        },
+        {
+          "pair_index": 4,
+          "execution_order": "BA",
+          "reference_id": "MF-002-C1",
+          "candidate_id": "MF-002-C5",
+          "workload_id": "mf002_dev_wl_v1",
+          "reference_valid": true,
+          "candidate_valid": true,
+          "reference_measured_ns": 3321042,
+          "candidate_measured_ns": 1923417,
+          "reference_timings": {
+            "startup_ns": 117474792,
+            "init_ns": 143082667,
+            "warmup_ns": 0,
+            "measured_ns": 3321042,
+            "cleanup_ns": 49449791
+          },
+          "candidate_timings": {
+            "startup_ns": 110897083,
+            "init_ns": 163626541,
+            "warmup_ns": 0,
+            "measured_ns": 1923417,
+            "cleanup_ns": 48432000
+          },
+          "reference_query_cost": 10,
+          "candidate_query_cost": 4,
+          "reference_error": "",
+          "candidate_error": "",
+          "exclusion_reason": ""
+        },
+        {
+          "pair_index": 5,
+          "execution_order": "AB",
+          "reference_id": "MF-002-C1",
+          "candidate_id": "MF-002-C5",
+          "workload_id": "mf002_dev_wl_v1",
+          "reference_valid": true,
+          "candidate_valid": true,
+          "reference_measured_ns": 3305459,
+          "candidate_measured_ns": 1869959,
+          "reference_timings": {
+            "startup_ns": 107968917,
+            "init_ns": 150494542,
+            "warmup_ns": 0,
+            "measured_ns": 3305459,
+            "cleanup_ns": 51404125
+          },
+          "candidate_timings": {
+            "startup_ns": 113260291,
+            "init_ns": 152255083,
+            "warmup_ns": 0,
+            "measured_ns": 1869959,
+            "cleanup_ns": 50642375
+          },
+          "reference_query_cost": 10,
+          "candidate_query_cost": 4,
+          "reference_error": "",
+          "candidate_error": "",
+          "exclusion_reason": ""
+        },
+        {
+          "pair_index": 6,
+          "execution_order": "AB",
+          "reference_id": "MF-002-C1",
+          "candidate_id": "MF-002-C5",
+          "workload_id": "mf002_dev_wl_v1",
+          "reference_valid": true,
+          "candidate_valid": true,
+          "reference_measured_ns": 3407583,
+          "candidate_measured_ns": 1948583,
+          "reference_timings": {
+            "startup_ns": 110984875,
+            "init_ns": 157028375,
+            "warmup_ns": 0,
+            "measured_ns": 3407583,
+            "cleanup_ns": 53277000
+          },
+          "candidate_timings": {
+            "startup_ns": 113980083,
+            "init_ns": 158607958,
+            "warmup_ns": 0,
+            "measured_ns": 1948583,
+            "cleanup_ns": 50102417
+          },
+          "reference_query_cost": 10,
+          "candidate_query_cost": 4,
+          "reference_error": "",
+          "candidate_error": "",
+          "exclusion_reason": ""
+        },
+        {
+          "pair_index": 7,
+          "execution_order": "BA",
+          "reference_id": "MF-002-C1",
+          "candidate_id": "MF-002-C5",
+          "workload_id": "mf002_dev_wl_v1",
+          "reference_valid": true,
+          "candidate_valid": true,
+          "reference_measured_ns": 3371209,
+          "candidate_measured_ns": 1958667,
+          "reference_timings": {
+            "startup_ns": 117107042,
+            "init_ns": 149169917,
+            "warmup_ns": 0,
+            "measured_ns": 3371209,
+            "cleanup_ns": 50062083
+          },
+          "candidate_timings": {
+            "startup_ns": 118866417,
+            "init_ns": 152730958,
+            "warmup_ns": 0,
+            "measured_ns": 1958667,
+            "cleanup_ns": 48082250
+          },
+          "reference_query_cost": 10,
+          "candidate_query_cost": 4,
+          "reference_error": "",
+          "candidate_error": "",
+          "exclusion_reason": ""
+        },
+        {
+          "pair_index": 8,
+          "execution_order": "AB",
+          "reference_id": "MF-002-C1",
+          "candidate_id": "MF-002-C5",
+          "workload_id": "mf002_dev_wl_v1",
+          "reference_valid": true,
+          "candidate_valid": true,
+          "reference_measured_ns": 3442917,
+          "candidate_measured_ns": 2156750,
+          "reference_timings": {
+            "startup_ns": 112250542,
+            "init_ns": 148970709,
+            "warmup_ns": 0,
+            "measured_ns": 3442917,
+            "cleanup_ns": 48021667
+          },
+          "candidate_timings": {
+            "startup_ns": 115073334,
+            "init_ns": 141383417,
+            "warmup_ns": 0,
+            "measured_ns": 2156750,
+            "cleanup_ns": 49069625
+          },
+          "reference_query_cost": 10,
+          "candidate_query_cost": 4,
+          "reference_error": "",
+          "candidate_error": "",
+          "exclusion_reason": ""
+        },
+        {
+          "pair_index": 9,
+          "execution_order": "BA",
+          "reference_id": "MF-002-C1",
+          "candidate_id": "MF-002-C5",
+          "workload_id": "mf002_dev_wl_v1",
+          "reference_valid": true,
+          "candidate_valid": true,
+          "reference_measured_ns": 3358750,
+          "candidate_measured_ns": 2060083,
+          "reference_timings": {
+            "startup_ns": 116028958,
+            "init_ns": 156571083,
+            "warmup_ns": 0,
+            "measured_ns": 3358750,
+            "cleanup_ns": 53016292
+          },
+          "candidate_timings": {
+            "startup_ns": 111276167,
+            "init_ns": 154384834,
+            "warmup_ns": 0,
+            "measured_ns": 2060083,
+            "cleanup_ns": 50668125
+          },
+          "reference_query_cost": 10,
+          "candidate_query_cost": 4,
+          "reference_error": "",
+          "candidate_error": "",
+          "exclusion_reason": ""
+        },
+        {
+          "pair_index": 10,
+          "execution_order": "AB",
+          "reference_id": "MF-002-C1",
+          "candidate_id": "MF-002-C5",
+          "workload_id": "mf002_dev_wl_v1",
+          "reference_valid": true,
+          "candidate_valid": true,
+          "reference_measured_ns": 3430167,
+          "candidate_measured_ns": 1881042,
+          "reference_timings": {
+            "startup_ns": 120046833,
+            "init_ns": 146811792,
+            "warmup_ns": 0,
+            "measured_ns": 3430167,
+            "cleanup_ns": 48065959
+          },
+          "candidate_timings": {
+            "startup_ns": 118177667,
+            "init_ns": 145932666,
+            "warmup_ns": 0,
+            "measured_ns": 1881042,
+            "cleanup_ns": 52771084
+          },
+          "reference_query_cost": 10,
+          "candidate_query_cost": 4,
+          "reference_error": "",
+          "candidate_error": "",
+          "exclusion_reason": ""
+        },
+        {
+          "pair_index": 11,
+          "execution_order": "BA",
+          "reference_id": "MF-002-C1",
+          "candidate_id": "MF-002-C5",
+          "workload_id": "mf002_dev_wl_v1",
+          "reference_valid": true,
+          "candidate_valid": true,
+          "reference_measured_ns": 3362458,
+          "candidate_measured_ns": 1837041,
+          "reference_timings": {
+            "startup_ns": 110707583,
+            "init_ns": 159712625,
+            "warmup_ns": 0,
+            "measured_ns": 3362458,
+            "cleanup_ns": 51056750
+          },
+          "candidate_timings": {
+            "startup_ns": 109183125,
+            "init_ns": 157014959,
+            "warmup_ns": 0,
+            "measured_ns": 1837041,
+            "cleanup_ns": 51023000
+          },
+          "reference_query_cost": 10,
+          "candidate_query_cost": 4,
+          "reference_error": "",
+          "candidate_error": "",
+          "exclusion_reason": ""
+        },
+        {
+          "pair_index": 12,
+          "execution_order": "AB",
+          "reference_id": "MF-002-C1",
+          "candidate_id": "MF-002-C5",
+          "workload_id": "mf002_dev_wl_v1",
+          "reference_valid": true,
+          "candidate_valid": true,
+          "reference_measured_ns": 3653125,
+          "candidate_measured_ns": 1861000,
+          "reference_timings": {
+            "startup_ns": 115389959,
+            "init_ns": 150554375,
+            "warmup_ns": 0,
+            "measured_ns": 3653125,
+            "cleanup_ns": 47813792
+          },
+          "candidate_timings": {
+            "startup_ns": 116272625,
+            "init_ns": 152828459,
+            "warmup_ns": 0,
+            "measured_ns": 1861000,
+            "cleanup_ns": 47830166
+          },
+          "reference_query_cost": 10,
+          "candidate_query_cost": 4,
+          "reference_error": "",
+          "candidate_error": "",
+          "exclusion_reason": ""
+        },
+        {
+          "pair_index": 13,
+          "execution_order": "BA",
+          "reference_id": "MF-002-C1",
+          "candidate_id": "MF-002-C5",
+          "workload_id": "mf002_dev_wl_v1",
+          "reference_valid": true,
+          "candidate_valid": true,
+          "reference_measured_ns": 3302084,
+          "candidate_measured_ns": 2029500,
+          "reference_timings": {
+            "startup_ns": 109613334,
+            "init_ns": 151584167,
+            "warmup_ns": 0,
+            "measured_ns": 3302084,
+            "cleanup_ns": 58587458
+          },
+          "candidate_timings": {
+            "startup_ns": 115911208,
+            "init_ns": 147846000,
+            "warmup_ns": 0,
+            "measured_ns": 2029500,
+            "cleanup_ns": 53373375
+          },
+          "reference_query_cost": 10,
+          "candidate_query_cost": 4,
+          "reference_error": "",
+          "candidate_error": "",
+          "exclusion_reason": ""
+        },
+        {
+          "pair_index": 14,
+          "execution_order": "AB",
+          "reference_id": "MF-002-C1",
+          "candidate_id": "MF-002-C5",
+          "workload_id": "mf002_dev_wl_v1",
+          "reference_valid": true,
+          "candidate_valid": true,
+          "reference_measured_ns": 3458000,
+          "candidate_measured_ns": 1938500,
+          "reference_timings": {
+            "startup_ns": 110110708,
+            "init_ns": 140284500,
+            "warmup_ns": 0,
+            "measured_ns": 3458000,
+            "cleanup_ns": 49388208
+          },
+          "candidate_timings": {
+            "startup_ns": 115317583,
+            "init_ns": 153869541,
+            "warmup_ns": 0,
+            "measured_ns": 1938500,
+            "cleanup_ns": 48275166
+          },
+          "reference_query_cost": 10,
+          "candidate_query_cost": 4,
+          "reference_error": "",
+          "candidate_error": "",
+          "exclusion_reason": ""
+        },
+        {
+          "pair_index": 15,
+          "execution_order": "BA",
+          "reference_id": "MF-002-C1",
+          "candidate_id": "MF-002-C5",
+          "workload_id": "mf002_dev_wl_v1",
+          "reference_valid": true,
+          "candidate_valid": true,
+          "reference_measured_ns": 4399292,
+          "candidate_measured_ns": 1715750,
+          "reference_timings": {
+            "startup_ns": 113185916,
+            "init_ns": 152140625,
+            "warmup_ns": 0,
+            "measured_ns": 4399292,
+            "cleanup_ns": 49977709
+          },
+          "candidate_timings": {
+            "startup_ns": 112454209,
+            "init_ns": 149426458,
+            "warmup_ns": 0,
+            "measured_ns": 1715750,
+            "cleanup_ns": 48524458
+          },
+          "reference_query_cost": 10,
+          "candidate_query_cost": 4,
+          "reference_error": "",
+          "candidate_error": "",
+          "exclusion_reason": ""
+        },
+        {
+          "pair_index": 16,
+          "execution_order": "BA",
+          "reference_id": "MF-002-C1",
+          "candidate_id": "MF-002-C5",
+          "workload_id": "mf002_dev_wl_v1",
+          "reference_valid": true,
+          "candidate_valid": true,
+          "reference_measured_ns": 3221041,
+          "candidate_measured_ns": 1876084,
+          "reference_timings": {
+            "startup_ns": 112433459,
+            "init_ns": 156007833,
+            "warmup_ns": 0,
+            "measured_ns": 3221041,
+            "cleanup_ns": 55344708
+          },
+          "candidate_timings": {
+            "startup_ns": 116722125,
+            "init_ns": 157517542,
+            "warmup_ns": 0,
+            "measured_ns": 1876084,
+            "cleanup_ns": 47713542
+          },
+          "reference_query_cost": 10,
+          "candidate_query_cost": 4,
+          "reference_error": "",
+          "candidate_error": "",
+          "exclusion_reason": ""
+        },
+        {
+          "pair_index": 17,
+          "execution_order": "BA",
+          "reference_id": "MF-002-C1",
+          "candidate_id": "MF-002-C5",
+          "workload_id": "mf002_dev_wl_v1",
+          "reference_valid": true,
+          "candidate_valid": true,
+          "reference_measured_ns": 3299125,
+          "candidate_measured_ns": 1895750,
+          "reference_timings": {
+            "startup_ns": 115112875,
+            "init_ns": 142131958,
+            "warmup_ns": 0,
+            "measured_ns": 3299125,
+            "cleanup_ns": 48283667
+          },
+          "candidate_timings": {
+            "startup_ns": 115055084,
+            "init_ns": 149113709,
+            "warmup_ns": 0,
+            "measured_ns": 1895750,
+            "cleanup_ns": 51642042
+          },
+          "reference_query_cost": 10,
+          "candidate_query_cost": 4,
+          "reference_error": "",
+          "candidate_error": "",
+          "exclusion_reason": ""
+        },
+        {
+          "pair_index": 18,
+          "execution_order": "AB",
+          "reference_id": "MF-002-C1",
+          "candidate_id": "MF-002-C5",
+          "workload_id": "mf002_dev_wl_v1",
+          "reference_valid": true,
+          "candidate_valid": true,
+          "reference_measured_ns": 3657125,
+          "candidate_measured_ns": 1916750,
+          "reference_timings": {
+            "startup_ns": 115317166,
+            "init_ns": 158115500,
+            "warmup_ns": 0,
+            "measured_ns": 3657125,
+            "cleanup_ns": 49507250
+          },
+          "candidate_timings": {
+            "startup_ns": 112329833,
+            "init_ns": 149920708,
+            "warmup_ns": 0,
+            "measured_ns": 1916750,
+            "cleanup_ns": 49211750
+          },
+          "reference_query_cost": 10,
+          "candidate_query_cost": 4,
+          "reference_error": "",
+          "candidate_error": "",
+          "exclusion_reason": ""
+        },
+        {
+          "pair_index": 19,
+          "execution_order": "BA",
+          "reference_id": "MF-002-C1",
+          "candidate_id": "MF-002-C5",
+          "workload_id": "mf002_dev_wl_v1",
+          "reference_valid": true,
+          "candidate_valid": true,
+          "reference_measured_ns": 3475792,
+          "candidate_measured_ns": 2190875,
+          "reference_timings": {
+            "startup_ns": 123569167,
+            "init_ns": 148020000,
+            "warmup_ns": 0,
+            "measured_ns": 3475792,
+            "cleanup_ns": 47748458
+          },
+          "candidate_timings": {
+            "startup_ns": 110258417,
+            "init_ns": 153239291,
+            "warmup_ns": 0,
+            "measured_ns": 2190875,
+            "cleanup_ns": 47344875
+          },
+          "reference_query_cost": 10,
+          "candidate_query_cost": 4,
+          "reference_error": "",
+          "candidate_error": "",
+          "exclusion_reason": ""
+        },
+        {
+          "pair_index": 20,
+          "execution_order": "AB",
+          "reference_id": "MF-002-C1",
+          "candidate_id": "MF-002-C5",
+          "workload_id": "mf002_dev_wl_v1",
+          "reference_valid": true,
+          "candidate_valid": true,
+          "reference_measured_ns": 3460250,
+          "candidate_measured_ns": 1860042,
+          "reference_timings": {
+            "startup_ns": 111346833,
+            "init_ns": 139652875,
+            "warmup_ns": 0,
+            "measured_ns": 3460250,
+            "cleanup_ns": 47306750
+          },
+          "candidate_timings": {
+            "startup_ns": 114618375,
+            "init_ns": 156062375,
+            "warmup_ns": 0,
+            "measured_ns": 1860042,
+            "cleanup_ns": 51991375
+          },
+          "reference_query_cost": 10,
+          "candidate_query_cost": 4,
+          "reference_error": "",
+          "candidate_error": "",
+          "exclusion_reason": ""
+        },
+        {
+          "pair_index": 21,
+          "execution_order": "BA",
+          "reference_id": "MF-002-C1",
+          "candidate_id": "MF-002-C5",
+          "workload_id": "mf002_dev_wl_v1",
+          "reference_valid": true,
+          "candidate_valid": true,
+          "reference_measured_ns": 4466750,
+          "candidate_measured_ns": 1887792,
+          "reference_timings": {
+            "startup_ns": 117437417,
+            "init_ns": 149471250,
+            "warmup_ns": 0,
+            "measured_ns": 4466750,
+            "cleanup_ns": 48905042
+          },
+          "candidate_timings": {
+            "startup_ns": 117832958,
+            "init_ns": 152402167,
+            "warmup_ns": 0,
+            "measured_ns": 1887792,
+            "cleanup_ns": 48878416
+          },
+          "reference_query_cost": 10,
+          "candidate_query_cost": 4,
+          "reference_error": "",
+          "candidate_error": "",
+          "exclusion_reason": ""
+        },
+        {
+          "pair_index": 22,
+          "execution_order": "AB",
+          "reference_id": "MF-002-C1",
+          "candidate_id": "MF-002-C5",
+          "workload_id": "mf002_dev_wl_v1",
+          "reference_valid": true,
+          "candidate_valid": true,
+          "reference_measured_ns": 3461208,
+          "candidate_measured_ns": 1867250,
+          "reference_timings": {
+            "startup_ns": 122099750,
+            "init_ns": 148151792,
+            "warmup_ns": 0,
+            "measured_ns": 3461208,
+            "cleanup_ns": 49305666
+          },
+          "candidate_timings": {
+            "startup_ns": 114702041,
+            "init_ns": 151553250,
+            "warmup_ns": 0,
+            "measured_ns": 1867250,
+            "cleanup_ns": 49647125
+          },
+          "reference_query_cost": 10,
+          "candidate_query_cost": 4,
+          "reference_error": "",
+          "candidate_error": "",
+          "exclusion_reason": ""
+        },
+        {
+          "pair_index": 23,
+          "execution_order": "AB",
+          "reference_id": "MF-002-C1",
+          "candidate_id": "MF-002-C5",
+          "workload_id": "mf002_dev_wl_v1",
+          "reference_valid": true,
+          "candidate_valid": true,
+          "reference_measured_ns": 3365334,
+          "candidate_measured_ns": 1846166,
+          "reference_timings": {
+            "startup_ns": 113530375,
+            "init_ns": 149935833,
+            "warmup_ns": 0,
+            "measured_ns": 3365334,
+            "cleanup_ns": 48792667
+          },
+          "candidate_timings": {
+            "startup_ns": 139545959,
+            "init_ns": 160049667,
+            "warmup_ns": 0,
+            "measured_ns": 1846166,
+            "cleanup_ns": 47925834
+          },
+          "reference_query_cost": 10,
+          "candidate_query_cost": 4,
+          "reference_error": "",
+          "candidate_error": "",
+          "exclusion_reason": ""
+        },
+        {
+          "pair_index": 24,
+          "execution_order": "AB",
+          "reference_id": "MF-002-C1",
+          "candidate_id": "MF-002-C5",
+          "workload_id": "mf002_dev_wl_v1",
+          "reference_valid": true,
+          "candidate_valid": true,
+          "reference_measured_ns": 3371208,
+          "candidate_measured_ns": 1880417,
+          "reference_timings": {
+            "startup_ns": 119593125,
+            "init_ns": 161119833,
+            "warmup_ns": 0,
+            "measured_ns": 3371208,
+            "cleanup_ns": 54296625
+          },
+          "candidate_timings": {
+            "startup_ns": 121658292,
+            "init_ns": 150956875,
+            "warmup_ns": 0,
+            "measured_ns": 1880417,
+            "cleanup_ns": 47869250
+          },
+          "reference_query_cost": 10,
+          "candidate_query_cost": 4,
+          "reference_error": "",
+          "candidate_error": "",
+          "exclusion_reason": ""
+        },
+        {
+          "pair_index": 25,
+          "execution_order": "AB",
+          "reference_id": "MF-002-C1",
+          "candidate_id": "MF-002-C5",
+          "workload_id": "mf002_dev_wl_v1",
+          "reference_valid": true,
+          "candidate_valid": true,
+          "reference_measured_ns": 3522750,
+          "candidate_measured_ns": 1779417,
+          "reference_timings": {
+            "startup_ns": 118606833,
+            "init_ns": 147858708,
+            "warmup_ns": 0,
+            "measured_ns": 3522750,
+            "cleanup_ns": 53226042
+          },
+          "candidate_timings": {
+            "startup_ns": 110748666,
+            "init_ns": 142087542,
+            "warmup_ns": 0,
+            "measured_ns": 1779417,
+            "cleanup_ns": 48632750
+          },
+          "reference_query_cost": 10,
+          "candidate_query_cost": 4,
+          "reference_error": "",
+          "candidate_error": "",
+          "exclusion_reason": ""
+        },
+        {
+          "pair_index": 26,
+          "execution_order": "AB",
+          "reference_id": "MF-002-C1",
+          "candidate_id": "MF-002-C5",
+          "workload_id": "mf002_dev_wl_v1",
+          "reference_valid": true,
+          "candidate_valid": true,
+          "reference_measured_ns": 3738875,
+          "candidate_measured_ns": 1845000,
+          "reference_timings": {
+            "startup_ns": 109984958,
+            "init_ns": 151901375,
+            "warmup_ns": 0,
+            "measured_ns": 3738875,
+            "cleanup_ns": 52285667
+          },
+          "candidate_timings": {
+            "startup_ns": 113736709,
+            "init_ns": 155278250,
+            "warmup_ns": 0,
+            "measured_ns": 1845000,
+            "cleanup_ns": 47479500
+          },
+          "reference_query_cost": 10,
+          "candidate_query_cost": 4,
+          "reference_error": "",
+          "candidate_error": "",
+          "exclusion_reason": ""
+        },
+        {
+          "pair_index": 27,
+          "execution_order": "AB",
+          "reference_id": "MF-002-C1",
+          "candidate_id": "MF-002-C5",
+          "workload_id": "mf002_dev_wl_v1",
+          "reference_valid": true,
+          "candidate_valid": true,
+          "reference_measured_ns": 3407833,
+          "candidate_measured_ns": 1852792,
+          "reference_timings": {
+            "startup_ns": 117981333,
+            "init_ns": 144086583,
+            "warmup_ns": 0,
+            "measured_ns": 3407833,
+            "cleanup_ns": 49630083
+          },
+          "candidate_timings": {
+            "startup_ns": 116755791,
+            "init_ns": 148102416,
+            "warmup_ns": 0,
+            "measured_ns": 1852792,
+            "cleanup_ns": 49819250
+          },
+          "reference_query_cost": 10,
+          "candidate_query_cost": 4,
+          "reference_error": "",
+          "candidate_error": "",
+          "exclusion_reason": ""
+        },
+        {
+          "pair_index": 28,
+          "execution_order": "AB",
+          "reference_id": "MF-002-C1",
+          "candidate_id": "MF-002-C5",
+          "workload_id": "mf002_dev_wl_v1",
+          "reference_valid": true,
+          "candidate_valid": true,
+          "reference_measured_ns": 3470334,
+          "candidate_measured_ns": 1872708,
+          "reference_timings": {
+            "startup_ns": 111672250,
+            "init_ns": 153891458,
+            "warmup_ns": 0,
+            "measured_ns": 3470334,
+            "cleanup_ns": 47629792
+          },
+          "candidate_timings": {
+            "startup_ns": 108567417,
+            "init_ns": 157291333,
+            "warmup_ns": 0,
+            "measured_ns": 1872708,
+            "cleanup_ns": 50619166
+          },
+          "reference_query_cost": 10,
+          "candidate_query_cost": 4,
+          "reference_error": "",
+          "candidate_error": "",
+          "exclusion_reason": ""
+        },
+        {
+          "pair_index": 29,
+          "execution_order": "BA",
+          "reference_id": "MF-002-C1",
+          "candidate_id": "MF-002-C5",
+          "workload_id": "mf002_dev_wl_v1",
+          "reference_valid": true,
+          "candidate_valid": true,
+          "reference_measured_ns": 3496250,
+          "candidate_measured_ns": 1813291,
+          "reference_timings": {
+            "startup_ns": 115213250,
+            "init_ns": 147371417,
+            "warmup_ns": 0,
+            "measured_ns": 3496250,
+            "cleanup_ns": 48485084
+          },
+          "candidate_timings": {
+            "startup_ns": 112656167,
+            "init_ns": 136978750,
+            "warmup_ns": 0,
+            "measured_ns": 1813291,
+            "cleanup_ns": 47337667
+          },
+          "reference_query_cost": 10,
+          "candidate_query_cost": 4,
+          "reference_error": "",
+          "candidate_error": "",
+          "exclusion_reason": ""
+        },
+        {
+          "pair_index": 30,
+          "execution_order": "BA",
+          "reference_id": "MF-002-C1",
+          "candidate_id": "MF-002-C5",
+          "workload_id": "mf002_dev_wl_v1",
+          "reference_valid": true,
+          "candidate_valid": true,
+          "reference_measured_ns": 3291958,
+          "candidate_measured_ns": 1915625,
+          "reference_timings": {
+            "startup_ns": 112436584,
+            "init_ns": 145022458,
+            "warmup_ns": 0,
+            "measured_ns": 3291958,
+            "cleanup_ns": 51337042
+          },
+          "candidate_timings": {
+            "startup_ns": 115549625,
+            "init_ns": 148181708,
+            "warmup_ns": 0,
+            "measured_ns": 1915625,
+            "cleanup_ns": 48333292
+          },
+          "reference_query_cost": 10,
+          "candidate_query_cost": 4,
+          "reference_error": "",
+          "candidate_error": "",
+          "exclusion_reason": ""
+        }
+      ]
+    },
+    {
+      "scenario_id": "MF-003",
+      "workload_id": "mf003_dev_wl_v1",
+      "reference_id": "MF-003-C1",
+      "candidate_id": "MF-003-C5",
+      "comparable_correctness_verified": true,
+      "environment_metadata": {
+        "platform": "macOS-27.0.1-arm64-arm-64bit",
+        "machine": "arm64",
+        "container_image": "python@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34",
+        "docker_server_version": "29.6.1",
+        "ollama_idle": "True"
+      },
+      "spec": {
+        "scenario_id": "MF-003",
+        "workload_id": "mf003_dev_wl_v1",
+        "workload_hash": "eae7621632dccdc704183a9e210f9f55613e32202d32ee878221b8a6483aec51",
+        "dataset_id": "mf003_seed_10_catalog_12_links",
+        "dataset_size": "10 catalog products (1 out-of-stock) + 12 related_items edges",
+        "required_operations": [
+          "search_products(categories=['audio','tech'], min_rating=4.0, in_stock_only=True)"
+        ],
+        "expected_semantics": "Rating/stock filter applied to products and attached recommendations; order preserved.",
+        "initialization_rules": "Fresh container + host :memory: SQLite DB + init_schema + 10 catalog/12 edges.",
+        "cache_state": "Stateless per search invocation.",
+        "warmup_procedure": "5 unmeasured reference/candidate warmup pairs.",
+        "measured_boundaries": "Includes IPC + host SQLiteResourceBroker measured phase across fresh session; excludes container spawn, schema/seed setup, cache warmup, and teardown.",
+        "timing_source": "time.perf_counter_ns",
+        "benchmark_protocol_version": "cp4-bench-proto-v1",
+        "warmup_pairs": 5,
+        "repetitions": 30,
+        "min_valid_pairs": 20,
+        "seed": 4204,
+        "tolerance_ratio": 0.1,
+        "bootstrap_resamples": 5000,
+        "confidence_level": 0.95,
+        "includes_broker_ipc_overhead": true,
+        "excludes_container_startup_and_teardown": true,
+        "note": "Small synthetic SQLite workload (~ms) measured over Docker IPC on Apple silicon; interpret latency ratios alongside IPC overhead rather than production TPS."
+      },
+      "raw_observations": [
+        {
+          "pair_index": 1,
+          "execution_order": "BA",
+          "reference_id": "MF-003-C1",
+          "candidate_id": "MF-003-C5",
+          "workload_id": "mf003_dev_wl_v1",
+          "reference_valid": true,
+          "candidate_valid": true,
+          "reference_measured_ns": 5932750,
+          "candidate_measured_ns": 1087750,
+          "reference_timings": {
+            "startup_ns": 114910000,
+            "init_ns": 145999250,
+            "warmup_ns": 0,
+            "measured_ns": 5932750,
+            "cleanup_ns": 50709875
+          },
+          "candidate_timings": {
+            "startup_ns": 113629208,
+            "init_ns": 147437958,
+            "warmup_ns": 0,
+            "measured_ns": 1087750,
+            "cleanup_ns": 55138833
+          },
+          "reference_query_cost": 21,
+          "candidate_query_cost": 2,
+          "reference_error": "",
+          "candidate_error": "",
+          "exclusion_reason": ""
+        },
+        {
+          "pair_index": 2,
+          "execution_order": "BA",
+          "reference_id": "MF-003-C1",
+          "candidate_id": "MF-003-C5",
+          "workload_id": "mf003_dev_wl_v1",
+          "reference_valid": true,
+          "candidate_valid": true,
+          "reference_measured_ns": 5861083,
+          "candidate_measured_ns": 1126875,
+          "reference_timings": {
+            "startup_ns": 121725125,
+            "init_ns": 149333333,
+            "warmup_ns": 0,
+            "measured_ns": 5861083,
+            "cleanup_ns": 49403292
+          },
+          "candidate_timings": {
+            "startup_ns": 112072291,
+            "init_ns": 158815625,
+            "warmup_ns": 0,
+            "measured_ns": 1126875,
+            "cleanup_ns": 50536500
+          },
+          "reference_query_cost": 21,
+          "candidate_query_cost": 2,
+          "reference_error": "",
+          "candidate_error": "",
+          "exclusion_reason": ""
+        },
+        {
+          "pair_index": 3,
+          "execution_order": "BA",
+          "reference_id": "MF-003-C1",
+          "candidate_id": "MF-003-C5",
+          "workload_id": "mf003_dev_wl_v1",
+          "reference_valid": true,
+          "candidate_valid": true,
+          "reference_measured_ns": 6182500,
+          "candidate_measured_ns": 1137500,
+          "reference_timings": {
+            "startup_ns": 115926417,
+            "init_ns": 150723208,
+            "warmup_ns": 0,
+            "measured_ns": 6182500,
+            "cleanup_ns": 48023792
+          },
+          "candidate_timings": {
+            "startup_ns": 111124500,
+            "init_ns": 162357500,
+            "warmup_ns": 0,
+            "measured_ns": 1137500,
+            "cleanup_ns": 58243583
+          },
+          "reference_query_cost": 21,
+          "candidate_query_cost": 2,
+          "reference_error": "",
+          "candidate_error": "",
+          "exclusion_reason": ""
+        },
+        {
+          "pair_index": 4,
+          "execution_order": "BA",
+          "reference_id": "MF-003-C1",
+          "candidate_id": "MF-003-C5",
+          "workload_id": "mf003_dev_wl_v1",
+          "reference_valid": true,
+          "candidate_valid": true,
+          "reference_measured_ns": 6165833,
+          "candidate_measured_ns": 1065459,
+          "reference_timings": {
+            "startup_ns": 113671500,
+            "init_ns": 153425208,
+            "warmup_ns": 0,
+            "measured_ns": 6165833,
+            "cleanup_ns": 51462792
+          },
+          "candidate_timings": {
+            "startup_ns": 108594500,
+            "init_ns": 142755417,
+            "warmup_ns": 0,
+            "measured_ns": 1065459,
+            "cleanup_ns": 48407833
+          },
+          "reference_query_cost": 21,
+          "candidate_query_cost": 2,
+          "reference_error": "",
+          "candidate_error": "",
+          "exclusion_reason": ""
+        },
+        {
+          "pair_index": 5,
+          "execution_order": "AB",
+          "reference_id": "MF-003-C1",
+          "candidate_id": "MF-003-C5",
+          "workload_id": "mf003_dev_wl_v1",
+          "reference_valid": true,
+          "candidate_valid": true,
+          "reference_measured_ns": 5997417,
+          "candidate_measured_ns": 1119833,
+          "reference_timings": {
+            "startup_ns": 113296750,
+            "init_ns": 143286000,
+            "warmup_ns": 0,
+            "measured_ns": 5997417,
+            "cleanup_ns": 52278917
+          },
+          "candidate_timings": {
+            "startup_ns": 118056916,
+            "init_ns": 148382667,
+            "warmup_ns": 0,
+            "measured_ns": 1119833,
+            "cleanup_ns": 54211916
+          },
+          "reference_query_cost": 21,
+          "candidate_query_cost": 2,
+          "reference_error": "",
+          "candidate_error": "",
+          "exclusion_reason": ""
+        },
+        {
+          "pair_index": 6,
+          "execution_order": "AB",
+          "reference_id": "MF-003-C1",
+          "candidate_id": "MF-003-C5",
+          "workload_id": "mf003_dev_wl_v1",
+          "reference_valid": true,
+          "candidate_valid": true,
+          "reference_measured_ns": 6794083,
+          "candidate_measured_ns": 1185500,
+          "reference_timings": {
+            "startup_ns": 116246917,
+            "init_ns": 148056875,
+            "warmup_ns": 0,
+            "measured_ns": 6794083,
+            "cleanup_ns": 47338417
+          },
+          "candidate_timings": {
+            "startup_ns": 110632583,
+            "init_ns": 147536542,
+            "warmup_ns": 0,
+            "measured_ns": 1185500,
+            "cleanup_ns": 47508667
+          },
+          "reference_query_cost": 21,
+          "candidate_query_cost": 2,
+          "reference_error": "",
+          "candidate_error": "",
+          "exclusion_reason": ""
+        },
+        {
+          "pair_index": 7,
+          "execution_order": "BA",
+          "reference_id": "MF-003-C1",
+          "candidate_id": "MF-003-C5",
+          "workload_id": "mf003_dev_wl_v1",
+          "reference_valid": true,
+          "candidate_valid": true,
+          "reference_measured_ns": 5688875,
+          "candidate_measured_ns": 1184375,
+          "reference_timings": {
+            "startup_ns": 109380250,
+            "init_ns": 141095625,
+            "warmup_ns": 0,
+            "measured_ns": 5688875,
+            "cleanup_ns": 48882834
+          },
+          "candidate_timings": {
+            "startup_ns": 109657375,
+            "init_ns": 150956667,
+            "warmup_ns": 0,
+            "measured_ns": 1184375,
+            "cleanup_ns": 47394917
+          },
+          "reference_query_cost": 21,
+          "candidate_query_cost": 2,
+          "reference_error": "",
+          "candidate_error": "",
+          "exclusion_reason": ""
+        },
+        {
+          "pair_index": 8,
+          "execution_order": "AB",
+          "reference_id": "MF-003-C1",
+          "candidate_id": "MF-003-C5",
+          "workload_id": "mf003_dev_wl_v1",
+          "reference_valid": true,
+          "candidate_valid": true,
+          "reference_measured_ns": 5801125,
+          "candidate_measured_ns": 1072792,
+          "reference_timings": {
+            "startup_ns": 117687500,
+            "init_ns": 145279542,
+            "warmup_ns": 0,
+            "measured_ns": 5801125,
+            "cleanup_ns": 52910666
+          },
+          "candidate_timings": {
+            "startup_ns": 119337958,
+            "init_ns": 148907209,
+            "warmup_ns": 0,
+            "measured_ns": 1072792,
+            "cleanup_ns": 48013917
+          },
+          "reference_query_cost": 21,
+          "candidate_query_cost": 2,
+          "reference_error": "",
+          "candidate_error": "",
+          "exclusion_reason": ""
+        },
+        {
+          "pair_index": 9,
+          "execution_order": "BA",
+          "reference_id": "MF-003-C1",
+          "candidate_id": "MF-003-C5",
+          "workload_id": "mf003_dev_wl_v1",
+          "reference_valid": true,
+          "candidate_valid": true,
+          "reference_measured_ns": 6240500,
+          "candidate_measured_ns": 1203917,
+          "reference_timings": {
+            "startup_ns": 117082208,
+            "init_ns": 146660167,
+            "warmup_ns": 0,
+            "measured_ns": 6240500,
+            "cleanup_ns": 49319625
+          },
+          "candidate_timings": {
+            "startup_ns": 117242458,
+            "init_ns": 145599084,
+            "warmup_ns": 0,
+            "measured_ns": 1203917,
+            "cleanup_ns": 47817542
+          },
+          "reference_query_cost": 21,
+          "candidate_query_cost": 2,
+          "reference_error": "",
+          "candidate_error": "",
+          "exclusion_reason": ""
+        },
+        {
+          "pair_index": 10,
+          "execution_order": "AB",
+          "reference_id": "MF-003-C1",
+          "candidate_id": "MF-003-C5",
+          "workload_id": "mf003_dev_wl_v1",
+          "reference_valid": true,
+          "candidate_valid": true,
+          "reference_measured_ns": 6015458,
+          "candidate_measured_ns": 1278417,
+          "reference_timings": {
+            "startup_ns": 108959000,
+            "init_ns": 146305166,
+            "warmup_ns": 0,
+            "measured_ns": 6015458,
+            "cleanup_ns": 48010708
+          },
+          "candidate_timings": {
+            "startup_ns": 111253042,
+            "init_ns": 143000375,
+            "warmup_ns": 0,
+            "measured_ns": 1278417,
+            "cleanup_ns": 56302125
+          },
+          "reference_query_cost": 21,
+          "candidate_query_cost": 2,
+          "reference_error": "",
+          "candidate_error": "",
+          "exclusion_reason": ""
+        },
+        {
+          "pair_index": 11,
+          "execution_order": "BA",
+          "reference_id": "MF-003-C1",
+          "candidate_id": "MF-003-C5",
+          "workload_id": "mf003_dev_wl_v1",
+          "reference_valid": true,
+          "candidate_valid": true,
+          "reference_measured_ns": 5630959,
+          "candidate_measured_ns": 1098500,
+          "reference_timings": {
+            "startup_ns": 114578292,
+            "init_ns": 152001667,
+            "warmup_ns": 0,
+            "measured_ns": 5630959,
+            "cleanup_ns": 48038667
+          },
+          "candidate_timings": {
+            "startup_ns": 114893750,
+            "init_ns": 158247000,
+            "warmup_ns": 0,
+            "measured_ns": 1098500,
+            "cleanup_ns": 49656458
+          },
+          "reference_query_cost": 21,
+          "candidate_query_cost": 2,
+          "reference_error": "",
+          "candidate_error": "",
+          "exclusion_reason": ""
+        },
+        {
+          "pair_index": 12,
+          "execution_order": "AB",
+          "reference_id": "MF-003-C1",
+          "candidate_id": "MF-003-C5",
+          "workload_id": "mf003_dev_wl_v1",
+          "reference_valid": true,
+          "candidate_valid": true,
+          "reference_measured_ns": 5821583,
+          "candidate_measured_ns": 1110041,
+          "reference_timings": {
+            "startup_ns": 110702916,
+            "init_ns": 153838834,
+            "warmup_ns": 0,
+            "measured_ns": 5821583,
+            "cleanup_ns": 50951250
+          },
+          "candidate_timings": {
+            "startup_ns": 110054667,
+            "init_ns": 164020083,
+            "warmup_ns": 0,
+            "measured_ns": 1110041,
+            "cleanup_ns": 48136417
+          },
+          "reference_query_cost": 21,
+          "candidate_query_cost": 2,
+          "reference_error": "",
+          "candidate_error": "",
+          "exclusion_reason": ""
+        },
+        {
+          "pair_index": 13,
+          "execution_order": "BA",
+          "reference_id": "MF-003-C1",
+          "candidate_id": "MF-003-C5",
+          "workload_id": "mf003_dev_wl_v1",
+          "reference_valid": true,
+          "candidate_valid": true,
+          "reference_measured_ns": 5762500,
+          "candidate_measured_ns": 1181334,
+          "reference_timings": {
+            "startup_ns": 113341583,
+            "init_ns": 148137250,
+            "warmup_ns": 0,
+            "measured_ns": 5762500,
+            "cleanup_ns": 54070917
+          },
+          "candidate_timings": {
+            "startup_ns": 115507875,
+            "init_ns": 152334375,
+            "warmup_ns": 0,
+            "measured_ns": 1181334,
+            "cleanup_ns": 49913458
+          },
+          "reference_query_cost": 21,
+          "candidate_query_cost": 2,
+          "reference_error": "",
+          "candidate_error": "",
+          "exclusion_reason": ""
+        },
+        {
+          "pair_index": 14,
+          "execution_order": "AB",
+          "reference_id": "MF-003-C1",
+          "candidate_id": "MF-003-C5",
+          "workload_id": "mf003_dev_wl_v1",
+          "reference_valid": true,
+          "candidate_valid": true,
+          "reference_measured_ns": 6170417,
+          "candidate_measured_ns": 1135000,
+          "reference_timings": {
+            "startup_ns": 119207791,
+            "init_ns": 148382750,
+            "warmup_ns": 0,
+            "measured_ns": 6170417,
+            "cleanup_ns": 50901334
+          },
+          "candidate_timings": {
+            "startup_ns": 111365250,
+            "init_ns": 160393667,
+            "warmup_ns": 0,
+            "measured_ns": 1135000,
+            "cleanup_ns": 48459458
+          },
+          "reference_query_cost": 21,
+          "candidate_query_cost": 2,
+          "reference_error": "",
+          "candidate_error": "",
+          "exclusion_reason": ""
+        },
+        {
+          "pair_index": 15,
+          "execution_order": "BA",
+          "reference_id": "MF-003-C1",
+          "candidate_id": "MF-003-C5",
+          "workload_id": "mf003_dev_wl_v1",
+          "reference_valid": true,
+          "candidate_valid": true,
+          "reference_measured_ns": 5515292,
+          "candidate_measured_ns": 1110167,
+          "reference_timings": {
+            "startup_ns": 114466250,
+            "init_ns": 154698292,
+            "warmup_ns": 0,
+            "measured_ns": 5515292,
+            "cleanup_ns": 48338792
+          },
+          "candidate_timings": {
+            "startup_ns": 116651166,
+            "init_ns": 144569875,
+            "warmup_ns": 0,
+            "measured_ns": 1110167,
+            "cleanup_ns": 51309750
+          },
+          "reference_query_cost": 21,
+          "candidate_query_cost": 2,
+          "reference_error": "",
+          "candidate_error": "",
+          "exclusion_reason": ""
+        },
+        {
+          "pair_index": 16,
+          "execution_order": "BA",
+          "reference_id": "MF-003-C1",
+          "candidate_id": "MF-003-C5",
+          "workload_id": "mf003_dev_wl_v1",
+          "reference_valid": true,
+          "candidate_valid": true,
+          "reference_measured_ns": 6023083,
+          "candidate_measured_ns": 1093917,
+          "reference_timings": {
+            "startup_ns": 112867250,
+            "init_ns": 149035125,
+            "warmup_ns": 0,
+            "measured_ns": 6023083,
+            "cleanup_ns": 60547542
+          },
+          "candidate_timings": {
+            "startup_ns": 112323625,
+            "init_ns": 145630208,
+            "warmup_ns": 0,
+            "measured_ns": 1093917,
+            "cleanup_ns": 50740333
+          },
+          "reference_query_cost": 21,
+          "candidate_query_cost": 2,
+          "reference_error": "",
+          "candidate_error": "",
+          "exclusion_reason": ""
+        },
+        {
+          "pair_index": 17,
+          "execution_order": "BA",
+          "reference_id": "MF-003-C1",
+          "candidate_id": "MF-003-C5",
+          "workload_id": "mf003_dev_wl_v1",
+          "reference_valid": true,
+          "candidate_valid": true,
+          "reference_measured_ns": 6216708,
+          "candidate_measured_ns": 1339333,
+          "reference_timings": {
+            "startup_ns": 112375084,
+            "init_ns": 153155292,
+            "warmup_ns": 0,
+            "measured_ns": 6216708,
+            "cleanup_ns": 47475833
+          },
+          "candidate_timings": {
+            "startup_ns": 114767750,
+            "init_ns": 149088000,
+            "warmup_ns": 0,
+            "measured_ns": 1339333,
+            "cleanup_ns": 47028417
+          },
+          "reference_query_cost": 21,
+          "candidate_query_cost": 2,
+          "reference_error": "",
+          "candidate_error": "",
+          "exclusion_reason": ""
+        },
+        {
+          "pair_index": 18,
+          "execution_order": "AB",
+          "reference_id": "MF-003-C1",
+          "candidate_id": "MF-003-C5",
+          "workload_id": "mf003_dev_wl_v1",
+          "reference_valid": true,
+          "candidate_valid": true,
+          "reference_measured_ns": 5956542,
+          "candidate_measured_ns": 1151167,
+          "reference_timings": {
+            "startup_ns": 112991792,
+            "init_ns": 145797166,
+            "warmup_ns": 0,
+            "measured_ns": 5956542,
+            "cleanup_ns": 48841000
+          },
+          "candidate_timings": {
+            "startup_ns": 115842917,
+            "init_ns": 147346584,
+            "warmup_ns": 0,
+            "measured_ns": 1151167,
+            "cleanup_ns": 46859541
+          },
+          "reference_query_cost": 21,
+          "candidate_query_cost": 2,
+          "reference_error": "",
+          "candidate_error": "",
+          "exclusion_reason": ""
+        },
+        {
+          "pair_index": 19,
+          "execution_order": "BA",
+          "reference_id": "MF-003-C1",
+          "candidate_id": "MF-003-C5",
+          "workload_id": "mf003_dev_wl_v1",
+          "reference_valid": true,
+          "candidate_valid": true,
+          "reference_measured_ns": 6140958,
+          "candidate_measured_ns": 1141958,
+          "reference_timings": {
+            "startup_ns": 117621000,
+            "init_ns": 144034791,
+            "warmup_ns": 0,
+            "measured_ns": 6140958,
+            "cleanup_ns": 49442584
+          },
+          "candidate_timings": {
+            "startup_ns": 108305000,
+            "init_ns": 147841334,
+            "warmup_ns": 0,
+            "measured_ns": 1141958,
+            "cleanup_ns": 52350000
+          },
+          "reference_query_cost": 21,
+          "candidate_query_cost": 2,
+          "reference_error": "",
+          "candidate_error": "",
+          "exclusion_reason": ""
+        },
+        {
+          "pair_index": 20,
+          "execution_order": "AB",
+          "reference_id": "MF-003-C1",
+          "candidate_id": "MF-003-C5",
+          "workload_id": "mf003_dev_wl_v1",
+          "reference_valid": true,
+          "candidate_valid": true,
+          "reference_measured_ns": 5504375,
+          "candidate_measured_ns": 1059125,
+          "reference_timings": {
+            "startup_ns": 111293917,
+            "init_ns": 164519500,
+            "warmup_ns": 0,
+            "measured_ns": 5504375,
+            "cleanup_ns": 57414459
+          },
+          "candidate_timings": {
+            "startup_ns": 113168375,
+            "init_ns": 148922875,
+            "warmup_ns": 0,
+            "measured_ns": 1059125,
+            "cleanup_ns": 47947416
+          },
+          "reference_query_cost": 21,
+          "candidate_query_cost": 2,
+          "reference_error": "",
+          "candidate_error": "",
+          "exclusion_reason": ""
+        },
+        {
+          "pair_index": 21,
+          "execution_order": "BA",
+          "reference_id": "MF-003-C1",
+          "candidate_id": "MF-003-C5",
+          "workload_id": "mf003_dev_wl_v1",
+          "reference_valid": true,
+          "candidate_valid": true,
+          "reference_measured_ns": 6134000,
+          "candidate_measured_ns": 1318458,
+          "reference_timings": {
+            "startup_ns": 118980917,
+            "init_ns": 154952291,
+            "warmup_ns": 0,
+            "measured_ns": 6134000,
+            "cleanup_ns": 47450958
+          },
+          "candidate_timings": {
+            "startup_ns": 111829958,
+            "init_ns": 149949292,
+            "warmup_ns": 0,
+            "measured_ns": 1318458,
+            "cleanup_ns": 47549833
+          },
+          "reference_query_cost": 21,
+          "candidate_query_cost": 2,
+          "reference_error": "",
+          "candidate_error": "",
+          "exclusion_reason": ""
+        },
+        {
+          "pair_index": 22,
+          "execution_order": "AB",
+          "reference_id": "MF-003-C1",
+          "candidate_id": "MF-003-C5",
+          "workload_id": "mf003_dev_wl_v1",
+          "reference_valid": true,
+          "candidate_valid": true,
+          "reference_measured_ns": 5990959,
+          "candidate_measured_ns": 1066666,
+          "reference_timings": {
+            "startup_ns": 110894000,
+            "init_ns": 143598750,
+            "warmup_ns": 0,
+            "measured_ns": 5990959,
+            "cleanup_ns": 48881000
+          },
+          "candidate_timings": {
+            "startup_ns": 111759625,
+            "init_ns": 159822292,
+            "warmup_ns": 0,
+            "measured_ns": 1066666,
+            "cleanup_ns": 48923417
+          },
+          "reference_query_cost": 21,
+          "candidate_query_cost": 2,
+          "reference_error": "",
+          "candidate_error": "",
+          "exclusion_reason": ""
+        },
+        {
+          "pair_index": 23,
+          "execution_order": "AB",
+          "reference_id": "MF-003-C1",
+          "candidate_id": "MF-003-C5",
+          "workload_id": "mf003_dev_wl_v1",
+          "reference_valid": true,
+          "candidate_valid": true,
+          "reference_measured_ns": 5951917,
+          "candidate_measured_ns": 1227791,
+          "reference_timings": {
+            "startup_ns": 113415084,
+            "init_ns": 153304333,
+            "warmup_ns": 0,
+            "measured_ns": 5951917,
+            "cleanup_ns": 50864458
+          },
+          "candidate_timings": {
+            "startup_ns": 113133792,
+            "init_ns": 149490166,
+            "warmup_ns": 0,
+            "measured_ns": 1227791,
+            "cleanup_ns": 51087750
+          },
+          "reference_query_cost": 21,
+          "candidate_query_cost": 2,
+          "reference_error": "",
+          "candidate_error": "",
+          "exclusion_reason": ""
+        },
+        {
+          "pair_index": 24,
+          "execution_order": "AB",
+          "reference_id": "MF-003-C1",
+          "candidate_id": "MF-003-C5",
+          "workload_id": "mf003_dev_wl_v1",
+          "reference_valid": true,
+          "candidate_valid": true,
+          "reference_measured_ns": 6100542,
+          "candidate_measured_ns": 1148250,
+          "reference_timings": {
+            "startup_ns": 117353042,
+            "init_ns": 156907291,
+            "warmup_ns": 0,
+            "measured_ns": 6100542,
+            "cleanup_ns": 49856750
+          },
+          "candidate_timings": {
+            "startup_ns": 120024625,
+            "init_ns": 146360958,
+            "warmup_ns": 0,
+            "measured_ns": 1148250,
+            "cleanup_ns": 51595375
+          },
+          "reference_query_cost": 21,
+          "candidate_query_cost": 2,
+          "reference_error": "",
+          "candidate_error": "",
+          "exclusion_reason": ""
+        },
+        {
+          "pair_index": 25,
+          "execution_order": "AB",
+          "reference_id": "MF-003-C1",
+          "candidate_id": "MF-003-C5",
+          "workload_id": "mf003_dev_wl_v1",
+          "reference_valid": true,
+          "candidate_valid": true,
+          "reference_measured_ns": 6032500,
+          "candidate_measured_ns": 1138833,
+          "reference_timings": {
+            "startup_ns": 112262666,
+            "init_ns": 144882208,
+            "warmup_ns": 0,
+            "measured_ns": 6032500,
+            "cleanup_ns": 56150542
+          },
+          "candidate_timings": {
+            "startup_ns": 107225459,
+            "init_ns": 141111542,
+            "warmup_ns": 0,
+            "measured_ns": 1138833,
+            "cleanup_ns": 55945666
+          },
+          "reference_query_cost": 21,
+          "candidate_query_cost": 2,
+          "reference_error": "",
+          "candidate_error": "",
+          "exclusion_reason": ""
+        },
+        {
+          "pair_index": 26,
+          "execution_order": "AB",
+          "reference_id": "MF-003-C1",
+          "candidate_id": "MF-003-C5",
+          "workload_id": "mf003_dev_wl_v1",
+          "reference_valid": true,
+          "candidate_valid": true,
+          "reference_measured_ns": 5927333,
+          "candidate_measured_ns": 1087000,
+          "reference_timings": {
+            "startup_ns": 117520209,
+            "init_ns": 150222500,
+            "warmup_ns": 0,
+            "measured_ns": 5927333,
+            "cleanup_ns": 51656833
+          },
+          "candidate_timings": {
+            "startup_ns": 118298916,
+            "init_ns": 143760375,
+            "warmup_ns": 0,
+            "measured_ns": 1087000,
+            "cleanup_ns": 47164917
+          },
+          "reference_query_cost": 21,
+          "candidate_query_cost": 2,
+          "reference_error": "",
+          "candidate_error": "",
+          "exclusion_reason": ""
+        },
+        {
+          "pair_index": 27,
+          "execution_order": "AB",
+          "reference_id": "MF-003-C1",
+          "candidate_id": "MF-003-C5",
+          "workload_id": "mf003_dev_wl_v1",
+          "reference_valid": true,
+          "candidate_valid": true,
+          "reference_measured_ns": 6137792,
+          "candidate_measured_ns": 1060209,
+          "reference_timings": {
+            "startup_ns": 112392083,
+            "init_ns": 147197125,
+            "warmup_ns": 0,
+            "measured_ns": 6137792,
+            "cleanup_ns": 47790083
+          },
+          "candidate_timings": {
+            "startup_ns": 114921209,
+            "init_ns": 151201792,
+            "warmup_ns": 0,
+            "measured_ns": 1060209,
+            "cleanup_ns": 51731375
+          },
+          "reference_query_cost": 21,
+          "candidate_query_cost": 2,
+          "reference_error": "",
+          "candidate_error": "",
+          "exclusion_reason": ""
+        },
+        {
+          "pair_index": 28,
+          "execution_order": "AB",
+          "reference_id": "MF-003-C1",
+          "candidate_id": "MF-003-C5",
+          "workload_id": "mf003_dev_wl_v1",
+          "reference_valid": true,
+          "candidate_valid": true,
+          "reference_measured_ns": 5939291,
+          "candidate_measured_ns": 1572250,
+          "reference_timings": {
+            "startup_ns": 115531083,
+            "init_ns": 146173459,
+            "warmup_ns": 0,
+            "measured_ns": 5939291,
+            "cleanup_ns": 48356458
+          },
+          "candidate_timings": {
+            "startup_ns": 109334333,
+            "init_ns": 174105292,
+            "warmup_ns": 0,
+            "measured_ns": 1572250,
+            "cleanup_ns": 50218625
+          },
+          "reference_query_cost": 21,
+          "candidate_query_cost": 2,
+          "reference_error": "",
+          "candidate_error": "",
+          "exclusion_reason": ""
+        },
+        {
+          "pair_index": 29,
+          "execution_order": "BA",
+          "reference_id": "MF-003-C1",
+          "candidate_id": "MF-003-C5",
+          "workload_id": "mf003_dev_wl_v1",
+          "reference_valid": true,
+          "candidate_valid": true,
+          "reference_measured_ns": 6127584,
+          "candidate_measured_ns": 1100875,
+          "reference_timings": {
+            "startup_ns": 119260208,
+            "init_ns": 148236375,
+            "warmup_ns": 0,
+            "measured_ns": 6127584,
+            "cleanup_ns": 48112375
+          },
+          "candidate_timings": {
+            "startup_ns": 108727792,
+            "init_ns": 154994834,
+            "warmup_ns": 0,
+            "measured_ns": 1100875,
+            "cleanup_ns": 50581625
+          },
+          "reference_query_cost": 21,
+          "candidate_query_cost": 2,
+          "reference_error": "",
+          "candidate_error": "",
+          "exclusion_reason": ""
+        },
+        {
+          "pair_index": 30,
+          "execution_order": "BA",
+          "reference_id": "MF-003-C1",
+          "candidate_id": "MF-003-C5",
+          "workload_id": "mf003_dev_wl_v1",
+          "reference_valid": true,
+          "candidate_valid": true,
+          "reference_measured_ns": 5760875,
+          "candidate_measured_ns": 1234625,
+          "reference_timings": {
+            "startup_ns": 121196042,
+            "init_ns": 150351541,
+            "warmup_ns": 0,
+            "measured_ns": 5760875,
+            "cleanup_ns": 46602292
+          },
+          "candidate_timings": {
+            "startup_ns": 120295916,
+            "init_ns": 148636833,
+            "warmup_ns": 0,
+            "measured_ns": 1234625,
+            "cleanup_ns": 53764834
+          },
+          "reference_query_cost": 21,
+          "candidate_query_cost": 2,
+          "reference_error": "",
+          "candidate_error": "",
+          "exclusion_reason": ""
+        }
+      ]
+    }
+  ]
+}

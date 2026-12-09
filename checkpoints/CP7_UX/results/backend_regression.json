@@ -1,0 +1,26 @@
+{
+  "schema_version": "cp7-ux-backend-regression-v1",
+  "checkpoint": "CP7-UX",
+  "release_candidate_version": "v0.1.0-rc.2",
+  "python_package_version": "0.1.0rc2",
+  "ruff_format_check": {
+    "command": ".venv/bin/ruff format --check .",
+    "returncode": 0,
+    "summary": "254 files already formatted"
+  },
+  "ruff_lint_check": {
+    "command": ".venv/bin/ruff check .",
+    "returncode": 0,
+    "summary": "All checks passed!"
+  },
+  "pytest": {
+    "command": ".venv/bin/python -m pytest -q",
+    "returncode": 0,
+    "passed": 183,
+    "failed": 0,
+    "skipped": 0,
+    "warnings": 1,
+    "warning_detail": "StarletteDeprecationWarning from fastapi/testclient.py",
+    "duration_seconds": 356.20
+  }
+}

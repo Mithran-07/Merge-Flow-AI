@@ -1,0 +1,94 @@
+{
+  "schema_version": "cp7-ux-baseline-metrics-v1",
+  "captured_from_url": "http://127.0.0.1:8420",
+  "dist_summary": {
+    "total_js_bytes": 894757,
+    "total_css_bytes": 82981,
+    "total_font_asset_bytes": 1178144,
+    "asset_files_count": 101
+  },
+  "route_metrics": [
+    {
+      "name": "01_overview",
+      "path": "/",
+      "load_ms": 1712,
+      "approx_transfer_bytes": 867031,
+      "overflow": false,
+      "h1": "Platform Overview"
+    },
+    {
+      "name": "02_repositories",
+      "path": "/repositories",
+      "load_ms": 1282,
+      "approx_transfer_bytes": 892363,
+      "overflow": false,
+      "h1": "Repositories & Revisions"
+    },
+    {
+      "name": "03_intelligence",
+      "path": "/intelligence",
+      "load_ms": 1326,
+      "approx_transfer_bytes": 1158492,
+      "overflow": false,
+      "h1": "Change Intelligence Explorer"
+    },
+    {
+      "name": "04_agents",
+      "path": "/agents",
+      "load_ms": 824,
+      "approx_transfer_bytes": 1015947,
+      "overflow": false,
+      "h1": "Agent Runs & Live Streaming"
+    },
+    {
+      "name": "05_repairs",
+      "path": "/repairs",
+      "load_ms": 790,
+      "approx_transfer_bytes": 1130137,
+      "overflow": false,
+      "h1": "Repair Candidate & Diff Inspector"
+    },
+    {
+      "name": "06_performance",
+      "path": "/performance",
+      "load_ms": 789,
+      "approx_transfer_bytes": 923547,
+      "overflow": false,
+      "h1": "Performance & Statistical Benchmarking"
+    },
+    {
+      "name": "07_verification",
+      "path": "/verification",
+      "load_ms": 819,
+      "approx_transfer_bytes": 932070,
+      "overflow": false,
+      "h1": "Verification & Acceptance"
+    },
+    {
+      "name": "08_benchmarks",
+      "path": "/benchmarks",
+      "load_ms": 850,
+      "approx_transfer_bytes": 1035554,
+      "overflow": false,
+      "h1": "MergeFlow-Bench & Held-Out Scorecard"
+    },
+    {
+      "name": "09_evidence",
+      "path": "/evidence",
+      "load_ms": 771,
+      "approx_transfer_bytes": 984805,
+      "overflow": false,
+      "h1": "Evidence Explorer & Cryptographic Receipts"
+    },
+    {
+      "name": "10_settings",
+      "path": "/settings",
+      "load_ms": 929,
+      "approx_transfer_bytes": 903940,
+      "overflow": false,
+      "h1": "Settings & Local Runtime Diagnostics"
+    }
+  ],
+  "mobile_390_overflow": false,
+  "console_errors": []
+}

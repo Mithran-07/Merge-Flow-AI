@@ -1,0 +1,1964 @@
+[
+  {
+    "fixture_id": "MF-001",
+    "sql_accesses": [
+      {
+        "revision_sha": "3c0cbf660c7a294e1c135924c36cc4159470f516",
+        "branch": "X",
+        "symbol": "app.store.ProductStore.count_products",
+        "resource_id": "sql_table:products",
+        "table_name": "products",
+        "operation": "SELECT",
+        "is_read": true,
+        "is_write": false,
+        "in_loop": false,
+        "path": "app/store.py",
+        "location": {
+          "path": "app/store.py",
+          "start_line": 52,
+          "end_line": 52,
+          "start_col": 15,
+          "end_col": 65
+        },
+        "sql_preview": "SELECT COUNT(*) FROM products",
+        "database_context": "unresolved_connection:self.conn",
+        "extraction_method": "conservative_static_sql",
+        "evidence": [
+          {
+            "revision_sha": "3c0cbf660c7a294e1c135924c36cc4159470f516",
+            "branch": "X",
+            "path": "app/store.py",
+            "location": {
+              "path": "app/store.py",
+              "start_line": 52,
+              "end_line": 52,
+              "start_col": 15,
+              "end_col": 65
+            },
+            "extraction_method": "conservative_static_sql",
+            "summary": "SELECT on sql_table:products (in_loop=False)",
+            "resolution_status": "resolved",
+            "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+      },
+      {
+        "revision_sha": "3c0cbf660c7a294e1c135924c36cc4159470f516",
+        "branch": "X",
+        "symbol": "app.store.ProductStore.get_price",
+        "resource_id": "sql_table:products",
+        "table_name": "products",
+        "operation": "SELECT",
+        "is_read": true,
+        "is_write": false,
+        "in_loop": false,
+        "path": "app/store.py",
+        "location": {
+          "path": "app/store.py",
+          "start_line": 32,
+          "end_line": 35,
+          "start_col": 15,
+          "end_col": 10
+        },
+        "sql_preview": "SELECT price_cents FROM products WHERE id = ?",
+        "database_context": "unresolved_connection:self.conn",
+        "extraction_method": "conservative_static_sql",
+        "evidence": [
+          {
+            "revision_sha": "3c0cbf660c7a294e1c135924c36cc4159470f516",
+            "branch": "X",
+            "path": "app/store.py",
+            "location": {
+              "path": "app/store.py",
+              "start_line": 32,
+              "end_line": 35,
+              "start_col": 15,
+              "end_col": 10
+            },
+            "extraction_method": "conservative_static_sql",
+            "summary": "SELECT on sql_table:products (in_loop=False)",
+            "resolution_status": "resolved",
+            "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+      },
+      {
+        "revision_sha": "3c0cbf660c7a294e1c135924c36cc4159470f516",
+        "branch": "X",
+        "symbol": "app.store.ProductStore.list_category_ids",
+        "resource_id": "sql_table:products",
+        "table_name": "products",
+        "operation": "SELECT",
+        "is_read": true,
+        "is_write": false,
+        "in_loop": false,
+        "path": "app/store.py",
+        "location": {
+          "path": "app/store.py",
+          "start_line": 56,
+          "end_line": 59,
+          "start_col": 16,
+          "end_col": 10
+        },
+        "sql_preview": "SELECT id FROM products WHERE category = ? ORDER BY id",
+        "database_context": "unresolved_connection:self.conn",
+        "extraction_method": "conservative_static_sql",
+        "evidence": [
+          {
+            "revision_sha": "3c0cbf660c7a294e1c135924c36cc4159470f516",
+            "branch": "X",
+            "path": "app/store.py",
+            "location": {
+              "path": "app/store.py",
+              "start_line": 56,
+              "end_line": 59,
+              "start_col": 16,
+              "end_col": 10
+            },
+            "extraction_method": "conservative_static_sql",
+            "summary": "SELECT on sql_table:products (in_loop=False)",
+            "resolution_status": "resolved",
+            "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+      },
+      {
+        "revision_sha": "3c0cbf660c7a294e1c135924c36cc4159470f516",
+        "branch": "X",
+        "symbol": "app.store.ProductStore.update_price",
+        "resource_id": "sql_table:products",
+        "table_name": "products",
+        "operation": "UPDATE",
+        "is_read": false,
+        "is_write": true,
+        "in_loop": false,
+        "path": "app/store.py",
+        "location": {
+          "path": "app/store.py",
+          "start_line": 44,
+          "end_line": 47,
+          "start_col": 9,
+          "end_col": 10
+        },
+        "sql_preview": "UPDATE products SET price_cents = ? WHERE id = ?",
+        "database_context": "unresolved_connection:self.conn",
+        "extraction_method": "conservative_static_sql",
+        "evidence": [
+          {
+            "revision_sha": "3c0cbf660c7a294e1c135924c36cc4159470f516",
+            "branch": "X",
+            "path": "app/store.py",
+            "location": {
+              "path": "app/store.py",
+              "start_line": 44,
+              "end_line": 47,
+              "start_col": 9,
+              "end_col": 10
+            },
+            "extraction_method": "conservative_static_sql",
+            "summary": "UPDATE on sql_table:products (in_loop=False)",
+            "resolution_status": "resolved",
+            "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+      },
+      {
+        "revision_sha": "1f1753025f35893df6b0a643ddf96b8d8291db8f",
+        "branch": "Y",
+        "symbol": "app.store.ProductStore.apply_bulk_adjustment",
+        "resource_id": "sql_table:products",
+        "table_name": "products",
+        "operation": "UPDATE",
+        "is_read": false,
+        "is_write": true,
+        "in_loop": false,
+        "path": "app/store.py",
+        "location": {
+          "path": "app/store.py",
+          "start_line": 56,
+          "end_line": 59,
+          "start_col": 15,
+          "end_col": 10
+        },
+        "sql_preview": "UPDATE products SET price_cents = price_cents + ? WHERE category = ?",
+        "database_context": "unresolved_connection:self.conn",
+        "extraction_method": "conservative_static_sql",
+        "evidence": [
+          {
+            "revision_sha": "1f1753025f35893df6b0a643ddf96b8d8291db8f",
+            "branch": "Y",
+            "path": "app/store.py",
+            "location": {
+              "path": "app/store.py",
+              "start_line": 56,
+              "end_line": 59,
+              "start_col": 15,
+              "end_col": 10
+            },
+            "extraction_method": "conservative_static_sql",
+            "summary": "UPDATE on sql_table:products (in_loop=False)",
+            "resolution_status": "resolved",
+            "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+      },
+      {
+        "revision_sha": "1f1753025f35893df6b0a643ddf96b8d8291db8f",
+        "branch": "Y",
+        "symbol": "app.store.ProductStore.count_products",
+        "resource_id": "sql_table:products",
+        "table_name": "products",
+        "operation": "SELECT",
+        "is_read": true,
+        "is_write": false,
+        "in_loop": false,
+        "path": "app/store.py",
+        "location": {
+          "path": "app/store.py",
+          "start_line": 45,
+          "end_line": 45,
+          "start_col": 15,
+          "end_col": 65
+        },
+        "sql_preview": "SELECT COUNT(*) FROM products",
+        "database_context": "unresolved_connection:self.conn",
+        "extraction_method": "conservative_static_sql",
+        "evidence": [
+          {
+            "revision_sha": "1f1753025f35893df6b0a643ddf96b8d8291db8f",
+            "branch": "Y",
+            "path": "app/store.py",
+            "location": {
+              "path": "app/store.py",
+              "start_line": 45,
+              "end_line": 45,
+              "start_col": 15,
+              "end_col": 65
+            },
+            "extraction_method": "conservative_static_sql",
+            "summary": "SELECT on sql_table:products (in_loop=False)",
+            "resolution_status": "resolved",
+            "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+      },
+      {
+        "revision_sha": "1f1753025f35893df6b0a643ddf96b8d8291db8f",
+        "branch": "Y",
+        "symbol": "app.store.ProductStore.get_price",
+        "resource_id": "sql_table:products",
+        "table_name": "products",
+        "operation": "SELECT",
+        "is_read": true,
+        "is_write": false,
+        "in_loop": false,
+        "path": "app/store.py",
+        "location": {
+          "path": "app/store.py",
+          "start_line": 28,
+          "end_line": 31,
+          "start_col": 15,
+          "end_col": 10
+        },
+        "sql_preview": "SELECT price_cents FROM products WHERE id = ?",
+        "database_context": "unresolved_connection:self.conn",
+        "extraction_method": "conservative_static_sql",
+        "evidence": [
+          {
+            "revision_sha": "1f1753025f35893df6b0a643ddf96b8d8291db8f",
+            "branch": "Y",
+            "path": "app/store.py",
+            "location": {
+              "path": "app/store.py",
+              "start_line": 28,
+              "end_line": 31,
+              "start_col": 15,
+              "end_col": 10
+            },
+            "extraction_method": "conservative_static_sql",
+            "summary": "SELECT on sql_table:products (in_loop=False)",
+            "resolution_status": "resolved",
+            "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+      },
+      {
+        "revision_sha": "1f1753025f35893df6b0a643ddf96b8d8291db8f",
+        "branch": "Y",
+        "symbol": "app.store.ProductStore.list_category_ids",
+        "resource_id": "sql_table:products",
+        "table_name": "products",
+        "operation": "SELECT",
+        "is_read": true,
+        "is_write": false,
+        "in_loop": false,
+        "path": "app/store.py",
+        "location": {
+          "path": "app/store.py",
+          "start_line": 49,
+          "end_line": 52,
+          "start_col": 16,
+          "end_col": 10
+        },
+        "sql_preview": "SELECT id FROM products WHERE category = ? ORDER BY id",
+        "database_context": "unresolved_connection:self.conn",
+        "extraction_method": "conservative_static_sql",
+        "evidence": [
+          {
+            "revision_sha": "1f1753025f35893df6b0a643ddf96b8d8291db8f",
+            "branch": "Y",
+            "path": "app/store.py",
+            "location": {
+              "path": "app/store.py",
+              "start_line": 49,
+              "end_line": 52,
+              "start_col": 16,
+              "end_col": 10
+            },
+            "extraction_method": "conservative_static_sql",
+            "summary": "SELECT on sql_table:products (in_loop=False)",
+            "resolution_status": "resolved",
+            "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+      },
+      {
+        "revision_sha": "1f1753025f35893df6b0a643ddf96b8d8291db8f",
+        "branch": "Y",
+        "symbol": "app.store.ProductStore.update_price",
+        "resource_id": "sql_table:products",
+        "table_name": "products",
+        "operation": "UPDATE",
+        "is_read": false,
+        "is_write": true,
+        "in_loop": false,
+        "path": "app/store.py",
+        "location": {
+          "path": "app/store.py",
+          "start_line": 38,
+          "end_line": 41,
+          "start_col": 9,
+          "end_col": 10
+        },
+        "sql_preview": "UPDATE products SET price_cents = ? WHERE id = ?",
+        "database_context": "unresolved_connection:self.conn",
+        "extraction_method": "conservative_static_sql",
+        "evidence": [
+          {
+            "revision_sha": "1f1753025f35893df6b0a643ddf96b8d8291db8f",
+            "branch": "Y",
+            "path": "app/store.py",
+            "location": {
+              "path": "app/store.py",
+              "start_line": 38,
+              "end_line": 41,
+              "start_col": 9,
+              "end_col": 10
+            },
+            "extraction_method": "conservative_static_sql",
+            "summary": "UPDATE on sql_table:products (in_loop=False)",
+            "resolution_status": "resolved",
+            "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+      }
+    ],
+    "cache_accesses": [
+      {
+        "revision_sha": "3c0cbf660c7a294e1c135924c36cc4159470f516",
+        "branch": "X",
+        "symbol": "app.store.ProductStore.get_price",
+        "cache_resource_id": "state:app.store.ProductStore._price_cache",
+        "operation": "lookup",
+        "key_expression": "product_id",
+        "path": "app/store.py",
+        "location": {
+          "path": "app/store.py",
+          "start_line": 29,
+          "end_line": 29,
+          "start_col": null,
+          "end_col": null
+        },
+        "extraction_method": "python_ast_cache",
+        "evidence": [
+          {
+            "revision_sha": "3c0cbf660c7a294e1c135924c36cc4159470f516",
+            "branch": "X",
+            "path": "app/store.py",
+            "location": {
+              "path": "app/store.py",
+              "start_line": 29,
+              "end_line": 29,
+              "start_col": null,
+              "end_col": null
+            },
+            "extraction_method": "python_ast_cache",
+            "summary": "app.store.ProductStore.get_price cache lookup on state:app.store.ProductStore._price_cache",
+            "resolution_status": "resolved",
+            "uncertainty": ""
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": ""
+      },
+      {
+        "revision_sha": "3c0cbf660c7a294e1c135924c36cc4159470f516",
+        "branch": "X",
+        "symbol": "app.store.ProductStore.get_price",
+        "cache_resource_id": "state:app.store.ProductStore._price_cache",
+        "operation": "lookup",
+        "key_expression": "product_id",
+        "path": "app/store.py",
+        "location": {
+          "path": "app/store.py",
+          "start_line": 31,
+          "end_line": 31,
+          "start_col": null,
+          "end_col": null
+        },
+        "extraction_method": "python_ast_cache",
+        "evidence": [
+          {
+            "revision_sha": "3c0cbf660c7a294e1c135924c36cc4159470f516",
+            "branch": "X",
+            "path": "app/store.py",
+            "location": {
+              "path": "app/store.py",
+              "start_line": 31,
+              "end_line": 31,
+              "start_col": null,
+              "end_col": null
+            },
+            "extraction_method": "python_ast_cache",
+            "summary": "app.store.ProductStore.get_price cache lookup on state:app.store.ProductStore._price_cache",
+            "resolution_status": "resolved",
+            "uncertainty": ""
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": ""
+      },
+      {
+        "revision_sha": "3c0cbf660c7a294e1c135924c36cc4159470f516",
+        "branch": "X",
+        "symbol": "app.store.ProductStore.get_price",
+        "cache_resource_id": "state:app.store.ProductStore._price_cache",
+        "operation": "populate",
+        "key_expression": "product_id",
+        "path": "app/store.py",
+        "location": {
+          "path": "app/store.py",
+          "start_line": 39,
+          "end_line": 39,
+          "start_col": 9,
+          "end_col": 38
+        },
+        "extraction_method": "python_ast_cache",
+        "evidence": [
+          {
+            "revision_sha": "3c0cbf660c7a294e1c135924c36cc4159470f516",
+            "branch": "X",
+            "path": "app/store.py",
+            "location": {
+              "path": "app/store.py",
+              "start_line": 39,
+              "end_line": 39,
+              "start_col": 9,
+              "end_col": 38
+            },
+            "extraction_method": "python_ast_cache",
+            "summary": "app.store.ProductStore.get_price cache populate on state:app.store.ProductStore._price_cache",
+            "resolution_status": "resolved",
+            "uncertainty": ""
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": ""
+      },
+      {
+        "revision_sha": "3c0cbf660c7a294e1c135924c36cc4159470f516",
+        "branch": "X",
+        "symbol": "app.store.ProductStore.update_price",
+        "cache_resource_id": "state:app.store.ProductStore._price_cache",
+        "operation": "invalidate",
+        "key_expression": "product_id",
+        "path": "app/store.py",
+        "location": {
+          "path": "app/store.py",
+          "start_line": 49,
+          "end_line": 49,
+          "start_col": 9,
+          "end_col": 48
+        },
+        "extraction_method": "python_ast_cache",
+        "evidence": [
+          {
+            "revision_sha": "3c0cbf660c7a294e1c135924c36cc4159470f516",
+            "branch": "X",
+            "path": "app/store.py",
+            "location": {
+              "path": "app/store.py",
+              "start_line": 49,
+              "end_line": 49,
+              "start_col": 9,
+              "end_col": 48
+            },
+            "extraction_method": "python_ast_cache",
+            "summary": "app.store.ProductStore.update_price cache invalidate on state:app.store.ProductStore._price_cache",
+            "resolution_status": "resolved",
+            "uncertainty": ""
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": ""
+      }
+    ]
+  },
+  {
+    "fixture_id": "MF-002",
+    "sql_accesses": [
+      {
+        "revision_sha": "27f8b95af5e33fd134581da87b8abf4a8656e3d7",
+        "branch": "X",
+        "symbol": "app.orders.OrdersService._fetch_page",
+        "resource_id": "sql_table:orders",
+        "table_name": "orders",
+        "operation": "SELECT",
+        "is_read": true,
+        "is_write": false,
+        "in_loop": false,
+        "path": "app/orders.py",
+        "location": {
+          "path": "app/orders.py",
+          "start_line": 38,
+          "end_line": 42,
+          "start_col": 16,
+          "end_col": 10
+        },
+        "sql_preview": "SELECT id, customer, priority, status FROM orders ORDER BY priority DESC, id ASC LIMIT ? OFFSET ?",
+        "database_context": "unresolved_connection:self.conn",
+        "extraction_method": "conservative_static_sql",
+        "evidence": [
+          {
+            "revision_sha": "27f8b95af5e33fd134581da87b8abf4a8656e3d7",
+            "branch": "X",
+            "path": "app/orders.py",
+            "location": {
+              "path": "app/orders.py",
+              "start_line": 38,
+              "end_line": 42,
+              "start_col": 16,
+              "end_col": 10
+            },
+            "extraction_method": "conservative_static_sql",
+            "summary": "SELECT on sql_table:orders (in_loop=False)",
+            "resolution_status": "resolved",
+            "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+      },
+      {
+        "revision_sha": "27f8b95af5e33fd134581da87b8abf4a8656e3d7",
+        "branch": "X",
+        "symbol": "app.orders.OrdersService.count_orders",
+        "resource_id": "sql_table:orders",
+        "table_name": "orders",
+        "operation": "SELECT",
+        "is_read": true,
+        "is_write": false,
+        "in_loop": false,
+        "path": "app/orders.py",
+        "location": {
+          "path": "app/orders.py",
+          "start_line": 54,
+          "end_line": 54,
+          "start_col": 15,
+          "end_col": 63
+        },
+        "sql_preview": "SELECT COUNT(*) FROM orders",
+        "database_context": "unresolved_connection:self.conn",
+        "extraction_method": "conservative_static_sql",
+        "evidence": [
+          {
+            "revision_sha": "27f8b95af5e33fd134581da87b8abf4a8656e3d7",
+            "branch": "X",
+            "path": "app/orders.py",
+            "location": {
+              "path": "app/orders.py",
+              "start_line": 54,
+              "end_line": 54,
+              "start_col": 15,
+              "end_col": 63
+            },
+            "extraction_method": "conservative_static_sql",
+            "summary": "SELECT on sql_table:orders (in_loop=False)",
+            "resolution_status": "resolved",
+            "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+      },
+      {
+        "revision_sha": "21e2dcfae64536225568169b5c789c1af8ae1ab7",
+        "branch": "Y",
+        "symbol": "app.orders.OrdersService._attach_items",
+        "resource_id": "sql_table:order_items",
+        "table_name": "order_items",
+        "operation": "SELECT",
+        "is_read": true,
+        "is_write": false,
+        "in_loop": false,
+        "path": "app/orders.py",
+        "location": {
+          "path": "app/orders.py",
+          "start_line": 66,
+          "end_line": 70,
+          "start_col": 16,
+          "end_col": 10
+        },
+        "sql_preview": "SELECT order_id, sku, qty FROM order_items WHERE order_id IN (__DYNAMIC_EXPR__) ORDER BY id ASC",
+        "database_context": "unresolved_connection:self.conn",
+        "extraction_method": "conservative_static_sql",
+        "evidence": [
+          {
+            "revision_sha": "21e2dcfae64536225568169b5c789c1af8ae1ab7",
+            "branch": "Y",
+            "path": "app/orders.py",
+            "location": {
+              "path": "app/orders.py",
+              "start_line": 66,
+              "end_line": 70,
+              "start_col": 16,
+              "end_col": 10
+            },
+            "extraction_method": "conservative_static_sql",
+            "summary": "SELECT on sql_table:order_items (in_loop=False)",
+            "resolution_status": "partial",
+            "uncertainty": "SQL filter/placeholder clause contains dynamic interpolation. SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+          }
+        ],
+        "resolution_status": "partial",
+        "uncertainty": "SQL filter/placeholder clause contains dynamic interpolation. SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+      },
+      {
+        "revision_sha": "21e2dcfae64536225568169b5c789c1af8ae1ab7",
+        "branch": "Y",
+        "symbol": "app.orders.OrdersService._fetch_page",
+        "resource_id": "sql_table:orders",
+        "table_name": "orders",
+        "operation": "SELECT",
+        "is_read": true,
+        "is_write": false,
+        "in_loop": false,
+        "path": "app/orders.py",
+        "location": {
+          "path": "app/orders.py",
+          "start_line": 38,
+          "end_line": 42,
+          "start_col": 16,
+          "end_col": 10
+        },
+        "sql_preview": "SELECT id, customer, priority, status FROM orders ORDER BY id ASC LIMIT ? OFFSET ?",
+        "database_context": "unresolved_connection:self.conn",
+        "extraction_method": "conservative_static_sql",
+        "evidence": [
+          {
+            "revision_sha": "21e2dcfae64536225568169b5c789c1af8ae1ab7",
+            "branch": "Y",
+            "path": "app/orders.py",
+            "location": {
+              "path": "app/orders.py",
+              "start_line": 38,
+              "end_line": 42,
+              "start_col": 16,
+              "end_col": 10
+            },
+            "extraction_method": "conservative_static_sql",
+            "summary": "SELECT on sql_table:orders (in_loop=False)",
+            "resolution_status": "resolved",
+            "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+      },
+      {
+        "revision_sha": "21e2dcfae64536225568169b5c789c1af8ae1ab7",
+        "branch": "Y",
+        "symbol": "app.orders.OrdersService.count_orders",
+        "resource_id": "sql_table:orders",
+        "table_name": "orders",
+        "operation": "SELECT",
+        "is_read": true,
+        "is_write": false,
+        "in_loop": false,
+        "path": "app/orders.py",
+        "location": {
+          "path": "app/orders.py",
+          "start_line": 54,
+          "end_line": 54,
+          "start_col": 15,
+          "end_col": 63
+        },
+        "sql_preview": "SELECT COUNT(*) FROM orders",
+        "database_context": "unresolved_connection:self.conn",
+        "extraction_method": "conservative_static_sql",
+        "evidence": [
+          {
+            "revision_sha": "21e2dcfae64536225568169b5c789c1af8ae1ab7",
+            "branch": "Y",
+            "path": "app/orders.py",
+            "location": {
+              "path": "app/orders.py",
+              "start_line": 54,
+              "end_line": 54,
+              "start_col": 15,
+              "end_col": 63
+            },
+            "extraction_method": "conservative_static_sql",
+            "summary": "SELECT on sql_table:orders (in_loop=False)",
+            "resolution_status": "resolved",
+            "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+      }
+    ],
+    "cache_accesses": []
+  },
+  {
+    "fixture_id": "MF-003",
+    "sql_accesses": [
+      {
+        "revision_sha": "ef0ac8c0cdc85d53ea86e2eabb756f77a728fd57",
+        "branch": "X",
+        "symbol": "app.catalog.CatalogService._query_products",
+        "resource_id": "sql_table:catalog",
+        "table_name": "catalog",
+        "operation": "SELECT",
+        "is_read": true,
+        "is_write": false,
+        "in_loop": false,
+        "path": "app/catalog.py",
+        "location": {
+          "path": "app/catalog.py",
+          "start_line": 52,
+          "end_line": 56,
+          "start_col": 16,
+          "end_col": 10
+        },
+        "sql_preview": "SELECT id, name, category, rating, in_stock FROM catalog WHERE __DYNAMIC_EXPR__ ORDER BY id ASC",
+        "database_context": "unresolved_connection:self.conn",
+        "extraction_method": "conservative_static_sql",
+        "evidence": [
+          {
+            "revision_sha": "ef0ac8c0cdc85d53ea86e2eabb756f77a728fd57",
+            "branch": "X",
+            "path": "app/catalog.py",
+            "location": {
+              "path": "app/catalog.py",
+              "start_line": 52,
+              "end_line": 56,
+              "start_col": 16,
+              "end_col": 10
+            },
+            "extraction_method": "conservative_static_sql",
+            "summary": "SELECT on sql_table:catalog (in_loop=False)",
+            "resolution_status": "partial",
+            "uncertainty": "SQL filter/placeholder clause contains dynamic interpolation. SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+          }
+        ],
+        "resolution_status": "partial",
+        "uncertainty": "SQL filter/placeholder clause contains dynamic interpolation. SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+      },
+      {
+        "revision_sha": "ef0ac8c0cdc85d53ea86e2eabb756f77a728fd57",
+        "branch": "X",
+        "symbol": "app.catalog.CatalogService.count_catalog",
+        "resource_id": "sql_table:catalog",
+        "table_name": "catalog",
+        "operation": "SELECT",
+        "is_read": true,
+        "is_write": false,
+        "in_loop": false,
+        "path": "app/catalog.py",
+        "location": {
+          "path": "app/catalog.py",
+          "start_line": 69,
+          "end_line": 69,
+          "start_col": 15,
+          "end_col": 64
+        },
+        "sql_preview": "SELECT COUNT(*) FROM catalog",
+        "database_context": "unresolved_connection:self.conn",
+        "extraction_method": "conservative_static_sql",
+        "evidence": [
+          {
+            "revision_sha": "ef0ac8c0cdc85d53ea86e2eabb756f77a728fd57",
+            "branch": "X",
+            "path": "app/catalog.py",
+            "location": {
+              "path": "app/catalog.py",
+              "start_line": 69,
+              "end_line": 69,
+              "start_col": 15,
+              "end_col": 64
+            },
+            "extraction_method": "conservative_static_sql",
+            "summary": "SELECT on sql_table:catalog (in_loop=False)",
+            "resolution_status": "resolved",
+            "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+      },
+      {
+        "revision_sha": "9a89a8a2f96a9c827c911e40e769baf72da282c6",
+        "branch": "Y",
+        "symbol": "app.catalog.CatalogService._attach_recommendations",
+        "resource_id": "sql_table:catalog",
+        "table_name": "catalog",
+        "operation": "SELECT",
+        "is_read": true,
+        "is_write": false,
+        "in_loop": true,
+        "path": "app/catalog.py",
+        "location": {
+          "path": "app/catalog.py",
+          "start_line": 98,
+          "end_line": 101,
+          "start_col": 27,
+          "end_col": 18
+        },
+        "sql_preview": "SELECT id, name, category, rating, in_stock FROM catalog WHERE id = ?",
+        "database_context": "unresolved_connection:self.conn",
+        "extraction_method": "conservative_static_sql",
+        "evidence": [
+          {
+            "revision_sha": "9a89a8a2f96a9c827c911e40e769baf72da282c6",
+            "branch": "Y",
+            "path": "app/catalog.py",
+            "location": {
+              "path": "app/catalog.py",
+              "start_line": 98,
+              "end_line": 101,
+              "start_col": 27,
+              "end_col": 18
+            },
+            "extraction_method": "conservative_static_sql",
+            "summary": "SELECT on sql_table:catalog (in_loop=True)",
+            "resolution_status": "resolved",
+            "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+      },
+      {
+        "revision_sha": "9a89a8a2f96a9c827c911e40e769baf72da282c6",
+        "branch": "Y",
+        "symbol": "app.catalog.CatalogService._query_products",
+        "resource_id": "sql_table:catalog",
+        "table_name": "catalog",
+        "operation": "SELECT",
+        "is_read": true,
+        "is_write": false,
+        "in_loop": false,
+        "path": "app/catalog.py",
+        "location": {
+          "path": "app/catalog.py",
+          "start_line": 45,
+          "end_line": 49,
+          "start_col": 20,
+          "end_col": 14
+        },
+        "sql_preview": "SELECT id, name, category, rating, in_stock FROM catalog WHERE category IN (__DYNAMIC_EXPR__) ORDER BY id ASC LIMIT 2",
+        "database_context": "unresolved_connection:self.conn",
+        "extraction_method": "conservative_static_sql",
+        "evidence": [
+          {
+            "revision_sha": "9a89a8a2f96a9c827c911e40e769baf72da282c6",
+            "branch": "Y",
+            "path": "app/catalog.py",
+            "location": {
+              "path": "app/catalog.py",
+              "start_line": 45,
+              "end_line": 49,
+              "start_col": 20,
+              "end_col": 14
+            },
+            "extraction_method": "conservative_static_sql",
+            "summary": "SELECT on sql_table:catalog (in_loop=False)",
+            "resolution_status": "partial",
+            "uncertainty": "SQL filter/placeholder clause contains dynamic interpolation. SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+          }
+        ],
+        "resolution_status": "partial",
+        "uncertainty": "SQL filter/placeholder clause contains dynamic interpolation. SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+      },
+      {
+        "revision_sha": "9a89a8a2f96a9c827c911e40e769baf72da282c6",
+        "branch": "Y",
+        "symbol": "app.catalog.CatalogService._query_products",
+        "resource_id": "sql_table:catalog",
+        "table_name": "catalog",
+        "operation": "SELECT",
+        "is_read": true,
+        "is_write": false,
+        "in_loop": false,
+        "path": "app/catalog.py",
+        "location": {
+          "path": "app/catalog.py",
+          "start_line": 51,
+          "end_line": 53,
+          "start_col": 20,
+          "end_col": 14
+        },
+        "sql_preview": "SELECT id, name, category, rating, in_stock FROM catalog ORDER BY id ASC LIMIT 2",
+        "database_context": "unresolved_connection:self.conn",
+        "extraction_method": "conservative_static_sql",
+        "evidence": [
+          {
+            "revision_sha": "9a89a8a2f96a9c827c911e40e769baf72da282c6",
+            "branch": "Y",
+            "path": "app/catalog.py",
+            "location": {
+              "path": "app/catalog.py",
+              "start_line": 51,
+              "end_line": 53,
+              "start_col": 20,
+              "end_col": 14
+            },
+            "extraction_method": "conservative_static_sql",
+            "summary": "SELECT on sql_table:catalog (in_loop=False)",
+            "resolution_status": "resolved",
+            "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+      },
+      {
+        "revision_sha": "9a89a8a2f96a9c827c911e40e769baf72da282c6",
+        "branch": "Y",
+        "symbol": "app.catalog.CatalogService.count_catalog",
+        "resource_id": "sql_table:catalog",
+        "table_name": "catalog",
+        "operation": "SELECT",
+        "is_read": true,
+        "is_write": false,
+        "in_loop": false,
+        "path": "app/catalog.py",
+        "location": {
+          "path": "app/catalog.py",
+          "start_line": 66,
+          "end_line": 66,
+          "start_col": 15,
+          "end_col": 64
+        },
+        "sql_preview": "SELECT COUNT(*) FROM catalog",
+        "database_context": "unresolved_connection:self.conn",
+        "extraction_method": "conservative_static_sql",
+        "evidence": [
+          {
+            "revision_sha": "9a89a8a2f96a9c827c911e40e769baf72da282c6",
+            "branch": "Y",
+            "path": "app/catalog.py",
+            "location": {
+              "path": "app/catalog.py",
+              "start_line": 66,
+              "end_line": 66,
+              "start_col": 15,
+              "end_col": 64
+            },
+            "extraction_method": "conservative_static_sql",
+            "summary": "SELECT on sql_table:catalog (in_loop=False)",
+            "resolution_status": "resolved",
+            "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+      },
+      {
+        "revision_sha": "9a89a8a2f96a9c827c911e40e769baf72da282c6",
+        "branch": "Y",
+        "symbol": "app.catalog.CatalogService._attach_recommendations",
+        "resource_id": "sql_table:related_items",
+        "table_name": "related_items",
+        "operation": "SELECT",
+        "is_read": true,
+        "is_write": false,
+        "in_loop": true,
+        "path": "app/catalog.py",
+        "location": {
+          "path": "app/catalog.py",
+          "start_line": 91,
+          "end_line": 95,
+          "start_col": 24,
+          "end_col": 14
+        },
+        "sql_preview": "SELECT related_id FROM related_items WHERE product_id = ? ORDER BY score DESC, related_id ASC",
+        "database_context": "unresolved_connection:self.conn",
+        "extraction_method": "conservative_static_sql",
+        "evidence": [
+          {
+            "revision_sha": "9a89a8a2f96a9c827c911e40e769baf72da282c6",
+            "branch": "Y",
+            "path": "app/catalog.py",
+            "location": {
+              "path": "app/catalog.py",
+              "start_line": 91,
+              "end_line": 95,
+              "start_col": 24,
+              "end_col": 14
+            },
+            "extraction_method": "conservative_static_sql",
+            "summary": "SELECT on sql_table:related_items (in_loop=True)",
+            "resolution_status": "resolved",
+            "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+      }
+    ],
+    "cache_accesses": []
+  },
+  {
+    "fixture_id": "MF-004",
+    "sql_accesses": [
+      {
+        "revision_sha": "4453e6fbd92ee964198997e0c9e761caef7d54f3",
+        "branch": "X",
+        "symbol": "app.accounts.AccountService.count_users",
+        "resource_id": "sql_table:users",
+        "table_name": "users",
+        "operation": "SELECT",
+        "is_read": true,
+        "is_write": false,
+        "in_loop": false,
+        "path": "app/accounts.py",
+        "location": {
+          "path": "app/accounts.py",
+          "start_line": 44,
+          "end_line": 44,
+          "start_col": 15,
+          "end_col": 62
+        },
+        "sql_preview": "SELECT COUNT(*) FROM users",
+        "database_context": "unresolved_connection:self.conn",
+        "extraction_method": "conservative_static_sql",
+        "evidence": [
+          {
+            "revision_sha": "4453e6fbd92ee964198997e0c9e761caef7d54f3",
+            "branch": "X",
+            "path": "app/accounts.py",
+            "location": {
+              "path": "app/accounts.py",
+              "start_line": 44,
+              "end_line": 44,
+              "start_col": 15,
+              "end_col": 62
+            },
+            "extraction_method": "conservative_static_sql",
+            "summary": "SELECT on sql_table:users (in_loop=False)",
+            "resolution_status": "resolved",
+            "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+      },
+      {
+        "revision_sha": "4453e6fbd92ee964198997e0c9e761caef7d54f3",
+        "branch": "X",
+        "symbol": "app.accounts.AccountService.get_user",
+        "resource_id": "sql_table:users",
+        "table_name": "users",
+        "operation": "SELECT",
+        "is_read": true,
+        "is_write": false,
+        "in_loop": false,
+        "path": "app/accounts.py",
+        "location": {
+          "path": "app/accounts.py",
+          "start_line": 35,
+          "end_line": 38,
+          "start_col": 15,
+          "end_col": 10
+        },
+        "sql_preview": "SELECT id, username, active FROM users WHERE id = ?",
+        "database_context": "unresolved_connection:self.conn",
+        "extraction_method": "conservative_static_sql",
+        "evidence": [
+          {
+            "revision_sha": "4453e6fbd92ee964198997e0c9e761caef7d54f3",
+            "branch": "X",
+            "path": "app/accounts.py",
+            "location": {
+              "path": "app/accounts.py",
+              "start_line": 35,
+              "end_line": 38,
+              "start_col": 15,
+              "end_col": 10
+            },
+            "extraction_method": "conservative_static_sql",
+            "summary": "SELECT on sql_table:users (in_loop=False)",
+            "resolution_status": "resolved",
+            "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+      },
+      {
+        "revision_sha": "4453e6fbd92ee964198997e0c9e761caef7d54f3",
+        "branch": "X",
+        "symbol": "app.accounts.AccountService.list_active_users",
+        "resource_id": "sql_table:users",
+        "table_name": "users",
+        "operation": "SELECT",
+        "is_read": true,
+        "is_write": false,
+        "in_loop": false,
+        "path": "app/accounts.py",
+        "location": {
+          "path": "app/accounts.py",
+          "start_line": 48,
+          "end_line": 50,
+          "start_col": 16,
+          "end_col": 10
+        },
+        "sql_preview": "SELECT id, username FROM users WHERE active = 1 ORDER BY id ASC",
+        "database_context": "unresolved_connection:self.conn",
+        "extraction_method": "conservative_static_sql",
+        "evidence": [
+          {
+            "revision_sha": "4453e6fbd92ee964198997e0c9e761caef7d54f3",
+            "branch": "X",
+            "path": "app/accounts.py",
+            "location": {
+              "path": "app/accounts.py",
+              "start_line": 48,
+              "end_line": 50,
+              "start_col": 16,
+              "end_col": 10
+            },
+            "extraction_method": "conservative_static_sql",
+            "summary": "SELECT on sql_table:users (in_loop=False)",
+            "resolution_status": "resolved",
+            "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+      },
+      {
+        "revision_sha": "aa3b93171ea84a37aa11021caab273288a525582",
+        "branch": "Y",
+        "symbol": "app.accounts.AccountService.count_audits",
+        "resource_id": "sql_table:audit_log",
+        "table_name": "audit_log",
+        "operation": "SELECT",
+        "is_read": true,
+        "is_write": false,
+        "in_loop": false,
+        "path": "app/accounts.py",
+        "location": {
+          "path": "app/accounts.py",
+          "start_line": 58,
+          "end_line": 61,
+          "start_col": 15,
+          "end_col": 10
+        },
+        "sql_preview": "SELECT COUNT(*) FROM audit_log WHERE user_id = ?",
+        "database_context": "unresolved_connection:self.conn",
+        "extraction_method": "conservative_static_sql",
+        "evidence": [
+          {
+            "revision_sha": "aa3b93171ea84a37aa11021caab273288a525582",
+            "branch": "Y",
+            "path": "app/accounts.py",
+            "location": {
+              "path": "app/accounts.py",
+              "start_line": 58,
+              "end_line": 61,
+              "start_col": 15,
+              "end_col": 10
+            },
+            "extraction_method": "conservative_static_sql",
+            "summary": "SELECT on sql_table:audit_log (in_loop=False)",
+            "resolution_status": "resolved",
+            "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+      },
+      {
+        "revision_sha": "aa3b93171ea84a37aa11021caab273288a525582",
+        "branch": "Y",
+        "symbol": "app.accounts.AccountService.record_audit",
+        "resource_id": "sql_table:audit_log",
+        "table_name": "audit_log",
+        "operation": "INSERT",
+        "is_read": false,
+        "is_write": true,
+        "in_loop": false,
+        "path": "app/accounts.py",
+        "location": {
+          "path": "app/accounts.py",
+          "start_line": 51,
+          "end_line": 54,
+          "start_col": 9,
+          "end_col": 10
+        },
+        "sql_preview": "INSERT INTO audit_log (user_id, action) VALUES (?, ?)",
+        "database_context": "unresolved_connection:self.conn",
+        "extraction_method": "conservative_static_sql",
+        "evidence": [
+          {
+            "revision_sha": "aa3b93171ea84a37aa11021caab273288a525582",
+            "branch": "Y",
+            "path": "app/accounts.py",
+            "location": {
+              "path": "app/accounts.py",
+              "start_line": 51,
+              "end_line": 54,
+              "start_col": 9,
+              "end_col": 10
+            },
+            "extraction_method": "conservative_static_sql",
+            "summary": "INSERT on sql_table:audit_log (in_loop=False)",
+            "resolution_status": "resolved",
+            "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+      },
+      {
+        "revision_sha": "aa3b93171ea84a37aa11021caab273288a525582",
+        "branch": "Y",
+        "symbol": "app.accounts.AccountService.count_users",
+        "resource_id": "sql_table:users",
+        "table_name": "users",
+        "operation": "SELECT",
+        "is_read": true,
+        "is_write": false,
+        "in_loop": false,
+        "path": "app/accounts.py",
+        "location": {
+          "path": "app/accounts.py",
+          "start_line": 44,
+          "end_line": 44,
+          "start_col": 15,
+          "end_col": 62
+        },
+        "sql_preview": "SELECT COUNT(*) FROM users",
+        "database_context": "unresolved_connection:self.conn",
+        "extraction_method": "conservative_static_sql",
+        "evidence": [
+          {
+            "revision_sha": "aa3b93171ea84a37aa11021caab273288a525582",
+            "branch": "Y",
+            "path": "app/accounts.py",
+            "location": {
+              "path": "app/accounts.py",
+              "start_line": 44,
+              "end_line": 44,
+              "start_col": 15,
+              "end_col": 62
+            },
+            "extraction_method": "conservative_static_sql",
+            "summary": "SELECT on sql_table:users (in_loop=False)",
+            "resolution_status": "resolved",
+            "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+      },
+      {
+        "revision_sha": "aa3b93171ea84a37aa11021caab273288a525582",
+        "branch": "Y",
+        "symbol": "app.accounts.AccountService.get_user",
+        "resource_id": "sql_table:users",
+        "table_name": "users",
+        "operation": "SELECT",
+        "is_read": true,
+        "is_write": false,
+        "in_loop": false,
+        "path": "app/accounts.py",
+        "location": {
+          "path": "app/accounts.py",
+          "start_line": 35,
+          "end_line": 38,
+          "start_col": 15,
+          "end_col": 10
+        },
+        "sql_preview": "SELECT id, username, active FROM users WHERE id = ?",
+        "database_context": "unresolved_connection:self.conn",
+        "extraction_method": "conservative_static_sql",
+        "evidence": [
+          {
+            "revision_sha": "aa3b93171ea84a37aa11021caab273288a525582",
+            "branch": "Y",
+            "path": "app/accounts.py",
+            "location": {
+              "path": "app/accounts.py",
+              "start_line": 35,
+              "end_line": 38,
+              "start_col": 15,
+              "end_col": 10
+            },
+            "extraction_method": "conservative_static_sql",
+            "summary": "SELECT on sql_table:users (in_loop=False)",
+            "resolution_status": "resolved",
+            "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+      }
+    ],
+    "cache_accesses": []
+  },
+  {
+    "fixture_id": "MF-005",
+    "sql_accesses": [
+      {
+        "revision_sha": "e12face2d6c4402aac620ac2a25a09cc24906d31",
+        "branch": "X",
+        "symbol": "app.inventory.InventoryService.available_qty",
+        "resource_id": "sql_table:stock",
+        "table_name": "stock",
+        "operation": "SELECT",
+        "is_read": true,
+        "is_write": false,
+        "in_loop": false,
+        "path": "app/inventory.py",
+        "location": {
+          "path": "app/inventory.py",
+          "start_line": 27,
+          "end_line": 30,
+          "start_col": 15,
+          "end_col": 10
+        },
+        "sql_preview": "SELECT qty, reserved FROM stock WHERE sku = ?",
+        "database_context": "unresolved_connection:self.conn",
+        "extraction_method": "conservative_static_sql",
+        "evidence": [
+          {
+            "revision_sha": "e12face2d6c4402aac620ac2a25a09cc24906d31",
+            "branch": "X",
+            "path": "app/inventory.py",
+            "location": {
+              "path": "app/inventory.py",
+              "start_line": 27,
+              "end_line": 30,
+              "start_col": 15,
+              "end_col": 10
+            },
+            "extraction_method": "conservative_static_sql",
+            "summary": "SELECT on sql_table:stock (in_loop=False)",
+            "resolution_status": "resolved",
+            "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+      },
+      {
+        "revision_sha": "e12face2d6c4402aac620ac2a25a09cc24906d31",
+        "branch": "X",
+        "symbol": "app.inventory.InventoryService.count_skus",
+        "resource_id": "sql_table:stock",
+        "table_name": "stock",
+        "operation": "SELECT",
+        "is_read": true,
+        "is_write": false,
+        "in_loop": false,
+        "path": "app/inventory.py",
+        "location": {
+          "path": "app/inventory.py",
+          "start_line": 36,
+          "end_line": 36,
+          "start_col": 15,
+          "end_col": 62
+        },
+        "sql_preview": "SELECT COUNT(*) FROM stock",
+        "database_context": "unresolved_connection:self.conn",
+        "extraction_method": "conservative_static_sql",
+        "evidence": [
+          {
+            "revision_sha": "e12face2d6c4402aac620ac2a25a09cc24906d31",
+            "branch": "X",
+            "path": "app/inventory.py",
+            "location": {
+              "path": "app/inventory.py",
+              "start_line": 36,
+              "end_line": 36,
+              "start_col": 15,
+              "end_col": 62
+            },
+            "extraction_method": "conservative_static_sql",
+            "summary": "SELECT on sql_table:stock (in_loop=False)",
+            "resolution_status": "resolved",
+            "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+      },
+      {
+        "revision_sha": "3f78083c3ceb971ccb6391aae283cd00906d78fd",
+        "branch": "Y",
+        "symbol": "app.inventory.InventoryService.available_qty",
+        "resource_id": "sql_table:stock",
+        "table_name": "stock",
+        "operation": "SELECT",
+        "is_read": true,
+        "is_write": false,
+        "in_loop": false,
+        "path": "app/inventory.py",
+        "location": {
+          "path": "app/inventory.py",
+          "start_line": 27,
+          "end_line": 30,
+          "start_col": 15,
+          "end_col": 10
+        },
+        "sql_preview": "SELECT qty, reserved FROM stock WHERE sku = ?",
+        "database_context": "unresolved_connection:self.conn",
+        "extraction_method": "conservative_static_sql",
+        "evidence": [
+          {
+            "revision_sha": "3f78083c3ceb971ccb6391aae283cd00906d78fd",
+            "branch": "Y",
+            "path": "app/inventory.py",
+            "location": {
+              "path": "app/inventory.py",
+              "start_line": 27,
+              "end_line": 30,
+              "start_col": 15,
+              "end_col": 10
+            },
+            "extraction_method": "conservative_static_sql",
+            "summary": "SELECT on sql_table:stock (in_loop=False)",
+            "resolution_status": "resolved",
+            "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+      },
+      {
+        "revision_sha": "3f78083c3ceb971ccb6391aae283cd00906d78fd",
+        "branch": "Y",
+        "symbol": "app.inventory.InventoryService.count_skus",
+        "resource_id": "sql_table:stock",
+        "table_name": "stock",
+        "operation": "SELECT",
+        "is_read": true,
+        "is_write": false,
+        "in_loop": false,
+        "path": "app/inventory.py",
+        "location": {
+          "path": "app/inventory.py",
+          "start_line": 36,
+          "end_line": 36,
+          "start_col": 15,
+          "end_col": 62
+        },
+        "sql_preview": "SELECT COUNT(*) FROM stock",
+        "database_context": "unresolved_connection:self.conn",
+        "extraction_method": "conservative_static_sql",
+        "evidence": [
+          {
+            "revision_sha": "3f78083c3ceb971ccb6391aae283cd00906d78fd",
+            "branch": "Y",
+            "path": "app/inventory.py",
+            "location": {
+              "path": "app/inventory.py",
+              "start_line": 36,
+              "end_line": 36,
+              "start_col": 15,
+              "end_col": 62
+            },
+            "extraction_method": "conservative_static_sql",
+            "summary": "SELECT on sql_table:stock (in_loop=False)",
+            "resolution_status": "resolved",
+            "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+      },
+      {
+        "revision_sha": "3f78083c3ceb971ccb6391aae283cd00906d78fd",
+        "branch": "Y",
+        "symbol": "app.inventory.InventoryService.list_warehouses",
+        "resource_id": "sql_table:stock",
+        "table_name": "stock",
+        "operation": "SELECT",
+        "is_read": true,
+        "is_write": false,
+        "in_loop": false,
+        "path": "app/inventory.py",
+        "location": {
+          "path": "app/inventory.py",
+          "start_line": 40,
+          "end_line": 42,
+          "start_col": 16,
+          "end_col": 10
+        },
+        "sql_preview": "SELECT DISTINCT warehouse FROM stock ORDER BY warehouse",
+        "database_context": "unresolved_connection:self.conn",
+        "extraction_method": "conservative_static_sql",
+        "evidence": [
+          {
+            "revision_sha": "3f78083c3ceb971ccb6391aae283cd00906d78fd",
+            "branch": "Y",
+            "path": "app/inventory.py",
+            "location": {
+              "path": "app/inventory.py",
+              "start_line": 40,
+              "end_line": 42,
+              "start_col": 16,
+              "end_col": 10
+            },
+            "extraction_method": "conservative_static_sql",
+            "summary": "SELECT on sql_table:stock (in_loop=False)",
+            "resolution_status": "resolved",
+            "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+      }
+    ],
+    "cache_accesses": []
+  },
+  {
+    "fixture_id": "MF-006",
+    "sql_accesses": [
+      {
+        "revision_sha": "58326bc577ebd679771552cfaa8585f4872e2fb9",
+        "branch": "X",
+        "symbol": "app.checkout.CheckoutService._compute_discount_amount",
+        "resource_id": "sql_table:discounts",
+        "table_name": "discounts",
+        "operation": "SELECT",
+        "is_read": true,
+        "is_write": false,
+        "in_loop": false,
+        "path": "app/checkout.py",
+        "location": {
+          "path": "app/checkout.py",
+          "start_line": 33,
+          "end_line": 33,
+          "start_col": 15,
+          "end_col": 83
+        },
+        "sql_preview": "SELECT pct FROM discounts WHERE sku = ?",
+        "database_context": "unresolved_connection:self.conn",
+        "extraction_method": "conservative_static_sql",
+        "evidence": [
+          {
+            "revision_sha": "58326bc577ebd679771552cfaa8585f4872e2fb9",
+            "branch": "X",
+            "path": "app/checkout.py",
+            "location": {
+              "path": "app/checkout.py",
+              "start_line": 33,
+              "end_line": 33,
+              "start_col": 15,
+              "end_col": 83
+            },
+            "extraction_method": "conservative_static_sql",
+            "summary": "SELECT on sql_table:discounts (in_loop=False)",
+            "resolution_status": "resolved",
+            "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+      },
+      {
+        "revision_sha": "1c925b7b3fd190c7c293249c480a1e4a3a827b5e",
+        "branch": "Y",
+        "symbol": "app.checkout.CheckoutService._get_tax_rate_pct",
+        "resource_id": "sql_table:tax_rates",
+        "table_name": "tax_rates",
+        "operation": "SELECT",
+        "is_read": true,
+        "is_write": false,
+        "in_loop": false,
+        "path": "app/checkout.py",
+        "location": {
+          "path": "app/checkout.py",
+          "start_line": 36,
+          "end_line": 38,
+          "start_col": 15,
+          "end_col": 10
+        },
+        "sql_preview": "SELECT rate_pct FROM tax_rates WHERE region = ?",
+        "database_context": "unresolved_connection:self.conn",
+        "extraction_method": "conservative_static_sql",
+        "evidence": [
+          {
+            "revision_sha": "1c925b7b3fd190c7c293249c480a1e4a3a827b5e",
+            "branch": "Y",
+            "path": "app/checkout.py",
+            "location": {
+              "path": "app/checkout.py",
+              "start_line": 36,
+              "end_line": 38,
+              "start_col": 15,
+              "end_col": 10
+            },
+            "extraction_method": "conservative_static_sql",
+            "summary": "SELECT on sql_table:tax_rates (in_loop=False)",
+            "resolution_status": "resolved",
+            "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+      }
+    ],
+    "cache_accesses": []
+  },
+  {
+    "fixture_id": "SA-001",
+    "sql_accesses": [
+      {
+        "revision_sha": "46ac4b375186c378e18f6554d470c3d620ce8035",
+        "branch": "X",
+        "symbol": "db_writer.updater.adjust_stock",
+        "resource_id": "sql_table:warehouse_stock",
+        "table_name": "warehouse_stock",
+        "operation": "UPDATE",
+        "is_read": false,
+        "is_write": true,
+        "in_loop": false,
+        "path": "db_writer/updater.py",
+        "location": {
+          "path": "db_writer/updater.py",
+          "start_line": 5,
+          "end_line": 5,
+          "start_col": 5,
+          "end_col": 89
+        },
+        "sql_preview": "UPDATE warehouse_stock SET qty = qty + ? WHERE sku = ?",
+        "database_context": "unresolved_connection:conn",
+        "extraction_method": "conservative_static_sql",
+        "evidence": [
+          {
+            "revision_sha": "46ac4b375186c378e18f6554d470c3d620ce8035",
+            "branch": "X",
+            "path": "db_writer/updater.py",
+            "location": {
+              "path": "db_writer/updater.py",
+              "start_line": 5,
+              "end_line": 5,
+              "start_col": 5,
+              "end_col": 89
+            },
+            "extraction_method": "conservative_static_sql",
+            "summary": "UPDATE on sql_table:warehouse_stock (in_loop=False)",
+            "resolution_status": "resolved",
+            "uncertainty": "SQLite connection unresolved_connection:conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "SQLite connection unresolved_connection:conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+      },
+      {
+        "revision_sha": "ee1118ca82e78dc0ca3aab091a72d96a9a6e62c8",
+        "branch": "Y",
+        "symbol": "db_reader.reporter.stock_report",
+        "resource_id": "sql_table:warehouse_stock",
+        "table_name": "warehouse_stock",
+        "operation": "SELECT",
+        "is_read": true,
+        "is_write": false,
+        "in_loop": false,
+        "path": "db_reader/reporter.py",
+        "location": {
+          "path": "db_reader/reporter.py",
+          "start_line": 5,
+          "end_line": 5,
+          "start_col": 12,
+          "end_col": 77
+        },
+        "sql_preview": "SELECT sku, qty FROM warehouse_stock ORDER BY sku",
+        "database_context": "unresolved_connection:conn",
+        "extraction_method": "conservative_static_sql",
+        "evidence": [
+          {
+            "revision_sha": "ee1118ca82e78dc0ca3aab091a72d96a9a6e62c8",
+            "branch": "Y",
+            "path": "db_reader/reporter.py",
+            "location": {
+              "path": "db_reader/reporter.py",
+              "start_line": 5,
+              "end_line": 5,
+              "start_col": 12,
+              "end_col": 77
+            },
+            "extraction_method": "conservative_static_sql",
+            "summary": "SELECT on sql_table:warehouse_stock (in_loop=False)",
+            "resolution_status": "resolved",
+            "uncertainty": "SQLite connection unresolved_connection:conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "SQLite connection unresolved_connection:conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+      }
+    ],
+    "cache_accesses": []
+  },
+  {
+    "fixture_id": "SA-002",
+    "sql_accesses": [],
+    "cache_accesses": [
+      {
+        "revision_sha": "8d92ccdf38c58602b5752d7120927267ade2f648",
+        "branch": "X",
+        "symbol": "services.alpha.AlphaService.put_alpha",
+        "cache_resource_id": "state:services.alpha.AlphaService._cache",
+        "operation": "populate",
+        "key_expression": "key",
+        "path": "services/alpha.py",
+        "location": {
+          "path": "services/alpha.py",
+          "start_line": 7,
+          "end_line": 7,
+          "start_col": 9,
+          "end_col": 25
+        },
+        "extraction_method": "python_ast_cache",
+        "evidence": [
+          {
+            "revision_sha": "8d92ccdf38c58602b5752d7120927267ade2f648",
+            "branch": "X",
+            "path": "services/alpha.py",
+            "location": {
+              "path": "services/alpha.py",
+              "start_line": 7,
+              "end_line": 7,
+              "start_col": 9,
+              "end_col": 25
+            },
+            "extraction_method": "python_ast_cache",
+            "summary": "services.alpha.AlphaService.put_alpha cache populate on state:services.alpha.AlphaService._cache",
+            "resolution_status": "resolved",
+            "uncertainty": ""
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": ""
+      },
+      {
+        "revision_sha": "8d92ccdf38c58602b5752d7120927267ade2f648",
+        "branch": "X",
+        "symbol": "services.beta.BetaService.put_beta",
+        "cache_resource_id": "state:services.beta.BetaService._cache",
+        "operation": "populate",
+        "key_expression": "key",
+        "path": "services/beta.py",
+        "location": {
+          "path": "services/beta.py",
+          "start_line": 7,
+          "end_line": 7,
+          "start_col": 9,
+          "end_col": 25
+        },
+        "extraction_method": "python_ast_cache",
+        "evidence": [
+          {
+            "revision_sha": "8d92ccdf38c58602b5752d7120927267ade2f648",
+            "branch": "X",
+            "path": "services/beta.py",
+            "location": {
+              "path": "services/beta.py",
+              "start_line": 7,
+              "end_line": 7,
+              "start_col": 9,
+              "end_col": 25
+            },
+            "extraction_method": "python_ast_cache",
+            "summary": "services.beta.BetaService.put_beta cache populate on state:services.beta.BetaService._cache",
+            "resolution_status": "resolved",
+            "uncertainty": ""
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": ""
+      },
+      {
+        "revision_sha": "c93540ef562de4d41c9ac90a1ae0ae250a8c3b72",
+        "branch": "Y",
+        "symbol": "services.alpha.AlphaService.put_alpha",
+        "cache_resource_id": "state:services.alpha.AlphaService._cache",
+        "operation": "populate",
+        "key_expression": "key",
+        "path": "services/alpha.py",
+        "location": {
+          "path": "services/alpha.py",
+          "start_line": 7,
+          "end_line": 7,
+          "start_col": 9,
+          "end_col": 25
+        },
+        "extraction_method": "python_ast_cache",
+        "evidence": [
+          {
+            "revision_sha": "c93540ef562de4d41c9ac90a1ae0ae250a8c3b72",
+            "branch": "Y",
+            "path": "services/alpha.py",
+            "location": {
+              "path": "services/alpha.py",
+              "start_line": 7,
+              "end_line": 7,
+              "start_col": 9,
+              "end_col": 25
+            },
+            "extraction_method": "python_ast_cache",
+            "summary": "services.alpha.AlphaService.put_alpha cache populate on state:services.alpha.AlphaService._cache",
+            "resolution_status": "resolved",
+            "uncertainty": ""
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": ""
+      },
+      {
+        "revision_sha": "c93540ef562de4d41c9ac90a1ae0ae250a8c3b72",
+        "branch": "Y",
+        "symbol": "services.beta.BetaService.put_beta",
+        "cache_resource_id": "state:services.beta.BetaService._cache",
+        "operation": "populate",
+        "key_expression": "key",
+        "path": "services/beta.py",
+        "location": {
+          "path": "services/beta.py",
+          "start_line": 7,
+          "end_line": 7,
+          "start_col": 9,
+          "end_col": 25
+        },
+        "extraction_method": "python_ast_cache",
+        "evidence": [
+          {
+            "revision_sha": "c93540ef562de4d41c9ac90a1ae0ae250a8c3b72",
+            "branch": "Y",
+            "path": "services/beta.py",
+            "location": {
+              "path": "services/beta.py",
+              "start_line": 7,
+              "end_line": 7,
+              "start_col": 9,
+              "end_col": 25
+            },
+            "extraction_method": "python_ast_cache",
+            "summary": "services.beta.BetaService.put_beta cache populate on state:services.beta.BetaService._cache",
+            "resolution_status": "resolved",
+            "uncertainty": ""
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": ""
+      }
+    ]
+  },
+  {
+    "fixture_id": "SA-003",
+    "sql_accesses": [],
+    "cache_accesses": []
+  },
+  {
+    "fixture_id": "SA-004",
+    "sql_accesses": [],
+    "cache_accesses": []
+  },
+  {
+    "fixture_id": "SA-005",
+    "sql_accesses": [
+      {
+        "revision_sha": "5c99c5fdf72e3ba3eeacbf446700876cea1f621a",
+        "branch": "X",
+        "symbol": "dyn.executor.run_dynamic_query",
+        "resource_id": "unresolved_sql:dyn.executor.run_dynamic_query:L5",
+        "table_name": null,
+        "operation": "DYNAMIC_UNRESOLVED",
+        "is_read": true,
+        "is_write": false,
+        "in_loop": false,
+        "path": "dyn/executor.py",
+        "location": {
+          "path": "dyn/executor.py",
+          "start_line": 5,
+          "end_line": 5,
+          "start_col": 12,
+          "end_col": 56
+        },
+        "sql_preview": "SELECT id FROM __DYNAMIC_EXPR__",
+        "database_context": "unresolved_connection:conn",
+        "extraction_method": "conservative_static_sql",
+        "evidence": [
+          {
+            "revision_sha": "5c99c5fdf72e3ba3eeacbf446700876cea1f621a",
+            "branch": "X",
+            "path": "dyn/executor.py",
+            "location": {
+              "path": "dyn/executor.py",
+              "start_line": 5,
+              "end_line": 5,
+              "start_col": 12,
+              "end_col": 56
+            },
+            "extraction_method": "conservative_static_sql",
+            "summary": "Dynamic table token in SQL string: SELECT id FROM __DYNAMIC_EXPR__",
+            "resolution_status": "unresolved",
+            "uncertainty": "Dynamic table token in SQL string"
+          }
+        ],
+        "resolution_status": "unresolved",
+        "uncertainty": "Dynamic table token in SQL string"
+      }
+    ],
+    "cache_accesses": []
+  },
+  {
+    "fixture_id": "SA-006",
+    "sql_accesses": [],
+    "cache_accesses": []
+  }
+]

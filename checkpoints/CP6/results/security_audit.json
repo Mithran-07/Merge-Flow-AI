@@ -1,0 +1,15 @@
+{
+  "schema_version": "cp6-security-audit-v1",
+  "loopback_only_default": true,
+  "host_header_allowlist_enforced": true,
+  "cross_origin_mutation_blocked": true,
+  "session_cookie_httponly_samesite_strict": true,
+  "csrf_header_required": "X-MergeFlow-Token",
+  "allow_host_fallback": false,
+  "protected_specs_excluded_verified": true,
+  "local_repo_live_repair_blocked": true,
+  "unsupported_mf018_repair_blocked": true,
+  "personal_path_leaks_in_cp6_results": false,
+  "personal_path_leaks_in_live_bundle": false,
+  "core_zero_dependencies_preserved": true
+}

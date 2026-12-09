@@ -1,0 +1,297 @@
+{
+  "manifest_version": "cp2-pre-snapshot-v1",
+  "backup_location_rel": "tmp/cp1_backup",
+  "file_count": 58,
+  "files": [
+    {
+      "path": ".env.example",
+      "size_bytes": 570,
+      "sha256": "dc45a672807079a29b85b9c86e79001193ed24d28448aa04c973a9d7b59119c6"
+    },
+    {
+      "path": ".gitignore",
+      "size_bytes": 854,
+      "sha256": "5c9d2bbb663689ae34762b0192fe720bfbb40d2b484a246f166af0d99977d77a"
+    },
+    {
+      "path": "AGENTS.md",
+      "size_bytes": 5803,
+      "sha256": "88c6713686342874318efbce2884031b655b64addf6d5a2f2bc56a663ae1f32d"
+    },
+    {
+      "path": "README.md",
+      "size_bytes": 4479,
+      "sha256": "ed6a41ef2813985422d86681a4f3637767183260ddaa89cc0440ef8faf38f93c"
+    },
+    {
+      "path": "benchmarks/README.md",
+      "size_bytes": 2412,
+      "sha256": "90527d5c1b4b36197525aa14836d2f87298bdce3bcb0df1de9d6a2f2f0d5b8a5"
+    },
+    {
+      "path": "benchmarks/protocols/cp1_protocol.json",
+      "size_bytes": 27807,
+      "sha256": "6b902ce09f9f130f1d1729bccc659f1da8477a9562053ddd5a618fbe101eed5c"
+    },
+    {
+      "path": "checkpoints/CP0/REPORT.md",
+      "size_bytes": 14501,
+      "sha256": "90685ecae7d9cabce52908519855c763619f6a6d40249ecce4a5333ac7c40965"
+    },
+    {
+      "path": "checkpoints/CP0/verification.json",
+      "size_bytes": 7350,
+      "sha256": "49635325858cf8c3e09b11df288c3b6e768896c6bca43f5e4aa363e407a11e06"
+    },
+    {
+      "path": "checkpoints/CP1/PROTOCOL.md",
+      "size_bytes": 9597,
+      "sha256": "ef035695e47276abbe9452500b6f4158eb8844733be6862d64acc040377c71a3"
+    },
+    {
+      "path": "checkpoints/CP1/REPORT.md",
+      "size_bytes": 14335,
+      "sha256": "0b5ea3c7c36b224ac3bcce31ea45ceb015da65ca647390b10b4d8ef07067c8ec"
+    },
+    {
+      "path": "checkpoints/CP1/protocol.json",
+      "size_bytes": 27807,
+      "sha256": "6b902ce09f9f130f1d1729bccc659f1da8477a9562053ddd5a618fbe101eed5c"
+    },
+    {
+      "path": "checkpoints/CP1/results/candidate_results.json",
+      "size_bytes": 241860,
+      "sha256": "374eb493f76ab50bb91cbfa257d99bbd2601794db3d3ac1c2c2643c18bf46313"
+    },
+    {
+      "path": "checkpoints/CP1/results/policy_comparison.json",
+      "size_bytes": 162060,
+      "sha256": "f647ddd469cf7f62a7071e5a6f80fa266e4336fe7ecd1362c6b72a9e0669cedf"
+    },
+    {
+      "path": "checkpoints/CP1/results/reproducibility.json",
+      "size_bytes": 16462,
+      "sha256": "eae05fb93367093623c68291f98d1911dbe1841506402280685670a3f2b3ce74"
+    },
+    {
+      "path": "checkpoints/CP1/results/revision_results.json",
+      "size_bytes": 70417,
+      "sha256": "68f6dcb92e12576eeaa5290868e40912fb67eda99f72bced27b81a2bda08cc90"
+    },
+    {
+      "path": "checkpoints/CP1/results/summary.csv",
+      "size_bytes": 1345,
+      "sha256": "3f562a71201affe11a080b54d66512e69ed8b93cd18c6bb5e2b0f14092ec0ea7"
+    },
+    {
+      "path": "checkpoints/CP1/verification.json",
+      "size_bytes": 8028,
+      "sha256": "36a5d8ef45ed1942fb0833d82b803a8328453f4c5c177b916c0bcd226dc7d764"
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "size_bytes": 11283,
+      "sha256": "422368bb173691e37b11a671869f196649c16a3d3593582f73e02d2bb53942e0"
+    },
+    {
+      "path": "docs/DECISION_LOG.md",
+      "size_bytes": 24148,
+      "sha256": "e2aa5de538ee4bc85cbb1f560499b576935e09c18fec3967ff23bde53cc0ae42"
+    },
+    {
+      "path": "docs/DEVELOPMENT_ROADMAP.md",
+      "size_bytes": 5160,
+      "sha256": "36e2aceadb4f50a4b8ddb191f400482672ba11eff52b76e9514f1b99f1a77153"
+    },
+    {
+      "path": "docs/MASTER_SPECIFICATION.md",
+      "size_bytes": 21914,
+      "sha256": "6fbfa502871a07e589f9f18b464be41f231988ed8c35e31841e1d980293535b2"
+    },
+    {
+      "path": "docs/PROJECT_STATUS.md",
+      "size_bytes": 3533,
+      "sha256": "43f75881592eb9843a3b6cf48030097a3915fff2daf6f9ce64a6898c236604ba"
+    },
+    {
+      "path": "docs/research/RESEARCH_INDEX.md",
+      "size_bytes": 6258,
+      "sha256": "b97fe78cd98f73419777e376dc166ae1622b164335d102113f8311ed8b2d0b28"
+    },
+    {
+      "path": "pyproject.toml",
+      "size_bytes": 797,
+      "sha256": "ac3b623392cef73ec8b6fa148356a30192c30a17ea7cefaddda29d8aac2bd0e4"
+    },
+    {
+      "path": "src/mergeflow/__init__.py",
+      "size_bytes": 255,
+      "sha256": "04c067c9cfc356f888743369b97b18165b8c943fc11b922b41446697f86c7c5f"
+    },
+    {
+      "path": "src/mergeflow/__main__.py",
+      "size_bytes": 189,
+      "sha256": "d98fe526585e4cbb8270ea3ad372368193b1aea0799cd421937a9643fa07dcb0"
+    },
+    {
+      "path": "src/mergeflow/cli.py",
+      "size_bytes": 18790,
+      "sha256": "517a27f359fc0259cc0c1dd4b29c7aac57f6267dd7d208e6babc1a667e1f775a"
+    },
+    {
+      "path": "src/mergeflow/errors.py",
+      "size_bytes": 1642,
+      "sha256": "78650e3d49b098a957164e7d29a5fea121a1cd0b0598a898666bfa771e32197c"
+    },
+    {
+      "path": "src/mergeflow/evaluation/__init__.py",
+      "size_bytes": 1117,
+      "sha256": "35610701ddb401ef4ebbd6b7b20e5a23295b5a576f096b501c3c6f8fb5d4d363"
+    },
+    {
+      "path": "src/mergeflow/evaluation/correctness.py",
+      "size_bytes": 8794,
+      "sha256": "eac609cd3c7dd0d149cd1ab159e8f02c0cfd67c99b298d603cace077749640c5"
+    },
+    {
+      "path": "src/mergeflow/evaluation/interference.py",
+      "size_bytes": 10478,
+      "sha256": "0f67bae4a3f06b8edc93cda017ef01a77745b042a60d682aea0ca95edfe3a3c9"
+    },
+    {
+      "path": "src/mergeflow/evaluation/query_counter.py",
+      "size_bytes": 8312,
+      "sha256": "2f01645e37e1855750b1a689ef26ad8ffe04222f2094862375985a5cf97f1a65"
+    },
+    {
+      "path": "src/mergeflow/evaluation/revisions.py",
+      "size_bytes": 4101,
+      "sha256": "b0c285f7f41619305b582c0afed097dd856447988ef62007dd125ffdb63e74ca"
+    },
+    {
+      "path": "src/mergeflow/evidence/__init__.py",
+      "size_bytes": 205,
+      "sha256": "ec1614a6f33666b942c056afaad69da8b0a1d4735e2479b17431b36b4ea8ab76"
+    },
+    {
+      "path": "src/mergeflow/evidence/reporting.py",
+      "size_bytes": 6039,
+      "sha256": "90e2cbce1884ced10d59cc8bf1697be9f7ea6802625e55f6f481eaece5c89644"
+    },
+    {
+      "path": "src/mergeflow/models.py",
+      "size_bytes": 11731,
+      "sha256": "d4b6ec5a661ec0e890134aaeffed1349bd5fa2abcde372bd07beb8a6e8e7557b"
+    },
+    {
+      "path": "src/mergeflow/pilot/__init__.py",
+      "size_bytes": 278,
+      "sha256": "69b6f3104a2b8d6ef99911dc045259be4069ef08f0d142799309dd37a673ed67"
+    },
+    {
+      "path": "src/mergeflow/pilot/protocol.py",
+      "size_bytes": 10608,
+      "sha256": "21ca7967b936efc7dc838c679dc957620c620fee001310c8bfd5adabb837cea6"
+    },
+    {
+      "path": "src/mergeflow/pilot/runner.py",
+      "size_bytes": 19611,
+      "sha256": "78d46130e71368960cb0c28312802a695fca18a6efcb200a051f2b03369bea76"
+    },
+    {
+      "path": "src/mergeflow/pilot/scenarios.py",
+      "size_bytes": 95705,
+      "sha256": "5ee6595c1ce80a0f9d883a941ef0ffcfa0ede0bc7d0104190a01018f01664ee7"
+    },
+    {
+      "path": "src/mergeflow/repository/__init__.py",
+      "size_bytes": 760,
+      "sha256": "a71106f646e0b4beb7992ee5cc371824225aa1f51fe46b03c66eb692ed42237b"
+    },
+    {
+      "path": "src/mergeflow/repository/git.py",
+      "size_bytes": 4663,
+      "sha256": "784dd505475bad30a96b6f6d9a06e346c26bba1426da12c3f60a01750f7744a7"
+    },
+    {
+      "path": "src/mergeflow/repository/workspace.py",
+      "size_bytes": 15276,
+      "sha256": "84645b62df0b9cfe7f072325f9caf466b1febe0f08afb5ad37dcbfe5b37da7d1"
+    },
+    {
+      "path": "src/mergeflow/search/__init__.py",
+      "size_bytes": 724,
+      "sha256": "7879d4783d9db18ca6c40c2d1e79909ad8285bc3e6c0973958e5ec360bf188d7"
+    },
+    {
+      "path": "src/mergeflow/search/base.py",
+      "size_bytes": 9097,
+      "sha256": "d8e7f03755dccb1c05aee604a90400826d81d34695e886f2171c3e4b1ca80ed6"
+    },
+    {
+      "path": "src/mergeflow/search/baselines.py",
+      "size_bytes": 8734,
+      "sha256": "98f0b96555be50aed17aeb3f42994edde4ca064f8d1568f53f37994c005a9f72"
+    },
+    {
+      "path": "src/mergeflow/search/budget.py",
+      "size_bytes": 3352,
+      "sha256": "acda527e35d0d9de303ebb0b6aeac4ae0d286095ae59b3eb0f99b5d4ed63b099"
+    },
+    {
+      "path": "src/mergeflow/search/candidates.py",
+      "size_bytes": 2381,
+      "sha256": "4189db3151ad8bf8261616d360201b38d4ea28de0dad9437a5a2bc878cab0587"
+    },
+    {
+      "path": "src/mergeflow/search/joint.py",
+      "size_bytes": 4921,
+      "sha256": "7f7626be76fb8a6dc53c123d175fc9d9722817de75d752e8eaee4c11ca96ad0c"
+    },
+    {
+      "path": "src/mergeflow/verification/__init__.py",
+      "size_bytes": 401,
+      "sha256": "20b21e2fb17c0fda9d46153933dd8ef14da13cecfb2b4510e968c40bcbb597c0"
+    },
+    {
+      "path": "src/mergeflow/verification/gate.py",
+      "size_bytes": 13570,
+      "sha256": "09213403d94afd3c3177d43116a464abf14665153b2263e169bc1974eaa52621"
+    },
+    {
+      "path": "tests/test_interference.py",
+      "size_bytes": 9653,
+      "sha256": "16f32bae41fada7834266dee316154c565590b6283c1b24e123b97aa5891d096"
+    },
+    {
+      "path": "tests/test_pilot.py",
+      "size_bytes": 4673,
+      "sha256": "57d8101c51508779ce5619c0f6ee474d6454391658e6c7d0c6df488acef1d0d5"
+    },
+    {
+      "path": "tests/test_query_counter.py",
+      "size_bytes": 5008,
+      "sha256": "c5c60db2f77b17a1f3af2d52ab4351d0172e863a8af0eedb3aebcd04caf09575"
+    },
+    {
+      "path": "tests/test_repository.py",
+      "size_bytes": 5929,
+      "sha256": "7828e36ba87e0c656f9a272428e15d00b55592db4e30e4df8160b6eb92bdfe43"
+    },
+    {
+      "path": "tests/test_search.py",
+      "size_bytes": 5522,
+      "sha256": "6df5ef9420bfa89e633007a18c28a2916e17d49e3949d9249f86febf0346f60e"
+    },
+    {
+      "path": "tests/test_smoke.py",
+      "size_bytes": 5416,
+      "sha256": "45c1342d088f2d6f3c8e12ff96f73e4d14a4ed8bd58de74c008fc2b96cbbd0f4"
+    },
+    {
+      "path": "tests/test_verification.py",
+      "size_bytes": 8139,
+      "sha256": "3b260ec79f4117592f6e2d813c0817daa7699df2d3e18e37a2e74dd5990444bf"
+    }
+  ]
+}

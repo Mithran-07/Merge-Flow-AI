@@ -1,0 +1,137 @@
+{
+  "checkpoint": "CP3",
+  "phase": "CP3_live_activation",
+  "title": "Autonomous Agentic Investigation, Performance-Aware Repair and Restricted Experimentation Engine — Live Activation & End-to-End Verification",
+  "activation_protocol_id": "cp3-live-activation-v1.0.0",
+  "preserved_baseline_verification": "checkpoints/CP3/verification.json",
+  "engineering_verdict": "CP3 CONDITIONAL PASS",
+  "research_verdict": "LIVE PILOT EXECUTED — 0/3 REPAIRED BY qwen2.5:3b-instruct (LIMITED BY 3B DIFF-GENERATION CAPACITY; STRONGER CODING MODEL NEEDED FOR HYPOTHESIS TESTING)",
+  "independent_audit_status": "Deferred (implemented in Antigravity; OpenAI Codex comprehensive audit remains reserved for post-development).",
+  "repository_git_state": {
+    "main_project_committed": false,
+    "main_project_pushed": false,
+    "origin_remote": "https://github.com/Mithran-07/Merge-Flow-AI.git"
+  },
+  "runtime_environment": {
+    "docker_client_version": "29.6.1",
+    "docker_server_version": "29.6.1",
+    "docker_desktop_version": "4.82.0 (233772)",
+    "docker_daemon_running": true,
+    "docker_image_tag": "python:3.11-slim",
+    "docker_immutable_image": "python@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34",
+    "docker_image_architecture": "arm64",
+    "ollama_version": "0.40.13",
+    "ollama_endpoint": "http://127.0.0.1:11434",
+    "ollama_daemon_running": true,
+    "ollama_model": "qwen2.5:3b-instruct",
+    "ollama_model_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "runtime_dependencies_count": 0
+  },
+  "verification_summary": {
+    "pytest_total": 87,
+    "pytest_passed": 87,
+    "pytest_failed": 0,
+    "pytest_skipped": 0,
+    "ruff_check": "All checks passed!",
+    "ruff_format_check": "107 files already formatted",
+    "gates_total": 50,
+    "gates_passed": 49,
+    "gates_failed": 0,
+    "gates_not_verified": 1,
+    "baseline_gates_passed": 46,
+    "activation_gates_resolved_to_pass": [
+      "G23",
+      "G39",
+      "G41"
+    ],
+    "remaining_unverified_gates": [
+      "G40"
+    ]
+  },
+  "resolved_live_gates": [
+    {
+      "gate_id": "G23",
+      "requirement": "Actual execution restrictions verified",
+      "previous_status": "NOT VERIFIED",
+      "status": "PASS",
+      "evidence": "All 15 restricted-container checks and 6 evaluation-integrity checks passed inside live Docker containers (python@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34) recorded in checkpoints/CP3/live_activation/isolation_probes.json, after fixing an empirically caught stdout-forgery vulnerability via stdin ephemeral result_nonce + stdout-to-stderr redirection + correctness SQLite wrapping + 0755/0644 mount permissions (ADR-029)."
+    },
+    {
+      "gate_id": "G39",
+      "requirement": "Actual live model invocation verified",
+      "previous_status": "NOT VERIFIED",
+      "status": "PASS",
+      "evidence": "Real Ollama 0.40.13 HTTP inference with qwen2.5:3b-instruct verified in minimal connectivity probes (model_connectivity.json: 7885.88ms / 19888.30ms, provider_reported token usage, valid JSON) and across 6 end-to-end live agent runs after fixing Ollama schema format enforcement, num_ctx=12288 context preservation, and retry error feedback (ADR-029)."
+    },
+    {
+      "gate_id": "G40",
+      "requirement": "Actual LLM-generated candidate execution verified",
+      "previous_status": "NOT VERIFIED",
+      "status": "NOT VERIFIED",
+      "evidence": "Across all 3 completed frozen-protocol live runs (MF-001 graph-joint, MF-003 graph-joint, MF-001 graph-sequential), the authorized local 3.1B model qwen2.5:3b-instruct generated 12 original repair proposals, 0/12 of which passed strict unified-diff header/hunk/context validation + git apply --check (correctness_runs=0, workload_runs=0). Restricted container correctness and workload execution itself was verified in live Docker using synthetic diffs (G23), and live LLM runs did trigger restricted Docker diagnostic_probe execution (3/3 protocol runs), but live container execution of an LLM-generated patch remains NOT VERIFIED pending evaluation with a larger coding model capable of emitting valid unified diffs."
+    },
+    {
+      "gate_id": "G41",
+      "requirement": "Actual end-to-end live repair attempt recorded",
+      "previous_status": "NOT VERIFIED",
+      "status": "PASS",
+      "evidence": "Three complete end-to-end live bounded workflows (plus 3 preserved pre-fix diagnostic runs) ran via mergeflow agent run on MF-001 (graph-joint, graph-sequential) and MF-003 (graph-joint) using real Ollama responses, sanitized CP2 graph/diff context, real Docker container diagnostic probes (confirming MF-001 stale cache: before=1000, after=1000 -> PROBE_SUPPORTED), real patch validation rejections, and bounded termination (live_experiments.json, runs/*)."
+    }
+  ],
+  "defects_discovered_and_corrected": [
+    {
+      "id": "DEF-LIVE-01",
+      "component": "src/mergeflow/execution/container_runner.py, worker.py, phase_specs.py",
+      "symptom": "Pre-fix live Docker forgery probe (print(forged_json)+sys.exit(0)) returned COMPLETED primary_cost=1 without running harness checks; correctness SQLite connections lacked GuardedSQLiteConnection.",
+      "fix": "Added ephemeral stdin result_nonce verified via hmac.compare_digest (never stored in task.json), redirected candidate stdout to stderr in worker.py, and passed GuardedSQLiteConnection into dev/final correctness checks.",
+      "regression_test": "tests/test_restricted_execution.py::test_workspace_permissions_nonce_forgery_and_correctness_sqlite_guard"
+    },
+    {
+      "id": "DEF-LIVE-02",
+      "component": "src/mergeflow/execution/workspace.py, runner.py, container_runner.py",
+      "symptom": "tempfile.mkdtemp() defaults to mode 0700, risking non-root UID 65534 read failures outside macOS VirtioFS.",
+      "fix": "Added make_mount_tree_readable (0755 dirs, 0644 files) on mounted candidate workspace, diagnostic workspace, and eval harness trees.",
+      "regression_test": "tests/test_restricted_execution.py::test_workspace_permissions_nonce_forgery_and_correctness_sqlite_guard"
+    },
+    {
+      "id": "DEF-LIVE-03",
+      "component": "src/mergeflow/agents/providers/ollama.py",
+      "symptom": "Preserved run MF-001_graph-joint_76aba79e returned empty '{}' 5 times identically under unconstrained format='json'.",
+      "fix": "Pass request.response_schema as Ollama structured-output 'format' constraint when present.",
+      "regression_test": "tests/test_model_providers.py::test_ollama_provider_with_local_test_http_server"
+    },
+    {
+      "id": "DEF-LIVE-04",
+      "component": "src/mergeflow/agents/controller.py",
+      "symptom": "Preserved run MF-001_graph-joint_76aba79e replayed identical cached responses across validation retries due to constant seed and missing error feedback.",
+      "fix": "Injected prior_validation_errors into retry ModelRequest context and incremented seed per retry.",
+      "regression_test": "tests/test_agent_controller.py::test_controller_injects_validation_feedback_and_bumps_seed_on_retry"
+    },
+    {
+      "id": "DEF-LIVE-05",
+      "component": "src/mergeflow/agents/providers/ollama.py",
+      "symptom": "Preserved run MF-001_graph-joint_432cba9e truncated all 7 prompts to 2050 input tokens under Ollama default num_ctx=2048, stripping authorized_sources and experiment_history.",
+      "fix": "Set explicit options.num_ctx=12288 by default in OllamaProvider.generate.",
+      "regression_test": "tests/test_model_providers.py::test_ollama_provider_with_local_test_http_server"
+    },
+    {
+      "id": "DEF-LIVE-06",
+      "component": "src/mergeflow/execution/workspace.py",
+      "symptom": "Unified diffs returned inside JSON without a trailing POSIX newline fail git apply.",
+      "fix": "Normalize trailing newline before piping diff to git apply while keeping original patch_diff/patch_hash unchanged.",
+      "regression_test": "tests/test_patch_validation.py::test_prepare_candidate_workspace_normalizes_missing_trailing_newline"
+    },
+    {
+      "id": "DEF-LIVE-07",
+      "component": "src/mergeflow/execution/container_runner.py",
+      "symptom": "Preserved run MF-001_graph-sequential_12c48bc2 failed mid-run with EXECUTION_UNAVAILABLE when docker image inspect intermittently returned No such image under Docker 29.6.1 containerd snapshotter despite local image presence.",
+      "fix": "Added strict docker image ls --digests --no-trunc fallback check after failed inspect and increased probe timeout to 5s.",
+      "regression_test": "tests/test_restricted_execution.py::test_inspect_execution_capabilities_handles_image_ls_digest_fallback"
+    }
+  ],
+  "remaining_blockers": [
+    "G40 remains NOT VERIFIED because qwen2.5:3b-instruct produced 0/12 syntactically valid git-applicable unified diffs across live protocol runs.",
+    "Constrained synthetic-fixture threat model: worker.py and phase_spec.py still share a Python interpreter inside the ephemeral non-root container; not a hardened adversarial sandbox against frame introspection or C-level memory attacks.",
+    "Main-project Git commit/push, developer Git identity, license choice, and independent OpenAI Codex audit remain deferred."
+  ]
+}

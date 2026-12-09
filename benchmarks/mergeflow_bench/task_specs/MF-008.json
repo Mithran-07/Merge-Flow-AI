@@ -1,0 +1,44 @@
+{
+  "author_exposure_note": "Calibration task authored for runtime-agent parameter calibration.",
+  "authorized_production_paths": [
+    "app/inventory.py"
+  ],
+  "dataset_split": "calibration",
+  "development_check_identity": [
+    "mf008_restock_total",
+    "mf008_reserve_total"
+  ],
+  "development_resource_budget": 4,
+  "development_workload_identity": "mf008_dev_wl_v1",
+  "development_workload_metric": "read_queries",
+  "difficulty_label": "medium",
+  "execution_adapter": "adapter_mf008_inventory",
+  "is_negative_control": false,
+  "is_repair_eligible": true,
+  "known_limitations": [
+    "Assumes non-concurrent single-session stock reservations."
+  ],
+  "measurement_convention": "cp4-broker-query-count-v1",
+  "mechanism_summary": "Branch X switches get_warehouse_total to read materialized warehouse_totals; Branch Y reserves items directly and reads totals via per-warehouse queries.",
+  "protected_final_resource_budget_identity": "protected-final-budget:3b4dc403a8c1bcba",
+  "protected_final_spec_identity": "protected-final-spec:f24344437ae0ef47",
+  "protected_final_workload_identity": "mf008_final_wl_v1",
+  "revisions": {
+    "base": "bc4ec3a82ba642334509547d3ea87659b2cad1ed",
+    "branch_x": "0aee7ce99e9c65fa2ea385158ff4e166d58a5408",
+    "branch_y": "96944fcfb3e47220743c87b9786c0d9bb2156538",
+    "merged": "c68148657286d0753cad7be0e57cab2f1cddb063"
+  },
+  "scenario_classification": "COMBINED_SEMANTIC_AND_PERFORMANCE_INTERFERENCE",
+  "supported_execution_backends": [
+    "hardened-docker"
+  ],
+  "task_family": "inventory_reservation_aggregate",
+  "task_id": "MF-008",
+  "task_version": "1.0.0",
+  "title": "Materialized Warehouse Totals and Batch Reservation",
+  "visible_feature_requirements": [
+    "mf008_restock_total: Restock updates warehouse total",
+    "mf008_reserve_total: Reserve batch updates warehouse_totals cleanly"
+  ]
+}

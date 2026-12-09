@@ -1,0 +1,5378 @@
+[
+  {
+    "fixture_id": "MF-001",
+    "imports": [
+      {
+        "revision_sha": "3c0cbf660c7a294e1c135924c36cc4159470f516",
+        "branch": "X",
+        "source_module": "app.store",
+        "source_path": "app/store.py",
+        "location": {
+          "path": "app/store.py",
+          "start_line": 3,
+          "end_line": 3,
+          "start_col": 1,
+          "end_col": 35
+        },
+        "imported_module": "__future__",
+        "imported_symbol": "annotations",
+        "alias": null,
+        "is_relative": false,
+        "resolved_target": "__future__.annotations",
+        "extraction_method": "python_ast_import",
+        "evidence": [
+          {
+            "revision_sha": "3c0cbf660c7a294e1c135924c36cc4159470f516",
+            "branch": "X",
+            "path": "app/store.py",
+            "location": {
+              "path": "app/store.py",
+              "start_line": 3,
+              "end_line": 3,
+              "start_col": 1,
+              "end_col": 35
+            },
+            "extraction_method": "python_ast_import",
+            "summary": "Import binding annotations -> __future__.annotations",
+            "resolution_status": "external",
+            "uncertainty": "External library import boundary (not parsed statically)."
+          }
+        ],
+        "resolution_status": "external",
+        "uncertainty": "External library import boundary (not parsed statically)."
+      },
+      {
+        "revision_sha": "3c0cbf660c7a294e1c135924c36cc4159470f516",
+        "branch": "X",
+        "source_module": "app.store",
+        "source_path": "app/store.py",
+        "location": {
+          "path": "app/store.py",
+          "start_line": 5,
+          "end_line": 5,
+          "start_col": 1,
+          "end_col": 15
+        },
+        "imported_module": "sqlite3",
+        "imported_symbol": null,
+        "alias": null,
+        "is_relative": false,
+        "resolved_target": "sqlite3",
+        "extraction_method": "python_ast_import",
+        "evidence": [
+          {
+            "revision_sha": "3c0cbf660c7a294e1c135924c36cc4159470f516",
+            "branch": "X",
+            "path": "app/store.py",
+            "location": {
+              "path": "app/store.py",
+              "start_line": 5,
+              "end_line": 5,
+              "start_col": 1,
+              "end_col": 15
+            },
+            "extraction_method": "python_ast_import",
+            "summary": "Import binding sqlite3 -> sqlite3",
+            "resolution_status": "external",
+            "uncertainty": "External library import boundary (not parsed statically)."
+          }
+        ],
+        "resolution_status": "external",
+        "uncertainty": "External library import boundary (not parsed statically)."
+      },
+      {
+        "revision_sha": "1f1753025f35893df6b0a643ddf96b8d8291db8f",
+        "branch": "Y",
+        "source_module": "app.store",
+        "source_path": "app/store.py",
+        "location": {
+          "path": "app/store.py",
+          "start_line": 3,
+          "end_line": 3,
+          "start_col": 1,
+          "end_col": 35
+        },
+        "imported_module": "__future__",
+        "imported_symbol": "annotations",
+        "alias": null,
+        "is_relative": false,
+        "resolved_target": "__future__.annotations",
+        "extraction_method": "python_ast_import",
+        "evidence": [
+          {
+            "revision_sha": "1f1753025f35893df6b0a643ddf96b8d8291db8f",
+            "branch": "Y",
+            "path": "app/store.py",
+            "location": {
+              "path": "app/store.py",
+              "start_line": 3,
+              "end_line": 3,
+              "start_col": 1,
+              "end_col": 35
+            },
+            "extraction_method": "python_ast_import",
+            "summary": "Import binding annotations -> __future__.annotations",
+            "resolution_status": "external",
+            "uncertainty": "External library import boundary (not parsed statically)."
+          }
+        ],
+        "resolution_status": "external",
+        "uncertainty": "External library import boundary (not parsed statically)."
+      },
+      {
+        "revision_sha": "1f1753025f35893df6b0a643ddf96b8d8291db8f",
+        "branch": "Y",
+        "source_module": "app.store",
+        "source_path": "app/store.py",
+        "location": {
+          "path": "app/store.py",
+          "start_line": 5,
+          "end_line": 5,
+          "start_col": 1,
+          "end_col": 15
+        },
+        "imported_module": "sqlite3",
+        "imported_symbol": null,
+        "alias": null,
+        "is_relative": false,
+        "resolved_target": "sqlite3",
+        "extraction_method": "python_ast_import",
+        "evidence": [
+          {
+            "revision_sha": "1f1753025f35893df6b0a643ddf96b8d8291db8f",
+            "branch": "Y",
+            "path": "app/store.py",
+            "location": {
+              "path": "app/store.py",
+              "start_line": 5,
+              "end_line": 5,
+              "start_col": 1,
+              "end_col": 15
+            },
+            "extraction_method": "python_ast_import",
+            "summary": "Import binding sqlite3 -> sqlite3",
+            "resolution_status": "external",
+            "uncertainty": "External library import boundary (not parsed statically)."
+          }
+        ],
+        "resolution_status": "external",
+        "uncertainty": "External library import boundary (not parsed statically)."
+      }
+    ],
+    "calls": [
+      {
+        "revision_sha": "3c0cbf660c7a294e1c135924c36cc4159470f516",
+        "branch": "X",
+        "caller_symbol": "app.store.ProductStore.apply_bulk_adjustment",
+        "path": "app/store.py",
+        "location": {
+          "path": "app/store.py",
+          "start_line": 64,
+          "end_line": 64,
+          "start_col": 20,
+          "end_col": 52
+        },
+        "call_expression": "self.list_category_ids",
+        "target_symbol": "app.store.ProductStore.list_category_ids",
+        "in_loop": false,
+        "is_dynamic": false,
+        "extraction_method": "python_ast_call",
+        "evidence": [
+          {
+            "revision_sha": "3c0cbf660c7a294e1c135924c36cc4159470f516",
+            "branch": "X",
+            "path": "app/store.py",
+            "location": {
+              "path": "app/store.py",
+              "start_line": 64,
+              "end_line": 64,
+              "start_col": 20,
+              "end_col": 52
+            },
+            "extraction_method": "python_ast_call",
+            "summary": "app.store.ProductStore.apply_bulk_adjustment calls app.store.ProductStore.list_category_ids",
+            "resolution_status": "resolved",
+            "uncertainty": ""
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": ""
+      },
+      {
+        "revision_sha": "3c0cbf660c7a294e1c135924c36cc4159470f516",
+        "branch": "X",
+        "caller_symbol": "app.store.ProductStore.apply_bulk_adjustment",
+        "path": "app/store.py",
+        "location": {
+          "path": "app/store.py",
+          "start_line": 65,
+          "end_line": 65,
+          "start_col": 23,
+          "end_col": 42
+        },
+        "call_expression": "self.get_price",
+        "target_symbol": "app.store.ProductStore.get_price",
+        "in_loop": true,
+        "is_dynamic": false,
+        "extraction_method": "python_ast_call",
+        "evidence": [
+          {
+            "revision_sha": "3c0cbf660c7a294e1c135924c36cc4159470f516",
+            "branch": "X",
+            "path": "app/store.py",
+            "location": {
+              "path": "app/store.py",
+              "start_line": 65,
+              "end_line": 65,
+              "start_col": 23,
+              "end_col": 42
+            },
+            "extraction_method": "python_ast_call",
+            "summary": "app.store.ProductStore.apply_bulk_adjustment calls app.store.ProductStore.get_price",
+            "resolution_status": "resolved",
+            "uncertainty": ""
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": ""
+      },
+      {
+        "revision_sha": "3c0cbf660c7a294e1c135924c36cc4159470f516",
+        "branch": "X",
+        "caller_symbol": "app.store.ProductStore.apply_bulk_adjustment",
+        "path": "app/store.py",
+        "location": {
+          "path": "app/store.py",
+          "start_line": 66,
+          "end_line": 66,
+          "start_col": 13,
+          "end_col": 58
+        },
+        "call_expression": "self.update_price",
+        "target_symbol": "app.store.ProductStore.update_price",
+        "in_loop": true,
+        "is_dynamic": false,
+        "extraction_method": "python_ast_call",
+        "evidence": [
+          {
+            "revision_sha": "3c0cbf660c7a294e1c135924c36cc4159470f516",
+            "branch": "X",
+            "path": "app/store.py",
+            "location": {
+              "path": "app/store.py",
+              "start_line": 66,
+              "end_line": 66,
+              "start_col": 13,
+              "end_col": 58
+            },
+            "extraction_method": "python_ast_call",
+            "summary": "app.store.ProductStore.apply_bulk_adjustment calls app.store.ProductStore.update_price",
+            "resolution_status": "resolved",
+            "uncertainty": ""
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": ""
+      }
+    ],
+    "shared_state_accesses": [
+      {
+        "revision_sha": "3c0cbf660c7a294e1c135924c36cc4159470f516",
+        "branch": "X",
+        "symbol": "app.store.ProductStore.__init__",
+        "resource_id": "state:app.store.ProductStore._price_cache",
+        "scope_name": "app.store.ProductStore",
+        "attribute_or_var": "_price_cache",
+        "access_kind": "init",
+        "path": "app/store.py",
+        "location": {
+          "path": "app/store.py",
+          "start_line": 26,
+          "end_line": 26,
+          "start_col": 9,
+          "end_col": 26
+        },
+        "is_handle_receiver": false,
+        "extraction_method": "python_ast_state",
+        "evidence": [
+          {
+            "revision_sha": "3c0cbf660c7a294e1c135924c36cc4159470f516",
+            "branch": "X",
+            "path": "app/store.py",
+            "location": {
+              "path": "app/store.py",
+              "start_line": 26,
+              "end_line": 26,
+              "start_col": 9,
+              "end_col": 26
+            },
+            "extraction_method": "python_ast_state",
+            "summary": "app.store.ProductStore.__init__ init state:app.store.ProductStore._price_cache",
+            "resolution_status": "resolved",
+            "uncertainty": "Python reference aliasing is not tracked across arbitrary callers."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "Scoped to static class/module identity; external aliasing untracked."
+      },
+      {
+        "revision_sha": "3c0cbf660c7a294e1c135924c36cc4159470f516",
+        "branch": "X",
+        "symbol": "app.store.ProductStore.get_price",
+        "resource_id": "state:app.store.ProductStore._price_cache",
+        "scope_name": "app.store.ProductStore",
+        "attribute_or_var": "_price_cache",
+        "access_kind": "read",
+        "path": "app/store.py",
+        "location": {
+          "path": "app/store.py",
+          "start_line": 29,
+          "end_line": 29,
+          "start_col": 26,
+          "end_col": 43
+        },
+        "is_handle_receiver": false,
+        "extraction_method": "python_ast_state",
+        "evidence": [
+          {
+            "revision_sha": "3c0cbf660c7a294e1c135924c36cc4159470f516",
+            "branch": "X",
+            "path": "app/store.py",
+            "location": {
+              "path": "app/store.py",
+              "start_line": 29,
+              "end_line": 29,
+              "start_col": 26,
+              "end_col": 43
+            },
+            "extraction_method": "python_ast_state",
+            "summary": "app.store.ProductStore.get_price read state:app.store.ProductStore._price_cache",
+            "resolution_status": "resolved",
+            "uncertainty": "Python reference aliasing is not tracked across arbitrary callers."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "Scoped to static class/module identity; external aliasing untracked."
+      },
+      {
+        "revision_sha": "3c0cbf660c7a294e1c135924c36cc4159470f516",
+        "branch": "X",
+        "symbol": "app.store.ProductStore.get_price",
+        "resource_id": "state:app.store.ProductStore._price_cache",
+        "scope_name": "app.store.ProductStore",
+        "attribute_or_var": "_price_cache",
+        "access_kind": "read",
+        "path": "app/store.py",
+        "location": {
+          "path": "app/store.py",
+          "start_line": 31,
+          "end_line": 31,
+          "start_col": 20,
+          "end_col": 37
+        },
+        "is_handle_receiver": false,
+        "extraction_method": "python_ast_state",
+        "evidence": [
+          {
+            "revision_sha": "3c0cbf660c7a294e1c135924c36cc4159470f516",
+            "branch": "X",
+            "path": "app/store.py",
+            "location": {
+              "path": "app/store.py",
+              "start_line": 31,
+              "end_line": 31,
+              "start_col": 20,
+              "end_col": 37
+            },
+            "extraction_method": "python_ast_state",
+            "summary": "app.store.ProductStore.get_price read state:app.store.ProductStore._price_cache",
+            "resolution_status": "resolved",
+            "uncertainty": "Python reference aliasing is not tracked across arbitrary callers."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "Scoped to static class/module identity; external aliasing untracked."
+      },
+      {
+        "revision_sha": "3c0cbf660c7a294e1c135924c36cc4159470f516",
+        "branch": "X",
+        "symbol": "app.store.ProductStore.get_price",
+        "resource_id": "state:app.store.ProductStore._price_cache",
+        "scope_name": "app.store.ProductStore",
+        "attribute_or_var": "_price_cache",
+        "access_kind": "collection_update",
+        "path": "app/store.py",
+        "location": {
+          "path": "app/store.py",
+          "start_line": 39,
+          "end_line": 39,
+          "start_col": 9,
+          "end_col": 38
+        },
+        "is_handle_receiver": false,
+        "extraction_method": "python_ast_state",
+        "evidence": [
+          {
+            "revision_sha": "3c0cbf660c7a294e1c135924c36cc4159470f516",
+            "branch": "X",
+            "path": "app/store.py",
+            "location": {
+              "path": "app/store.py",
+              "start_line": 39,
+              "end_line": 39,
+              "start_col": 9,
+              "end_col": 38
+            },
+            "extraction_method": "python_ast_state",
+            "summary": "app.store.ProductStore.get_price collection_update state:app.store.ProductStore._price_cache",
+            "resolution_status": "resolved",
+            "uncertainty": "Python reference aliasing is not tracked across arbitrary callers."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "Scoped to static class/module identity; external aliasing untracked."
+      },
+      {
+        "revision_sha": "3c0cbf660c7a294e1c135924c36cc4159470f516",
+        "branch": "X",
+        "symbol": "app.store.ProductStore.get_price",
+        "resource_id": "state:app.store.ProductStore._price_cache",
+        "scope_name": "app.store.ProductStore",
+        "attribute_or_var": "_price_cache",
+        "access_kind": "read",
+        "path": "app/store.py",
+        "location": {
+          "path": "app/store.py",
+          "start_line": 39,
+          "end_line": 39,
+          "start_col": 9,
+          "end_col": 26
+        },
+        "is_handle_receiver": false,
+        "extraction_method": "python_ast_state",
+        "evidence": [
+          {
+            "revision_sha": "3c0cbf660c7a294e1c135924c36cc4159470f516",
+            "branch": "X",
+            "path": "app/store.py",
+            "location": {
+              "path": "app/store.py",
+              "start_line": 39,
+              "end_line": 39,
+              "start_col": 9,
+              "end_col": 26
+            },
+            "extraction_method": "python_ast_state",
+            "summary": "app.store.ProductStore.get_price read state:app.store.ProductStore._price_cache",
+            "resolution_status": "resolved",
+            "uncertainty": "Python reference aliasing is not tracked across arbitrary callers."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "Scoped to static class/module identity; external aliasing untracked."
+      },
+      {
+        "revision_sha": "3c0cbf660c7a294e1c135924c36cc4159470f516",
+        "branch": "X",
+        "symbol": "app.store.ProductStore.update_price",
+        "resource_id": "state:app.store.ProductStore._price_cache",
+        "scope_name": "app.store.ProductStore",
+        "attribute_or_var": "_price_cache",
+        "access_kind": "collection_update",
+        "path": "app/store.py",
+        "location": {
+          "path": "app/store.py",
+          "start_line": 49,
+          "end_line": 49,
+          "start_col": 9,
+          "end_col": 48
+        },
+        "is_handle_receiver": false,
+        "extraction_method": "python_ast_state",
+        "evidence": [
+          {
+            "revision_sha": "3c0cbf660c7a294e1c135924c36cc4159470f516",
+            "branch": "X",
+            "path": "app/store.py",
+            "location": {
+              "path": "app/store.py",
+              "start_line": 49,
+              "end_line": 49,
+              "start_col": 9,
+              "end_col": 48
+            },
+            "extraction_method": "python_ast_state",
+            "summary": "app.store.ProductStore.update_price collection_update state:app.store.ProductStore._price_cache",
+            "resolution_status": "resolved",
+            "uncertainty": "Python reference aliasing is not tracked across arbitrary callers."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "Scoped to static class/module identity; external aliasing untracked."
+      },
+      {
+        "revision_sha": "3c0cbf660c7a294e1c135924c36cc4159470f516",
+        "branch": "X",
+        "symbol": "app.store.ProductStore.update_price",
+        "resource_id": "state:app.store.ProductStore._price_cache",
+        "scope_name": "app.store.ProductStore",
+        "attribute_or_var": "_price_cache",
+        "access_kind": "read",
+        "path": "app/store.py",
+        "location": {
+          "path": "app/store.py",
+          "start_line": 49,
+          "end_line": 49,
+          "start_col": 9,
+          "end_col": 26
+        },
+        "is_handle_receiver": false,
+        "extraction_method": "python_ast_state",
+        "evidence": [
+          {
+            "revision_sha": "3c0cbf660c7a294e1c135924c36cc4159470f516",
+            "branch": "X",
+            "path": "app/store.py",
+            "location": {
+              "path": "app/store.py",
+              "start_line": 49,
+              "end_line": 49,
+              "start_col": 9,
+              "end_col": 26
+            },
+            "extraction_method": "python_ast_state",
+            "summary": "app.store.ProductStore.update_price read state:app.store.ProductStore._price_cache",
+            "resolution_status": "resolved",
+            "uncertainty": "Python reference aliasing is not tracked across arbitrary callers."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "Scoped to static class/module identity; external aliasing untracked."
+      },
+      {
+        "revision_sha": "3c0cbf660c7a294e1c135924c36cc4159470f516",
+        "branch": "X",
+        "symbol": "app.store.ProductStore.__init__",
+        "resource_id": "state:app.store.ProductStore.cache_hits",
+        "scope_name": "app.store.ProductStore",
+        "attribute_or_var": "cache_hits",
+        "access_kind": "init",
+        "path": "app/store.py",
+        "location": {
+          "path": "app/store.py",
+          "start_line": 24,
+          "end_line": 24,
+          "start_col": 9,
+          "end_col": 24
+        },
+        "is_handle_receiver": false,
+        "extraction_method": "python_ast_state",
+        "evidence": [
+          {
+            "revision_sha": "3c0cbf660c7a294e1c135924c36cc4159470f516",
+            "branch": "X",
+            "path": "app/store.py",
+            "location": {
+              "path": "app/store.py",
+              "start_line": 24,
+              "end_line": 24,
+              "start_col": 9,
+              "end_col": 24
+            },
+            "extraction_method": "python_ast_state",
+            "summary": "app.store.ProductStore.__init__ init state:app.store.ProductStore.cache_hits",
+            "resolution_status": "resolved",
+            "uncertainty": "Python reference aliasing is not tracked across arbitrary callers."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "Scoped to static class/module identity; external aliasing untracked."
+      },
+      {
+        "revision_sha": "3c0cbf660c7a294e1c135924c36cc4159470f516",
+        "branch": "X",
+        "symbol": "app.store.ProductStore.get_price",
+        "resource_id": "state:app.store.ProductStore.cache_hits",
+        "scope_name": "app.store.ProductStore",
+        "attribute_or_var": "cache_hits",
+        "access_kind": "mutate",
+        "path": "app/store.py",
+        "location": {
+          "path": "app/store.py",
+          "start_line": 30,
+          "end_line": 30,
+          "start_col": 13,
+          "end_col": 28
+        },
+        "is_handle_receiver": false,
+        "extraction_method": "python_ast_state",
+        "evidence": [
+          {
+            "revision_sha": "3c0cbf660c7a294e1c135924c36cc4159470f516",
+            "branch": "X",
+            "path": "app/store.py",
+            "location": {
+              "path": "app/store.py",
+              "start_line": 30,
+              "end_line": 30,
+              "start_col": 13,
+              "end_col": 28
+            },
+            "extraction_method": "python_ast_state",
+            "summary": "app.store.ProductStore.get_price mutate state:app.store.ProductStore.cache_hits",
+            "resolution_status": "resolved",
+            "uncertainty": "Python reference aliasing is not tracked across arbitrary callers."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "Scoped to static class/module identity; external aliasing untracked."
+      },
+      {
+        "revision_sha": "3c0cbf660c7a294e1c135924c36cc4159470f516",
+        "branch": "X",
+        "symbol": "app.store.ProductStore.__init__",
+        "resource_id": "state:app.store.ProductStore.cache_misses",
+        "scope_name": "app.store.ProductStore",
+        "attribute_or_var": "cache_misses",
+        "access_kind": "init",
+        "path": "app/store.py",
+        "location": {
+          "path": "app/store.py",
+          "start_line": 25,
+          "end_line": 25,
+          "start_col": 9,
+          "end_col": 26
+        },
+        "is_handle_receiver": false,
+        "extraction_method": "python_ast_state",
+        "evidence": [
+          {
+            "revision_sha": "3c0cbf660c7a294e1c135924c36cc4159470f516",
+            "branch": "X",
+            "path": "app/store.py",
+            "location": {
+              "path": "app/store.py",
+              "start_line": 25,
+              "end_line": 25,
+              "start_col": 9,
+              "end_col": 26
+            },
+            "extraction_method": "python_ast_state",
+            "summary": "app.store.ProductStore.__init__ init state:app.store.ProductStore.cache_misses",
+            "resolution_status": "resolved",
+            "uncertainty": "Python reference aliasing is not tracked across arbitrary callers."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "Scoped to static class/module identity; external aliasing untracked."
+      },
+      {
+        "revision_sha": "3c0cbf660c7a294e1c135924c36cc4159470f516",
+        "branch": "X",
+        "symbol": "app.store.ProductStore.get_price",
+        "resource_id": "state:app.store.ProductStore.cache_misses",
+        "scope_name": "app.store.ProductStore",
+        "attribute_or_var": "cache_misses",
+        "access_kind": "mutate",
+        "path": "app/store.py",
+        "location": {
+          "path": "app/store.py",
+          "start_line": 40,
+          "end_line": 40,
+          "start_col": 9,
+          "end_col": 26
+        },
+        "is_handle_receiver": false,
+        "extraction_method": "python_ast_state",
+        "evidence": [
+          {
+            "revision_sha": "3c0cbf660c7a294e1c135924c36cc4159470f516",
+            "branch": "X",
+            "path": "app/store.py",
+            "location": {
+              "path": "app/store.py",
+              "start_line": 40,
+              "end_line": 40,
+              "start_col": 9,
+              "end_col": 26
+            },
+            "extraction_method": "python_ast_state",
+            "summary": "app.store.ProductStore.get_price mutate state:app.store.ProductStore.cache_misses",
+            "resolution_status": "resolved",
+            "uncertainty": "Python reference aliasing is not tracked across arbitrary callers."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "Scoped to static class/module identity; external aliasing untracked."
+      },
+      {
+        "revision_sha": "3c0cbf660c7a294e1c135924c36cc4159470f516",
+        "branch": "X",
+        "symbol": "app.store.ProductStore.__init__",
+        "resource_id": "state:app.store.ProductStore.conn",
+        "scope_name": "app.store.ProductStore",
+        "attribute_or_var": "conn",
+        "access_kind": "init",
+        "path": "app/store.py",
+        "location": {
+          "path": "app/store.py",
+          "start_line": 23,
+          "end_line": 23,
+          "start_col": 9,
+          "end_col": 18
+        },
+        "is_handle_receiver": true,
+        "extraction_method": "python_ast_state",
+        "evidence": [
+          {
+            "revision_sha": "3c0cbf660c7a294e1c135924c36cc4159470f516",
+            "branch": "X",
+            "path": "app/store.py",
+            "location": {
+              "path": "app/store.py",
+              "start_line": 23,
+              "end_line": 23,
+              "start_col": 9,
+              "end_col": 18
+            },
+            "extraction_method": "python_ast_state",
+            "summary": "app.store.ProductStore.__init__ init state:app.store.ProductStore.conn",
+            "resolution_status": "resolved",
+            "uncertainty": "Python reference aliasing is not tracked across arbitrary callers."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "Scoped to static class/module identity; external aliasing untracked."
+      },
+      {
+        "revision_sha": "3c0cbf660c7a294e1c135924c36cc4159470f516",
+        "branch": "X",
+        "symbol": "app.store.ProductStore.count_products",
+        "resource_id": "state:app.store.ProductStore.conn",
+        "scope_name": "app.store.ProductStore",
+        "attribute_or_var": "conn",
+        "access_kind": "read",
+        "path": "app/store.py",
+        "location": {
+          "path": "app/store.py",
+          "start_line": 52,
+          "end_line": 52,
+          "start_col": 15,
+          "end_col": 24
+        },
+        "is_handle_receiver": true,
+        "extraction_method": "python_ast_state",
+        "evidence": [
+          {
+            "revision_sha": "3c0cbf660c7a294e1c135924c36cc4159470f516",
+            "branch": "X",
+            "path": "app/store.py",
+            "location": {
+              "path": "app/store.py",
+              "start_line": 52,
+              "end_line": 52,
+              "start_col": 15,
+              "end_col": 24
+            },
+            "extraction_method": "python_ast_state",
+            "summary": "app.store.ProductStore.count_products read state:app.store.ProductStore.conn",
+            "resolution_status": "resolved",
+            "uncertainty": "Python reference aliasing is not tracked across arbitrary callers."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "Scoped to static class/module identity; external aliasing untracked."
+      },
+      {
+        "revision_sha": "3c0cbf660c7a294e1c135924c36cc4159470f516",
+        "branch": "X",
+        "symbol": "app.store.ProductStore.get_price",
+        "resource_id": "state:app.store.ProductStore.conn",
+        "scope_name": "app.store.ProductStore",
+        "attribute_or_var": "conn",
+        "access_kind": "read",
+        "path": "app/store.py",
+        "location": {
+          "path": "app/store.py",
+          "start_line": 32,
+          "end_line": 32,
+          "start_col": 15,
+          "end_col": 24
+        },
+        "is_handle_receiver": true,
+        "extraction_method": "python_ast_state",
+        "evidence": [
+          {
+            "revision_sha": "3c0cbf660c7a294e1c135924c36cc4159470f516",
+            "branch": "X",
+            "path": "app/store.py",
+            "location": {
+              "path": "app/store.py",
+              "start_line": 32,
+              "end_line": 32,
+              "start_col": 15,
+              "end_col": 24
+            },
+            "extraction_method": "python_ast_state",
+            "summary": "app.store.ProductStore.get_price read state:app.store.ProductStore.conn",
+            "resolution_status": "resolved",
+            "uncertainty": "Python reference aliasing is not tracked across arbitrary callers."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "Scoped to static class/module identity; external aliasing untracked."
+      },
+      {
+        "revision_sha": "3c0cbf660c7a294e1c135924c36cc4159470f516",
+        "branch": "X",
+        "symbol": "app.store.ProductStore.list_category_ids",
+        "resource_id": "state:app.store.ProductStore.conn",
+        "scope_name": "app.store.ProductStore",
+        "attribute_or_var": "conn",
+        "access_kind": "read",
+        "path": "app/store.py",
+        "location": {
+          "path": "app/store.py",
+          "start_line": 56,
+          "end_line": 56,
+          "start_col": 16,
+          "end_col": 25
+        },
+        "is_handle_receiver": true,
+        "extraction_method": "python_ast_state",
+        "evidence": [
+          {
+            "revision_sha": "3c0cbf660c7a294e1c135924c36cc4159470f516",
+            "branch": "X",
+            "path": "app/store.py",
+            "location": {
+              "path": "app/store.py",
+              "start_line": 56,
+              "end_line": 56,
+              "start_col": 16,
+              "end_col": 25
+            },
+            "extraction_method": "python_ast_state",
+            "summary": "app.store.ProductStore.list_category_ids read state:app.store.ProductStore.conn",
+            "resolution_status": "resolved",
+            "uncertainty": "Python reference aliasing is not tracked across arbitrary callers."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "Scoped to static class/module identity; external aliasing untracked."
+      },
+      {
+        "revision_sha": "3c0cbf660c7a294e1c135924c36cc4159470f516",
+        "branch": "X",
+        "symbol": "app.store.ProductStore.update_price",
+        "resource_id": "state:app.store.ProductStore.conn",
+        "scope_name": "app.store.ProductStore",
+        "attribute_or_var": "conn",
+        "access_kind": "read",
+        "path": "app/store.py",
+        "location": {
+          "path": "app/store.py",
+          "start_line": 44,
+          "end_line": 44,
+          "start_col": 9,
+          "end_col": 18
+        },
+        "is_handle_receiver": true,
+        "extraction_method": "python_ast_state",
+        "evidence": [
+          {
+            "revision_sha": "3c0cbf660c7a294e1c135924c36cc4159470f516",
+            "branch": "X",
+            "path": "app/store.py",
+            "location": {
+              "path": "app/store.py",
+              "start_line": 44,
+              "end_line": 44,
+              "start_col": 9,
+              "end_col": 18
+            },
+            "extraction_method": "python_ast_state",
+            "summary": "app.store.ProductStore.update_price read state:app.store.ProductStore.conn",
+            "resolution_status": "resolved",
+            "uncertainty": "Python reference aliasing is not tracked across arbitrary callers."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "Scoped to static class/module identity; external aliasing untracked."
+      },
+      {
+        "revision_sha": "3c0cbf660c7a294e1c135924c36cc4159470f516",
+        "branch": "X",
+        "symbol": "app.store.ProductStore.update_price",
+        "resource_id": "state:app.store.ProductStore.conn",
+        "scope_name": "app.store.ProductStore",
+        "attribute_or_var": "conn",
+        "access_kind": "read",
+        "path": "app/store.py",
+        "location": {
+          "path": "app/store.py",
+          "start_line": 48,
+          "end_line": 48,
+          "start_col": 9,
+          "end_col": 18
+        },
+        "is_handle_receiver": true,
+        "extraction_method": "python_ast_state",
+        "evidence": [
+          {
+            "revision_sha": "3c0cbf660c7a294e1c135924c36cc4159470f516",
+            "branch": "X",
+            "path": "app/store.py",
+            "location": {
+              "path": "app/store.py",
+              "start_line": 48,
+              "end_line": 48,
+              "start_col": 9,
+              "end_col": 18
+            },
+            "extraction_method": "python_ast_state",
+            "summary": "app.store.ProductStore.update_price read state:app.store.ProductStore.conn",
+            "resolution_status": "resolved",
+            "uncertainty": "Python reference aliasing is not tracked across arbitrary callers."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "Scoped to static class/module identity; external aliasing untracked."
+      },
+      {
+        "revision_sha": "1f1753025f35893df6b0a643ddf96b8d8291db8f",
+        "branch": "Y",
+        "symbol": "app.store.ProductStore.__init__",
+        "resource_id": "state:app.store.ProductStore.cache_hits",
+        "scope_name": "app.store.ProductStore",
+        "attribute_or_var": "cache_hits",
+        "access_kind": "init",
+        "path": "app/store.py",
+        "location": {
+          "path": "app/store.py",
+          "start_line": 24,
+          "end_line": 24,
+          "start_col": 9,
+          "end_col": 24
+        },
+        "is_handle_receiver": false,
+        "extraction_method": "python_ast_state",
+        "evidence": [
+          {
+            "revision_sha": "1f1753025f35893df6b0a643ddf96b8d8291db8f",
+            "branch": "Y",
+            "path": "app/store.py",
+            "location": {
+              "path": "app/store.py",
+              "start_line": 24,
+              "end_line": 24,
+              "start_col": 9,
+              "end_col": 24
+            },
+            "extraction_method": "python_ast_state",
+            "summary": "app.store.ProductStore.__init__ init state:app.store.ProductStore.cache_hits",
+            "resolution_status": "resolved",
+            "uncertainty": "Python reference aliasing is not tracked across arbitrary callers."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "Scoped to static class/module identity; external aliasing untracked."
+      },
+      {
+        "revision_sha": "1f1753025f35893df6b0a643ddf96b8d8291db8f",
+        "branch": "Y",
+        "symbol": "app.store.ProductStore.__init__",
+        "resource_id": "state:app.store.ProductStore.cache_misses",
+        "scope_name": "app.store.ProductStore",
+        "attribute_or_var": "cache_misses",
+        "access_kind": "init",
+        "path": "app/store.py",
+        "location": {
+          "path": "app/store.py",
+          "start_line": 25,
+          "end_line": 25,
+          "start_col": 9,
+          "end_col": 26
+        },
+        "is_handle_receiver": false,
+        "extraction_method": "python_ast_state",
+        "evidence": [
+          {
+            "revision_sha": "1f1753025f35893df6b0a643ddf96b8d8291db8f",
+            "branch": "Y",
+            "path": "app/store.py",
+            "location": {
+              "path": "app/store.py",
+              "start_line": 25,
+              "end_line": 25,
+              "start_col": 9,
+              "end_col": 26
+            },
+            "extraction_method": "python_ast_state",
+            "summary": "app.store.ProductStore.__init__ init state:app.store.ProductStore.cache_misses",
+            "resolution_status": "resolved",
+            "uncertainty": "Python reference aliasing is not tracked across arbitrary callers."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "Scoped to static class/module identity; external aliasing untracked."
+      },
+      {
+        "revision_sha": "1f1753025f35893df6b0a643ddf96b8d8291db8f",
+        "branch": "Y",
+        "symbol": "app.store.ProductStore.get_price",
+        "resource_id": "state:app.store.ProductStore.cache_misses",
+        "scope_name": "app.store.ProductStore",
+        "attribute_or_var": "cache_misses",
+        "access_kind": "mutate",
+        "path": "app/store.py",
+        "location": {
+          "path": "app/store.py",
+          "start_line": 34,
+          "end_line": 34,
+          "start_col": 9,
+          "end_col": 26
+        },
+        "is_handle_receiver": false,
+        "extraction_method": "python_ast_state",
+        "evidence": [
+          {
+            "revision_sha": "1f1753025f35893df6b0a643ddf96b8d8291db8f",
+            "branch": "Y",
+            "path": "app/store.py",
+            "location": {
+              "path": "app/store.py",
+              "start_line": 34,
+              "end_line": 34,
+              "start_col": 9,
+              "end_col": 26
+            },
+            "extraction_method": "python_ast_state",
+            "summary": "app.store.ProductStore.get_price mutate state:app.store.ProductStore.cache_misses",
+            "resolution_status": "resolved",
+            "uncertainty": "Python reference aliasing is not tracked across arbitrary callers."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "Scoped to static class/module identity; external aliasing untracked."
+      },
+      {
+        "revision_sha": "1f1753025f35893df6b0a643ddf96b8d8291db8f",
+        "branch": "Y",
+        "symbol": "app.store.ProductStore.__init__",
+        "resource_id": "state:app.store.ProductStore.conn",
+        "scope_name": "app.store.ProductStore",
+        "attribute_or_var": "conn",
+        "access_kind": "init",
+        "path": "app/store.py",
+        "location": {
+          "path": "app/store.py",
+          "start_line": 23,
+          "end_line": 23,
+          "start_col": 9,
+          "end_col": 18
+        },
+        "is_handle_receiver": true,
+        "extraction_method": "python_ast_state",
+        "evidence": [
+          {
+            "revision_sha": "1f1753025f35893df6b0a643ddf96b8d8291db8f",
+            "branch": "Y",
+            "path": "app/store.py",
+            "location": {
+              "path": "app/store.py",
+              "start_line": 23,
+              "end_line": 23,
+              "start_col": 9,
+              "end_col": 18
+            },
+            "extraction_method": "python_ast_state",
+            "summary": "app.store.ProductStore.__init__ init state:app.store.ProductStore.conn",
+            "resolution_status": "resolved",
+            "uncertainty": "Python reference aliasing is not tracked across arbitrary callers."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "Scoped to static class/module identity; external aliasing untracked."
+      },
+      {
+        "revision_sha": "1f1753025f35893df6b0a643ddf96b8d8291db8f",
+        "branch": "Y",
+        "symbol": "app.store.ProductStore.apply_bulk_adjustment",
+        "resource_id": "state:app.store.ProductStore.conn",
+        "scope_name": "app.store.ProductStore",
+        "attribute_or_var": "conn",
+        "access_kind": "read",
+        "path": "app/store.py",
+        "location": {
+          "path": "app/store.py",
+          "start_line": 56,
+          "end_line": 56,
+          "start_col": 15,
+          "end_col": 24
+        },
+        "is_handle_receiver": true,
+        "extraction_method": "python_ast_state",
+        "evidence": [
+          {
+            "revision_sha": "1f1753025f35893df6b0a643ddf96b8d8291db8f",
+            "branch": "Y",
+            "path": "app/store.py",
+            "location": {
+              "path": "app/store.py",
+              "start_line": 56,
+              "end_line": 56,
+              "start_col": 15,
+              "end_col": 24
+            },
+            "extraction_method": "python_ast_state",
+            "summary": "app.store.ProductStore.apply_bulk_adjustment read state:app.store.ProductStore.conn",
+            "resolution_status": "resolved",
+            "uncertainty": "Python reference aliasing is not tracked across arbitrary callers."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "Scoped to static class/module identity; external aliasing untracked."
+      },
+      {
+        "revision_sha": "1f1753025f35893df6b0a643ddf96b8d8291db8f",
+        "branch": "Y",
+        "symbol": "app.store.ProductStore.apply_bulk_adjustment",
+        "resource_id": "state:app.store.ProductStore.conn",
+        "scope_name": "app.store.ProductStore",
+        "attribute_or_var": "conn",
+        "access_kind": "read",
+        "path": "app/store.py",
+        "location": {
+          "path": "app/store.py",
+          "start_line": 60,
+          "end_line": 60,
+          "start_col": 9,
+          "end_col": 18
+        },
+        "is_handle_receiver": true,
+        "extraction_method": "python_ast_state",
+        "evidence": [
+          {
+            "revision_sha": "1f1753025f35893df6b0a643ddf96b8d8291db8f",
+            "branch": "Y",
+            "path": "app/store.py",
+            "location": {
+              "path": "app/store.py",
+              "start_line": 60,
+              "end_line": 60,
+              "start_col": 9,
+              "end_col": 18
+            },
+            "extraction_method": "python_ast_state",
+            "summary": "app.store.ProductStore.apply_bulk_adjustment read state:app.store.ProductStore.conn",
+            "resolution_status": "resolved",
+            "uncertainty": "Python reference aliasing is not tracked across arbitrary callers."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "Scoped to static class/module identity; external aliasing untracked."
+      },
+      {
+        "revision_sha": "1f1753025f35893df6b0a643ddf96b8d8291db8f",
+        "branch": "Y",
+        "symbol": "app.store.ProductStore.count_products",
+        "resource_id": "state:app.store.ProductStore.conn",
+        "scope_name": "app.store.ProductStore",
+        "attribute_or_var": "conn",
+        "access_kind": "read",
+        "path": "app/store.py",
+        "location": {
+          "path": "app/store.py",
+          "start_line": 45,
+          "end_line": 45,
+          "start_col": 15,
+          "end_col": 24
+        },
+        "is_handle_receiver": true,
+        "extraction_method": "python_ast_state",
+        "evidence": [
+          {
+            "revision_sha": "1f1753025f35893df6b0a643ddf96b8d8291db8f",
+            "branch": "Y",
+            "path": "app/store.py",
+            "location": {
+              "path": "app/store.py",
+              "start_line": 45,
+              "end_line": 45,
+              "start_col": 15,
+              "end_col": 24
+            },
+            "extraction_method": "python_ast_state",
+            "summary": "app.store.ProductStore.count_products read state:app.store.ProductStore.conn",
+            "resolution_status": "resolved",
+            "uncertainty": "Python reference aliasing is not tracked across arbitrary callers."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "Scoped to static class/module identity; external aliasing untracked."
+      },
+      {
+        "revision_sha": "1f1753025f35893df6b0a643ddf96b8d8291db8f",
+        "branch": "Y",
+        "symbol": "app.store.ProductStore.get_price",
+        "resource_id": "state:app.store.ProductStore.conn",
+        "scope_name": "app.store.ProductStore",
+        "attribute_or_var": "conn",
+        "access_kind": "read",
+        "path": "app/store.py",
+        "location": {
+          "path": "app/store.py",
+          "start_line": 28,
+          "end_line": 28,
+          "start_col": 15,
+          "end_col": 24
+        },
+        "is_handle_receiver": true,
+        "extraction_method": "python_ast_state",
+        "evidence": [
+          {
+            "revision_sha": "1f1753025f35893df6b0a643ddf96b8d8291db8f",
+            "branch": "Y",
+            "path": "app/store.py",
+            "location": {
+              "path": "app/store.py",
+              "start_line": 28,
+              "end_line": 28,
+              "start_col": 15,
+              "end_col": 24
+            },
+            "extraction_method": "python_ast_state",
+            "summary": "app.store.ProductStore.get_price read state:app.store.ProductStore.conn",
+            "resolution_status": "resolved",
+            "uncertainty": "Python reference aliasing is not tracked across arbitrary callers."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "Scoped to static class/module identity; external aliasing untracked."
+      },
+      {
+        "revision_sha": "1f1753025f35893df6b0a643ddf96b8d8291db8f",
+        "branch": "Y",
+        "symbol": "app.store.ProductStore.list_category_ids",
+        "resource_id": "state:app.store.ProductStore.conn",
+        "scope_name": "app.store.ProductStore",
+        "attribute_or_var": "conn",
+        "access_kind": "read",
+        "path": "app/store.py",
+        "location": {
+          "path": "app/store.py",
+          "start_line": 49,
+          "end_line": 49,
+          "start_col": 16,
+          "end_col": 25
+        },
+        "is_handle_receiver": true,
+        "extraction_method": "python_ast_state",
+        "evidence": [
+          {
+            "revision_sha": "1f1753025f35893df6b0a643ddf96b8d8291db8f",
+            "branch": "Y",
+            "path": "app/store.py",
+            "location": {
+              "path": "app/store.py",
+              "start_line": 49,
+              "end_line": 49,
+              "start_col": 16,
+              "end_col": 25
+            },
+            "extraction_method": "python_ast_state",
+            "summary": "app.store.ProductStore.list_category_ids read state:app.store.ProductStore.conn",
+            "resolution_status": "resolved",
+            "uncertainty": "Python reference aliasing is not tracked across arbitrary callers."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "Scoped to static class/module identity; external aliasing untracked."
+      },
+      {
+        "revision_sha": "1f1753025f35893df6b0a643ddf96b8d8291db8f",
+        "branch": "Y",
+        "symbol": "app.store.ProductStore.update_price",
+        "resource_id": "state:app.store.ProductStore.conn",
+        "scope_name": "app.store.ProductStore",
+        "attribute_or_var": "conn",
+        "access_kind": "read",
+        "path": "app/store.py",
+        "location": {
+          "path": "app/store.py",
+          "start_line": 38,
+          "end_line": 38,
+          "start_col": 9,
+          "end_col": 18
+        },
+        "is_handle_receiver": true,
+        "extraction_method": "python_ast_state",
+        "evidence": [
+          {
+            "revision_sha": "1f1753025f35893df6b0a643ddf96b8d8291db8f",
+            "branch": "Y",
+            "path": "app/store.py",
+            "location": {
+              "path": "app/store.py",
+              "start_line": 38,
+              "end_line": 38,
+              "start_col": 9,
+              "end_col": 18
+            },
+            "extraction_method": "python_ast_state",
+            "summary": "app.store.ProductStore.update_price read state:app.store.ProductStore.conn",
+            "resolution_status": "resolved",
+            "uncertainty": "Python reference aliasing is not tracked across arbitrary callers."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "Scoped to static class/module identity; external aliasing untracked."
+      },
+      {
+        "revision_sha": "1f1753025f35893df6b0a643ddf96b8d8291db8f",
+        "branch": "Y",
+        "symbol": "app.store.ProductStore.update_price",
+        "resource_id": "state:app.store.ProductStore.conn",
+        "scope_name": "app.store.ProductStore",
+        "attribute_or_var": "conn",
+        "access_kind": "read",
+        "path": "app/store.py",
+        "location": {
+          "path": "app/store.py",
+          "start_line": 42,
+          "end_line": 42,
+          "start_col": 9,
+          "end_col": 18
+        },
+        "is_handle_receiver": true,
+        "extraction_method": "python_ast_state",
+        "evidence": [
+          {
+            "revision_sha": "1f1753025f35893df6b0a643ddf96b8d8291db8f",
+            "branch": "Y",
+            "path": "app/store.py",
+            "location": {
+              "path": "app/store.py",
+              "start_line": 42,
+              "end_line": 42,
+              "start_col": 9,
+              "end_col": 18
+            },
+            "extraction_method": "python_ast_state",
+            "summary": "app.store.ProductStore.update_price read state:app.store.ProductStore.conn",
+            "resolution_status": "resolved",
+            "uncertainty": "Python reference aliasing is not tracked across arbitrary callers."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "Scoped to static class/module identity; external aliasing untracked."
+      }
+    ],
+    "diagnostics": []
+  },
+  {
+    "fixture_id": "MF-002",
+    "imports": [
+      {
+        "revision_sha": "27f8b95af5e33fd134581da87b8abf4a8656e3d7",
+        "branch": "X",
+        "source_module": "app.orders",
+        "source_path": "app/orders.py",
+        "location": {
+          "path": "app/orders.py",
+          "start_line": 3,
+          "end_line": 3,
+          "start_col": 1,
+          "end_col": 35
+        },
+        "imported_module": "__future__",
+        "imported_symbol": "annotations",
+        "alias": null,
+        "is_relative": false,
+        "resolved_target": "__future__.annotations",
+        "extraction_method": "python_ast_import",
+        "evidence": [
+          {
+            "revision_sha": "27f8b95af5e33fd134581da87b8abf4a8656e3d7",
+            "branch": "X",
+            "path": "app/orders.py",
+            "location": {
+              "path": "app/orders.py",
+              "start_line": 3,
+              "end_line": 3,
+              "start_col": 1,
+              "end_col": 35
+            },
+            "extraction_method": "python_ast_import",
+            "summary": "Import binding annotations -> __future__.annotations",
+            "resolution_status": "external",
+            "uncertainty": "External library import boundary (not parsed statically)."
+          }
+        ],
+        "resolution_status": "external",
+        "uncertainty": "External library import boundary (not parsed statically)."
+      },
+      {
+        "revision_sha": "27f8b95af5e33fd134581da87b8abf4a8656e3d7",
+        "branch": "X",
+        "source_module": "app.orders",
+        "source_path": "app/orders.py",
+        "location": {
+          "path": "app/orders.py",
+          "start_line": 5,
+          "end_line": 5,
+          "start_col": 1,
+          "end_col": 15
+        },
+        "imported_module": "sqlite3",
+        "imported_symbol": null,
+        "alias": null,
+        "is_relative": false,
+        "resolved_target": "sqlite3",
+        "extraction_method": "python_ast_import",
+        "evidence": [
+          {
+            "revision_sha": "27f8b95af5e33fd134581da87b8abf4a8656e3d7",
+            "branch": "X",
+            "path": "app/orders.py",
+            "location": {
+              "path": "app/orders.py",
+              "start_line": 5,
+              "end_line": 5,
+              "start_col": 1,
+              "end_col": 15
+            },
+            "extraction_method": "python_ast_import",
+            "summary": "Import binding sqlite3 -> sqlite3",
+            "resolution_status": "external",
+            "uncertainty": "External library import boundary (not parsed statically)."
+          }
+        ],
+        "resolution_status": "external",
+        "uncertainty": "External library import boundary (not parsed statically)."
+      },
+      {
+        "revision_sha": "21e2dcfae64536225568169b5c789c1af8ae1ab7",
+        "branch": "Y",
+        "source_module": "app.orders",
+        "source_path": "app/orders.py",
+        "location": {
+          "path": "app/orders.py",
+          "start_line": 3,
+          "end_line": 3,
+          "start_col": 1,
+          "end_col": 35
+        },
+        "imported_module": "__future__",
+        "imported_symbol": "annotations",
+        "alias": null,
+        "is_relative": false,
+        "resolved_target": "__future__.annotations",
+        "extraction_method": "python_ast_import",
+        "evidence": [
+          {
+            "revision_sha": "21e2dcfae64536225568169b5c789c1af8ae1ab7",
+            "branch": "Y",
+            "path": "app/orders.py",
+            "location": {
+              "path": "app/orders.py",
+              "start_line": 3,
+              "end_line": 3,
+              "start_col": 1,
+              "end_col": 35
+            },
+            "extraction_method": "python_ast_import",
+            "summary": "Import binding annotations -> __future__.annotations",
+            "resolution_status": "external",
+            "uncertainty": "External library import boundary (not parsed statically)."
+          }
+        ],
+        "resolution_status": "external",
+        "uncertainty": "External library import boundary (not parsed statically)."
+      },
+      {
+        "revision_sha": "21e2dcfae64536225568169b5c789c1af8ae1ab7",
+        "branch": "Y",
+        "source_module": "app.orders",
+        "source_path": "app/orders.py",
+        "location": {
+          "path": "app/orders.py",
+          "start_line": 5,
+          "end_line": 5,
+          "start_col": 1,
+          "end_col": 15
+        },
+        "imported_module": "sqlite3",
+        "imported_symbol": null,
+        "alias": null,
+        "is_relative": false,
+        "resolved_target": "sqlite3",
+        "extraction_method": "python_ast_import",
+        "evidence": [
+          {
+            "revision_sha": "21e2dcfae64536225568169b5c789c1af8ae1ab7",
+            "branch": "Y",
+            "path": "app/orders.py",
+            "location": {
+              "path": "app/orders.py",
+              "start_line": 5,
+              "end_line": 5,
+              "start_col": 1,
+              "end_col": 15
+            },
+            "extraction_method": "python_ast_import",
+            "summary": "Import binding sqlite3 -> sqlite3",
+            "resolution_status": "external",
+            "uncertainty": "External library import boundary (not parsed statically)."
+          }
+        ],
+        "resolution_status": "external",
+        "uncertainty": "External library import boundary (not parsed statically)."
+      }
+    ],
+    "calls": [
+      {
+        "revision_sha": "27f8b95af5e33fd134581da87b8abf4a8656e3d7",
+        "branch": "X",
+        "caller_symbol": "app.orders.OrdersService.list_orders_page",
+        "path": "app/orders.py",
+        "location": {
+          "path": "app/orders.py",
+          "start_line": 58,
+          "end_line": 58,
+          "start_col": 18,
+          "end_col": 51
+        },
+        "call_expression": "self._fetch_page",
+        "target_symbol": "app.orders.OrdersService._fetch_page",
+        "in_loop": false,
+        "is_dynamic": false,
+        "extraction_method": "python_ast_call",
+        "evidence": [
+          {
+            "revision_sha": "27f8b95af5e33fd134581da87b8abf4a8656e3d7",
+            "branch": "X",
+            "path": "app/orders.py",
+            "location": {
+              "path": "app/orders.py",
+              "start_line": 58,
+              "end_line": 58,
+              "start_col": 18,
+              "end_col": 51
+            },
+            "extraction_method": "python_ast_call",
+            "summary": "app.orders.OrdersService.list_orders_page calls app.orders.OrdersService._fetch_page",
+            "resolution_status": "resolved",
+            "uncertainty": ""
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": ""
+      },
+      {
+        "revision_sha": "27f8b95af5e33fd134581da87b8abf4a8656e3d7",
+        "branch": "X",
+        "caller_symbol": "app.orders.OrdersService.list_orders_page",
+        "path": "app/orders.py",
+        "location": {
+          "path": "app/orders.py",
+          "start_line": 59,
+          "end_line": 59,
+          "start_col": 16,
+          "end_col": 42
+        },
+        "call_expression": "self._attach_items",
+        "target_symbol": "app.orders.OrdersService._attach_items",
+        "in_loop": false,
+        "is_dynamic": false,
+        "extraction_method": "python_ast_call",
+        "evidence": [
+          {
+            "revision_sha": "27f8b95af5e33fd134581da87b8abf4a8656e3d7",
+            "branch": "X",
+            "path": "app/orders.py",
+            "location": {
+              "path": "app/orders.py",
+              "start_line": 59,
+              "end_line": 59,
+              "start_col": 16,
+              "end_col": 42
+            },
+            "extraction_method": "python_ast_call",
+            "summary": "app.orders.OrdersService.list_orders_page calls app.orders.OrdersService._attach_items",
+            "resolution_status": "resolved",
+            "uncertainty": ""
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": ""
+      },
+      {
+        "revision_sha": "21e2dcfae64536225568169b5c789c1af8ae1ab7",
+        "branch": "Y",
+        "caller_symbol": "app.orders.OrdersService.list_orders_page",
+        "path": "app/orders.py",
+        "location": {
+          "path": "app/orders.py",
+          "start_line": 58,
+          "end_line": 58,
+          "start_col": 18,
+          "end_col": 51
+        },
+        "call_expression": "self._fetch_page",
+        "target_symbol": "app.orders.OrdersService._fetch_page",
+        "in_loop": false,
+        "is_dynamic": false,
+        "extraction_method": "python_ast_call",
+        "evidence": [
+          {
+            "revision_sha": "21e2dcfae64536225568169b5c789c1af8ae1ab7",
+            "branch": "Y",
+            "path": "app/orders.py",
+            "location": {
+              "path": "app/orders.py",
+              "start_line": 58,
+              "end_line": 58,
+              "start_col": 18,
+              "end_col": 51
+            },
+            "extraction_method": "python_ast_call",
+            "summary": "app.orders.OrdersService.list_orders_page calls app.orders.OrdersService._fetch_page",
+            "resolution_status": "resolved",
+            "uncertainty": ""
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": ""
+      },
+      {
+        "revision_sha": "21e2dcfae64536225568169b5c789c1af8ae1ab7",
+        "branch": "Y",
+        "caller_symbol": "app.orders.OrdersService.list_orders_page",
+        "path": "app/orders.py",
+        "location": {
+          "path": "app/orders.py",
+          "start_line": 59,
+          "end_line": 59,
+          "start_col": 16,
+          "end_col": 42
+        },
+        "call_expression": "self._attach_items",
+        "target_symbol": "app.orders.OrdersService._attach_items",
+        "in_loop": false,
+        "is_dynamic": false,
+        "extraction_method": "python_ast_call",
+        "evidence": [
+          {
+            "revision_sha": "21e2dcfae64536225568169b5c789c1af8ae1ab7",
+            "branch": "Y",
+            "path": "app/orders.py",
+            "location": {
+              "path": "app/orders.py",
+              "start_line": 59,
+              "end_line": 59,
+              "start_col": 16,
+              "end_col": 42
+            },
+            "extraction_method": "python_ast_call",
+            "summary": "app.orders.OrdersService.list_orders_page calls app.orders.OrdersService._attach_items",
+            "resolution_status": "resolved",
+            "uncertainty": ""
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": ""
+      }
+    ],
+    "shared_state_accesses": [
+      {
+        "revision_sha": "27f8b95af5e33fd134581da87b8abf4a8656e3d7",
+        "branch": "X",
+        "symbol": "app.orders.OrdersService.__init__",
+        "resource_id": "state:app.orders.OrdersService.conn",
+        "scope_name": "app.orders.OrdersService",
+        "attribute_or_var": "conn",
+        "access_kind": "init",
+        "path": "app/orders.py",
+        "location": {
+          "path": "app/orders.py",
+          "start_line": 34,
+          "end_line": 34,
+          "start_col": 9,
+          "end_col": 18
+        },
+        "is_handle_receiver": true,
+        "extraction_method": "python_ast_state",
+        "evidence": [
+          {
+            "revision_sha": "27f8b95af5e33fd134581da87b8abf4a8656e3d7",
+            "branch": "X",
+            "path": "app/orders.py",
+            "location": {
+              "path": "app/orders.py",
+              "start_line": 34,
+              "end_line": 34,
+              "start_col": 9,
+              "end_col": 18
+            },
+            "extraction_method": "python_ast_state",
+            "summary": "app.orders.OrdersService.__init__ init state:app.orders.OrdersService.conn",
+            "resolution_status": "resolved",
+            "uncertainty": "Python reference aliasing is not tracked across arbitrary callers."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "Scoped to static class/module identity; external aliasing untracked."
+      },
+      {
+        "revision_sha": "27f8b95af5e33fd134581da87b8abf4a8656e3d7",
+        "branch": "X",
+        "symbol": "app.orders.OrdersService._fetch_page",
+        "resource_id": "state:app.orders.OrdersService.conn",
+        "scope_name": "app.orders.OrdersService",
+        "attribute_or_var": "conn",
+        "access_kind": "read",
+        "path": "app/orders.py",
+        "location": {
+          "path": "app/orders.py",
+          "start_line": 38,
+          "end_line": 38,
+          "start_col": 16,
+          "end_col": 25
+        },
+        "is_handle_receiver": true,
+        "extraction_method": "python_ast_state",
+        "evidence": [
+          {
+            "revision_sha": "27f8b95af5e33fd134581da87b8abf4a8656e3d7",
+            "branch": "X",
+            "path": "app/orders.py",
+            "location": {
+              "path": "app/orders.py",
+              "start_line": 38,
+              "end_line": 38,
+              "start_col": 16,
+              "end_col": 25
+            },
+            "extraction_method": "python_ast_state",
+            "summary": "app.orders.OrdersService._fetch_page read state:app.orders.OrdersService.conn",
+            "resolution_status": "resolved",
+            "uncertainty": "Python reference aliasing is not tracked across arbitrary callers."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "Scoped to static class/module identity; external aliasing untracked."
+      },
+      {
+        "revision_sha": "27f8b95af5e33fd134581da87b8abf4a8656e3d7",
+        "branch": "X",
+        "symbol": "app.orders.OrdersService.count_orders",
+        "resource_id": "state:app.orders.OrdersService.conn",
+        "scope_name": "app.orders.OrdersService",
+        "attribute_or_var": "conn",
+        "access_kind": "read",
+        "path": "app/orders.py",
+        "location": {
+          "path": "app/orders.py",
+          "start_line": 54,
+          "end_line": 54,
+          "start_col": 15,
+          "end_col": 24
+        },
+        "is_handle_receiver": true,
+        "extraction_method": "python_ast_state",
+        "evidence": [
+          {
+            "revision_sha": "27f8b95af5e33fd134581da87b8abf4a8656e3d7",
+            "branch": "X",
+            "path": "app/orders.py",
+            "location": {
+              "path": "app/orders.py",
+              "start_line": 54,
+              "end_line": 54,
+              "start_col": 15,
+              "end_col": 24
+            },
+            "extraction_method": "python_ast_state",
+            "summary": "app.orders.OrdersService.count_orders read state:app.orders.OrdersService.conn",
+            "resolution_status": "resolved",
+            "uncertainty": "Python reference aliasing is not tracked across arbitrary callers."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "Scoped to static class/module identity; external aliasing untracked."
+      },
+      {
+        "revision_sha": "21e2dcfae64536225568169b5c789c1af8ae1ab7",
+        "branch": "Y",
+        "symbol": "app.orders.OrdersService.__init__",
+        "resource_id": "state:app.orders.OrdersService.conn",
+        "scope_name": "app.orders.OrdersService",
+        "attribute_or_var": "conn",
+        "access_kind": "init",
+        "path": "app/orders.py",
+        "location": {
+          "path": "app/orders.py",
+          "start_line": 34,
+          "end_line": 34,
+          "start_col": 9,
+          "end_col": 18
+        },
+        "is_handle_receiver": true,
+        "extraction_method": "python_ast_state",
+        "evidence": [
+          {
+            "revision_sha": "21e2dcfae64536225568169b5c789c1af8ae1ab7",
+            "branch": "Y",
+            "path": "app/orders.py",
+            "location": {
+              "path": "app/orders.py",
+              "start_line": 34,
+              "end_line": 34,
+              "start_col": 9,
+              "end_col": 18
+            },
+            "extraction_method": "python_ast_state",
+            "summary": "app.orders.OrdersService.__init__ init state:app.orders.OrdersService.conn",
+            "resolution_status": "resolved",
+            "uncertainty": "Python reference aliasing is not tracked across arbitrary callers."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "Scoped to static class/module identity; external aliasing untracked."
+      },
+      {
+        "revision_sha": "21e2dcfae64536225568169b5c789c1af8ae1ab7",
+        "branch": "Y",
+        "symbol": "app.orders.OrdersService._attach_items",
+        "resource_id": "state:app.orders.OrdersService.conn",
+        "scope_name": "app.orders.OrdersService",
+        "attribute_or_var": "conn",
+        "access_kind": "read",
+        "path": "app/orders.py",
+        "location": {
+          "path": "app/orders.py",
+          "start_line": 66,
+          "end_line": 66,
+          "start_col": 16,
+          "end_col": 25
+        },
+        "is_handle_receiver": true,
+        "extraction_method": "python_ast_state",
+        "evidence": [
+          {
+            "revision_sha": "21e2dcfae64536225568169b5c789c1af8ae1ab7",
+            "branch": "Y",
+            "path": "app/orders.py",
+            "location": {
+              "path": "app/orders.py",
+              "start_line": 66,
+              "end_line": 66,
+              "start_col": 16,
+              "end_col": 25
+            },
+            "extraction_method": "python_ast_state",
+            "summary": "app.orders.OrdersService._attach_items read state:app.orders.OrdersService.conn",
+            "resolution_status": "resolved",
+            "uncertainty": "Python reference aliasing is not tracked across arbitrary callers."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "Scoped to static class/module identity; external aliasing untracked."
+      },
+      {
+        "revision_sha": "21e2dcfae64536225568169b5c789c1af8ae1ab7",
+        "branch": "Y",
+        "symbol": "app.orders.OrdersService._fetch_page",
+        "resource_id": "state:app.orders.OrdersService.conn",
+        "scope_name": "app.orders.OrdersService",
+        "attribute_or_var": "conn",
+        "access_kind": "read",
+        "path": "app/orders.py",
+        "location": {
+          "path": "app/orders.py",
+          "start_line": 38,
+          "end_line": 38,
+          "start_col": 16,
+          "end_col": 25
+        },
+        "is_handle_receiver": true,
+        "extraction_method": "python_ast_state",
+        "evidence": [
+          {
+            "revision_sha": "21e2dcfae64536225568169b5c789c1af8ae1ab7",
+            "branch": "Y",
+            "path": "app/orders.py",
+            "location": {
+              "path": "app/orders.py",
+              "start_line": 38,
+              "end_line": 38,
+              "start_col": 16,
+              "end_col": 25
+            },
+            "extraction_method": "python_ast_state",
+            "summary": "app.orders.OrdersService._fetch_page read state:app.orders.OrdersService.conn",
+            "resolution_status": "resolved",
+            "uncertainty": "Python reference aliasing is not tracked across arbitrary callers."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "Scoped to static class/module identity; external aliasing untracked."
+      },
+      {
+        "revision_sha": "21e2dcfae64536225568169b5c789c1af8ae1ab7",
+        "branch": "Y",
+        "symbol": "app.orders.OrdersService.count_orders",
+        "resource_id": "state:app.orders.OrdersService.conn",
+        "scope_name": "app.orders.OrdersService",
+        "attribute_or_var": "conn",
+        "access_kind": "read",
+        "path": "app/orders.py",
+        "location": {
+          "path": "app/orders.py",
+          "start_line": 54,
+          "end_line": 54,
+          "start_col": 15,
+          "end_col": 24
+        },
+        "is_handle_receiver": true,
+        "extraction_method": "python_ast_state",
+        "evidence": [
+          {
+            "revision_sha": "21e2dcfae64536225568169b5c789c1af8ae1ab7",
+            "branch": "Y",
+            "path": "app/orders.py",
+            "location": {
+              "path": "app/orders.py",
+              "start_line": 54,
+              "end_line": 54,
+              "start_col": 15,
+              "end_col": 24
+            },
+            "extraction_method": "python_ast_state",
+            "summary": "app.orders.OrdersService.count_orders read state:app.orders.OrdersService.conn",
+            "resolution_status": "resolved",
+            "uncertainty": "Python reference aliasing is not tracked across arbitrary callers."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "Scoped to static class/module identity; external aliasing untracked."
+      }
+    ],
+    "diagnostics": []
+  },
+  {
+    "fixture_id": "MF-003",
+    "imports": [
+      {
+        "revision_sha": "ef0ac8c0cdc85d53ea86e2eabb756f77a728fd57",
+        "branch": "X",
+        "source_module": "app.catalog",
+        "source_path": "app/catalog.py",
+        "location": {
+          "path": "app/catalog.py",
+          "start_line": 3,
+          "end_line": 3,
+          "start_col": 1,
+          "end_col": 35
+        },
+        "imported_module": "__future__",
+        "imported_symbol": "annotations",
+        "alias": null,
+        "is_relative": false,
+        "resolved_target": "__future__.annotations",
+        "extraction_method": "python_ast_import",
+        "evidence": [
+          {
+            "revision_sha": "ef0ac8c0cdc85d53ea86e2eabb756f77a728fd57",
+            "branch": "X",
+            "path": "app/catalog.py",
+            "location": {
+              "path": "app/catalog.py",
+              "start_line": 3,
+              "end_line": 3,
+              "start_col": 1,
+              "end_col": 35
+            },
+            "extraction_method": "python_ast_import",
+            "summary": "Import binding annotations -> __future__.annotations",
+            "resolution_status": "external",
+            "uncertainty": "External library import boundary (not parsed statically)."
+          }
+        ],
+        "resolution_status": "external",
+        "uncertainty": "External library import boundary (not parsed statically)."
+      },
+      {
+        "revision_sha": "ef0ac8c0cdc85d53ea86e2eabb756f77a728fd57",
+        "branch": "X",
+        "source_module": "app.catalog",
+        "source_path": "app/catalog.py",
+        "location": {
+          "path": "app/catalog.py",
+          "start_line": 5,
+          "end_line": 5,
+          "start_col": 1,
+          "end_col": 15
+        },
+        "imported_module": "sqlite3",
+        "imported_symbol": null,
+        "alias": null,
+        "is_relative": false,
+        "resolved_target": "sqlite3",
+        "extraction_method": "python_ast_import",
+        "evidence": [
+          {
+            "revision_sha": "ef0ac8c0cdc85d53ea86e2eabb756f77a728fd57",
+            "branch": "X",
+            "path": "app/catalog.py",
+            "location": {
+              "path": "app/catalog.py",
+              "start_line": 5,
+              "end_line": 5,
+              "start_col": 1,
+              "end_col": 15
+            },
+            "extraction_method": "python_ast_import",
+            "summary": "Import binding sqlite3 -> sqlite3",
+            "resolution_status": "external",
+            "uncertainty": "External library import boundary (not parsed statically)."
+          }
+        ],
+        "resolution_status": "external",
+        "uncertainty": "External library import boundary (not parsed statically)."
+      },
+      {
+        "revision_sha": "9a89a8a2f96a9c827c911e40e769baf72da282c6",
+        "branch": "Y",
+        "source_module": "app.catalog",
+        "source_path": "app/catalog.py",
+        "location": {
+          "path": "app/catalog.py",
+          "start_line": 3,
+          "end_line": 3,
+          "start_col": 1,
+          "end_col": 35
+        },
+        "imported_module": "__future__",
+        "imported_symbol": "annotations",
+        "alias": null,
+        "is_relative": false,
+        "resolved_target": "__future__.annotations",
+        "extraction_method": "python_ast_import",
+        "evidence": [
+          {
+            "revision_sha": "9a89a8a2f96a9c827c911e40e769baf72da282c6",
+            "branch": "Y",
+            "path": "app/catalog.py",
+            "location": {
+              "path": "app/catalog.py",
+              "start_line": 3,
+              "end_line": 3,
+              "start_col": 1,
+              "end_col": 35
+            },
+            "extraction_method": "python_ast_import",
+            "summary": "Import binding annotations -> __future__.annotations",
+            "resolution_status": "external",
+            "uncertainty": "External library import boundary (not parsed statically)."
+          }
+        ],
+        "resolution_status": "external",
+        "uncertainty": "External library import boundary (not parsed statically)."
+      },
+      {
+        "revision_sha": "9a89a8a2f96a9c827c911e40e769baf72da282c6",
+        "branch": "Y",
+        "source_module": "app.catalog",
+        "source_path": "app/catalog.py",
+        "location": {
+          "path": "app/catalog.py",
+          "start_line": 5,
+          "end_line": 5,
+          "start_col": 1,
+          "end_col": 15
+        },
+        "imported_module": "sqlite3",
+        "imported_symbol": null,
+        "alias": null,
+        "is_relative": false,
+        "resolved_target": "sqlite3",
+        "extraction_method": "python_ast_import",
+        "evidence": [
+          {
+            "revision_sha": "9a89a8a2f96a9c827c911e40e769baf72da282c6",
+            "branch": "Y",
+            "path": "app/catalog.py",
+            "location": {
+              "path": "app/catalog.py",
+              "start_line": 5,
+              "end_line": 5,
+              "start_col": 1,
+              "end_col": 15
+            },
+            "extraction_method": "python_ast_import",
+            "summary": "Import binding sqlite3 -> sqlite3",
+            "resolution_status": "external",
+            "uncertainty": "External library import boundary (not parsed statically)."
+          }
+        ],
+        "resolution_status": "external",
+        "uncertainty": "External library import boundary (not parsed statically)."
+      }
+    ],
+    "calls": [
+      {
+        "revision_sha": "ef0ac8c0cdc85d53ea86e2eabb756f77a728fd57",
+        "branch": "X",
+        "caller_symbol": "app.catalog.CatalogService.search_products",
+        "path": "app/catalog.py",
+        "location": {
+          "path": "app/catalog.py",
+          "start_line": 79,
+          "end_line": 83,
+          "start_col": 20,
+          "end_col": 10
+        },
+        "call_expression": "self._query_products",
+        "target_symbol": "app.catalog.CatalogService._query_products",
+        "in_loop": false,
+        "is_dynamic": false,
+        "extraction_method": "python_ast_call",
+        "evidence": [
+          {
+            "revision_sha": "ef0ac8c0cdc85d53ea86e2eabb756f77a728fd57",
+            "branch": "X",
+            "path": "app/catalog.py",
+            "location": {
+              "path": "app/catalog.py",
+              "start_line": 79,
+              "end_line": 83,
+              "start_col": 20,
+              "end_col": 10
+            },
+            "extraction_method": "python_ast_call",
+            "summary": "app.catalog.CatalogService.search_products calls app.catalog.CatalogService._query_products",
+            "resolution_status": "resolved",
+            "uncertainty": ""
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": ""
+      },
+      {
+        "revision_sha": "ef0ac8c0cdc85d53ea86e2eabb756f77a728fd57",
+        "branch": "X",
+        "caller_symbol": "app.catalog.CatalogService.search_products",
+        "path": "app/catalog.py",
+        "location": {
+          "path": "app/catalog.py",
+          "start_line": 84,
+          "end_line": 84,
+          "start_col": 16,
+          "end_col": 83
+        },
+        "call_expression": "self._attach_recommendations",
+        "target_symbol": "app.catalog.CatalogService._attach_recommendations",
+        "in_loop": false,
+        "is_dynamic": false,
+        "extraction_method": "python_ast_call",
+        "evidence": [
+          {
+            "revision_sha": "ef0ac8c0cdc85d53ea86e2eabb756f77a728fd57",
+            "branch": "X",
+            "path": "app/catalog.py",
+            "location": {
+              "path": "app/catalog.py",
+              "start_line": 84,
+              "end_line": 84,
+              "start_col": 16,
+              "end_col": 83
+            },
+            "extraction_method": "python_ast_call",
+            "summary": "app.catalog.CatalogService.search_products calls app.catalog.CatalogService._attach_recommendations",
+            "resolution_status": "resolved",
+            "uncertainty": ""
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": ""
+      },
+      {
+        "revision_sha": "9a89a8a2f96a9c827c911e40e769baf72da282c6",
+        "branch": "Y",
+        "caller_symbol": "app.catalog.CatalogService.search_products",
+        "path": "app/catalog.py",
+        "location": {
+          "path": "app/catalog.py",
+          "start_line": 76,
+          "end_line": 80,
+          "start_col": 20,
+          "end_col": 10
+        },
+        "call_expression": "self._query_products",
+        "target_symbol": "app.catalog.CatalogService._query_products",
+        "in_loop": false,
+        "is_dynamic": false,
+        "extraction_method": "python_ast_call",
+        "evidence": [
+          {
+            "revision_sha": "9a89a8a2f96a9c827c911e40e769baf72da282c6",
+            "branch": "Y",
+            "path": "app/catalog.py",
+            "location": {
+              "path": "app/catalog.py",
+              "start_line": 76,
+              "end_line": 80,
+              "start_col": 20,
+              "end_col": 10
+            },
+            "extraction_method": "python_ast_call",
+            "summary": "app.catalog.CatalogService.search_products calls app.catalog.CatalogService._query_products",
+            "resolution_status": "resolved",
+            "uncertainty": ""
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": ""
+      },
+      {
+        "revision_sha": "9a89a8a2f96a9c827c911e40e769baf72da282c6",
+        "branch": "Y",
+        "caller_symbol": "app.catalog.CatalogService.search_products",
+        "path": "app/catalog.py",
+        "location": {
+          "path": "app/catalog.py",
+          "start_line": 81,
+          "end_line": 81,
+          "start_col": 16,
+          "end_col": 83
+        },
+        "call_expression": "self._attach_recommendations",
+        "target_symbol": "app.catalog.CatalogService._attach_recommendations",
+        "in_loop": false,
+        "is_dynamic": false,
+        "extraction_method": "python_ast_call",
+        "evidence": [
+          {
+            "revision_sha": "9a89a8a2f96a9c827c911e40e769baf72da282c6",
+            "branch": "Y",
+            "path": "app/catalog.py",
+            "location": {
+              "path": "app/catalog.py",
+              "start_line": 81,
+              "end_line": 81,
+              "start_col": 16,
+              "end_col": 83
+            },
+            "extraction_method": "python_ast_call",
+            "summary": "app.catalog.CatalogService.search_products calls app.catalog.CatalogService._attach_recommendations",
+            "resolution_status": "resolved",
+            "uncertainty": ""
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": ""
+      }
+    ],
+    "shared_state_accesses": [
+      {
+        "revision_sha": "ef0ac8c0cdc85d53ea86e2eabb756f77a728fd57",
+        "branch": "X",
+        "symbol": "app.catalog.CatalogService.__init__",
+        "resource_id": "state:app.catalog.CatalogService.conn",
+        "scope_name": "app.catalog.CatalogService",
+        "attribute_or_var": "conn",
+        "access_kind": "init",
+        "path": "app/catalog.py",
+        "location": {
+          "path": "app/catalog.py",
+          "start_line": 34,
+          "end_line": 34,
+          "start_col": 9,
+          "end_col": 18
+        },
+        "is_handle_receiver": true,
+        "extraction_method": "python_ast_state",
+        "evidence": [
+          {
+            "revision_sha": "ef0ac8c0cdc85d53ea86e2eabb756f77a728fd57",
+            "branch": "X",
+            "path": "app/catalog.py",
+            "location": {
+              "path": "app/catalog.py",
+              "start_line": 34,
+              "end_line": 34,
+              "start_col": 9,
+              "end_col": 18
+            },
+            "extraction_method": "python_ast_state",
+            "summary": "app.catalog.CatalogService.__init__ init state:app.catalog.CatalogService.conn",
+            "resolution_status": "resolved",
+            "uncertainty": "Python reference aliasing is not tracked across arbitrary callers."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "Scoped to static class/module identity; external aliasing untracked."
+      },
+      {
+        "revision_sha": "ef0ac8c0cdc85d53ea86e2eabb756f77a728fd57",
+        "branch": "X",
+        "symbol": "app.catalog.CatalogService._query_products",
+        "resource_id": "state:app.catalog.CatalogService.conn",
+        "scope_name": "app.catalog.CatalogService",
+        "attribute_or_var": "conn",
+        "access_kind": "read",
+        "path": "app/catalog.py",
+        "location": {
+          "path": "app/catalog.py",
+          "start_line": 52,
+          "end_line": 52,
+          "start_col": 16,
+          "end_col": 25
+        },
+        "is_handle_receiver": true,
+        "extraction_method": "python_ast_state",
+        "evidence": [
+          {
+            "revision_sha": "ef0ac8c0cdc85d53ea86e2eabb756f77a728fd57",
+            "branch": "X",
+            "path": "app/catalog.py",
+            "location": {
+              "path": "app/catalog.py",
+              "start_line": 52,
+              "end_line": 52,
+              "start_col": 16,
+              "end_col": 25
+            },
+            "extraction_method": "python_ast_state",
+            "summary": "app.catalog.CatalogService._query_products read state:app.catalog.CatalogService.conn",
+            "resolution_status": "resolved",
+            "uncertainty": "Python reference aliasing is not tracked across arbitrary callers."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "Scoped to static class/module identity; external aliasing untracked."
+      },
+      {
+        "revision_sha": "ef0ac8c0cdc85d53ea86e2eabb756f77a728fd57",
+        "branch": "X",
+        "symbol": "app.catalog.CatalogService.count_catalog",
+        "resource_id": "state:app.catalog.CatalogService.conn",
+        "scope_name": "app.catalog.CatalogService",
+        "attribute_or_var": "conn",
+        "access_kind": "read",
+        "path": "app/catalog.py",
+        "location": {
+          "path": "app/catalog.py",
+          "start_line": 69,
+          "end_line": 69,
+          "start_col": 15,
+          "end_col": 24
+        },
+        "is_handle_receiver": true,
+        "extraction_method": "python_ast_state",
+        "evidence": [
+          {
+            "revision_sha": "ef0ac8c0cdc85d53ea86e2eabb756f77a728fd57",
+            "branch": "X",
+            "path": "app/catalog.py",
+            "location": {
+              "path": "app/catalog.py",
+              "start_line": 69,
+              "end_line": 69,
+              "start_col": 15,
+              "end_col": 24
+            },
+            "extraction_method": "python_ast_state",
+            "summary": "app.catalog.CatalogService.count_catalog read state:app.catalog.CatalogService.conn",
+            "resolution_status": "resolved",
+            "uncertainty": "Python reference aliasing is not tracked across arbitrary callers."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "Scoped to static class/module identity; external aliasing untracked."
+      },
+      {
+        "revision_sha": "9a89a8a2f96a9c827c911e40e769baf72da282c6",
+        "branch": "Y",
+        "symbol": "app.catalog.CatalogService.__init__",
+        "resource_id": "state:app.catalog.CatalogService.conn",
+        "scope_name": "app.catalog.CatalogService",
+        "attribute_or_var": "conn",
+        "access_kind": "init",
+        "path": "app/catalog.py",
+        "location": {
+          "path": "app/catalog.py",
+          "start_line": 34,
+          "end_line": 34,
+          "start_col": 9,
+          "end_col": 18
+        },
+        "is_handle_receiver": true,
+        "extraction_method": "python_ast_state",
+        "evidence": [
+          {
+            "revision_sha": "9a89a8a2f96a9c827c911e40e769baf72da282c6",
+            "branch": "Y",
+            "path": "app/catalog.py",
+            "location": {
+              "path": "app/catalog.py",
+              "start_line": 34,
+              "end_line": 34,
+              "start_col": 9,
+              "end_col": 18
+            },
+            "extraction_method": "python_ast_state",
+            "summary": "app.catalog.CatalogService.__init__ init state:app.catalog.CatalogService.conn",
+            "resolution_status": "resolved",
+            "uncertainty": "Python reference aliasing is not tracked across arbitrary callers."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "Scoped to static class/module identity; external aliasing untracked."
+      },
+      {
+        "revision_sha": "9a89a8a2f96a9c827c911e40e769baf72da282c6",
+        "branch": "Y",
+        "symbol": "app.catalog.CatalogService._attach_recommendations",
+        "resource_id": "state:app.catalog.CatalogService.conn",
+        "scope_name": "app.catalog.CatalogService",
+        "attribute_or_var": "conn",
+        "access_kind": "read",
+        "path": "app/catalog.py",
+        "location": {
+          "path": "app/catalog.py",
+          "start_line": 91,
+          "end_line": 91,
+          "start_col": 24,
+          "end_col": 33
+        },
+        "is_handle_receiver": true,
+        "extraction_method": "python_ast_state",
+        "evidence": [
+          {
+            "revision_sha": "9a89a8a2f96a9c827c911e40e769baf72da282c6",
+            "branch": "Y",
+            "path": "app/catalog.py",
+            "location": {
+              "path": "app/catalog.py",
+              "start_line": 91,
+              "end_line": 91,
+              "start_col": 24,
+              "end_col": 33
+            },
+            "extraction_method": "python_ast_state",
+            "summary": "app.catalog.CatalogService._attach_recommendations read state:app.catalog.CatalogService.conn",
+            "resolution_status": "resolved",
+            "uncertainty": "Python reference aliasing is not tracked across arbitrary callers."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "Scoped to static class/module identity; external aliasing untracked."
+      },
+      {
+        "revision_sha": "9a89a8a2f96a9c827c911e40e769baf72da282c6",
+        "branch": "Y",
+        "symbol": "app.catalog.CatalogService._attach_recommendations",
+        "resource_id": "state:app.catalog.CatalogService.conn",
+        "scope_name": "app.catalog.CatalogService",
+        "attribute_or_var": "conn",
+        "access_kind": "read",
+        "path": "app/catalog.py",
+        "location": {
+          "path": "app/catalog.py",
+          "start_line": 98,
+          "end_line": 98,
+          "start_col": 27,
+          "end_col": 36
+        },
+        "is_handle_receiver": true,
+        "extraction_method": "python_ast_state",
+        "evidence": [
+          {
+            "revision_sha": "9a89a8a2f96a9c827c911e40e769baf72da282c6",
+            "branch": "Y",
+            "path": "app/catalog.py",
+            "location": {
+              "path": "app/catalog.py",
+              "start_line": 98,
+              "end_line": 98,
+              "start_col": 27,
+              "end_col": 36
+            },
+            "extraction_method": "python_ast_state",
+            "summary": "app.catalog.CatalogService._attach_recommendations read state:app.catalog.CatalogService.conn",
+            "resolution_status": "resolved",
+            "uncertainty": "Python reference aliasing is not tracked across arbitrary callers."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "Scoped to static class/module identity; external aliasing untracked."
+      },
+      {
+        "revision_sha": "9a89a8a2f96a9c827c911e40e769baf72da282c6",
+        "branch": "Y",
+        "symbol": "app.catalog.CatalogService._query_products",
+        "resource_id": "state:app.catalog.CatalogService.conn",
+        "scope_name": "app.catalog.CatalogService",
+        "attribute_or_var": "conn",
+        "access_kind": "read",
+        "path": "app/catalog.py",
+        "location": {
+          "path": "app/catalog.py",
+          "start_line": 45,
+          "end_line": 45,
+          "start_col": 20,
+          "end_col": 29
+        },
+        "is_handle_receiver": true,
+        "extraction_method": "python_ast_state",
+        "evidence": [
+          {
+            "revision_sha": "9a89a8a2f96a9c827c911e40e769baf72da282c6",
+            "branch": "Y",
+            "path": "app/catalog.py",
+            "location": {
+              "path": "app/catalog.py",
+              "start_line": 45,
+              "end_line": 45,
+              "start_col": 20,
+              "end_col": 29
+            },
+            "extraction_method": "python_ast_state",
+            "summary": "app.catalog.CatalogService._query_products read state:app.catalog.CatalogService.conn",
+            "resolution_status": "resolved",
+            "uncertainty": "Python reference aliasing is not tracked across arbitrary callers."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "Scoped to static class/module identity; external aliasing untracked."
+      },
+      {
+        "revision_sha": "9a89a8a2f96a9c827c911e40e769baf72da282c6",
+        "branch": "Y",
+        "symbol": "app.catalog.CatalogService._query_products",
+        "resource_id": "state:app.catalog.CatalogService.conn",
+        "scope_name": "app.catalog.CatalogService",
+        "attribute_or_var": "conn",
+        "access_kind": "read",
+        "path": "app/catalog.py",
+        "location": {
+          "path": "app/catalog.py",
+          "start_line": 51,
+          "end_line": 51,
+          "start_col": 20,
+          "end_col": 29
+        },
+        "is_handle_receiver": true,
+        "extraction_method": "python_ast_state",
+        "evidence": [
+          {
+            "revision_sha": "9a89a8a2f96a9c827c911e40e769baf72da282c6",
+            "branch": "Y",
+            "path": "app/catalog.py",
+            "location": {
+              "path": "app/catalog.py",
+              "start_line": 51,
+              "end_line": 51,
+              "start_col": 20,
+              "end_col": 29
+            },
+            "extraction_method": "python_ast_state",
+            "summary": "app.catalog.CatalogService._query_products read state:app.catalog.CatalogService.conn",
+            "resolution_status": "resolved",
+            "uncertainty": "Python reference aliasing is not tracked across arbitrary callers."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "Scoped to static class/module identity; external aliasing untracked."
+      },
+      {
+        "revision_sha": "9a89a8a2f96a9c827c911e40e769baf72da282c6",
+        "branch": "Y",
+        "symbol": "app.catalog.CatalogService.count_catalog",
+        "resource_id": "state:app.catalog.CatalogService.conn",
+        "scope_name": "app.catalog.CatalogService",
+        "attribute_or_var": "conn",
+        "access_kind": "read",
+        "path": "app/catalog.py",
+        "location": {
+          "path": "app/catalog.py",
+          "start_line": 66,
+          "end_line": 66,
+          "start_col": 15,
+          "end_col": 24
+        },
+        "is_handle_receiver": true,
+        "extraction_method": "python_ast_state",
+        "evidence": [
+          {
+            "revision_sha": "9a89a8a2f96a9c827c911e40e769baf72da282c6",
+            "branch": "Y",
+            "path": "app/catalog.py",
+            "location": {
+              "path": "app/catalog.py",
+              "start_line": 66,
+              "end_line": 66,
+              "start_col": 15,
+              "end_col": 24
+            },
+            "extraction_method": "python_ast_state",
+            "summary": "app.catalog.CatalogService.count_catalog read state:app.catalog.CatalogService.conn",
+            "resolution_status": "resolved",
+            "uncertainty": "Python reference aliasing is not tracked across arbitrary callers."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "Scoped to static class/module identity; external aliasing untracked."
+      }
+    ],
+    "diagnostics": []
+  },
+  {
+    "fixture_id": "MF-004",
+    "imports": [
+      {
+        "revision_sha": "4453e6fbd92ee964198997e0c9e761caef7d54f3",
+        "branch": "X",
+        "source_module": "app.accounts",
+        "source_path": "app/accounts.py",
+        "location": {
+          "path": "app/accounts.py",
+          "start_line": 3,
+          "end_line": 3,
+          "start_col": 1,
+          "end_col": 35
+        },
+        "imported_module": "__future__",
+        "imported_symbol": "annotations",
+        "alias": null,
+        "is_relative": false,
+        "resolved_target": "__future__.annotations",
+        "extraction_method": "python_ast_import",
+        "evidence": [
+          {
+            "revision_sha": "4453e6fbd92ee964198997e0c9e761caef7d54f3",
+            "branch": "X",
+            "path": "app/accounts.py",
+            "location": {
+              "path": "app/accounts.py",
+              "start_line": 3,
+              "end_line": 3,
+              "start_col": 1,
+              "end_col": 35
+            },
+            "extraction_method": "python_ast_import",
+            "summary": "Import binding annotations -> __future__.annotations",
+            "resolution_status": "external",
+            "uncertainty": "External library import boundary (not parsed statically)."
+          }
+        ],
+        "resolution_status": "external",
+        "uncertainty": "External library import boundary (not parsed statically)."
+      },
+      {
+        "revision_sha": "4453e6fbd92ee964198997e0c9e761caef7d54f3",
+        "branch": "X",
+        "source_module": "app.accounts",
+        "source_path": "app/accounts.py",
+        "location": {
+          "path": "app/accounts.py",
+          "start_line": 5,
+          "end_line": 5,
+          "start_col": 1,
+          "end_col": 15
+        },
+        "imported_module": "sqlite3",
+        "imported_symbol": null,
+        "alias": null,
+        "is_relative": false,
+        "resolved_target": "sqlite3",
+        "extraction_method": "python_ast_import",
+        "evidence": [
+          {
+            "revision_sha": "4453e6fbd92ee964198997e0c9e761caef7d54f3",
+            "branch": "X",
+            "path": "app/accounts.py",
+            "location": {
+              "path": "app/accounts.py",
+              "start_line": 5,
+              "end_line": 5,
+              "start_col": 1,
+              "end_col": 15
+            },
+            "extraction_method": "python_ast_import",
+            "summary": "Import binding sqlite3 -> sqlite3",
+            "resolution_status": "external",
+            "uncertainty": "External library import boundary (not parsed statically)."
+          }
+        ],
+        "resolution_status": "external",
+        "uncertainty": "External library import boundary (not parsed statically)."
+      },
+      {
+        "revision_sha": "aa3b93171ea84a37aa11021caab273288a525582",
+        "branch": "Y",
+        "source_module": "app.accounts",
+        "source_path": "app/accounts.py",
+        "location": {
+          "path": "app/accounts.py",
+          "start_line": 3,
+          "end_line": 3,
+          "start_col": 1,
+          "end_col": 35
+        },
+        "imported_module": "__future__",
+        "imported_symbol": "annotations",
+        "alias": null,
+        "is_relative": false,
+        "resolved_target": "__future__.annotations",
+        "extraction_method": "python_ast_import",
+        "evidence": [
+          {
+            "revision_sha": "aa3b93171ea84a37aa11021caab273288a525582",
+            "branch": "Y",
+            "path": "app/accounts.py",
+            "location": {
+              "path": "app/accounts.py",
+              "start_line": 3,
+              "end_line": 3,
+              "start_col": 1,
+              "end_col": 35
+            },
+            "extraction_method": "python_ast_import",
+            "summary": "Import binding annotations -> __future__.annotations",
+            "resolution_status": "external",
+            "uncertainty": "External library import boundary (not parsed statically)."
+          }
+        ],
+        "resolution_status": "external",
+        "uncertainty": "External library import boundary (not parsed statically)."
+      },
+      {
+        "revision_sha": "aa3b93171ea84a37aa11021caab273288a525582",
+        "branch": "Y",
+        "source_module": "app.accounts",
+        "source_path": "app/accounts.py",
+        "location": {
+          "path": "app/accounts.py",
+          "start_line": 5,
+          "end_line": 5,
+          "start_col": 1,
+          "end_col": 15
+        },
+        "imported_module": "sqlite3",
+        "imported_symbol": null,
+        "alias": null,
+        "is_relative": false,
+        "resolved_target": "sqlite3",
+        "extraction_method": "python_ast_import",
+        "evidence": [
+          {
+            "revision_sha": "aa3b93171ea84a37aa11021caab273288a525582",
+            "branch": "Y",
+            "path": "app/accounts.py",
+            "location": {
+              "path": "app/accounts.py",
+              "start_line": 5,
+              "end_line": 5,
+              "start_col": 1,
+              "end_col": 15
+            },
+            "extraction_method": "python_ast_import",
+            "summary": "Import binding sqlite3 -> sqlite3",
+            "resolution_status": "external",
+            "uncertainty": "External library import boundary (not parsed statically)."
+          }
+        ],
+        "resolution_status": "external",
+        "uncertainty": "External library import boundary (not parsed statically)."
+      }
+    ],
+    "calls": [],
+    "shared_state_accesses": [
+      {
+        "revision_sha": "4453e6fbd92ee964198997e0c9e761caef7d54f3",
+        "branch": "X",
+        "symbol": "app.accounts.AccountService.__init__",
+        "resource_id": "state:app.accounts.AccountService.conn",
+        "scope_name": "app.accounts.AccountService",
+        "attribute_or_var": "conn",
+        "access_kind": "init",
+        "path": "app/accounts.py",
+        "location": {
+          "path": "app/accounts.py",
+          "start_line": 32,
+          "end_line": 32,
+          "start_col": 9,
+          "end_col": 18
+        },
+        "is_handle_receiver": true,
+        "extraction_method": "python_ast_state",
+        "evidence": [
+          {
+            "revision_sha": "4453e6fbd92ee964198997e0c9e761caef7d54f3",
+            "branch": "X",
+            "path": "app/accounts.py",
+            "location": {
+              "path": "app/accounts.py",
+              "start_line": 32,
+              "end_line": 32,
+              "start_col": 9,
+              "end_col": 18
+            },
+            "extraction_method": "python_ast_state",
+            "summary": "app.accounts.AccountService.__init__ init state:app.accounts.AccountService.conn",
+            "resolution_status": "resolved",
+            "uncertainty": "Python reference aliasing is not tracked across arbitrary callers."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "Scoped to static class/module identity; external aliasing untracked."
+      },
+      {
+        "revision_sha": "4453e6fbd92ee964198997e0c9e761caef7d54f3",
+        "branch": "X",
+        "symbol": "app.accounts.AccountService.count_users",
+        "resource_id": "state:app.accounts.AccountService.conn",
+        "scope_name": "app.accounts.AccountService",
+        "attribute_or_var": "conn",
+        "access_kind": "read",
+        "path": "app/accounts.py",
+        "location": {
+          "path": "app/accounts.py",
+          "start_line": 44,
+          "end_line": 44,
+          "start_col": 15,
+          "end_col": 24
+        },
+        "is_handle_receiver": true,
+        "extraction_method": "python_ast_state",
+        "evidence": [
+          {
+            "revision_sha": "4453e6fbd92ee964198997e0c9e761caef7d54f3",
+            "branch": "X",
+            "path": "app/accounts.py",
+            "location": {
+              "path": "app/accounts.py",
+              "start_line": 44,
+              "end_line": 44,
+              "start_col": 15,
+              "end_col": 24
+            },
+            "extraction_method": "python_ast_state",
+            "summary": "app.accounts.AccountService.count_users read state:app.accounts.AccountService.conn",
+            "resolution_status": "resolved",
+            "uncertainty": "Python reference aliasing is not tracked across arbitrary callers."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "Scoped to static class/module identity; external aliasing untracked."
+      },
+      {
+        "revision_sha": "4453e6fbd92ee964198997e0c9e761caef7d54f3",
+        "branch": "X",
+        "symbol": "app.accounts.AccountService.get_user",
+        "resource_id": "state:app.accounts.AccountService.conn",
+        "scope_name": "app.accounts.AccountService",
+        "attribute_or_var": "conn",
+        "access_kind": "read",
+        "path": "app/accounts.py",
+        "location": {
+          "path": "app/accounts.py",
+          "start_line": 35,
+          "end_line": 35,
+          "start_col": 15,
+          "end_col": 24
+        },
+        "is_handle_receiver": true,
+        "extraction_method": "python_ast_state",
+        "evidence": [
+          {
+            "revision_sha": "4453e6fbd92ee964198997e0c9e761caef7d54f3",
+            "branch": "X",
+            "path": "app/accounts.py",
+            "location": {
+              "path": "app/accounts.py",
+              "start_line": 35,
+              "end_line": 35,
+              "start_col": 15,
+              "end_col": 24
+            },
+            "extraction_method": "python_ast_state",
+            "summary": "app.accounts.AccountService.get_user read state:app.accounts.AccountService.conn",
+            "resolution_status": "resolved",
+            "uncertainty": "Python reference aliasing is not tracked across arbitrary callers."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "Scoped to static class/module identity; external aliasing untracked."
+      },
+      {
+        "revision_sha": "4453e6fbd92ee964198997e0c9e761caef7d54f3",
+        "branch": "X",
+        "symbol": "app.accounts.AccountService.list_active_users",
+        "resource_id": "state:app.accounts.AccountService.conn",
+        "scope_name": "app.accounts.AccountService",
+        "attribute_or_var": "conn",
+        "access_kind": "read",
+        "path": "app/accounts.py",
+        "location": {
+          "path": "app/accounts.py",
+          "start_line": 48,
+          "end_line": 48,
+          "start_col": 16,
+          "end_col": 25
+        },
+        "is_handle_receiver": true,
+        "extraction_method": "python_ast_state",
+        "evidence": [
+          {
+            "revision_sha": "4453e6fbd92ee964198997e0c9e761caef7d54f3",
+            "branch": "X",
+            "path": "app/accounts.py",
+            "location": {
+              "path": "app/accounts.py",
+              "start_line": 48,
+              "end_line": 48,
+              "start_col": 16,
+              "end_col": 25
+            },
+            "extraction_method": "python_ast_state",
+            "summary": "app.accounts.AccountService.list_active_users read state:app.accounts.AccountService.conn",
+            "resolution_status": "resolved",
+            "uncertainty": "Python reference aliasing is not tracked across arbitrary callers."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "Scoped to static class/module identity; external aliasing untracked."
+      },
+      {
+        "revision_sha": "aa3b93171ea84a37aa11021caab273288a525582",
+        "branch": "Y",
+        "symbol": "app.accounts.AccountService.__init__",
+        "resource_id": "state:app.accounts.AccountService.conn",
+        "scope_name": "app.accounts.AccountService",
+        "attribute_or_var": "conn",
+        "access_kind": "init",
+        "path": "app/accounts.py",
+        "location": {
+          "path": "app/accounts.py",
+          "start_line": 32,
+          "end_line": 32,
+          "start_col": 9,
+          "end_col": 18
+        },
+        "is_handle_receiver": true,
+        "extraction_method": "python_ast_state",
+        "evidence": [
+          {
+            "revision_sha": "aa3b93171ea84a37aa11021caab273288a525582",
+            "branch": "Y",
+            "path": "app/accounts.py",
+            "location": {
+              "path": "app/accounts.py",
+              "start_line": 32,
+              "end_line": 32,
+              "start_col": 9,
+              "end_col": 18
+            },
+            "extraction_method": "python_ast_state",
+            "summary": "app.accounts.AccountService.__init__ init state:app.accounts.AccountService.conn",
+            "resolution_status": "resolved",
+            "uncertainty": "Python reference aliasing is not tracked across arbitrary callers."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "Scoped to static class/module identity; external aliasing untracked."
+      },
+      {
+        "revision_sha": "aa3b93171ea84a37aa11021caab273288a525582",
+        "branch": "Y",
+        "symbol": "app.accounts.AccountService.count_audits",
+        "resource_id": "state:app.accounts.AccountService.conn",
+        "scope_name": "app.accounts.AccountService",
+        "attribute_or_var": "conn",
+        "access_kind": "read",
+        "path": "app/accounts.py",
+        "location": {
+          "path": "app/accounts.py",
+          "start_line": 58,
+          "end_line": 58,
+          "start_col": 15,
+          "end_col": 24
+        },
+        "is_handle_receiver": true,
+        "extraction_method": "python_ast_state",
+        "evidence": [
+          {
+            "revision_sha": "aa3b93171ea84a37aa11021caab273288a525582",
+            "branch": "Y",
+            "path": "app/accounts.py",
+            "location": {
+              "path": "app/accounts.py",
+              "start_line": 58,
+              "end_line": 58,
+              "start_col": 15,
+              "end_col": 24
+            },
+            "extraction_method": "python_ast_state",
+            "summary": "app.accounts.AccountService.count_audits read state:app.accounts.AccountService.conn",
+            "resolution_status": "resolved",
+            "uncertainty": "Python reference aliasing is not tracked across arbitrary callers."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "Scoped to static class/module identity; external aliasing untracked."
+      },
+      {
+        "revision_sha": "aa3b93171ea84a37aa11021caab273288a525582",
+        "branch": "Y",
+        "symbol": "app.accounts.AccountService.count_users",
+        "resource_id": "state:app.accounts.AccountService.conn",
+        "scope_name": "app.accounts.AccountService",
+        "attribute_or_var": "conn",
+        "access_kind": "read",
+        "path": "app/accounts.py",
+        "location": {
+          "path": "app/accounts.py",
+          "start_line": 44,
+          "end_line": 44,
+          "start_col": 15,
+          "end_col": 24
+        },
+        "is_handle_receiver": true,
+        "extraction_method": "python_ast_state",
+        "evidence": [
+          {
+            "revision_sha": "aa3b93171ea84a37aa11021caab273288a525582",
+            "branch": "Y",
+            "path": "app/accounts.py",
+            "location": {
+              "path": "app/accounts.py",
+              "start_line": 44,
+              "end_line": 44,
+              "start_col": 15,
+              "end_col": 24
+            },
+            "extraction_method": "python_ast_state",
+            "summary": "app.accounts.AccountService.count_users read state:app.accounts.AccountService.conn",
+            "resolution_status": "resolved",
+            "uncertainty": "Python reference aliasing is not tracked across arbitrary callers."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "Scoped to static class/module identity; external aliasing untracked."
+      },
+      {
+        "revision_sha": "aa3b93171ea84a37aa11021caab273288a525582",
+        "branch": "Y",
+        "symbol": "app.accounts.AccountService.get_user",
+        "resource_id": "state:app.accounts.AccountService.conn",
+        "scope_name": "app.accounts.AccountService",
+        "attribute_or_var": "conn",
+        "access_kind": "read",
+        "path": "app/accounts.py",
+        "location": {
+          "path": "app/accounts.py",
+          "start_line": 35,
+          "end_line": 35,
+          "start_col": 15,
+          "end_col": 24
+        },
+        "is_handle_receiver": true,
+        "extraction_method": "python_ast_state",
+        "evidence": [
+          {
+            "revision_sha": "aa3b93171ea84a37aa11021caab273288a525582",
+            "branch": "Y",
+            "path": "app/accounts.py",
+            "location": {
+              "path": "app/accounts.py",
+              "start_line": 35,
+              "end_line": 35,
+              "start_col": 15,
+              "end_col": 24
+            },
+            "extraction_method": "python_ast_state",
+            "summary": "app.accounts.AccountService.get_user read state:app.accounts.AccountService.conn",
+            "resolution_status": "resolved",
+            "uncertainty": "Python reference aliasing is not tracked across arbitrary callers."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "Scoped to static class/module identity; external aliasing untracked."
+      },
+      {
+        "revision_sha": "aa3b93171ea84a37aa11021caab273288a525582",
+        "branch": "Y",
+        "symbol": "app.accounts.AccountService.record_audit",
+        "resource_id": "state:app.accounts.AccountService.conn",
+        "scope_name": "app.accounts.AccountService",
+        "attribute_or_var": "conn",
+        "access_kind": "read",
+        "path": "app/accounts.py",
+        "location": {
+          "path": "app/accounts.py",
+          "start_line": 51,
+          "end_line": 51,
+          "start_col": 9,
+          "end_col": 18
+        },
+        "is_handle_receiver": true,
+        "extraction_method": "python_ast_state",
+        "evidence": [
+          {
+            "revision_sha": "aa3b93171ea84a37aa11021caab273288a525582",
+            "branch": "Y",
+            "path": "app/accounts.py",
+            "location": {
+              "path": "app/accounts.py",
+              "start_line": 51,
+              "end_line": 51,
+              "start_col": 9,
+              "end_col": 18
+            },
+            "extraction_method": "python_ast_state",
+            "summary": "app.accounts.AccountService.record_audit read state:app.accounts.AccountService.conn",
+            "resolution_status": "resolved",
+            "uncertainty": "Python reference aliasing is not tracked across arbitrary callers."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "Scoped to static class/module identity; external aliasing untracked."
+      },
+      {
+        "revision_sha": "aa3b93171ea84a37aa11021caab273288a525582",
+        "branch": "Y",
+        "symbol": "app.accounts.AccountService.record_audit",
+        "resource_id": "state:app.accounts.AccountService.conn",
+        "scope_name": "app.accounts.AccountService",
+        "attribute_or_var": "conn",
+        "access_kind": "read",
+        "path": "app/accounts.py",
+        "location": {
+          "path": "app/accounts.py",
+          "start_line": 55,
+          "end_line": 55,
+          "start_col": 9,
+          "end_col": 18
+        },
+        "is_handle_receiver": true,
+        "extraction_method": "python_ast_state",
+        "evidence": [
+          {
+            "revision_sha": "aa3b93171ea84a37aa11021caab273288a525582",
+            "branch": "Y",
+            "path": "app/accounts.py",
+            "location": {
+              "path": "app/accounts.py",
+              "start_line": 55,
+              "end_line": 55,
+              "start_col": 9,
+              "end_col": 18
+            },
+            "extraction_method": "python_ast_state",
+            "summary": "app.accounts.AccountService.record_audit read state:app.accounts.AccountService.conn",
+            "resolution_status": "resolved",
+            "uncertainty": "Python reference aliasing is not tracked across arbitrary callers."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "Scoped to static class/module identity; external aliasing untracked."
+      }
+    ],
+    "diagnostics": []
+  },
+  {
+    "fixture_id": "MF-005",
+    "imports": [
+      {
+        "revision_sha": "e12face2d6c4402aac620ac2a25a09cc24906d31",
+        "branch": "X",
+        "source_module": "app.inventory",
+        "source_path": "app/inventory.py",
+        "location": {
+          "path": "app/inventory.py",
+          "start_line": 3,
+          "end_line": 3,
+          "start_col": 1,
+          "end_col": 35
+        },
+        "imported_module": "__future__",
+        "imported_symbol": "annotations",
+        "alias": null,
+        "is_relative": false,
+        "resolved_target": "__future__.annotations",
+        "extraction_method": "python_ast_import",
+        "evidence": [
+          {
+            "revision_sha": "e12face2d6c4402aac620ac2a25a09cc24906d31",
+            "branch": "X",
+            "path": "app/inventory.py",
+            "location": {
+              "path": "app/inventory.py",
+              "start_line": 3,
+              "end_line": 3,
+              "start_col": 1,
+              "end_col": 35
+            },
+            "extraction_method": "python_ast_import",
+            "summary": "Import binding annotations -> __future__.annotations",
+            "resolution_status": "external",
+            "uncertainty": "External library import boundary (not parsed statically)."
+          }
+        ],
+        "resolution_status": "external",
+        "uncertainty": "External library import boundary (not parsed statically)."
+      },
+      {
+        "revision_sha": "e12face2d6c4402aac620ac2a25a09cc24906d31",
+        "branch": "X",
+        "source_module": "app.inventory",
+        "source_path": "app/inventory.py",
+        "location": {
+          "path": "app/inventory.py",
+          "start_line": 5,
+          "end_line": 5,
+          "start_col": 1,
+          "end_col": 15
+        },
+        "imported_module": "sqlite3",
+        "imported_symbol": null,
+        "alias": null,
+        "is_relative": false,
+        "resolved_target": "sqlite3",
+        "extraction_method": "python_ast_import",
+        "evidence": [
+          {
+            "revision_sha": "e12face2d6c4402aac620ac2a25a09cc24906d31",
+            "branch": "X",
+            "path": "app/inventory.py",
+            "location": {
+              "path": "app/inventory.py",
+              "start_line": 5,
+              "end_line": 5,
+              "start_col": 1,
+              "end_col": 15
+            },
+            "extraction_method": "python_ast_import",
+            "summary": "Import binding sqlite3 -> sqlite3",
+            "resolution_status": "external",
+            "uncertainty": "External library import boundary (not parsed statically)."
+          }
+        ],
+        "resolution_status": "external",
+        "uncertainty": "External library import boundary (not parsed statically)."
+      },
+      {
+        "revision_sha": "3f78083c3ceb971ccb6391aae283cd00906d78fd",
+        "branch": "Y",
+        "source_module": "app.inventory",
+        "source_path": "app/inventory.py",
+        "location": {
+          "path": "app/inventory.py",
+          "start_line": 3,
+          "end_line": 3,
+          "start_col": 1,
+          "end_col": 35
+        },
+        "imported_module": "__future__",
+        "imported_symbol": "annotations",
+        "alias": null,
+        "is_relative": false,
+        "resolved_target": "__future__.annotations",
+        "extraction_method": "python_ast_import",
+        "evidence": [
+          {
+            "revision_sha": "3f78083c3ceb971ccb6391aae283cd00906d78fd",
+            "branch": "Y",
+            "path": "app/inventory.py",
+            "location": {
+              "path": "app/inventory.py",
+              "start_line": 3,
+              "end_line": 3,
+              "start_col": 1,
+              "end_col": 35
+            },
+            "extraction_method": "python_ast_import",
+            "summary": "Import binding annotations -> __future__.annotations",
+            "resolution_status": "external",
+            "uncertainty": "External library import boundary (not parsed statically)."
+          }
+        ],
+        "resolution_status": "external",
+        "uncertainty": "External library import boundary (not parsed statically)."
+      },
+      {
+        "revision_sha": "3f78083c3ceb971ccb6391aae283cd00906d78fd",
+        "branch": "Y",
+        "source_module": "app.inventory",
+        "source_path": "app/inventory.py",
+        "location": {
+          "path": "app/inventory.py",
+          "start_line": 5,
+          "end_line": 5,
+          "start_col": 1,
+          "end_col": 15
+        },
+        "imported_module": "sqlite3",
+        "imported_symbol": null,
+        "alias": null,
+        "is_relative": false,
+        "resolved_target": "sqlite3",
+        "extraction_method": "python_ast_import",
+        "evidence": [
+          {
+            "revision_sha": "3f78083c3ceb971ccb6391aae283cd00906d78fd",
+            "branch": "Y",
+            "path": "app/inventory.py",
+            "location": {
+              "path": "app/inventory.py",
+              "start_line": 5,
+              "end_line": 5,
+              "start_col": 1,
+              "end_col": 15
+            },
+            "extraction_method": "python_ast_import",
+            "summary": "Import binding sqlite3 -> sqlite3",
+            "resolution_status": "external",
+            "uncertainty": "External library import boundary (not parsed statically)."
+          }
+        ],
+        "resolution_status": "external",
+        "uncertainty": "External library import boundary (not parsed statically)."
+      }
+    ],
+    "calls": [],
+    "shared_state_accesses": [
+      {
+        "revision_sha": "e12face2d6c4402aac620ac2a25a09cc24906d31",
+        "branch": "X",
+        "symbol": "app.inventory.InventoryService.__init__",
+        "resource_id": "state:app.inventory.InventoryService.conn",
+        "scope_name": "app.inventory.InventoryService",
+        "attribute_or_var": "conn",
+        "access_kind": "init",
+        "path": "app/inventory.py",
+        "location": {
+          "path": "app/inventory.py",
+          "start_line": 24,
+          "end_line": 24,
+          "start_col": 9,
+          "end_col": 18
+        },
+        "is_handle_receiver": true,
+        "extraction_method": "python_ast_state",
+        "evidence": [
+          {
+            "revision_sha": "e12face2d6c4402aac620ac2a25a09cc24906d31",
+            "branch": "X",
+            "path": "app/inventory.py",
+            "location": {
+              "path": "app/inventory.py",
+              "start_line": 24,
+              "end_line": 24,
+              "start_col": 9,
+              "end_col": 18
+            },
+            "extraction_method": "python_ast_state",
+            "summary": "app.inventory.InventoryService.__init__ init state:app.inventory.InventoryService.conn",
+            "resolution_status": "resolved",
+            "uncertainty": "Python reference aliasing is not tracked across arbitrary callers."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "Scoped to static class/module identity; external aliasing untracked."
+      },
+      {
+        "revision_sha": "e12face2d6c4402aac620ac2a25a09cc24906d31",
+        "branch": "X",
+        "symbol": "app.inventory.InventoryService.available_qty",
+        "resource_id": "state:app.inventory.InventoryService.conn",
+        "scope_name": "app.inventory.InventoryService",
+        "attribute_or_var": "conn",
+        "access_kind": "read",
+        "path": "app/inventory.py",
+        "location": {
+          "path": "app/inventory.py",
+          "start_line": 27,
+          "end_line": 27,
+          "start_col": 15,
+          "end_col": 24
+        },
+        "is_handle_receiver": true,
+        "extraction_method": "python_ast_state",
+        "evidence": [
+          {
+            "revision_sha": "e12face2d6c4402aac620ac2a25a09cc24906d31",
+            "branch": "X",
+            "path": "app/inventory.py",
+            "location": {
+              "path": "app/inventory.py",
+              "start_line": 27,
+              "end_line": 27,
+              "start_col": 15,
+              "end_col": 24
+            },
+            "extraction_method": "python_ast_state",
+            "summary": "app.inventory.InventoryService.available_qty read state:app.inventory.InventoryService.conn",
+            "resolution_status": "resolved",
+            "uncertainty": "Python reference aliasing is not tracked across arbitrary callers."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "Scoped to static class/module identity; external aliasing untracked."
+      },
+      {
+        "revision_sha": "e12face2d6c4402aac620ac2a25a09cc24906d31",
+        "branch": "X",
+        "symbol": "app.inventory.InventoryService.count_skus",
+        "resource_id": "state:app.inventory.InventoryService.conn",
+        "scope_name": "app.inventory.InventoryService",
+        "attribute_or_var": "conn",
+        "access_kind": "read",
+        "path": "app/inventory.py",
+        "location": {
+          "path": "app/inventory.py",
+          "start_line": 36,
+          "end_line": 36,
+          "start_col": 15,
+          "end_col": 24
+        },
+        "is_handle_receiver": true,
+        "extraction_method": "python_ast_state",
+        "evidence": [
+          {
+            "revision_sha": "e12face2d6c4402aac620ac2a25a09cc24906d31",
+            "branch": "X",
+            "path": "app/inventory.py",
+            "location": {
+              "path": "app/inventory.py",
+              "start_line": 36,
+              "end_line": 36,
+              "start_col": 15,
+              "end_col": 24
+            },
+            "extraction_method": "python_ast_state",
+            "summary": "app.inventory.InventoryService.count_skus read state:app.inventory.InventoryService.conn",
+            "resolution_status": "resolved",
+            "uncertainty": "Python reference aliasing is not tracked across arbitrary callers."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "Scoped to static class/module identity; external aliasing untracked."
+      },
+      {
+        "revision_sha": "3f78083c3ceb971ccb6391aae283cd00906d78fd",
+        "branch": "Y",
+        "symbol": "app.inventory.InventoryService.__init__",
+        "resource_id": "state:app.inventory.InventoryService.conn",
+        "scope_name": "app.inventory.InventoryService",
+        "attribute_or_var": "conn",
+        "access_kind": "init",
+        "path": "app/inventory.py",
+        "location": {
+          "path": "app/inventory.py",
+          "start_line": 24,
+          "end_line": 24,
+          "start_col": 9,
+          "end_col": 18
+        },
+        "is_handle_receiver": true,
+        "extraction_method": "python_ast_state",
+        "evidence": [
+          {
+            "revision_sha": "3f78083c3ceb971ccb6391aae283cd00906d78fd",
+            "branch": "Y",
+            "path": "app/inventory.py",
+            "location": {
+              "path": "app/inventory.py",
+              "start_line": 24,
+              "end_line": 24,
+              "start_col": 9,
+              "end_col": 18
+            },
+            "extraction_method": "python_ast_state",
+            "summary": "app.inventory.InventoryService.__init__ init state:app.inventory.InventoryService.conn",
+            "resolution_status": "resolved",
+            "uncertainty": "Python reference aliasing is not tracked across arbitrary callers."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "Scoped to static class/module identity; external aliasing untracked."
+      },
+      {
+        "revision_sha": "3f78083c3ceb971ccb6391aae283cd00906d78fd",
+        "branch": "Y",
+        "symbol": "app.inventory.InventoryService.available_qty",
+        "resource_id": "state:app.inventory.InventoryService.conn",
+        "scope_name": "app.inventory.InventoryService",
+        "attribute_or_var": "conn",
+        "access_kind": "read",
+        "path": "app/inventory.py",
+        "location": {
+          "path": "app/inventory.py",
+          "start_line": 27,
+          "end_line": 27,
+          "start_col": 15,
+          "end_col": 24
+        },
+        "is_handle_receiver": true,
+        "extraction_method": "python_ast_state",
+        "evidence": [
+          {
+            "revision_sha": "3f78083c3ceb971ccb6391aae283cd00906d78fd",
+            "branch": "Y",
+            "path": "app/inventory.py",
+            "location": {
+              "path": "app/inventory.py",
+              "start_line": 27,
+              "end_line": 27,
+              "start_col": 15,
+              "end_col": 24
+            },
+            "extraction_method": "python_ast_state",
+            "summary": "app.inventory.InventoryService.available_qty read state:app.inventory.InventoryService.conn",
+            "resolution_status": "resolved",
+            "uncertainty": "Python reference aliasing is not tracked across arbitrary callers."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "Scoped to static class/module identity; external aliasing untracked."
+      },
+      {
+        "revision_sha": "3f78083c3ceb971ccb6391aae283cd00906d78fd",
+        "branch": "Y",
+        "symbol": "app.inventory.InventoryService.count_skus",
+        "resource_id": "state:app.inventory.InventoryService.conn",
+        "scope_name": "app.inventory.InventoryService",
+        "attribute_or_var": "conn",
+        "access_kind": "read",
+        "path": "app/inventory.py",
+        "location": {
+          "path": "app/inventory.py",
+          "start_line": 36,
+          "end_line": 36,
+          "start_col": 15,
+          "end_col": 24
+        },
+        "is_handle_receiver": true,
+        "extraction_method": "python_ast_state",
+        "evidence": [
+          {
+            "revision_sha": "3f78083c3ceb971ccb6391aae283cd00906d78fd",
+            "branch": "Y",
+            "path": "app/inventory.py",
+            "location": {
+              "path": "app/inventory.py",
+              "start_line": 36,
+              "end_line": 36,
+              "start_col": 15,
+              "end_col": 24
+            },
+            "extraction_method": "python_ast_state",
+            "summary": "app.inventory.InventoryService.count_skus read state:app.inventory.InventoryService.conn",
+            "resolution_status": "resolved",
+            "uncertainty": "Python reference aliasing is not tracked across arbitrary callers."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "Scoped to static class/module identity; external aliasing untracked."
+      },
+      {
+        "revision_sha": "3f78083c3ceb971ccb6391aae283cd00906d78fd",
+        "branch": "Y",
+        "symbol": "app.inventory.InventoryService.list_warehouses",
+        "resource_id": "state:app.inventory.InventoryService.conn",
+        "scope_name": "app.inventory.InventoryService",
+        "attribute_or_var": "conn",
+        "access_kind": "read",
+        "path": "app/inventory.py",
+        "location": {
+          "path": "app/inventory.py",
+          "start_line": 40,
+          "end_line": 40,
+          "start_col": 16,
+          "end_col": 25
+        },
+        "is_handle_receiver": true,
+        "extraction_method": "python_ast_state",
+        "evidence": [
+          {
+            "revision_sha": "3f78083c3ceb971ccb6391aae283cd00906d78fd",
+            "branch": "Y",
+            "path": "app/inventory.py",
+            "location": {
+              "path": "app/inventory.py",
+              "start_line": 40,
+              "end_line": 40,
+              "start_col": 16,
+              "end_col": 25
+            },
+            "extraction_method": "python_ast_state",
+            "summary": "app.inventory.InventoryService.list_warehouses read state:app.inventory.InventoryService.conn",
+            "resolution_status": "resolved",
+            "uncertainty": "Python reference aliasing is not tracked across arbitrary callers."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "Scoped to static class/module identity; external aliasing untracked."
+      }
+    ],
+    "diagnostics": []
+  },
+  {
+    "fixture_id": "MF-006",
+    "imports": [
+      {
+        "revision_sha": "58326bc577ebd679771552cfaa8585f4872e2fb9",
+        "branch": "X",
+        "source_module": "app.checkout",
+        "source_path": "app/checkout.py",
+        "location": {
+          "path": "app/checkout.py",
+          "start_line": 3,
+          "end_line": 3,
+          "start_col": 1,
+          "end_col": 35
+        },
+        "imported_module": "__future__",
+        "imported_symbol": "annotations",
+        "alias": null,
+        "is_relative": false,
+        "resolved_target": "__future__.annotations",
+        "extraction_method": "python_ast_import",
+        "evidence": [
+          {
+            "revision_sha": "58326bc577ebd679771552cfaa8585f4872e2fb9",
+            "branch": "X",
+            "path": "app/checkout.py",
+            "location": {
+              "path": "app/checkout.py",
+              "start_line": 3,
+              "end_line": 3,
+              "start_col": 1,
+              "end_col": 35
+            },
+            "extraction_method": "python_ast_import",
+            "summary": "Import binding annotations -> __future__.annotations",
+            "resolution_status": "external",
+            "uncertainty": "External library import boundary (not parsed statically)."
+          }
+        ],
+        "resolution_status": "external",
+        "uncertainty": "External library import boundary (not parsed statically)."
+      },
+      {
+        "revision_sha": "58326bc577ebd679771552cfaa8585f4872e2fb9",
+        "branch": "X",
+        "source_module": "app.checkout",
+        "source_path": "app/checkout.py",
+        "location": {
+          "path": "app/checkout.py",
+          "start_line": 5,
+          "end_line": 5,
+          "start_col": 1,
+          "end_col": 15
+        },
+        "imported_module": "sqlite3",
+        "imported_symbol": null,
+        "alias": null,
+        "is_relative": false,
+        "resolved_target": "sqlite3",
+        "extraction_method": "python_ast_import",
+        "evidence": [
+          {
+            "revision_sha": "58326bc577ebd679771552cfaa8585f4872e2fb9",
+            "branch": "X",
+            "path": "app/checkout.py",
+            "location": {
+              "path": "app/checkout.py",
+              "start_line": 5,
+              "end_line": 5,
+              "start_col": 1,
+              "end_col": 15
+            },
+            "extraction_method": "python_ast_import",
+            "summary": "Import binding sqlite3 -> sqlite3",
+            "resolution_status": "external",
+            "uncertainty": "External library import boundary (not parsed statically)."
+          }
+        ],
+        "resolution_status": "external",
+        "uncertainty": "External library import boundary (not parsed statically)."
+      },
+      {
+        "revision_sha": "1c925b7b3fd190c7c293249c480a1e4a3a827b5e",
+        "branch": "Y",
+        "source_module": "app.checkout",
+        "source_path": "app/checkout.py",
+        "location": {
+          "path": "app/checkout.py",
+          "start_line": 3,
+          "end_line": 3,
+          "start_col": 1,
+          "end_col": 35
+        },
+        "imported_module": "__future__",
+        "imported_symbol": "annotations",
+        "alias": null,
+        "is_relative": false,
+        "resolved_target": "__future__.annotations",
+        "extraction_method": "python_ast_import",
+        "evidence": [
+          {
+            "revision_sha": "1c925b7b3fd190c7c293249c480a1e4a3a827b5e",
+            "branch": "Y",
+            "path": "app/checkout.py",
+            "location": {
+              "path": "app/checkout.py",
+              "start_line": 3,
+              "end_line": 3,
+              "start_col": 1,
+              "end_col": 35
+            },
+            "extraction_method": "python_ast_import",
+            "summary": "Import binding annotations -> __future__.annotations",
+            "resolution_status": "external",
+            "uncertainty": "External library import boundary (not parsed statically)."
+          }
+        ],
+        "resolution_status": "external",
+        "uncertainty": "External library import boundary (not parsed statically)."
+      },
+      {
+        "revision_sha": "1c925b7b3fd190c7c293249c480a1e4a3a827b5e",
+        "branch": "Y",
+        "source_module": "app.checkout",
+        "source_path": "app/checkout.py",
+        "location": {
+          "path": "app/checkout.py",
+          "start_line": 5,
+          "end_line": 5,
+          "start_col": 1,
+          "end_col": 15
+        },
+        "imported_module": "sqlite3",
+        "imported_symbol": null,
+        "alias": null,
+        "is_relative": false,
+        "resolved_target": "sqlite3",
+        "extraction_method": "python_ast_import",
+        "evidence": [
+          {
+            "revision_sha": "1c925b7b3fd190c7c293249c480a1e4a3a827b5e",
+            "branch": "Y",
+            "path": "app/checkout.py",
+            "location": {
+              "path": "app/checkout.py",
+              "start_line": 5,
+              "end_line": 5,
+              "start_col": 1,
+              "end_col": 15
+            },
+            "extraction_method": "python_ast_import",
+            "summary": "Import binding sqlite3 -> sqlite3",
+            "resolution_status": "external",
+            "uncertainty": "External library import boundary (not parsed statically)."
+          }
+        ],
+        "resolution_status": "external",
+        "uncertainty": "External library import boundary (not parsed statically)."
+      }
+    ],
+    "calls": [
+      {
+        "revision_sha": "58326bc577ebd679771552cfaa8585f4872e2fb9",
+        "branch": "X",
+        "caller_symbol": "app.checkout.CheckoutService.calculate_total",
+        "path": "app/checkout.py",
+        "location": {
+          "path": "app/checkout.py",
+          "start_line": 41,
+          "end_line": 41,
+          "start_col": 20,
+          "end_col": 70
+        },
+        "call_expression": "self._compute_discount_amount",
+        "target_symbol": "app.checkout.CheckoutService._compute_discount_amount",
+        "in_loop": false,
+        "is_dynamic": false,
+        "extraction_method": "python_ast_call",
+        "evidence": [
+          {
+            "revision_sha": "58326bc577ebd679771552cfaa8585f4872e2fb9",
+            "branch": "X",
+            "path": "app/checkout.py",
+            "location": {
+              "path": "app/checkout.py",
+              "start_line": 41,
+              "end_line": 41,
+              "start_col": 20,
+              "end_col": 70
+            },
+            "extraction_method": "python_ast_call",
+            "summary": "app.checkout.CheckoutService.calculate_total calls app.checkout.CheckoutService._compute_discount_amount",
+            "resolution_status": "resolved",
+            "uncertainty": ""
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": ""
+      },
+      {
+        "revision_sha": "58326bc577ebd679771552cfaa8585f4872e2fb9",
+        "branch": "X",
+        "caller_symbol": "app.checkout.CheckoutService.calculate_total",
+        "path": "app/checkout.py",
+        "location": {
+          "path": "app/checkout.py",
+          "start_line": 43,
+          "end_line": 43,
+          "start_col": 16,
+          "end_col": 46
+        },
+        "call_expression": "self._get_tax_rate_pct",
+        "target_symbol": "app.checkout.CheckoutService._get_tax_rate_pct",
+        "in_loop": false,
+        "is_dynamic": false,
+        "extraction_method": "python_ast_call",
+        "evidence": [
+          {
+            "revision_sha": "58326bc577ebd679771552cfaa8585f4872e2fb9",
+            "branch": "X",
+            "path": "app/checkout.py",
+            "location": {
+              "path": "app/checkout.py",
+              "start_line": 43,
+              "end_line": 43,
+              "start_col": 16,
+              "end_col": 46
+            },
+            "extraction_method": "python_ast_call",
+            "summary": "app.checkout.CheckoutService.calculate_total calls app.checkout.CheckoutService._get_tax_rate_pct",
+            "resolution_status": "resolved",
+            "uncertainty": ""
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": ""
+      },
+      {
+        "revision_sha": "58326bc577ebd679771552cfaa8585f4872e2fb9",
+        "branch": "X",
+        "caller_symbol": "app.checkout.CheckoutService.calculate_total",
+        "path": "app/checkout.py",
+        "location": {
+          "path": "app/checkout.py",
+          "start_line": 44,
+          "end_line": 44,
+          "start_col": 16,
+          "end_col": 63
+        },
+        "call_expression": "self._add_tax",
+        "target_symbol": "app.checkout.CheckoutService._add_tax",
+        "in_loop": false,
+        "is_dynamic": false,
+        "extraction_method": "python_ast_call",
+        "evidence": [
+          {
+            "revision_sha": "58326bc577ebd679771552cfaa8585f4872e2fb9",
+            "branch": "X",
+            "path": "app/checkout.py",
+            "location": {
+              "path": "app/checkout.py",
+              "start_line": 44,
+              "end_line": 44,
+              "start_col": 16,
+              "end_col": 63
+            },
+            "extraction_method": "python_ast_call",
+            "summary": "app.checkout.CheckoutService.calculate_total calls app.checkout.CheckoutService._add_tax",
+            "resolution_status": "resolved",
+            "uncertainty": ""
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": ""
+      },
+      {
+        "revision_sha": "1c925b7b3fd190c7c293249c480a1e4a3a827b5e",
+        "branch": "Y",
+        "caller_symbol": "app.checkout.CheckoutService.calculate_total",
+        "path": "app/checkout.py",
+        "location": {
+          "path": "app/checkout.py",
+          "start_line": 42,
+          "end_line": 42,
+          "start_col": 20,
+          "end_col": 70
+        },
+        "call_expression": "self._compute_discount_amount",
+        "target_symbol": "app.checkout.CheckoutService._compute_discount_amount",
+        "in_loop": false,
+        "is_dynamic": false,
+        "extraction_method": "python_ast_call",
+        "evidence": [
+          {
+            "revision_sha": "1c925b7b3fd190c7c293249c480a1e4a3a827b5e",
+            "branch": "Y",
+            "path": "app/checkout.py",
+            "location": {
+              "path": "app/checkout.py",
+              "start_line": 42,
+              "end_line": 42,
+              "start_col": 20,
+              "end_col": 70
+            },
+            "extraction_method": "python_ast_call",
+            "summary": "app.checkout.CheckoutService.calculate_total calls app.checkout.CheckoutService._compute_discount_amount",
+            "resolution_status": "resolved",
+            "uncertainty": ""
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": ""
+      },
+      {
+        "revision_sha": "1c925b7b3fd190c7c293249c480a1e4a3a827b5e",
+        "branch": "Y",
+        "caller_symbol": "app.checkout.CheckoutService.calculate_total",
+        "path": "app/checkout.py",
+        "location": {
+          "path": "app/checkout.py",
+          "start_line": 44,
+          "end_line": 44,
+          "start_col": 16,
+          "end_col": 46
+        },
+        "call_expression": "self._get_tax_rate_pct",
+        "target_symbol": "app.checkout.CheckoutService._get_tax_rate_pct",
+        "in_loop": false,
+        "is_dynamic": false,
+        "extraction_method": "python_ast_call",
+        "evidence": [
+          {
+            "revision_sha": "1c925b7b3fd190c7c293249c480a1e4a3a827b5e",
+            "branch": "Y",
+            "path": "app/checkout.py",
+            "location": {
+              "path": "app/checkout.py",
+              "start_line": 44,
+              "end_line": 44,
+              "start_col": 16,
+              "end_col": 46
+            },
+            "extraction_method": "python_ast_call",
+            "summary": "app.checkout.CheckoutService.calculate_total calls app.checkout.CheckoutService._get_tax_rate_pct",
+            "resolution_status": "resolved",
+            "uncertainty": ""
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": ""
+      },
+      {
+        "revision_sha": "1c925b7b3fd190c7c293249c480a1e4a3a827b5e",
+        "branch": "Y",
+        "caller_symbol": "app.checkout.CheckoutService.calculate_total",
+        "path": "app/checkout.py",
+        "location": {
+          "path": "app/checkout.py",
+          "start_line": 45,
+          "end_line": 45,
+          "start_col": 16,
+          "end_col": 63
+        },
+        "call_expression": "self._add_tax",
+        "target_symbol": "app.checkout.CheckoutService._add_tax",
+        "in_loop": false,
+        "is_dynamic": false,
+        "extraction_method": "python_ast_call",
+        "evidence": [
+          {
+            "revision_sha": "1c925b7b3fd190c7c293249c480a1e4a3a827b5e",
+            "branch": "Y",
+            "path": "app/checkout.py",
+            "location": {
+              "path": "app/checkout.py",
+              "start_line": 45,
+              "end_line": 45,
+              "start_col": 16,
+              "end_col": 63
+            },
+            "extraction_method": "python_ast_call",
+            "summary": "app.checkout.CheckoutService.calculate_total calls app.checkout.CheckoutService._add_tax",
+            "resolution_status": "resolved",
+            "uncertainty": ""
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": ""
+      }
+    ],
+    "shared_state_accesses": [
+      {
+        "revision_sha": "58326bc577ebd679771552cfaa8585f4872e2fb9",
+        "branch": "X",
+        "symbol": "app.checkout.CheckoutService.__init__",
+        "resource_id": "state:app.checkout.CheckoutService.conn",
+        "scope_name": "app.checkout.CheckoutService",
+        "attribute_or_var": "conn",
+        "access_kind": "init",
+        "path": "app/checkout.py",
+        "location": {
+          "path": "app/checkout.py",
+          "start_line": 30,
+          "end_line": 30,
+          "start_col": 9,
+          "end_col": 18
+        },
+        "is_handle_receiver": true,
+        "extraction_method": "python_ast_state",
+        "evidence": [
+          {
+            "revision_sha": "58326bc577ebd679771552cfaa8585f4872e2fb9",
+            "branch": "X",
+            "path": "app/checkout.py",
+            "location": {
+              "path": "app/checkout.py",
+              "start_line": 30,
+              "end_line": 30,
+              "start_col": 9,
+              "end_col": 18
+            },
+            "extraction_method": "python_ast_state",
+            "summary": "app.checkout.CheckoutService.__init__ init state:app.checkout.CheckoutService.conn",
+            "resolution_status": "resolved",
+            "uncertainty": "Python reference aliasing is not tracked across arbitrary callers."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "Scoped to static class/module identity; external aliasing untracked."
+      },
+      {
+        "revision_sha": "58326bc577ebd679771552cfaa8585f4872e2fb9",
+        "branch": "X",
+        "symbol": "app.checkout.CheckoutService._compute_discount_amount",
+        "resource_id": "state:app.checkout.CheckoutService.conn",
+        "scope_name": "app.checkout.CheckoutService",
+        "attribute_or_var": "conn",
+        "access_kind": "read",
+        "path": "app/checkout.py",
+        "location": {
+          "path": "app/checkout.py",
+          "start_line": 33,
+          "end_line": 33,
+          "start_col": 15,
+          "end_col": 24
+        },
+        "is_handle_receiver": true,
+        "extraction_method": "python_ast_state",
+        "evidence": [
+          {
+            "revision_sha": "58326bc577ebd679771552cfaa8585f4872e2fb9",
+            "branch": "X",
+            "path": "app/checkout.py",
+            "location": {
+              "path": "app/checkout.py",
+              "start_line": 33,
+              "end_line": 33,
+              "start_col": 15,
+              "end_col": 24
+            },
+            "extraction_method": "python_ast_state",
+            "summary": "app.checkout.CheckoutService._compute_discount_amount read state:app.checkout.CheckoutService.conn",
+            "resolution_status": "resolved",
+            "uncertainty": "Python reference aliasing is not tracked across arbitrary callers."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "Scoped to static class/module identity; external aliasing untracked."
+      },
+      {
+        "revision_sha": "1c925b7b3fd190c7c293249c480a1e4a3a827b5e",
+        "branch": "Y",
+        "symbol": "app.checkout.CheckoutService.__init__",
+        "resource_id": "state:app.checkout.CheckoutService.conn",
+        "scope_name": "app.checkout.CheckoutService",
+        "attribute_or_var": "conn",
+        "access_kind": "init",
+        "path": "app/checkout.py",
+        "location": {
+          "path": "app/checkout.py",
+          "start_line": 30,
+          "end_line": 30,
+          "start_col": 9,
+          "end_col": 18
+        },
+        "is_handle_receiver": true,
+        "extraction_method": "python_ast_state",
+        "evidence": [
+          {
+            "revision_sha": "1c925b7b3fd190c7c293249c480a1e4a3a827b5e",
+            "branch": "Y",
+            "path": "app/checkout.py",
+            "location": {
+              "path": "app/checkout.py",
+              "start_line": 30,
+              "end_line": 30,
+              "start_col": 9,
+              "end_col": 18
+            },
+            "extraction_method": "python_ast_state",
+            "summary": "app.checkout.CheckoutService.__init__ init state:app.checkout.CheckoutService.conn",
+            "resolution_status": "resolved",
+            "uncertainty": "Python reference aliasing is not tracked across arbitrary callers."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "Scoped to static class/module identity; external aliasing untracked."
+      },
+      {
+        "revision_sha": "1c925b7b3fd190c7c293249c480a1e4a3a827b5e",
+        "branch": "Y",
+        "symbol": "app.checkout.CheckoutService._get_tax_rate_pct",
+        "resource_id": "state:app.checkout.CheckoutService.conn",
+        "scope_name": "app.checkout.CheckoutService",
+        "attribute_or_var": "conn",
+        "access_kind": "read",
+        "path": "app/checkout.py",
+        "location": {
+          "path": "app/checkout.py",
+          "start_line": 36,
+          "end_line": 36,
+          "start_col": 15,
+          "end_col": 24
+        },
+        "is_handle_receiver": true,
+        "extraction_method": "python_ast_state",
+        "evidence": [
+          {
+            "revision_sha": "1c925b7b3fd190c7c293249c480a1e4a3a827b5e",
+            "branch": "Y",
+            "path": "app/checkout.py",
+            "location": {
+              "path": "app/checkout.py",
+              "start_line": 36,
+              "end_line": 36,
+              "start_col": 15,
+              "end_col": 24
+            },
+            "extraction_method": "python_ast_state",
+            "summary": "app.checkout.CheckoutService._get_tax_rate_pct read state:app.checkout.CheckoutService.conn",
+            "resolution_status": "resolved",
+            "uncertainty": "Python reference aliasing is not tracked across arbitrary callers."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "Scoped to static class/module identity; external aliasing untracked."
+      }
+    ],
+    "diagnostics": []
+  },
+  {
+    "fixture_id": "SA-001",
+    "imports": [
+      {
+        "revision_sha": "46ac4b375186c378e18f6554d470c3d620ce8035",
+        "branch": "X",
+        "source_module": "db_reader.reporter",
+        "source_path": "db_reader/reporter.py",
+        "location": {
+          "path": "db_reader/reporter.py",
+          "start_line": 2,
+          "end_line": 2,
+          "start_col": 1,
+          "end_col": 15
+        },
+        "imported_module": "sqlite3",
+        "imported_symbol": null,
+        "alias": null,
+        "is_relative": false,
+        "resolved_target": "sqlite3",
+        "extraction_method": "python_ast_import",
+        "evidence": [
+          {
+            "revision_sha": "46ac4b375186c378e18f6554d470c3d620ce8035",
+            "branch": "X",
+            "path": "db_reader/reporter.py",
+            "location": {
+              "path": "db_reader/reporter.py",
+              "start_line": 2,
+              "end_line": 2,
+              "start_col": 1,
+              "end_col": 15
+            },
+            "extraction_method": "python_ast_import",
+            "summary": "Import binding sqlite3 -> sqlite3",
+            "resolution_status": "external",
+            "uncertainty": "External library import boundary (not parsed statically)."
+          }
+        ],
+        "resolution_status": "external",
+        "uncertainty": "External library import boundary (not parsed statically)."
+      },
+      {
+        "revision_sha": "46ac4b375186c378e18f6554d470c3d620ce8035",
+        "branch": "X",
+        "source_module": "db_writer.updater",
+        "source_path": "db_writer/updater.py",
+        "location": {
+          "path": "db_writer/updater.py",
+          "start_line": 2,
+          "end_line": 2,
+          "start_col": 1,
+          "end_col": 15
+        },
+        "imported_module": "sqlite3",
+        "imported_symbol": null,
+        "alias": null,
+        "is_relative": false,
+        "resolved_target": "sqlite3",
+        "extraction_method": "python_ast_import",
+        "evidence": [
+          {
+            "revision_sha": "46ac4b375186c378e18f6554d470c3d620ce8035",
+            "branch": "X",
+            "path": "db_writer/updater.py",
+            "location": {
+              "path": "db_writer/updater.py",
+              "start_line": 2,
+              "end_line": 2,
+              "start_col": 1,
+              "end_col": 15
+            },
+            "extraction_method": "python_ast_import",
+            "summary": "Import binding sqlite3 -> sqlite3",
+            "resolution_status": "external",
+            "uncertainty": "External library import boundary (not parsed statically)."
+          }
+        ],
+        "resolution_status": "external",
+        "uncertainty": "External library import boundary (not parsed statically)."
+      },
+      {
+        "revision_sha": "ee1118ca82e78dc0ca3aab091a72d96a9a6e62c8",
+        "branch": "Y",
+        "source_module": "db_reader.reporter",
+        "source_path": "db_reader/reporter.py",
+        "location": {
+          "path": "db_reader/reporter.py",
+          "start_line": 2,
+          "end_line": 2,
+          "start_col": 1,
+          "end_col": 15
+        },
+        "imported_module": "sqlite3",
+        "imported_symbol": null,
+        "alias": null,
+        "is_relative": false,
+        "resolved_target": "sqlite3",
+        "extraction_method": "python_ast_import",
+        "evidence": [
+          {
+            "revision_sha": "ee1118ca82e78dc0ca3aab091a72d96a9a6e62c8",
+            "branch": "Y",
+            "path": "db_reader/reporter.py",
+            "location": {
+              "path": "db_reader/reporter.py",
+              "start_line": 2,
+              "end_line": 2,
+              "start_col": 1,
+              "end_col": 15
+            },
+            "extraction_method": "python_ast_import",
+            "summary": "Import binding sqlite3 -> sqlite3",
+            "resolution_status": "external",
+            "uncertainty": "External library import boundary (not parsed statically)."
+          }
+        ],
+        "resolution_status": "external",
+        "uncertainty": "External library import boundary (not parsed statically)."
+      },
+      {
+        "revision_sha": "ee1118ca82e78dc0ca3aab091a72d96a9a6e62c8",
+        "branch": "Y",
+        "source_module": "db_writer.updater",
+        "source_path": "db_writer/updater.py",
+        "location": {
+          "path": "db_writer/updater.py",
+          "start_line": 2,
+          "end_line": 2,
+          "start_col": 1,
+          "end_col": 15
+        },
+        "imported_module": "sqlite3",
+        "imported_symbol": null,
+        "alias": null,
+        "is_relative": false,
+        "resolved_target": "sqlite3",
+        "extraction_method": "python_ast_import",
+        "evidence": [
+          {
+            "revision_sha": "ee1118ca82e78dc0ca3aab091a72d96a9a6e62c8",
+            "branch": "Y",
+            "path": "db_writer/updater.py",
+            "location": {
+              "path": "db_writer/updater.py",
+              "start_line": 2,
+              "end_line": 2,
+              "start_col": 1,
+              "end_col": 15
+            },
+            "extraction_method": "python_ast_import",
+            "summary": "Import binding sqlite3 -> sqlite3",
+            "resolution_status": "external",
+            "uncertainty": "External library import boundary (not parsed statically)."
+          }
+        ],
+        "resolution_status": "external",
+        "uncertainty": "External library import boundary (not parsed statically)."
+      }
+    ],
+    "calls": [],
+    "shared_state_accesses": [],
+    "diagnostics": []
+  },
+  {
+    "fixture_id": "SA-002",
+    "imports": [],
+    "calls": [],
+    "shared_state_accesses": [
+      {
+        "revision_sha": "8d92ccdf38c58602b5752d7120927267ade2f648",
+        "branch": "X",
+        "symbol": "services.alpha.AlphaService.__init__",
+        "resource_id": "state:services.alpha.AlphaService._cache",
+        "scope_name": "services.alpha.AlphaService",
+        "attribute_or_var": "_cache",
+        "access_kind": "init",
+        "path": "services/alpha.py",
+        "location": {
+          "path": "services/alpha.py",
+          "start_line": 4,
+          "end_line": 4,
+          "start_col": 9,
+          "end_col": 20
+        },
+        "is_handle_receiver": false,
+        "extraction_method": "python_ast_state",
+        "evidence": [
+          {
+            "revision_sha": "8d92ccdf38c58602b5752d7120927267ade2f648",
+            "branch": "X",
+            "path": "services/alpha.py",
+            "location": {
+              "path": "services/alpha.py",
+              "start_line": 4,
+              "end_line": 4,
+              "start_col": 9,
+              "end_col": 20
+            },
+            "extraction_method": "python_ast_state",
+            "summary": "services.alpha.AlphaService.__init__ init state:services.alpha.AlphaService._cache",
+            "resolution_status": "resolved",
+            "uncertainty": "Python reference aliasing is not tracked across arbitrary callers."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "Scoped to static class/module identity; external aliasing untracked."
+      },
+      {
+        "revision_sha": "8d92ccdf38c58602b5752d7120927267ade2f648",
+        "branch": "X",
+        "symbol": "services.alpha.AlphaService.put_alpha",
+        "resource_id": "state:services.alpha.AlphaService._cache",
+        "scope_name": "services.alpha.AlphaService",
+        "attribute_or_var": "_cache",
+        "access_kind": "collection_update",
+        "path": "services/alpha.py",
+        "location": {
+          "path": "services/alpha.py",
+          "start_line": 7,
+          "end_line": 7,
+          "start_col": 9,
+          "end_col": 25
+        },
+        "is_handle_receiver": false,
+        "extraction_method": "python_ast_state",
+        "evidence": [
+          {
+            "revision_sha": "8d92ccdf38c58602b5752d7120927267ade2f648",
+            "branch": "X",
+            "path": "services/alpha.py",
+            "location": {
+              "path": "services/alpha.py",
+              "start_line": 7,
+              "end_line": 7,
+              "start_col": 9,
+              "end_col": 25
+            },
+            "extraction_method": "python_ast_state",
+            "summary": "services.alpha.AlphaService.put_alpha collection_update state:services.alpha.AlphaService._cache",
+            "resolution_status": "resolved",
+            "uncertainty": "Python reference aliasing is not tracked across arbitrary callers."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "Scoped to static class/module identity; external aliasing untracked."
+      },
+      {
+        "revision_sha": "8d92ccdf38c58602b5752d7120927267ade2f648",
+        "branch": "X",
+        "symbol": "services.alpha.AlphaService.put_alpha",
+        "resource_id": "state:services.alpha.AlphaService._cache",
+        "scope_name": "services.alpha.AlphaService",
+        "attribute_or_var": "_cache",
+        "access_kind": "read",
+        "path": "services/alpha.py",
+        "location": {
+          "path": "services/alpha.py",
+          "start_line": 7,
+          "end_line": 7,
+          "start_col": 9,
+          "end_col": 20
+        },
+        "is_handle_receiver": false,
+        "extraction_method": "python_ast_state",
+        "evidence": [
+          {
+            "revision_sha": "8d92ccdf38c58602b5752d7120927267ade2f648",
+            "branch": "X",
+            "path": "services/alpha.py",
+            "location": {
+              "path": "services/alpha.py",
+              "start_line": 7,
+              "end_line": 7,
+              "start_col": 9,
+              "end_col": 20
+            },
+            "extraction_method": "python_ast_state",
+            "summary": "services.alpha.AlphaService.put_alpha read state:services.alpha.AlphaService._cache",
+            "resolution_status": "resolved",
+            "uncertainty": "Python reference aliasing is not tracked across arbitrary callers."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "Scoped to static class/module identity; external aliasing untracked."
+      },
+      {
+        "revision_sha": "8d92ccdf38c58602b5752d7120927267ade2f648",
+        "branch": "X",
+        "symbol": "services.beta.BetaService.__init__",
+        "resource_id": "state:services.beta.BetaService._cache",
+        "scope_name": "services.beta.BetaService",
+        "attribute_or_var": "_cache",
+        "access_kind": "init",
+        "path": "services/beta.py",
+        "location": {
+          "path": "services/beta.py",
+          "start_line": 4,
+          "end_line": 4,
+          "start_col": 9,
+          "end_col": 20
+        },
+        "is_handle_receiver": false,
+        "extraction_method": "python_ast_state",
+        "evidence": [
+          {
+            "revision_sha": "8d92ccdf38c58602b5752d7120927267ade2f648",
+            "branch": "X",
+            "path": "services/beta.py",
+            "location": {
+              "path": "services/beta.py",
+              "start_line": 4,
+              "end_line": 4,
+              "start_col": 9,
+              "end_col": 20
+            },
+            "extraction_method": "python_ast_state",
+            "summary": "services.beta.BetaService.__init__ init state:services.beta.BetaService._cache",
+            "resolution_status": "resolved",
+            "uncertainty": "Python reference aliasing is not tracked across arbitrary callers."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "Scoped to static class/module identity; external aliasing untracked."
+      },
+      {
+        "revision_sha": "8d92ccdf38c58602b5752d7120927267ade2f648",
+        "branch": "X",
+        "symbol": "services.beta.BetaService.put_beta",
+        "resource_id": "state:services.beta.BetaService._cache",
+        "scope_name": "services.beta.BetaService",
+        "attribute_or_var": "_cache",
+        "access_kind": "collection_update",
+        "path": "services/beta.py",
+        "location": {
+          "path": "services/beta.py",
+          "start_line": 7,
+          "end_line": 7,
+          "start_col": 9,
+          "end_col": 25
+        },
+        "is_handle_receiver": false,
+        "extraction_method": "python_ast_state",
+        "evidence": [
+          {
+            "revision_sha": "8d92ccdf38c58602b5752d7120927267ade2f648",
+            "branch": "X",
+            "path": "services/beta.py",
+            "location": {
+              "path": "services/beta.py",
+              "start_line": 7,
+              "end_line": 7,
+              "start_col": 9,
+              "end_col": 25
+            },
+            "extraction_method": "python_ast_state",
+            "summary": "services.beta.BetaService.put_beta collection_update state:services.beta.BetaService._cache",
+            "resolution_status": "resolved",
+            "uncertainty": "Python reference aliasing is not tracked across arbitrary callers."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "Scoped to static class/module identity; external aliasing untracked."
+      },
+      {
+        "revision_sha": "8d92ccdf38c58602b5752d7120927267ade2f648",
+        "branch": "X",
+        "symbol": "services.beta.BetaService.put_beta",
+        "resource_id": "state:services.beta.BetaService._cache",
+        "scope_name": "services.beta.BetaService",
+        "attribute_or_var": "_cache",
+        "access_kind": "read",
+        "path": "services/beta.py",
+        "location": {
+          "path": "services/beta.py",
+          "start_line": 7,
+          "end_line": 7,
+          "start_col": 9,
+          "end_col": 20
+        },
+        "is_handle_receiver": false,
+        "extraction_method": "python_ast_state",
+        "evidence": [
+          {
+            "revision_sha": "8d92ccdf38c58602b5752d7120927267ade2f648",
+            "branch": "X",
+            "path": "services/beta.py",
+            "location": {
+              "path": "services/beta.py",
+              "start_line": 7,
+              "end_line": 7,
+              "start_col": 9,
+              "end_col": 20
+            },
+            "extraction_method": "python_ast_state",
+            "summary": "services.beta.BetaService.put_beta read state:services.beta.BetaService._cache",
+            "resolution_status": "resolved",
+            "uncertainty": "Python reference aliasing is not tracked across arbitrary callers."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "Scoped to static class/module identity; external aliasing untracked."
+      },
+      {
+        "revision_sha": "c93540ef562de4d41c9ac90a1ae0ae250a8c3b72",
+        "branch": "Y",
+        "symbol": "services.alpha.AlphaService.__init__",
+        "resource_id": "state:services.alpha.AlphaService._cache",
+        "scope_name": "services.alpha.AlphaService",
+        "attribute_or_var": "_cache",
+        "access_kind": "init",
+        "path": "services/alpha.py",
+        "location": {
+          "path": "services/alpha.py",
+          "start_line": 4,
+          "end_line": 4,
+          "start_col": 9,
+          "end_col": 20
+        },
+        "is_handle_receiver": false,
+        "extraction_method": "python_ast_state",
+        "evidence": [
+          {
+            "revision_sha": "c93540ef562de4d41c9ac90a1ae0ae250a8c3b72",
+            "branch": "Y",
+            "path": "services/alpha.py",
+            "location": {
+              "path": "services/alpha.py",
+              "start_line": 4,
+              "end_line": 4,
+              "start_col": 9,
+              "end_col": 20
+            },
+            "extraction_method": "python_ast_state",
+            "summary": "services.alpha.AlphaService.__init__ init state:services.alpha.AlphaService._cache",
+            "resolution_status": "resolved",
+            "uncertainty": "Python reference aliasing is not tracked across arbitrary callers."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "Scoped to static class/module identity; external aliasing untracked."
+      },
+      {
+        "revision_sha": "c93540ef562de4d41c9ac90a1ae0ae250a8c3b72",
+        "branch": "Y",
+        "symbol": "services.alpha.AlphaService.put_alpha",
+        "resource_id": "state:services.alpha.AlphaService._cache",
+        "scope_name": "services.alpha.AlphaService",
+        "attribute_or_var": "_cache",
+        "access_kind": "collection_update",
+        "path": "services/alpha.py",
+        "location": {
+          "path": "services/alpha.py",
+          "start_line": 7,
+          "end_line": 7,
+          "start_col": 9,
+          "end_col": 25
+        },
+        "is_handle_receiver": false,
+        "extraction_method": "python_ast_state",
+        "evidence": [
+          {
+            "revision_sha": "c93540ef562de4d41c9ac90a1ae0ae250a8c3b72",
+            "branch": "Y",
+            "path": "services/alpha.py",
+            "location": {
+              "path": "services/alpha.py",
+              "start_line": 7,
+              "end_line": 7,
+              "start_col": 9,
+              "end_col": 25
+            },
+            "extraction_method": "python_ast_state",
+            "summary": "services.alpha.AlphaService.put_alpha collection_update state:services.alpha.AlphaService._cache",
+            "resolution_status": "resolved",
+            "uncertainty": "Python reference aliasing is not tracked across arbitrary callers."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "Scoped to static class/module identity; external aliasing untracked."
+      },
+      {
+        "revision_sha": "c93540ef562de4d41c9ac90a1ae0ae250a8c3b72",
+        "branch": "Y",
+        "symbol": "services.alpha.AlphaService.put_alpha",
+        "resource_id": "state:services.alpha.AlphaService._cache",
+        "scope_name": "services.alpha.AlphaService",
+        "attribute_or_var": "_cache",
+        "access_kind": "read",
+        "path": "services/alpha.py",
+        "location": {
+          "path": "services/alpha.py",
+          "start_line": 7,
+          "end_line": 7,
+          "start_col": 9,
+          "end_col": 20
+        },
+        "is_handle_receiver": false,
+        "extraction_method": "python_ast_state",
+        "evidence": [
+          {
+            "revision_sha": "c93540ef562de4d41c9ac90a1ae0ae250a8c3b72",
+            "branch": "Y",
+            "path": "services/alpha.py",
+            "location": {
+              "path": "services/alpha.py",
+              "start_line": 7,
+              "end_line": 7,
+              "start_col": 9,
+              "end_col": 20
+            },
+            "extraction_method": "python_ast_state",
+            "summary": "services.alpha.AlphaService.put_alpha read state:services.alpha.AlphaService._cache",
+            "resolution_status": "resolved",
+            "uncertainty": "Python reference aliasing is not tracked across arbitrary callers."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "Scoped to static class/module identity; external aliasing untracked."
+      },
+      {
+        "revision_sha": "c93540ef562de4d41c9ac90a1ae0ae250a8c3b72",
+        "branch": "Y",
+        "symbol": "services.beta.BetaService.__init__",
+        "resource_id": "state:services.beta.BetaService._cache",
+        "scope_name": "services.beta.BetaService",
+        "attribute_or_var": "_cache",
+        "access_kind": "init",
+        "path": "services/beta.py",
+        "location": {
+          "path": "services/beta.py",
+          "start_line": 4,
+          "end_line": 4,
+          "start_col": 9,
+          "end_col": 20
+        },
+        "is_handle_receiver": false,
+        "extraction_method": "python_ast_state",
+        "evidence": [
+          {
+            "revision_sha": "c93540ef562de4d41c9ac90a1ae0ae250a8c3b72",
+            "branch": "Y",
+            "path": "services/beta.py",
+            "location": {
+              "path": "services/beta.py",
+              "start_line": 4,
+              "end_line": 4,
+              "start_col": 9,
+              "end_col": 20
+            },
+            "extraction_method": "python_ast_state",
+            "summary": "services.beta.BetaService.__init__ init state:services.beta.BetaService._cache",
+            "resolution_status": "resolved",
+            "uncertainty": "Python reference aliasing is not tracked across arbitrary callers."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "Scoped to static class/module identity; external aliasing untracked."
+      },
+      {
+        "revision_sha": "c93540ef562de4d41c9ac90a1ae0ae250a8c3b72",
+        "branch": "Y",
+        "symbol": "services.beta.BetaService.put_beta",
+        "resource_id": "state:services.beta.BetaService._cache",
+        "scope_name": "services.beta.BetaService",
+        "attribute_or_var": "_cache",
+        "access_kind": "collection_update",
+        "path": "services/beta.py",
+        "location": {
+          "path": "services/beta.py",
+          "start_line": 7,
+          "end_line": 7,
+          "start_col": 9,
+          "end_col": 25
+        },
+        "is_handle_receiver": false,
+        "extraction_method": "python_ast_state",
+        "evidence": [
+          {
+            "revision_sha": "c93540ef562de4d41c9ac90a1ae0ae250a8c3b72",
+            "branch": "Y",
+            "path": "services/beta.py",
+            "location": {
+              "path": "services/beta.py",
+              "start_line": 7,
+              "end_line": 7,
+              "start_col": 9,
+              "end_col": 25
+            },
+            "extraction_method": "python_ast_state",
+            "summary": "services.beta.BetaService.put_beta collection_update state:services.beta.BetaService._cache",
+            "resolution_status": "resolved",
+            "uncertainty": "Python reference aliasing is not tracked across arbitrary callers."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "Scoped to static class/module identity; external aliasing untracked."
+      },
+      {
+        "revision_sha": "c93540ef562de4d41c9ac90a1ae0ae250a8c3b72",
+        "branch": "Y",
+        "symbol": "services.beta.BetaService.put_beta",
+        "resource_id": "state:services.beta.BetaService._cache",
+        "scope_name": "services.beta.BetaService",
+        "attribute_or_var": "_cache",
+        "access_kind": "read",
+        "path": "services/beta.py",
+        "location": {
+          "path": "services/beta.py",
+          "start_line": 7,
+          "end_line": 7,
+          "start_col": 9,
+          "end_col": 20
+        },
+        "is_handle_receiver": false,
+        "extraction_method": "python_ast_state",
+        "evidence": [
+          {
+            "revision_sha": "c93540ef562de4d41c9ac90a1ae0ae250a8c3b72",
+            "branch": "Y",
+            "path": "services/beta.py",
+            "location": {
+              "path": "services/beta.py",
+              "start_line": 7,
+              "end_line": 7,
+              "start_col": 9,
+              "end_col": 20
+            },
+            "extraction_method": "python_ast_state",
+            "summary": "services.beta.BetaService.put_beta read state:services.beta.BetaService._cache",
+            "resolution_status": "resolved",
+            "uncertainty": "Python reference aliasing is not tracked across arbitrary callers."
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": "Scoped to static class/module identity; external aliasing untracked."
+      }
+    ],
+    "diagnostics": []
+  },
+  {
+    "fixture_id": "SA-003",
+    "imports": [
+      {
+        "revision_sha": "2abdee39f585fe5093523f5e4e8a3ebbf3bcc82e",
+        "branch": "X",
+        "source_module": "billing.invoice",
+        "source_path": "billing/invoice.py",
+        "location": {
+          "path": "billing/invoice.py",
+          "start_line": 2,
+          "end_line": 2,
+          "start_col": 1,
+          "end_col": 55
+        },
+        "imported_module": "pricing.fees",
+        "imported_symbol": "compute_surcharge",
+        "alias": "calc_fee",
+        "is_relative": false,
+        "resolved_target": "pricing.fees.compute_surcharge",
+        "extraction_method": "python_ast_import",
+        "evidence": [
+          {
+            "revision_sha": "2abdee39f585fe5093523f5e4e8a3ebbf3bcc82e",
+            "branch": "X",
+            "path": "billing/invoice.py",
+            "location": {
+              "path": "billing/invoice.py",
+              "start_line": 2,
+              "end_line": 2,
+              "start_col": 1,
+              "end_col": 55
+            },
+            "extraction_method": "python_ast_import",
+            "summary": "Import binding calc_fee -> pricing.fees.compute_surcharge",
+            "resolution_status": "resolved",
+            "uncertainty": ""
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": ""
+      },
+      {
+        "revision_sha": "dcdf3cf464cefc83b186cda383840b1d789c189c",
+        "branch": "Y",
+        "source_module": "billing.invoice",
+        "source_path": "billing/invoice.py",
+        "location": {
+          "path": "billing/invoice.py",
+          "start_line": 2,
+          "end_line": 2,
+          "start_col": 1,
+          "end_col": 55
+        },
+        "imported_module": "pricing.fees",
+        "imported_symbol": "compute_surcharge",
+        "alias": "calc_fee",
+        "is_relative": false,
+        "resolved_target": "pricing.fees.compute_surcharge",
+        "extraction_method": "python_ast_import",
+        "evidence": [
+          {
+            "revision_sha": "dcdf3cf464cefc83b186cda383840b1d789c189c",
+            "branch": "Y",
+            "path": "billing/invoice.py",
+            "location": {
+              "path": "billing/invoice.py",
+              "start_line": 2,
+              "end_line": 2,
+              "start_col": 1,
+              "end_col": 55
+            },
+            "extraction_method": "python_ast_import",
+            "summary": "Import binding calc_fee -> pricing.fees.compute_surcharge",
+            "resolution_status": "resolved",
+            "uncertainty": ""
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": ""
+      }
+    ],
+    "calls": [
+      {
+        "revision_sha": "dcdf3cf464cefc83b186cda383840b1d789c189c",
+        "branch": "Y",
+        "caller_symbol": "billing.invoice.build_invoice",
+        "path": "billing/invoice.py",
+        "location": {
+          "path": "billing/invoice.py",
+          "start_line": 5,
+          "end_line": 5,
+          "start_col": 23,
+          "end_col": 41
+        },
+        "call_expression": "calc_fee",
+        "target_symbol": "pricing.fees.compute_surcharge",
+        "in_loop": false,
+        "is_dynamic": false,
+        "extraction_method": "python_ast_call",
+        "evidence": [
+          {
+            "revision_sha": "dcdf3cf464cefc83b186cda383840b1d789c189c",
+            "branch": "Y",
+            "path": "billing/invoice.py",
+            "location": {
+              "path": "billing/invoice.py",
+              "start_line": 5,
+              "end_line": 5,
+              "start_col": 23,
+              "end_col": 41
+            },
+            "extraction_method": "python_ast_call",
+            "summary": "billing.invoice.build_invoice calls pricing.fees.compute_surcharge",
+            "resolution_status": "resolved",
+            "uncertainty": ""
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": ""
+      }
+    ],
+    "shared_state_accesses": [],
+    "diagnostics": []
+  },
+  {
+    "fixture_id": "SA-004",
+    "imports": [
+      {
+        "revision_sha": "77bbff8b18fce78e7378171e1e0a8179b0c61f1b",
+        "branch": "X",
+        "source_module": "api.handler",
+        "source_path": "api/handler.py",
+        "location": {
+          "path": "api/handler.py",
+          "start_line": 2,
+          "end_line": 2,
+          "start_col": 1,
+          "end_col": 38
+        },
+        "imported_module": "core.rules",
+        "imported_symbol": "validate_order",
+        "alias": null,
+        "is_relative": false,
+        "resolved_target": "core.rules.validate_order",
+        "extraction_method": "python_ast_import",
+        "evidence": [
+          {
+            "revision_sha": "77bbff8b18fce78e7378171e1e0a8179b0c61f1b",
+            "branch": "X",
+            "path": "api/handler.py",
+            "location": {
+              "path": "api/handler.py",
+              "start_line": 2,
+              "end_line": 2,
+              "start_col": 1,
+              "end_col": 38
+            },
+            "extraction_method": "python_ast_import",
+            "summary": "Import binding validate_order -> core.rules.validate_order",
+            "resolution_status": "resolved",
+            "uncertainty": ""
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": ""
+      },
+      {
+        "revision_sha": "c8bd65419449be939c8e7f96de8caa46ee5fd45d",
+        "branch": "Y",
+        "source_module": "api.handler",
+        "source_path": "api/handler.py",
+        "location": {
+          "path": "api/handler.py",
+          "start_line": 2,
+          "end_line": 2,
+          "start_col": 1,
+          "end_col": 38
+        },
+        "imported_module": "core.rules",
+        "imported_symbol": "validate_order",
+        "alias": null,
+        "is_relative": false,
+        "resolved_target": "core.rules.validate_order",
+        "extraction_method": "python_ast_import",
+        "evidence": [
+          {
+            "revision_sha": "c8bd65419449be939c8e7f96de8caa46ee5fd45d",
+            "branch": "Y",
+            "path": "api/handler.py",
+            "location": {
+              "path": "api/handler.py",
+              "start_line": 2,
+              "end_line": 2,
+              "start_col": 1,
+              "end_col": 38
+            },
+            "extraction_method": "python_ast_import",
+            "summary": "Import binding validate_order -> core.rules.validate_order",
+            "resolution_status": "resolved",
+            "uncertainty": ""
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": ""
+      }
+    ],
+    "calls": [
+      {
+        "revision_sha": "77bbff8b18fce78e7378171e1e0a8179b0c61f1b",
+        "branch": "X",
+        "caller_symbol": "api.handler.submit_order",
+        "path": "api/handler.py",
+        "location": {
+          "path": "api/handler.py",
+          "start_line": 5,
+          "end_line": 5,
+          "start_col": 8,
+          "end_col": 27
+        },
+        "call_expression": "validate_order",
+        "target_symbol": "core.rules.validate_order",
+        "in_loop": false,
+        "is_dynamic": false,
+        "extraction_method": "python_ast_call",
+        "evidence": [
+          {
+            "revision_sha": "77bbff8b18fce78e7378171e1e0a8179b0c61f1b",
+            "branch": "X",
+            "path": "api/handler.py",
+            "location": {
+              "path": "api/handler.py",
+              "start_line": 5,
+              "end_line": 5,
+              "start_col": 8,
+              "end_col": 27
+            },
+            "extraction_method": "python_ast_call",
+            "summary": "api.handler.submit_order calls core.rules.validate_order",
+            "resolution_status": "resolved",
+            "uncertainty": ""
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": ""
+      },
+      {
+        "revision_sha": "c8bd65419449be939c8e7f96de8caa46ee5fd45d",
+        "branch": "Y",
+        "caller_symbol": "api.handler.submit_order",
+        "path": "api/handler.py",
+        "location": {
+          "path": "api/handler.py",
+          "start_line": 5,
+          "end_line": 5,
+          "start_col": 10,
+          "end_col": 29
+        },
+        "call_expression": "validate_order",
+        "target_symbol": "core.rules.validate_order",
+        "in_loop": false,
+        "is_dynamic": false,
+        "extraction_method": "python_ast_call",
+        "evidence": [
+          {
+            "revision_sha": "c8bd65419449be939c8e7f96de8caa46ee5fd45d",
+            "branch": "Y",
+            "path": "api/handler.py",
+            "location": {
+              "path": "api/handler.py",
+              "start_line": 5,
+              "end_line": 5,
+              "start_col": 10,
+              "end_col": 29
+            },
+            "extraction_method": "python_ast_call",
+            "summary": "api.handler.submit_order calls core.rules.validate_order",
+            "resolution_status": "resolved",
+            "uncertainty": ""
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": ""
+      }
+    ],
+    "shared_state_accesses": [],
+    "diagnostics": []
+  },
+  {
+    "fixture_id": "SA-005",
+    "imports": [
+      {
+        "revision_sha": "5c99c5fdf72e3ba3eeacbf446700876cea1f621a",
+        "branch": "X",
+        "source_module": "dyn.executor",
+        "source_path": "dyn/executor.py",
+        "location": {
+          "path": "dyn/executor.py",
+          "start_line": 2,
+          "end_line": 2,
+          "start_col": 1,
+          "end_col": 15
+        },
+        "imported_module": "sqlite3",
+        "imported_symbol": null,
+        "alias": null,
+        "is_relative": false,
+        "resolved_target": "sqlite3",
+        "extraction_method": "python_ast_import",
+        "evidence": [
+          {
+            "revision_sha": "5c99c5fdf72e3ba3eeacbf446700876cea1f621a",
+            "branch": "X",
+            "path": "dyn/executor.py",
+            "location": {
+              "path": "dyn/executor.py",
+              "start_line": 2,
+              "end_line": 2,
+              "start_col": 1,
+              "end_col": 15
+            },
+            "extraction_method": "python_ast_import",
+            "summary": "Import binding sqlite3 -> sqlite3",
+            "resolution_status": "external",
+            "uncertainty": "External library import boundary (not parsed statically)."
+          }
+        ],
+        "resolution_status": "external",
+        "uncertainty": "External library import boundary (not parsed statically)."
+      },
+      {
+        "revision_sha": "d418016cb130f10bf9ed34363afa2258866143c3",
+        "branch": "Y",
+        "source_module": "dyn.executor",
+        "source_path": "dyn/executor.py",
+        "location": {
+          "path": "dyn/executor.py",
+          "start_line": 2,
+          "end_line": 2,
+          "start_col": 1,
+          "end_col": 15
+        },
+        "imported_module": "sqlite3",
+        "imported_symbol": null,
+        "alias": null,
+        "is_relative": false,
+        "resolved_target": "sqlite3",
+        "extraction_method": "python_ast_import",
+        "evidence": [
+          {
+            "revision_sha": "d418016cb130f10bf9ed34363afa2258866143c3",
+            "branch": "Y",
+            "path": "dyn/executor.py",
+            "location": {
+              "path": "dyn/executor.py",
+              "start_line": 2,
+              "end_line": 2,
+              "start_col": 1,
+              "end_col": 15
+            },
+            "extraction_method": "python_ast_import",
+            "summary": "Import binding sqlite3 -> sqlite3",
+            "resolution_status": "external",
+            "uncertainty": "External library import boundary (not parsed statically)."
+          }
+        ],
+        "resolution_status": "external",
+        "uncertainty": "External library import boundary (not parsed statically)."
+      }
+    ],
+    "calls": [
+      {
+        "revision_sha": "d418016cb130f10bf9ed34363afa2258866143c3",
+        "branch": "Y",
+        "caller_symbol": "dyn.executor.dispatch_hook",
+        "path": "dyn/executor.py",
+        "location": {
+          "path": "dyn/executor.py",
+          "start_line": 8,
+          "end_line": 8,
+          "start_col": 12,
+          "end_col": 38
+        },
+        "call_expression": "getattr",
+        "target_symbol": null,
+        "in_loop": false,
+        "is_dynamic": true,
+        "extraction_method": "python_ast_call",
+        "evidence": [
+          {
+            "revision_sha": "d418016cb130f10bf9ed34363afa2258866143c3",
+            "branch": "Y",
+            "path": "dyn/executor.py",
+            "location": {
+              "path": "dyn/executor.py",
+              "start_line": 8,
+              "end_line": 8,
+              "start_col": 12,
+              "end_col": 38
+            },
+            "extraction_method": "python_ast_call_dynamic",
+            "summary": "Dynamic call in dyn.executor.dispatch_hook: getattr",
+            "resolution_status": "unresolved",
+            "uncertainty": "Dynamic dispatch/reflection/computed callable not statically resolvable."
+          }
+        ],
+        "resolution_status": "unresolved",
+        "uncertainty": "Dynamic dispatch/reflection/computed callable not statically resolvable."
+      },
+      {
+        "revision_sha": "d418016cb130f10bf9ed34363afa2258866143c3",
+        "branch": "Y",
+        "caller_symbol": "dyn.executor.dispatch_hook",
+        "path": "dyn/executor.py",
+        "location": {
+          "path": "dyn/executor.py",
+          "start_line": 8,
+          "end_line": 8,
+          "start_col": 12,
+          "end_col": 40
+        },
+        "call_expression": "getattr(plugin, hook_name)",
+        "target_symbol": null,
+        "in_loop": false,
+        "is_dynamic": true,
+        "extraction_method": "python_ast_call",
+        "evidence": [
+          {
+            "revision_sha": "d418016cb130f10bf9ed34363afa2258866143c3",
+            "branch": "Y",
+            "path": "dyn/executor.py",
+            "location": {
+              "path": "dyn/executor.py",
+              "start_line": 8,
+              "end_line": 8,
+              "start_col": 12,
+              "end_col": 40
+            },
+            "extraction_method": "python_ast_call_dynamic",
+            "summary": "Dynamic call in dyn.executor.dispatch_hook: getattr(plugin, hook_name)",
+            "resolution_status": "unresolved",
+            "uncertainty": "Dynamic dispatch/reflection/computed callable not statically resolvable."
+          }
+        ],
+        "resolution_status": "unresolved",
+        "uncertainty": "Dynamic dispatch/reflection/computed callable not statically resolvable."
+      }
+    ],
+    "shared_state_accesses": [],
+    "diagnostics": [
+      {
+        "diagnostic_id": "sql_partial:X:5c99c5fd:dyn/executor.py:5",
+        "severity": "warning",
+        "category": "partial_or_unresolved_sql",
+        "revision_sha": "5c99c5fdf72e3ba3eeacbf446700876cea1f621a",
+        "branch": "X",
+        "path": "dyn/executor.py",
+        "location": {
+          "path": "dyn/executor.py",
+          "start_line": 5,
+          "end_line": 5,
+          "start_col": 12,
+          "end_col": 56
+        },
+        "message": "Dynamic table token in SQL string at dyn/executor.py:5",
+        "partial_analysis_used": false
+      },
+      {
+        "diagnostic_id": "sql_partial:XY:fd9f09b4:dyn/executor.py:5",
+        "severity": "warning",
+        "category": "partial_or_unresolved_sql",
+        "revision_sha": "fd9f09b4e77acf4b078d6137a8ac0b94703cd56a",
+        "branch": "XY",
+        "path": "dyn/executor.py",
+        "location": {
+          "path": "dyn/executor.py",
+          "start_line": 5,
+          "end_line": 5,
+          "start_col": 12,
+          "end_col": 56
+        },
+        "message": "Dynamic table token in SQL string at dyn/executor.py:5",
+        "partial_analysis_used": false
+      },
+      {
+        "diagnostic_id": "unresolved_call:XY:fd9f09b4:dyn/executor.py:8",
+        "severity": "info",
+        "category": "unresolved_dynamic_call",
+        "revision_sha": "fd9f09b4e77acf4b078d6137a8ac0b94703cd56a",
+        "branch": "XY",
+        "path": "dyn/executor.py",
+        "location": {
+          "path": "dyn/executor.py",
+          "start_line": 8,
+          "end_line": 8,
+          "start_col": 12,
+          "end_col": 38
+        },
+        "message": "Unresolved dynamic call 'getattr' inside dyn.executor.dispatch_hook.",
+        "partial_analysis_used": true
+      },
+      {
+        "diagnostic_id": "unresolved_call:XY:fd9f09b4:dyn/executor.py:8",
+        "severity": "info",
+        "category": "unresolved_dynamic_call",
+        "revision_sha": "fd9f09b4e77acf4b078d6137a8ac0b94703cd56a",
+        "branch": "XY",
+        "path": "dyn/executor.py",
+        "location": {
+          "path": "dyn/executor.py",
+          "start_line": 8,
+          "end_line": 8,
+          "start_col": 12,
+          "end_col": 40
+        },
+        "message": "Unresolved dynamic call 'getattr(plugin, hook_name)' inside dyn.executor.dispatch_hook.",
+        "partial_analysis_used": true
+      },
+      {
+        "diagnostic_id": "unresolved_call:Y:d418016c:dyn/executor.py:8",
+        "severity": "info",
+        "category": "unresolved_dynamic_call",
+        "revision_sha": "d418016cb130f10bf9ed34363afa2258866143c3",
+        "branch": "Y",
+        "path": "dyn/executor.py",
+        "location": {
+          "path": "dyn/executor.py",
+          "start_line": 8,
+          "end_line": 8,
+          "start_col": 12,
+          "end_col": 38
+        },
+        "message": "Unresolved dynamic call 'getattr' inside dyn.executor.dispatch_hook.",
+        "partial_analysis_used": true
+      },
+      {
+        "diagnostic_id": "unresolved_call:Y:d418016c:dyn/executor.py:8",
+        "severity": "info",
+        "category": "unresolved_dynamic_call",
+        "revision_sha": "d418016cb130f10bf9ed34363afa2258866143c3",
+        "branch": "Y",
+        "path": "dyn/executor.py",
+        "location": {
+          "path": "dyn/executor.py",
+          "start_line": 8,
+          "end_line": 8,
+          "start_col": 12,
+          "end_col": 40
+        },
+        "message": "Unresolved dynamic call 'getattr(plugin, hook_name)' inside dyn.executor.dispatch_hook.",
+        "partial_analysis_used": true
+      }
+    ]
+  },
+  {
+    "fixture_id": "SA-006",
+    "imports": [],
+    "calls": [],
+    "shared_state_accesses": [],
+    "diagnostics": []
+  }
+]

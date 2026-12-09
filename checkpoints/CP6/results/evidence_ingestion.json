@@ -1,0 +1,50 @@
+{
+  "schema_version": "cp6-evidence-ingestion-v1",
+  "command": ".venv/bin/mergeflow studio ingest --json (executed twice consecutively)",
+  "first_pass": {
+    "duration_ms": 7364.08,
+    "counts": {
+      "repositories": 18,
+      "analyses": 6,
+      "agent_runs": 55,
+      "run_events": 1317,
+      "campaigns": 1,
+      "receipts": 7,
+      "artifacts": 89
+    },
+    "consistency": {
+      "checked_artifacts": 163,
+      "missing_artifacts_count": 0,
+      "missing_artifacts": [],
+      "checked_receipts": 7,
+      "missing_receipts_count": 0,
+      "missing_receipts": [],
+      "consistent": true
+    }
+  },
+  "second_pass": {
+    "duration_ms": 7049.52,
+    "counts": {
+      "repositories": 18,
+      "analyses": 6,
+      "agent_runs": 55,
+      "run_events": 0,
+      "campaigns": 1,
+      "receipts": 7,
+      "artifacts": 89
+    },
+    "consistency": {
+      "checked_artifacts": 163,
+      "missing_artifacts_count": 0,
+      "missing_artifacts": [],
+      "checked_receipts": 7,
+      "missing_receipts_count": 0,
+      "missing_receipts": [],
+      "consistent": true
+    }
+  },
+  "idempotent_new_run_events_second_pass": true,
+  "consistent_both_passes": true,
+  "personal_path_occurrences": 0,
+  "provenance": "STATIC_ANALYSIS_RESULT / HISTORICAL ingestion of CP2-CP5 evidence (read-only)"
+}

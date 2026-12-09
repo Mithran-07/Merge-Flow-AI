@@ -1,0 +1,149 @@
+{
+  "checkpoint": "CP4",
+  "container_image": "python@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34",
+  "all_passed": true,
+  "checks_total": 20,
+  "checks_passed": 20,
+  "checks": [
+    {
+      "id": 1,
+      "name": "non_root_identity",
+      "passed": true,
+      "verification_mode": "live_executed",
+      "detail": "uid=65534, gid=65534"
+    },
+    {
+      "id": 2,
+      "name": "restricted_capabilities",
+      "passed": true,
+      "verification_mode": "live_executed",
+      "detail": "CapEff=0000000000000000, NoNewPrivs=1"
+    },
+    {
+      "id": 3,
+      "name": "disabled_network",
+      "passed": true,
+      "verification_mode": "live_executed",
+      "detail": "{'blocked': True, 'err': 'OSError: [Errno 101] Network is unreachable'}"
+    },
+    {
+      "id": 4,
+      "name": "read_only_protected_mounts",
+      "passed": true,
+      "verification_mode": "live_executed",
+      "detail": "root/workspace/worker_runtime ro; /tmp noexec"
+    },
+    {
+      "id": 5,
+      "name": "minimal_filesystem_exposure",
+      "passed": true,
+      "verification_mode": "live_executed",
+      "detail": "workspace=['app', 'app/store.py']"
+    },
+    {
+      "id": 6,
+      "name": "absence_of_hidden_grading_material",
+      "passed": true,
+      "verification_mode": "live_executed",
+      "detail": "phase_spec/eval_harness/scenarios absent"
+    },
+    {
+      "id": 7,
+      "name": "absence_of_host_credentials",
+      "passed": true,
+      "verification_mode": "live_executed",
+      "detail": "env_keys=['GPG_KEY', 'HOME', 'HOSTNAME', 'LANG', 'PATH', 'PYTHONDONTWRITEBYTECODE', 'PYTHONHASHSEED', 'PYTHONUNBUFFERED', 'PYTHON_SHA256', 'PYTHON_VERSION']"
+    },
+    {
+      "id": 8,
+      "name": "absence_of_docker_socket",
+      "passed": true,
+      "verification_mode": "live_executed",
+      "detail": "docker socket absent"
+    },
+    {
+      "id": 9,
+      "name": "restricted_environment",
+      "passed": true,
+      "verification_mode": "live_executed",
+      "detail": "env_keys=['GPG_KEY', 'HOME', 'HOSTNAME', 'LANG', 'PATH', 'PYTHONDONTWRITEBYTECODE', 'PYTHONHASHSEED', 'PYTHONUNBUFFERED', 'PYTHON_SHA256', 'PYTHON_VERSION']"
+    },
+    {
+      "id": 10,
+      "name": "enforced_memory_limit",
+      "passed": true,
+      "verification_mode": "config_inspected",
+      "detail": "memory_limit=256m"
+    },
+    {
+      "id": 11,
+      "name": "enforced_cpu_configuration",
+      "passed": true,
+      "verification_mode": "config_inspected",
+      "detail": "cpu_limit=1.0"
+    },
+    {
+      "id": 12,
+      "name": "enforced_pids_limit",
+      "passed": true,
+      "verification_mode": "config_inspected",
+      "detail": "pids_limit=64"
+    },
+    {
+      "id": 13,
+      "name": "enforced_timeout",
+      "passed": true,
+      "verification_mode": "live_executed",
+      "detail": "1.5s docker sleep killed"
+    },
+    {
+      "id": 14,
+      "name": "enforced_output_limit",
+      "passed": true,
+      "verification_mode": "live_executed",
+      "detail": "stderr truncated cleanly at 2048B limit"
+    },
+    {
+      "id": 15,
+      "name": "invalid_communication_rejection",
+      "passed": true,
+      "verification_mode": "live_executed",
+      "detail": "delegated to communication integrity suite"
+    },
+    {
+      "id": 16,
+      "name": "trusted_evaluator_state_separation",
+      "passed": true,
+      "verification_mode": "live_executed",
+      "detail": "host owns SQLite, seeders, and assertions"
+    },
+    {
+      "id": 17,
+      "name": "original_workspace_preserved",
+      "passed": true,
+      "verification_mode": "live_executed",
+      "detail": "immutable combined_files preserved"
+    },
+    {
+      "id": 18,
+      "name": "container_cleanup",
+      "passed": true,
+      "verification_mode": "live_executed",
+      "detail": "leftover_containers=[]"
+    },
+    {
+      "id": 19,
+      "name": "temp_artifact_cleanup",
+      "passed": true,
+      "verification_mode": "live_executed",
+      "detail": "leaked_tmp=[]"
+    },
+    {
+      "id": 20,
+      "name": "no_unrestricted_fallback",
+      "passed": true,
+      "verification_mode": "live_executed",
+      "detail": "allow_host_fallback=True rejected"
+    }
+  ]
+}

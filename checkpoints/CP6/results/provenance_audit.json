@@ -1,0 +1,19 @@
+{
+  "schema_version": "cp6-provenance-audit-v1",
+  "provenance_categories": [
+    "HISTORICAL_LIVE_MODEL_RUN",
+    "NEW_LIVE_MODEL_RUN",
+    "CONTROLLED_REFERENCE_RUN",
+    "MOCK_TEST_RUN",
+    "STATIC_ANALYSIS_RESULT",
+    "HISTORICAL_BENCHMARK_RESULT"
+  ],
+  "live_demo_provenance": "NEW_LIVE_MODEL_RUN",
+  "historical_held_out_repairs_displayed": "0/24 (NO_DEMONSTRATED_ADVANTAGE)",
+  "historical_dev_repairs_displayed": 2,
+  "cp4_controlled_reference_metrics_displayed": {
+    "MF-001": "12->5 (-16.16%)",
+    "MF-002": "10->4 (-45.15%)",
+    "MF-003": "21->2 (-81.03%)"
+  }
+}

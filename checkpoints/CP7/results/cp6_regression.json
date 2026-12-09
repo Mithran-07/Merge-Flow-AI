@@ -1,0 +1,66 @@
+{
+  "schema_version": "cp7-cp6-regression-v1",
+  "environment": {
+    "os": "macOS 27.0.1 (Build 26A434)",
+    "arch": "arm64",
+    "python": "3.11.15",
+    "node": "v24.22.1",
+    "npm": "11.19.1",
+    "docker": "29.6.1",
+    "ollama": "0.40.19",
+    "models": [
+      "qwen2.5-coder:7b (dae161e27b0e)",
+      "qwen2.5:3b-instruct (357c53fb659c)"
+    ],
+    "git_head": "unborn",
+    "git_remote_origin": "https://github.com/Mithran-07/Merge-Flow-AI.git"
+  },
+  "cp6_baseline_observed": {
+    "backend_pytest": "183 passed, 1 warning in 332.45s (0:05:32)",
+    "ruff": {
+      "ruff_format": "219 files already formatted",
+      "ruff_check": "All checks passed!"
+    },
+    "frontend_vitest": "6 passed, 0 failed",
+    "playwright_e2e": "2 passed, 0 failed",
+    "screenshots_count": 13,
+    "historical_integrity_cp0_cp5": {
+      "schema_version": "cp6-historical-integrity-v1",
+      "checked_files_count": 633,
+      "drifts_count": 0,
+      "missing_count": 0,
+      "zero_drift_verified": true,
+      "drifts": [],
+      "missing": []
+    },
+    "live_studio_demo": {
+      "schema_version": "cp6-live-studio-demo-v1",
+      "run_id": "MF-001_graph-joint_studio_558382d6",
+      "job_id": "job-8fcf88fc15",
+      "provenance": "NEW_LIVE_MODEL_RUN",
+      "task_id": "MF-001",
+      "provider_name": "ollama",
+      "model_id": "qwen2.5-coder:7b",
+      "strategy_name": "graph-joint",
+      "repair_representation": "ast-guided-v1",
+      "protocol_label": "cp6-studio-demo-v1",
+      "job_status": "COMPLETED",
+      "final_state": "BUDGET_EXHAUSTED",
+      "outcome": "BUDGET_EXHAUSTED",
+      "termination_reason": "candidate_attempt_budget_exhausted",
+      "verified_for_scope": false,
+      "model_calls": 3,
+      "tool_calls": 1,
+      "candidate_attempts": 2,
+      "charged_units": 2,
+      "measured_dev_cost": null,
+      "measured_final_cost": null,
+      "wall_clock_seconds": 229.1,
+      "sse_streamed_events_count": 22,
+      "persisted_events_count": 22,
+      "bundle_rel_path": "checkpoints/CP6/runs/MF-001_graph-joint_studio_558382d6"
+    }
+  },
+  "pre_cp7_snapshot_verified": true,
+  "historical_cp0_to_cp6_files_preserved": 673
+}

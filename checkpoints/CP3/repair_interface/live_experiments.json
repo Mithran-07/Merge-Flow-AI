@@ -1,0 +1,281 @@
+{
+  "protocol_id": "cp3-repair-interface-v1.0.0",
+  "separately_versioned_from": "cp3-live-activation-v1.0.0",
+  "model_id": "qwen2.5:3b-instruct",
+  "container_image": "python@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34",
+  "repair_representation": "structured_edits",
+  "summary_totals": {
+    "protocol_runs_count": 1,
+    "pre_fix_diagnostic_runs_count": 1,
+    "protocol_runs_verified_repaired": 0,
+    "protocol_runs_executed_diagnostic_in_container": 1,
+    "protocol_runs_executed_llm_correctness_in_container": 1,
+    "protocol_runs_executed_llm_workload_in_container": 1,
+    "protocol_llm_proposals": 4,
+    "protocol_schema_validation_retries": 0,
+    "protocol_duplicate_proposals": 0,
+    "protocol_valid_applicable_patches": 1,
+    "comparison_vs_live_activation_baseline": {
+      "live_activation_unified_diff_applicable_rate": "0/12 (0.0%)",
+      "repair_interface_structured_edit_applicable_rate": "1/4 (25.0%)",
+      "g40_status_before": "NOT VERIFIED",
+      "g40_status_after": "PASS"
+    }
+  },
+  "protocol_runs": [
+    {
+      "run_id": "MF-001_graph-joint_9d07b5c2",
+      "category": "frozen_protocol_run",
+      "scenario_id": "MF-001",
+      "strategy_name": "graph-joint",
+      "repair_representation": "structured_edits",
+      "provider": "ollama",
+      "model_id": "qwen2.5:3b-instruct",
+      "is_mock_run": false,
+      "container_image": "python@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34",
+      "cli_exit_code": 5,
+      "final_state": "BUDGET_EXHAUSTED",
+      "termination_reason": "candidate_attempt_budget_exhausted",
+      "outcome": "BUDGET_EXHAUSTED",
+      "success": false,
+      "selected_candidate_id": null,
+      "measured_dev_cost": null,
+      "measured_final_cost": null,
+      "budget_consumption": {
+        "model_calls": 5,
+        "validation_retries": 0,
+        "candidate_proposals": 4,
+        "unique_accepted_patches": 1,
+        "correctness_runs": 1,
+        "diagnostic_runs": 1,
+        "workload_runs": 1,
+        "total_units_charged": 2,
+        "tool_calls": 1,
+        "duplicate_proposals": 0,
+        "elapsed_seconds": 232.0052,
+        "reported_input_tokens": 33944,
+        "reported_output_tokens": 2143,
+        "estimated_input_tokens": null,
+        "estimated_output_tokens": null,
+        "exhausted": true,
+        "exhaustion_reason": "candidate_attempt_budget_exhausted (4/4)"
+      },
+      "model_call_latencies_ms": [
+        57461.758,
+        63612.899,
+        30333.66,
+        34497.097,
+        40847.696
+      ],
+      "hypotheses_summary": [
+        {
+          "hypothesis_id": "INT-001",
+          "evidence_state": "probe_supported",
+          "requested_probe": "probe_cache_read_update_read",
+          "probe_result": {
+            "probe_id": "probe_cache_read_update_read",
+            "executed": true,
+            "relevant_to_hypothesis": true,
+            "supports_hypothesis": true,
+            "observed_summary": "get_price(1) before=1000, after bulk +500=1000",
+            "details": {
+              "before": 1000,
+              "after": 1000
+            },
+            "execution_status": "completed",
+            "error_diagnostic": ""
+          }
+        }
+      ],
+      "candidates_and_experiments": [
+        {
+          "candidate_id": "candidate_001",
+          "patch_hash": "0865e97aeb2b16e827e6a2df9a21a478ae1295e4fcbdc9bc59042662664f59d2",
+          "content_hash": "4114b4329484ce68287afa0fb52081ba1706d261accab0c448602ac5bb13673f",
+          "parent_identity": "448c69063dd36a8f6b8f96ed9bee9e48c558fc8e",
+          "modified_files": [
+            "app/store.py"
+          ],
+          "validation_passed": true,
+          "validation_errors": [],
+          "structured_edits": [
+            {
+              "path": "app/store.py",
+              "old_text": "if product_id in self._price_cache:",
+              "new_text": "if product_id in self._price_cache and not self._price_cache[product_id] == self.get_price(product_id):"
+            },
+            {
+              "path": "app/store.py",
+              "old_text": "self._price_cache[product_id] = price",
+              "new_text": "self._price_cache[product_id] = price if self._price_cache[product_id] != price else price"
+            }
+          ],
+          "patch_diff": "diff --git a/app/store.py b/app/store.py\n--- a/app/store.py\n+++ b/app/store.py\n@@ -26,7 +26,7 @@\n         self._price_cache: dict[int, int] = {}\n \n     def get_price(self, product_id: int) -> int:\n-        if product_id in self._price_cache:\n+        if product_id in self._price_cache and not self._price_cache[product_id] == self.get_price(product_id):\n             self.cache_hits += 1\n             return self._price_cache[product_id]\n         row = self.conn.execute(\n@@ -36,7 +36,7 @@\n         if row is None:\n             raise KeyError(product_id)\n         price = int(row[0])\n-        self._price_cache[product_id] = price\n+        self._price_cache[product_id] = price if self._price_cache[product_id] != price else price\n         self.cache_misses += 1\n         return price\n \n",
+          "executed_in_container": true,
+          "correctness": {
+            "execution_valid": false,
+            "all_required_passed": false,
+            "protected_preserved": false,
+            "failed_tests": [
+              "mf001_base_rw",
+              "mf001_cache_hits",
+              "mf001_bulk_visibility"
+            ],
+            "details": [
+              "mf001_base_rw: error (KeyError: 1)",
+              "mf001_cache_hits: error (KeyError: 5)",
+              "mf001_bulk_visibility: error (KeyError: 1)"
+            ]
+          },
+          "workload": {
+            "workload_id": "mf001_dev_wl_v1",
+            "canary_verified": true,
+            "valid": false,
+            "measured_cost": null,
+            "error_diagnostic": "KeyError: 1"
+          },
+          "rejected_reason": "infrastructure_failure, protected_feature_violation, correctness_failure, invalid_workload",
+          "diagnostics": [
+            "KeyError: 1"
+          ]
+        },
+        {
+          "candidate_id": "candidate_002",
+          "patch_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "content_hash": null,
+          "parent_identity": "448c69063dd36a8f6b8f96ed9bee9e48c558fc8e",
+          "modified_files": [
+            "app/store.py"
+          ],
+          "validation_passed": false,
+          "validation_errors": [
+            "missing_source_match:app/store.py"
+          ],
+          "structured_edits": [
+            {
+              "path": "app/store.py",
+              "old_text": "def apply_bulk_adjustment(self, category: str, delta_cents: int) -> int:\n    cur = self.conn.execute(\n        \"UPDATE products SET price_cents = price_cents + ? WHERE category = ?\",\n        (delta_cents, category),\n    )\n    self.conn.commit()\n    return int(cur.rowcount)\n",
+              "new_text": "def apply_bulk_adjustment(self, category: str, delta_cents: int) -> int:\n    cur = self.conn.execute(\n        \"UPDATE products SET price_cents = price_cents + ? WHERE category = ?\",\n        (delta_cents, category),\n    )\n    self.conn.commit()\n    self._price_cache.pop(category, None)\n    return int(cur.rowcount)\n"
+            }
+          ],
+          "executed_in_container": false,
+          "rejected_reason": "missing_source_match:app/store.py",
+          "diagnostics": [
+            "missing_source_match:app/store.py"
+          ]
+        },
+        {
+          "candidate_id": "candidate_003",
+          "patch_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "content_hash": null,
+          "parent_identity": "448c69063dd36a8f6b8f96ed9bee9e48c558fc8e",
+          "modified_files": [
+            "app/store.py"
+          ],
+          "validation_passed": false,
+          "validation_errors": [
+            "post_edit_workspace_invalid:python syntax error in app/store.py:29: expected an indented block after function definition on line 28"
+          ],
+          "structured_edits": [
+            {
+              "path": "app/store.py",
+              "old_text": "\"\"\"Product pricing store (Branch X: per-item read cache).\"\"\"",
+              "new_text": "\"\"\"Product pricing store (Branch X: per-item read cache and cache invalidation).\"\"\""
+            },
+            {
+              "path": "app/store.py",
+              "old_text": "def get_price(self, product_id: int) -> int:",
+              "new_text": "def get_price(self, product_id: int) -> int:\n    if product_id in self._price_cache:\n        self.cache_hits += 1\n        return self._price_cache[product_id]\n    row = self.conn.execute(\n        \"SELECT price_cents FROM products WHERE id = ?\",\n        (product_id,),\n    ).fetchone()\n    if row is None:\n        raise KeyError(product_id)\n    price = int(row[0])\n    self._price_cache[product_id] = price\n    self.cache_misses += 1\n    return price"
+            }
+          ],
+          "executed_in_container": false,
+          "rejected_reason": "post_edit_workspace_invalid:python syntax error in app/store.py:29: expected an indented block after function definition on line 28",
+          "diagnostics": [
+            "post_edit_workspace_invalid:python syntax error in app/store.py:29: expected an indented block after function definition on line 28"
+          ]
+        },
+        {
+          "candidate_id": "candidate_004",
+          "patch_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "content_hash": null,
+          "parent_identity": "448c69063dd36a8f6b8f96ed9bee9e48c558fc8e",
+          "modified_files": [
+            "app/store.py"
+          ],
+          "validation_passed": false,
+          "validation_errors": [
+            "missing_source_match:app/store.py"
+          ],
+          "structured_edits": [
+            {
+              "path": "app/store.py",
+              "old_text": "def get_price(self, product_id: int) -> int:\n+        if product_id in self._price_cache:\n+            self.cache_hits += 1\n+            return self._price_cache[product_id]\n        row = self.conn.execute(\n            \"SELECT price_cents FROM products WHERE id = ?\",\n            (product_id,),\n        ).fetchone()\n        if row is None:\n            raise KeyError(product_id)\n+        price = int(row[0])\n+        self._price_cache[product_id] = price\n        self.cache_misses += 1\n-        return int(row[0])\n+        return price\n",
+              "new_text": "def get_price(self, product_id: int) -> int:\n+        if product_id in self._price_cache:\n+            self.cache_hits += 1\n+            return self._price_cache[product_id]\n        row = self.conn.execute(\n            \"SELECT price_cents FROM products WHERE id = ?\",\n            (product_id,),\n        ).fetchone()\n        if row is None:\n            raise KeyError(product_id)\n+        price = int(row[0])\n+        self._price_cache[product_id] = price\n        self.cache_misses += 1\n+        return price\n"
+            }
+          ],
+          "executed_in_container": false,
+          "rejected_reason": "missing_source_match:app/store.py",
+          "diagnostics": [
+            "missing_source_match:app/store.py"
+          ]
+        }
+      ]
+    }
+  ],
+  "pre_fix_diagnostic_runs": [
+    {
+      "run_id": "MF-001_graph-joint_dc13acaa",
+      "category": "preserved_pre_fix_diagnostic_run",
+      "cli_exit_code": 3,
+      "final_state": "INVALID_EVIDENCE",
+      "termination_reason": "invalid_evidence",
+      "budget_consumption": {
+        "model_calls": 2,
+        "validation_retries": 0,
+        "candidate_proposals": 1,
+        "unique_accepted_patches": 1,
+        "correctness_runs": 1,
+        "diagnostic_runs": 1,
+        "workload_runs": 1,
+        "total_units_charged": 2,
+        "tool_calls": 1,
+        "duplicate_proposals": 0,
+        "elapsed_seconds": 138.0261,
+        "reported_input_tokens": 12377,
+        "reported_output_tokens": 735
+      },
+      "defect_exposed_and_fixed": {
+        "symptom": "candidate_001 generated valid structured edits that triggered a runtime KeyError on cache miss during Docker dev_workload; worker.py caught the candidate exception before executing the second instrumentation canary read and returned canary_verified=False, causing runner.py/controller.py to abort immediately with INVALID_EVIDENCE and leave candidates.json/experiments.json empty ([]).",
+        "fix": "Separated candidate workload exceptions from canary tampering in worker.py and runner.py (only marking INVALID_EVIDENCE when canary verification itself fails or payload is invalid), ensured controller.py always records executed CandidateExperiment entries (even on INVALID_EVIDENCE), and surfaced diagnostics in AgentMemory experiment history.",
+        "regression_tests": [
+          "tests/test_restricted_execution.py::test_worker_and_runner_distinguish_candidate_crash_from_canary_tampering",
+          "tests/test_agent_controller.py::test_controller_records_crash_candidates_and_handles_canary_failure"
+        ]
+      }
+    }
+  ],
+  "task8_hardware_and_model_recommendation": {
+    "hardware_inspection": {
+      "architecture": "arm64",
+      "os": "macOS",
+      "hw_memsize_bytes": 17179869184,
+      "unified_memory_gb": 16,
+      "disk_filesystem": "/dev/disk3s5",
+      "disk_total": "460Gi",
+      "disk_used": "337Gi",
+      "disk_available": "97Gi",
+      "installed_ollama_models": [
+        {
+          "name": "qwen2.5:3b-instruct",
+          "id": "357c53fb659c",
+          "size": "1.9 GB"
+        }
+      ]
+    },
+    "model_download_performed": false,
+    "recommended_model": "qwen2.5-coder:7b",
+    "recommended_model_estimated_footprint": "~4.7 GB (Q4_K_M quantization)",
+    "manual_pull_command": "/Applications/Ollama.app/Contents/Resources/ollama pull qwen2.5-coder:7b",
+    "rationale": "Structured source edits eliminated unified-diff formatting failures and schema retries (0 validation retries across all 5 model calls; candidate_001 generated a valid patch and executed correctness + workload checks inside Docker with verified instrumentation), promoting G40 to PASS. However, qwen2.5:3b-instruct still emitted logically broken Python edits (KeyError on cache miss + recursive get_price call) and 4-space vs unindented/diff-prefixed old_text strings on candidates 2-4. 16 GB unified RAM and 97 GiB free disk comfortably fit qwen2.5-coder:7b for future developer-authorized evaluation and CP5 hypothesis testing."
+  }
+}

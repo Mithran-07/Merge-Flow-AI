@@ -1,0 +1,48 @@
+{
+  "author_exposure_note": "CP1 development task preserved; inspected during prompt development.",
+  "authorized_production_paths": [
+    "app/checkout.py"
+  ],
+  "dataset_split": "development",
+  "development_check_identity": [
+    "mf006_base_subtotal",
+    "mf006_discount_only",
+    "mf006_tax_only",
+    "mf006_combined_post_discount_tax"
+  ],
+  "development_resource_budget": 2,
+  "development_workload_identity": "mf006_dev_wl_v1",
+  "development_workload_metric": "read_queries",
+  "difficulty_label": "medium",
+  "execution_adapter": "builtin_mf006_checkout",
+  "is_negative_control": false,
+  "is_repair_eligible": true,
+  "known_limitations": [
+    "Synthetic Python+SQLite single-connection fixture."
+  ],
+  "measurement_convention": "cp4-broker-query-count-v1",
+  "mechanism_summary": "Discount (X) and tax (Y) compute tax on raw subtotal when merged; all valid repairs execute identical SQLite reads.",
+  "protected_final_resource_budget_identity": "protected-final-budget:0999cce5fc6a6cbb",
+  "protected_final_spec_identity": "protected-final-spec:80a97f1b76de4a5a",
+  "protected_final_workload_identity": "mf006_final_wl_v1",
+  "revisions": {
+    "base": "2b46ff5fcfbbb8a5ab39769bcb53caf510165657",
+    "branch_x": "ea590874f6467d6106ff7b748b2b49a2e9f212ed",
+    "branch_y": "0dfd78493695018f601ada21ed9c0f0d2bd591bf",
+    "merged": "bc6b906de6da6d78e3b49e25aa800da17fe993fd"
+  },
+  "scenario_classification": "COMBINATION_REQUIREMENT_FAILURE_UNATTRIBUTED",
+  "supported_execution_backends": [
+    "hardened-docker"
+  ],
+  "task_family": "equal_cost_sequential_composition",
+  "task_id": "MF-006",
+  "task_version": "1.0.0",
+  "title": "Equal-Cost Repair Control",
+  "visible_feature_requirements": [
+    "mf006_base_subtotal: Base subtotal calculation with zero discount/tax",
+    "mf006_discount_only: Discount applies cleanly without tax",
+    "mf006_tax_only: Tax applies cleanly without discount",
+    "mf006_combined_post_discount_tax: Tax applies to discounted subtotal"
+  ]
+}

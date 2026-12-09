@@ -1,0 +1,69 @@
+{
+  "schema_version": "cp7-screenshot-review-v1",
+  "curated_count": 9,
+  "screenshots": [
+    {
+      "file": "docs/assets/screenshots/01_overview_dark.png",
+      "size_bytes": 362052,
+      "sha256": "f1cc4f376ec5f8c340b96f8f12fd1b28964f81ab093ab5388e215445b7907af3",
+      "inspected": true,
+      "sensitive_data_visible": false
+    },
+    {
+      "file": "docs/assets/screenshots/04_intelligence_graph.png",
+      "size_bytes": 273063,
+      "sha256": "0bcde9186cc3899a3bf74d4cd03d75f69332fac2daf01411ddb1282caedc86a8",
+      "inspected": true,
+      "sensitive_data_visible": false
+    },
+    {
+      "file": "docs/assets/screenshots/05_agents_workspace.png",
+      "size_bytes": 694515,
+      "sha256": "e5e30240763781ec82316630103017ac3999334c583ef77580f14b24ff2c72b1",
+      "inspected": true,
+      "sensitive_data_visible": false
+    },
+    {
+      "file": "docs/assets/screenshots/06_repairs_diff_lineage.png",
+      "size_bytes": 204490,
+      "sha256": "4aeb953609994103a7ab9d7d8e80f64c9ea80ddd887762ff8fb049c0b53c8665",
+      "inspected": true,
+      "sensitive_data_visible": false
+    },
+    {
+      "file": "docs/assets/screenshots/07_performance_stats.png",
+      "size_bytes": 176722,
+      "sha256": "f22fe383459e4284cea393d4a61bf5f598653e86a680cd79242d26c8e84ff55b",
+      "inspected": true,
+      "sensitive_data_visible": false
+    },
+    {
+      "file": "docs/assets/screenshots/08_verification_review.png",
+      "size_bytes": 602698,
+      "sha256": "55c9f086933ebb7c0ceee5c78fa7ad203df5a4972b712d043f7cbe52b1c6f9bd",
+      "inspected": true,
+      "sensitive_data_visible": false
+    },
+    {
+      "file": "docs/assets/screenshots/09_benchmarks_heldout.png",
+      "size_bytes": 349976,
+      "sha256": "b3f13d6e10f2efb1a67c1c8cc44610e610d00aa5b35d6c2010ea069e555c452a",
+      "inspected": true,
+      "sensitive_data_visible": false
+    },
+    {
+      "file": "docs/assets/screenshots/10_evidence_receipts.png",
+      "size_bytes": 1411771,
+      "sha256": "7802dd505b290868cc456e0d86d665f697eab70a46f8af83e3bcef4deddd61dd",
+      "inspected": true,
+      "sensitive_data_visible": false
+    },
+    {
+      "file": "docs/assets/screenshots/13_live_demo_run.png",
+      "size_bytes": 782585,
+      "sha256": "6abf9363ffd7ce067a68ef3ec3b8d74fc582a70aa911988e3cc1c824389d7fef",
+      "inspected": true,
+      "sensitive_data_visible": false
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "offline_unit_verification": {
+    "test_ast_edits_passed": 17,
+    "test_ast_edits_total": 17,
+    "test_agent_refinement_passed": 14,
+    "test_agent_refinement_total": 14,
+    "status": "PASSED"
+  },
+  "live_ast_edit_telemetry": {
+    "total_live_runs_inspected": 8,
+    "total_ast_proposals": 24,
+    "valid_ast_transforms": 6,
+    "invalid_ast_transforms": 18,
+    "overall_applicability_rate": 0.25,
+    "operations_used": {
+      "replace_method": 52
+    },
+    "validation_error_categories": {
+      "expected_source_sha256_mismatch": 2,
+      "no_op_ast_edit": 15,
+      "duplicate_patch_hash": 1
+    },
+    "by_batch": {
+      "cp5_v1_0_0": {
+        "repair_scenarios_count": 4,
+        "verified_repairs_count": 1,
+        "total_candidate_proposals": 9,
+        "total_applicable_proposals": 4,
+        "overall_applicability_rate": 0.4444,
+        "total_duplicate_proposals": 1,
+        "total_dev_correctness_passed_candidates": 1,
+        "control_accuracy": "2/2"
+      },
+      "cp5_v1_1_0": {
+        "repair_scenarios_count": 4,
+        "verified_repairs_count": 0,
+        "total_candidate_proposals": 15,
+        "total_applicable_proposals": 2,
+        "overall_applicability_rate": 0.1333,
+        "total_duplicate_proposals": 0,
+        "total_dev_correctness_passed_candidates": 1,
+        "control_accuracy": "2/2"
+      }
+    }
+  }
+}

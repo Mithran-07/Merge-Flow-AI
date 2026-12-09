@@ -1,0 +1,46 @@
+{
+  "author_exposure_note": "Calibration task authored for runtime-agent parameter calibration.",
+  "authorized_production_paths": [
+    "app/codes.py"
+  ],
+  "dataset_split": "calibration",
+  "development_check_identity": [
+    "mf009_basic",
+    "mf009_norm",
+    "mf009_cart_validate"
+  ],
+  "development_resource_budget": 3,
+  "development_workload_identity": "mf009_dev_wl_v1",
+  "development_workload_metric": "read_queries",
+  "difficulty_label": "easy",
+  "execution_adapter": "adapter_mf009_coupons",
+  "is_negative_control": false,
+  "is_repair_eligible": true,
+  "known_limitations": [
+    "Assumes uppercase ASCII coupon normalization contract."
+  ],
+  "measurement_convention": "cp4-broker-query-count-v1",
+  "mechanism_summary": "Branch X normalizes stored coupon keys via normalize_code(); Branch Y queries raw input codes per item in validate_cart_coupons.",
+  "protected_final_resource_budget_identity": "protected-final-budget:3b376fe7bd87043c",
+  "protected_final_spec_identity": "protected-final-spec:e1bb077c20702aaf",
+  "protected_final_workload_identity": "mf009_final_wl_v1",
+  "revisions": {
+    "base": "220e3138cc5a1754f7927f5500614f3aea5602da",
+    "branch_x": "710ad78cdbf57b50f6fa1bf0dc73f2c5d7bf7abe",
+    "branch_y": "5f37a23e1e152db9bbdf952222dbcdf6318de7cb",
+    "merged": "bbb4259d951c1b47a20f5d266db2b4545af7aa0b"
+  },
+  "scenario_classification": "COMBINED_SEMANTIC_AND_PERFORMANCE_INTERFERENCE",
+  "supported_execution_backends": [
+    "hardened-docker"
+  ],
+  "task_family": "dependency_contract_normalization",
+  "task_id": "MF-009",
+  "task_version": "1.0.0",
+  "title": "Coupon Code Normalization Contract and Batch Cart Validation",
+  "visible_feature_requirements": [
+    "mf009_basic: Exact active coupon lookup works",
+    "mf009_norm: add_coupon/get_discount normalize keys",
+    "mf009_cart_validate: validate_cart_coupons honors active coupons and stored normalization"
+  ]
+}

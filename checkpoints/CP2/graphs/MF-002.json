@@ -1,0 +1,1383 @@
+{
+  "schema_version": "cp2-graph-v1",
+  "representation": "unified_revision_aware_directed_graph",
+  "summary": {
+    "node_count": 19,
+    "edge_count": 19,
+    "removed_in_branch_edge_count": 0,
+    "nodes_by_type": {
+      "BRANCH_CHANGE": 2,
+      "FILE": 1,
+      "MODULE": 3,
+      "REVISION": 4,
+      "SQL_RESOURCE": 2,
+      "SYMBOL": 7
+    },
+    "edges_by_type": {
+      "CALLS": 2,
+      "CHANGES": 4,
+      "CONTAINS": 7,
+      "DEFINES": 1,
+      "IMPORTS": 2,
+      "READS": 3
+    },
+    "edges_by_provenance": {
+      "direct_ast_or_git": 12,
+      "heuristically_inferred": 1,
+      "statically_resolved": 6
+    }
+  },
+  "nodes": [
+    {
+      "node_id": "branch_change:X",
+      "node_type": "BRANCH_CHANGE",
+      "label": "Branch X Changes",
+      "revisions": [
+        "27f8b95af5e33fd134581da87b8abf4a8656e3d7"
+      ],
+      "branches": [
+        "X"
+      ],
+      "path": null,
+      "location": null,
+      "resolution_status": "resolved",
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "node_id": "branch_change:Y",
+      "node_type": "BRANCH_CHANGE",
+      "label": "Branch Y Changes",
+      "revisions": [
+        "21e2dcfae64536225568169b5c789c1af8ae1ab7"
+      ],
+      "branches": [
+        "Y"
+      ],
+      "path": null,
+      "location": null,
+      "resolution_status": "resolved",
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "node_id": "file:app/orders.py",
+      "node_type": "FILE",
+      "label": "app/orders.py",
+      "revisions": [
+        "21e2dcfae64536225568169b5c789c1af8ae1ab7",
+        "27f8b95af5e33fd134581da87b8abf4a8656e3d7",
+        "85c2cf1c3c8e1e5cda6ba0bc2cdf0b26bf64e99f",
+        "db21e04a9e93a499ef9c4c53a5bc8ccc8f85737c"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "path": "app/orders.py",
+      "location": null,
+      "resolution_status": "resolved",
+      "uncertainty": "",
+      "metadata": {
+        "change_type": "modified",
+        "is_binary": false
+      }
+    },
+    {
+      "node_id": "mod:__future__.annotations",
+      "node_type": "MODULE",
+      "label": "__future__.annotations",
+      "revisions": [
+        "21e2dcfae64536225568169b5c789c1af8ae1ab7",
+        "27f8b95af5e33fd134581da87b8abf4a8656e3d7",
+        "85c2cf1c3c8e1e5cda6ba0bc2cdf0b26bf64e99f",
+        "db21e04a9e93a499ef9c4c53a5bc8ccc8f85737c"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "path": null,
+      "location": null,
+      "resolution_status": "external",
+      "uncertainty": "External library import boundary (not parsed statically).",
+      "metadata": {}
+    },
+    {
+      "node_id": "mod:app.orders",
+      "node_type": "MODULE",
+      "label": "app.orders",
+      "revisions": [
+        "21e2dcfae64536225568169b5c789c1af8ae1ab7",
+        "27f8b95af5e33fd134581da87b8abf4a8656e3d7",
+        "85c2cf1c3c8e1e5cda6ba0bc2cdf0b26bf64e99f",
+        "db21e04a9e93a499ef9c4c53a5bc8ccc8f85737c"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "path": "app/orders.py",
+      "location": null,
+      "resolution_status": "resolved",
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "node_id": "mod:sqlite3",
+      "node_type": "MODULE",
+      "label": "sqlite3",
+      "revisions": [
+        "21e2dcfae64536225568169b5c789c1af8ae1ab7",
+        "27f8b95af5e33fd134581da87b8abf4a8656e3d7",
+        "85c2cf1c3c8e1e5cda6ba0bc2cdf0b26bf64e99f",
+        "db21e04a9e93a499ef9c4c53a5bc8ccc8f85737c"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "path": null,
+      "location": null,
+      "resolution_status": "external",
+      "uncertainty": "External library import boundary (not parsed statically).",
+      "metadata": {}
+    },
+    {
+      "node_id": "rev:B:db21e04a9e93",
+      "node_type": "REVISION",
+      "label": "B@db21e04a9e93",
+      "revisions": [
+        "db21e04a9e93a499ef9c4c53a5bc8ccc8f85737c"
+      ],
+      "branches": [
+        "B"
+      ],
+      "path": null,
+      "location": null,
+      "resolution_status": "resolved",
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "node_id": "rev:X:27f8b95af5e3",
+      "node_type": "REVISION",
+      "label": "X@27f8b95af5e3",
+      "revisions": [
+        "27f8b95af5e33fd134581da87b8abf4a8656e3d7"
+      ],
+      "branches": [
+        "X"
+      ],
+      "path": null,
+      "location": null,
+      "resolution_status": "resolved",
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "node_id": "rev:XY:85c2cf1c3c8e",
+      "node_type": "REVISION",
+      "label": "XY@85c2cf1c3c8e",
+      "revisions": [
+        "85c2cf1c3c8e1e5cda6ba0bc2cdf0b26bf64e99f"
+      ],
+      "branches": [
+        "XY"
+      ],
+      "path": null,
+      "location": null,
+      "resolution_status": "resolved",
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "node_id": "rev:Y:21e2dcfae645",
+      "node_type": "REVISION",
+      "label": "Y@21e2dcfae645",
+      "revisions": [
+        "21e2dcfae64536225568169b5c789c1af8ae1ab7"
+      ],
+      "branches": [
+        "Y"
+      ],
+      "path": null,
+      "location": null,
+      "resolution_status": "resolved",
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "node_id": "sql:sql_table:order_items",
+      "node_type": "SQL_RESOURCE",
+      "label": "sql_table:order_items",
+      "revisions": [
+        "21e2dcfae64536225568169b5c789c1af8ae1ab7",
+        "85c2cf1c3c8e1e5cda6ba0bc2cdf0b26bf64e99f"
+      ],
+      "branches": [
+        "XY",
+        "Y"
+      ],
+      "path": null,
+      "location": null,
+      "resolution_status": "partial",
+      "uncertainty": "SQL filter/placeholder clause contains dynamic interpolation. SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped.",
+      "metadata": {
+        "database_context": "unresolved_connection:self.conn"
+      }
+    },
+    {
+      "node_id": "sql:sql_table:orders",
+      "node_type": "SQL_RESOURCE",
+      "label": "sql_table:orders",
+      "revisions": [
+        "21e2dcfae64536225568169b5c789c1af8ae1ab7",
+        "27f8b95af5e33fd134581da87b8abf4a8656e3d7",
+        "85c2cf1c3c8e1e5cda6ba0bc2cdf0b26bf64e99f",
+        "db21e04a9e93a499ef9c4c53a5bc8ccc8f85737c"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "path": null,
+      "location": null,
+      "resolution_status": "resolved",
+      "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped.",
+      "metadata": {
+        "database_context": "unresolved_connection:self.conn"
+      }
+    },
+    {
+      "node_id": "sym:app.orders.OrdersService",
+      "node_type": "SYMBOL",
+      "label": "app.orders.OrdersService",
+      "revisions": [
+        "21e2dcfae64536225568169b5c789c1af8ae1ab7",
+        "27f8b95af5e33fd134581da87b8abf4a8656e3d7",
+        "85c2cf1c3c8e1e5cda6ba0bc2cdf0b26bf64e99f",
+        "db21e04a9e93a499ef9c4c53a5bc8ccc8f85737c"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "path": "app/orders.py",
+      "location": {
+        "path": "app/orders.py",
+        "start_line": 32,
+        "end_line": 62,
+        "start_col": 1,
+        "end_col": 59
+      },
+      "resolution_status": "resolved",
+      "uncertainty": "",
+      "metadata": {
+        "kind": "class"
+      }
+    },
+    {
+      "node_id": "sym:app.orders.OrdersService.__init__",
+      "node_type": "SYMBOL",
+      "label": "app.orders.OrdersService.__init__",
+      "revisions": [
+        "21e2dcfae64536225568169b5c789c1af8ae1ab7",
+        "27f8b95af5e33fd134581da87b8abf4a8656e3d7",
+        "85c2cf1c3c8e1e5cda6ba0bc2cdf0b26bf64e99f",
+        "db21e04a9e93a499ef9c4c53a5bc8ccc8f85737c"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "path": "app/orders.py",
+      "location": {
+        "path": "app/orders.py",
+        "start_line": 33,
+        "end_line": 34,
+        "start_col": 5,
+        "end_col": 25
+      },
+      "resolution_status": "resolved",
+      "uncertainty": "",
+      "metadata": {
+        "kind": "method"
+      }
+    },
+    {
+      "node_id": "sym:app.orders.OrdersService._attach_items",
+      "node_type": "SYMBOL",
+      "label": "app.orders.OrdersService._attach_items",
+      "revisions": [
+        "21e2dcfae64536225568169b5c789c1af8ae1ab7",
+        "27f8b95af5e33fd134581da87b8abf4a8656e3d7",
+        "85c2cf1c3c8e1e5cda6ba0bc2cdf0b26bf64e99f",
+        "db21e04a9e93a499ef9c4c53a5bc8ccc8f85737c"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "path": "app/orders.py",
+      "location": {
+        "path": "app/orders.py",
+        "start_line": 61,
+        "end_line": 62,
+        "start_col": 5,
+        "end_col": 59
+      },
+      "resolution_status": "resolved",
+      "uncertainty": "",
+      "metadata": {
+        "change_kind": "modified",
+        "kind": "method"
+      }
+    },
+    {
+      "node_id": "sym:app.orders.OrdersService._fetch_page",
+      "node_type": "SYMBOL",
+      "label": "app.orders.OrdersService._fetch_page",
+      "revisions": [
+        "21e2dcfae64536225568169b5c789c1af8ae1ab7",
+        "27f8b95af5e33fd134581da87b8abf4a8656e3d7",
+        "85c2cf1c3c8e1e5cda6ba0bc2cdf0b26bf64e99f",
+        "db21e04a9e93a499ef9c4c53a5bc8ccc8f85737c"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "path": "app/orders.py",
+      "location": {
+        "path": "app/orders.py",
+        "start_line": 36,
+        "end_line": 51,
+        "start_col": 5,
+        "end_col": 10
+      },
+      "resolution_status": "resolved",
+      "uncertainty": "",
+      "metadata": {
+        "change_kind": "modified",
+        "kind": "method"
+      }
+    },
+    {
+      "node_id": "sym:app.orders.OrdersService.count_orders",
+      "node_type": "SYMBOL",
+      "label": "app.orders.OrdersService.count_orders",
+      "revisions": [
+        "21e2dcfae64536225568169b5c789c1af8ae1ab7",
+        "27f8b95af5e33fd134581da87b8abf4a8656e3d7",
+        "85c2cf1c3c8e1e5cda6ba0bc2cdf0b26bf64e99f",
+        "db21e04a9e93a499ef9c4c53a5bc8ccc8f85737c"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "path": "app/orders.py",
+      "location": {
+        "path": "app/orders.py",
+        "start_line": 53,
+        "end_line": 55,
+        "start_col": 5,
+        "end_col": 27
+      },
+      "resolution_status": "resolved",
+      "uncertainty": "",
+      "metadata": {
+        "kind": "method"
+      }
+    },
+    {
+      "node_id": "sym:app.orders.OrdersService.list_orders_page",
+      "node_type": "SYMBOL",
+      "label": "app.orders.OrdersService.list_orders_page",
+      "revisions": [
+        "21e2dcfae64536225568169b5c789c1af8ae1ab7",
+        "27f8b95af5e33fd134581da87b8abf4a8656e3d7",
+        "85c2cf1c3c8e1e5cda6ba0bc2cdf0b26bf64e99f",
+        "db21e04a9e93a499ef9c4c53a5bc8ccc8f85737c"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "path": "app/orders.py",
+      "location": {
+        "path": "app/orders.py",
+        "start_line": 57,
+        "end_line": 59,
+        "start_col": 5,
+        "end_col": 42
+      },
+      "resolution_status": "resolved",
+      "uncertainty": "",
+      "metadata": {
+        "kind": "method"
+      }
+    },
+    {
+      "node_id": "sym:app.orders.init_schema",
+      "node_type": "SYMBOL",
+      "label": "app.orders.init_schema",
+      "revisions": [
+        "21e2dcfae64536225568169b5c789c1af8ae1ab7",
+        "27f8b95af5e33fd134581da87b8abf4a8656e3d7",
+        "85c2cf1c3c8e1e5cda6ba0bc2cdf0b26bf64e99f",
+        "db21e04a9e93a499ef9c4c53a5bc8ccc8f85737c"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "path": "app/orders.py",
+      "location": {
+        "path": "app/orders.py",
+        "start_line": 8,
+        "end_line": 29,
+        "start_col": 1,
+        "end_col": 18
+      },
+      "resolution_status": "resolved",
+      "uncertainty": "",
+      "metadata": {
+        "kind": "function"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "edge_id": "CALLS:sym:app.orders.OrdersService.list_orders_page->sym:app.orders.OrdersService._attach_items",
+      "source_id": "sym:app.orders.OrdersService.list_orders_page",
+      "target_id": "sym:app.orders.OrdersService._attach_items",
+      "edge_type": "CALLS",
+      "provenance": "statically_resolved",
+      "resolution_status": "resolved",
+      "revisions": [
+        "21e2dcfae64536225568169b5c789c1af8ae1ab7",
+        "27f8b95af5e33fd134581da87b8abf4a8656e3d7",
+        "85c2cf1c3c8e1e5cda6ba0bc2cdf0b26bf64e99f",
+        "db21e04a9e93a499ef9c4c53a5bc8ccc8f85737c"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [
+        {
+          "revision_sha": "db21e04a9e93a499ef9c4c53a5bc8ccc8f85737c",
+          "branch": "B",
+          "path": "app/orders.py",
+          "location": {
+            "path": "app/orders.py",
+            "start_line": 59,
+            "end_line": 59,
+            "start_col": 16,
+            "end_col": 42
+          },
+          "extraction_method": "python_ast_call",
+          "summary": "app.orders.OrdersService.list_orders_page calls app.orders.OrdersService._attach_items",
+          "resolution_status": "resolved",
+          "uncertainty": ""
+        },
+        {
+          "revision_sha": "27f8b95af5e33fd134581da87b8abf4a8656e3d7",
+          "branch": "X",
+          "path": "app/orders.py",
+          "location": {
+            "path": "app/orders.py",
+            "start_line": 59,
+            "end_line": 59,
+            "start_col": 16,
+            "end_col": 42
+          },
+          "extraction_method": "python_ast_call",
+          "summary": "app.orders.OrdersService.list_orders_page calls app.orders.OrdersService._attach_items",
+          "resolution_status": "resolved",
+          "uncertainty": ""
+        },
+        {
+          "revision_sha": "85c2cf1c3c8e1e5cda6ba0bc2cdf0b26bf64e99f",
+          "branch": "XY",
+          "path": "app/orders.py",
+          "location": {
+            "path": "app/orders.py",
+            "start_line": 59,
+            "end_line": 59,
+            "start_col": 16,
+            "end_col": 42
+          },
+          "extraction_method": "python_ast_call",
+          "summary": "app.orders.OrdersService.list_orders_page calls app.orders.OrdersService._attach_items",
+          "resolution_status": "resolved",
+          "uncertainty": ""
+        },
+        {
+          "revision_sha": "21e2dcfae64536225568169b5c789c1af8ae1ab7",
+          "branch": "Y",
+          "path": "app/orders.py",
+          "location": {
+            "path": "app/orders.py",
+            "start_line": 59,
+            "end_line": 59,
+            "start_col": 16,
+            "end_col": 42
+          },
+          "extraction_method": "python_ast_call",
+          "summary": "app.orders.OrdersService.list_orders_page calls app.orders.OrdersService._attach_items",
+          "resolution_status": "resolved",
+          "uncertainty": ""
+        }
+      ],
+      "uncertainty": "",
+      "metadata": {
+        "in_loop": false
+      }
+    },
+    {
+      "edge_id": "CALLS:sym:app.orders.OrdersService.list_orders_page->sym:app.orders.OrdersService._fetch_page",
+      "source_id": "sym:app.orders.OrdersService.list_orders_page",
+      "target_id": "sym:app.orders.OrdersService._fetch_page",
+      "edge_type": "CALLS",
+      "provenance": "statically_resolved",
+      "resolution_status": "resolved",
+      "revisions": [
+        "21e2dcfae64536225568169b5c789c1af8ae1ab7",
+        "27f8b95af5e33fd134581da87b8abf4a8656e3d7",
+        "85c2cf1c3c8e1e5cda6ba0bc2cdf0b26bf64e99f",
+        "db21e04a9e93a499ef9c4c53a5bc8ccc8f85737c"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [
+        {
+          "revision_sha": "db21e04a9e93a499ef9c4c53a5bc8ccc8f85737c",
+          "branch": "B",
+          "path": "app/orders.py",
+          "location": {
+            "path": "app/orders.py",
+            "start_line": 58,
+            "end_line": 58,
+            "start_col": 18,
+            "end_col": 51
+          },
+          "extraction_method": "python_ast_call",
+          "summary": "app.orders.OrdersService.list_orders_page calls app.orders.OrdersService._fetch_page",
+          "resolution_status": "resolved",
+          "uncertainty": ""
+        },
+        {
+          "revision_sha": "27f8b95af5e33fd134581da87b8abf4a8656e3d7",
+          "branch": "X",
+          "path": "app/orders.py",
+          "location": {
+            "path": "app/orders.py",
+            "start_line": 58,
+            "end_line": 58,
+            "start_col": 18,
+            "end_col": 51
+          },
+          "extraction_method": "python_ast_call",
+          "summary": "app.orders.OrdersService.list_orders_page calls app.orders.OrdersService._fetch_page",
+          "resolution_status": "resolved",
+          "uncertainty": ""
+        },
+        {
+          "revision_sha": "85c2cf1c3c8e1e5cda6ba0bc2cdf0b26bf64e99f",
+          "branch": "XY",
+          "path": "app/orders.py",
+          "location": {
+            "path": "app/orders.py",
+            "start_line": 58,
+            "end_line": 58,
+            "start_col": 18,
+            "end_col": 51
+          },
+          "extraction_method": "python_ast_call",
+          "summary": "app.orders.OrdersService.list_orders_page calls app.orders.OrdersService._fetch_page",
+          "resolution_status": "resolved",
+          "uncertainty": ""
+        },
+        {
+          "revision_sha": "21e2dcfae64536225568169b5c789c1af8ae1ab7",
+          "branch": "Y",
+          "path": "app/orders.py",
+          "location": {
+            "path": "app/orders.py",
+            "start_line": 58,
+            "end_line": 58,
+            "start_col": 18,
+            "end_col": 51
+          },
+          "extraction_method": "python_ast_call",
+          "summary": "app.orders.OrdersService.list_orders_page calls app.orders.OrdersService._fetch_page",
+          "resolution_status": "resolved",
+          "uncertainty": ""
+        }
+      ],
+      "uncertainty": "",
+      "metadata": {
+        "in_loop": false
+      }
+    },
+    {
+      "edge_id": "CHANGES:branch_change:X->file:app/orders.py",
+      "source_id": "branch_change:X",
+      "target_id": "file:app/orders.py",
+      "edge_type": "CHANGES",
+      "provenance": "direct_ast_or_git",
+      "resolution_status": "resolved",
+      "revisions": [
+        "27f8b95af5e33fd134581da87b8abf4a8656e3d7"
+      ],
+      "branches": [
+        "X",
+        "XY"
+      ],
+      "removed_in_branches": [],
+      "evidence": [],
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "edge_id": "CHANGES:branch_change:X->sym:app.orders.OrdersService._fetch_page",
+      "source_id": "branch_change:X",
+      "target_id": "sym:app.orders.OrdersService._fetch_page",
+      "edge_type": "CHANGES",
+      "provenance": "direct_ast_or_git",
+      "resolution_status": "resolved",
+      "revisions": [
+        "27f8b95af5e33fd134581da87b8abf4a8656e3d7"
+      ],
+      "branches": [
+        "X",
+        "XY"
+      ],
+      "removed_in_branches": [],
+      "evidence": [
+        {
+          "revision_sha": "27f8b95af5e33fd134581da87b8abf4a8656e3d7",
+          "branch": "X",
+          "path": "app/orders.py",
+          "location": {
+            "path": "app/orders.py",
+            "start_line": 36,
+            "end_line": 51,
+            "start_col": 5,
+            "end_col": 10
+          },
+          "extraction_method": "git_hunk_ast_fingerprint",
+          "summary": "modified: app.orders.OrdersService._fetch_page",
+          "resolution_status": "resolved",
+          "uncertainty": ""
+        }
+      ],
+      "uncertainty": "",
+      "metadata": {
+        "structural_changed": true
+      }
+    },
+    {
+      "edge_id": "CHANGES:branch_change:Y->file:app/orders.py",
+      "source_id": "branch_change:Y",
+      "target_id": "file:app/orders.py",
+      "edge_type": "CHANGES",
+      "provenance": "direct_ast_or_git",
+      "resolution_status": "resolved",
+      "revisions": [
+        "21e2dcfae64536225568169b5c789c1af8ae1ab7"
+      ],
+      "branches": [
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [],
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "edge_id": "CHANGES:branch_change:Y->sym:app.orders.OrdersService._attach_items",
+      "source_id": "branch_change:Y",
+      "target_id": "sym:app.orders.OrdersService._attach_items",
+      "edge_type": "CHANGES",
+      "provenance": "direct_ast_or_git",
+      "resolution_status": "resolved",
+      "revisions": [
+        "21e2dcfae64536225568169b5c789c1af8ae1ab7"
+      ],
+      "branches": [
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [
+        {
+          "revision_sha": "21e2dcfae64536225568169b5c789c1af8ae1ab7",
+          "branch": "Y",
+          "path": "app/orders.py",
+          "location": {
+            "path": "app/orders.py",
+            "start_line": 61,
+            "end_line": 74,
+            "start_col": 5,
+            "end_col": 87
+          },
+          "extraction_method": "git_hunk_ast_fingerprint",
+          "summary": "modified: app.orders.OrdersService._attach_items",
+          "resolution_status": "resolved",
+          "uncertainty": ""
+        }
+      ],
+      "uncertainty": "",
+      "metadata": {
+        "structural_changed": true
+      }
+    },
+    {
+      "edge_id": "CONTAINS:mod:app.orders->sym:app.orders.OrdersService",
+      "source_id": "mod:app.orders",
+      "target_id": "sym:app.orders.OrdersService",
+      "edge_type": "CONTAINS",
+      "provenance": "direct_ast_or_git",
+      "resolution_status": "resolved",
+      "revisions": [
+        "21e2dcfae64536225568169b5c789c1af8ae1ab7",
+        "27f8b95af5e33fd134581da87b8abf4a8656e3d7",
+        "85c2cf1c3c8e1e5cda6ba0bc2cdf0b26bf64e99f",
+        "db21e04a9e93a499ef9c4c53a5bc8ccc8f85737c"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [],
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "edge_id": "CONTAINS:mod:app.orders->sym:app.orders.init_schema",
+      "source_id": "mod:app.orders",
+      "target_id": "sym:app.orders.init_schema",
+      "edge_type": "CONTAINS",
+      "provenance": "direct_ast_or_git",
+      "resolution_status": "resolved",
+      "revisions": [
+        "21e2dcfae64536225568169b5c789c1af8ae1ab7",
+        "27f8b95af5e33fd134581da87b8abf4a8656e3d7",
+        "85c2cf1c3c8e1e5cda6ba0bc2cdf0b26bf64e99f",
+        "db21e04a9e93a499ef9c4c53a5bc8ccc8f85737c"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [],
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "edge_id": "CONTAINS:sym:app.orders.OrdersService->sym:app.orders.OrdersService.__init__",
+      "source_id": "sym:app.orders.OrdersService",
+      "target_id": "sym:app.orders.OrdersService.__init__",
+      "edge_type": "CONTAINS",
+      "provenance": "direct_ast_or_git",
+      "resolution_status": "resolved",
+      "revisions": [
+        "21e2dcfae64536225568169b5c789c1af8ae1ab7",
+        "27f8b95af5e33fd134581da87b8abf4a8656e3d7",
+        "85c2cf1c3c8e1e5cda6ba0bc2cdf0b26bf64e99f",
+        "db21e04a9e93a499ef9c4c53a5bc8ccc8f85737c"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [],
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "edge_id": "CONTAINS:sym:app.orders.OrdersService->sym:app.orders.OrdersService._attach_items",
+      "source_id": "sym:app.orders.OrdersService",
+      "target_id": "sym:app.orders.OrdersService._attach_items",
+      "edge_type": "CONTAINS",
+      "provenance": "direct_ast_or_git",
+      "resolution_status": "resolved",
+      "revisions": [
+        "21e2dcfae64536225568169b5c789c1af8ae1ab7",
+        "27f8b95af5e33fd134581da87b8abf4a8656e3d7",
+        "85c2cf1c3c8e1e5cda6ba0bc2cdf0b26bf64e99f",
+        "db21e04a9e93a499ef9c4c53a5bc8ccc8f85737c"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [],
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "edge_id": "CONTAINS:sym:app.orders.OrdersService->sym:app.orders.OrdersService._fetch_page",
+      "source_id": "sym:app.orders.OrdersService",
+      "target_id": "sym:app.orders.OrdersService._fetch_page",
+      "edge_type": "CONTAINS",
+      "provenance": "direct_ast_or_git",
+      "resolution_status": "resolved",
+      "revisions": [
+        "21e2dcfae64536225568169b5c789c1af8ae1ab7",
+        "27f8b95af5e33fd134581da87b8abf4a8656e3d7",
+        "85c2cf1c3c8e1e5cda6ba0bc2cdf0b26bf64e99f",
+        "db21e04a9e93a499ef9c4c53a5bc8ccc8f85737c"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [],
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "edge_id": "CONTAINS:sym:app.orders.OrdersService->sym:app.orders.OrdersService.count_orders",
+      "source_id": "sym:app.orders.OrdersService",
+      "target_id": "sym:app.orders.OrdersService.count_orders",
+      "edge_type": "CONTAINS",
+      "provenance": "direct_ast_or_git",
+      "resolution_status": "resolved",
+      "revisions": [
+        "21e2dcfae64536225568169b5c789c1af8ae1ab7",
+        "27f8b95af5e33fd134581da87b8abf4a8656e3d7",
+        "85c2cf1c3c8e1e5cda6ba0bc2cdf0b26bf64e99f",
+        "db21e04a9e93a499ef9c4c53a5bc8ccc8f85737c"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [],
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "edge_id": "CONTAINS:sym:app.orders.OrdersService->sym:app.orders.OrdersService.list_orders_page",
+      "source_id": "sym:app.orders.OrdersService",
+      "target_id": "sym:app.orders.OrdersService.list_orders_page",
+      "edge_type": "CONTAINS",
+      "provenance": "direct_ast_or_git",
+      "resolution_status": "resolved",
+      "revisions": [
+        "21e2dcfae64536225568169b5c789c1af8ae1ab7",
+        "27f8b95af5e33fd134581da87b8abf4a8656e3d7",
+        "85c2cf1c3c8e1e5cda6ba0bc2cdf0b26bf64e99f",
+        "db21e04a9e93a499ef9c4c53a5bc8ccc8f85737c"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [],
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "edge_id": "DEFINES:file:app/orders.py->mod:app.orders",
+      "source_id": "file:app/orders.py",
+      "target_id": "mod:app.orders",
+      "edge_type": "DEFINES",
+      "provenance": "direct_ast_or_git",
+      "resolution_status": "resolved",
+      "revisions": [
+        "21e2dcfae64536225568169b5c789c1af8ae1ab7",
+        "27f8b95af5e33fd134581da87b8abf4a8656e3d7",
+        "85c2cf1c3c8e1e5cda6ba0bc2cdf0b26bf64e99f",
+        "db21e04a9e93a499ef9c4c53a5bc8ccc8f85737c"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [],
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "edge_id": "IMPORTS:mod:app.orders->mod:__future__.annotations",
+      "source_id": "mod:app.orders",
+      "target_id": "mod:__future__.annotations",
+      "edge_type": "IMPORTS",
+      "provenance": "statically_resolved",
+      "resolution_status": "external",
+      "revisions": [
+        "21e2dcfae64536225568169b5c789c1af8ae1ab7",
+        "27f8b95af5e33fd134581da87b8abf4a8656e3d7",
+        "85c2cf1c3c8e1e5cda6ba0bc2cdf0b26bf64e99f",
+        "db21e04a9e93a499ef9c4c53a5bc8ccc8f85737c"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [
+        {
+          "revision_sha": "db21e04a9e93a499ef9c4c53a5bc8ccc8f85737c",
+          "branch": "B",
+          "path": "app/orders.py",
+          "location": {
+            "path": "app/orders.py",
+            "start_line": 3,
+            "end_line": 3,
+            "start_col": 1,
+            "end_col": 35
+          },
+          "extraction_method": "python_ast_import",
+          "summary": "Import binding annotations -> __future__.annotations",
+          "resolution_status": "external",
+          "uncertainty": "External library import boundary (not parsed statically)."
+        },
+        {
+          "revision_sha": "27f8b95af5e33fd134581da87b8abf4a8656e3d7",
+          "branch": "X",
+          "path": "app/orders.py",
+          "location": {
+            "path": "app/orders.py",
+            "start_line": 3,
+            "end_line": 3,
+            "start_col": 1,
+            "end_col": 35
+          },
+          "extraction_method": "python_ast_import",
+          "summary": "Import binding annotations -> __future__.annotations",
+          "resolution_status": "external",
+          "uncertainty": "External library import boundary (not parsed statically)."
+        },
+        {
+          "revision_sha": "85c2cf1c3c8e1e5cda6ba0bc2cdf0b26bf64e99f",
+          "branch": "XY",
+          "path": "app/orders.py",
+          "location": {
+            "path": "app/orders.py",
+            "start_line": 3,
+            "end_line": 3,
+            "start_col": 1,
+            "end_col": 35
+          },
+          "extraction_method": "python_ast_import",
+          "summary": "Import binding annotations -> __future__.annotations",
+          "resolution_status": "external",
+          "uncertainty": "External library import boundary (not parsed statically)."
+        },
+        {
+          "revision_sha": "21e2dcfae64536225568169b5c789c1af8ae1ab7",
+          "branch": "Y",
+          "path": "app/orders.py",
+          "location": {
+            "path": "app/orders.py",
+            "start_line": 3,
+            "end_line": 3,
+            "start_col": 1,
+            "end_col": 35
+          },
+          "extraction_method": "python_ast_import",
+          "summary": "Import binding annotations -> __future__.annotations",
+          "resolution_status": "external",
+          "uncertainty": "External library import boundary (not parsed statically)."
+        }
+      ],
+      "uncertainty": "External library import boundary (not parsed statically).",
+      "metadata": {}
+    },
+    {
+      "edge_id": "IMPORTS:mod:app.orders->mod:sqlite3",
+      "source_id": "mod:app.orders",
+      "target_id": "mod:sqlite3",
+      "edge_type": "IMPORTS",
+      "provenance": "statically_resolved",
+      "resolution_status": "external",
+      "revisions": [
+        "21e2dcfae64536225568169b5c789c1af8ae1ab7",
+        "27f8b95af5e33fd134581da87b8abf4a8656e3d7",
+        "85c2cf1c3c8e1e5cda6ba0bc2cdf0b26bf64e99f",
+        "db21e04a9e93a499ef9c4c53a5bc8ccc8f85737c"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [
+        {
+          "revision_sha": "db21e04a9e93a499ef9c4c53a5bc8ccc8f85737c",
+          "branch": "B",
+          "path": "app/orders.py",
+          "location": {
+            "path": "app/orders.py",
+            "start_line": 5,
+            "end_line": 5,
+            "start_col": 1,
+            "end_col": 15
+          },
+          "extraction_method": "python_ast_import",
+          "summary": "Import binding sqlite3 -> sqlite3",
+          "resolution_status": "external",
+          "uncertainty": "External library import boundary (not parsed statically)."
+        },
+        {
+          "revision_sha": "27f8b95af5e33fd134581da87b8abf4a8656e3d7",
+          "branch": "X",
+          "path": "app/orders.py",
+          "location": {
+            "path": "app/orders.py",
+            "start_line": 5,
+            "end_line": 5,
+            "start_col": 1,
+            "end_col": 15
+          },
+          "extraction_method": "python_ast_import",
+          "summary": "Import binding sqlite3 -> sqlite3",
+          "resolution_status": "external",
+          "uncertainty": "External library import boundary (not parsed statically)."
+        },
+        {
+          "revision_sha": "85c2cf1c3c8e1e5cda6ba0bc2cdf0b26bf64e99f",
+          "branch": "XY",
+          "path": "app/orders.py",
+          "location": {
+            "path": "app/orders.py",
+            "start_line": 5,
+            "end_line": 5,
+            "start_col": 1,
+            "end_col": 15
+          },
+          "extraction_method": "python_ast_import",
+          "summary": "Import binding sqlite3 -> sqlite3",
+          "resolution_status": "external",
+          "uncertainty": "External library import boundary (not parsed statically)."
+        },
+        {
+          "revision_sha": "21e2dcfae64536225568169b5c789c1af8ae1ab7",
+          "branch": "Y",
+          "path": "app/orders.py",
+          "location": {
+            "path": "app/orders.py",
+            "start_line": 5,
+            "end_line": 5,
+            "start_col": 1,
+            "end_col": 15
+          },
+          "extraction_method": "python_ast_import",
+          "summary": "Import binding sqlite3 -> sqlite3",
+          "resolution_status": "external",
+          "uncertainty": "External library import boundary (not parsed statically)."
+        }
+      ],
+      "uncertainty": "External library import boundary (not parsed statically).",
+      "metadata": {}
+    },
+    {
+      "edge_id": "READS:sym:app.orders.OrdersService._attach_items->sql:sql_table:order_items",
+      "source_id": "sym:app.orders.OrdersService._attach_items",
+      "target_id": "sql:sql_table:order_items",
+      "edge_type": "READS",
+      "provenance": "heuristically_inferred",
+      "resolution_status": "partial",
+      "revisions": [
+        "21e2dcfae64536225568169b5c789c1af8ae1ab7",
+        "85c2cf1c3c8e1e5cda6ba0bc2cdf0b26bf64e99f"
+      ],
+      "branches": [
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [
+        {
+          "revision_sha": "85c2cf1c3c8e1e5cda6ba0bc2cdf0b26bf64e99f",
+          "branch": "XY",
+          "path": "app/orders.py",
+          "location": {
+            "path": "app/orders.py",
+            "start_line": 66,
+            "end_line": 70,
+            "start_col": 16,
+            "end_col": 10
+          },
+          "extraction_method": "conservative_static_sql",
+          "summary": "SELECT on sql_table:order_items (in_loop=False)",
+          "resolution_status": "partial",
+          "uncertainty": "SQL filter/placeholder clause contains dynamic interpolation. SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+        },
+        {
+          "revision_sha": "21e2dcfae64536225568169b5c789c1af8ae1ab7",
+          "branch": "Y",
+          "path": "app/orders.py",
+          "location": {
+            "path": "app/orders.py",
+            "start_line": 66,
+            "end_line": 70,
+            "start_col": 16,
+            "end_col": 10
+          },
+          "extraction_method": "conservative_static_sql",
+          "summary": "SELECT on sql_table:order_items (in_loop=False)",
+          "resolution_status": "partial",
+          "uncertainty": "SQL filter/placeholder clause contains dynamic interpolation. SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+        }
+      ],
+      "uncertainty": "SQL filter/placeholder clause contains dynamic interpolation. SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped.",
+      "metadata": {
+        "in_loop": false,
+        "operation": "SELECT"
+      }
+    },
+    {
+      "edge_id": "READS:sym:app.orders.OrdersService._fetch_page->sql:sql_table:orders",
+      "source_id": "sym:app.orders.OrdersService._fetch_page",
+      "target_id": "sql:sql_table:orders",
+      "edge_type": "READS",
+      "provenance": "statically_resolved",
+      "resolution_status": "resolved",
+      "revisions": [
+        "21e2dcfae64536225568169b5c789c1af8ae1ab7",
+        "27f8b95af5e33fd134581da87b8abf4a8656e3d7",
+        "85c2cf1c3c8e1e5cda6ba0bc2cdf0b26bf64e99f",
+        "db21e04a9e93a499ef9c4c53a5bc8ccc8f85737c"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [
+        {
+          "revision_sha": "db21e04a9e93a499ef9c4c53a5bc8ccc8f85737c",
+          "branch": "B",
+          "path": "app/orders.py",
+          "location": {
+            "path": "app/orders.py",
+            "start_line": 38,
+            "end_line": 42,
+            "start_col": 16,
+            "end_col": 10
+          },
+          "extraction_method": "conservative_static_sql",
+          "summary": "SELECT on sql_table:orders (in_loop=False)",
+          "resolution_status": "resolved",
+          "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+        },
+        {
+          "revision_sha": "27f8b95af5e33fd134581da87b8abf4a8656e3d7",
+          "branch": "X",
+          "path": "app/orders.py",
+          "location": {
+            "path": "app/orders.py",
+            "start_line": 38,
+            "end_line": 42,
+            "start_col": 16,
+            "end_col": 10
+          },
+          "extraction_method": "conservative_static_sql",
+          "summary": "SELECT on sql_table:orders (in_loop=False)",
+          "resolution_status": "resolved",
+          "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+        },
+        {
+          "revision_sha": "85c2cf1c3c8e1e5cda6ba0bc2cdf0b26bf64e99f",
+          "branch": "XY",
+          "path": "app/orders.py",
+          "location": {
+            "path": "app/orders.py",
+            "start_line": 38,
+            "end_line": 42,
+            "start_col": 16,
+            "end_col": 10
+          },
+          "extraction_method": "conservative_static_sql",
+          "summary": "SELECT on sql_table:orders (in_loop=False)",
+          "resolution_status": "resolved",
+          "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+        },
+        {
+          "revision_sha": "21e2dcfae64536225568169b5c789c1af8ae1ab7",
+          "branch": "Y",
+          "path": "app/orders.py",
+          "location": {
+            "path": "app/orders.py",
+            "start_line": 38,
+            "end_line": 42,
+            "start_col": 16,
+            "end_col": 10
+          },
+          "extraction_method": "conservative_static_sql",
+          "summary": "SELECT on sql_table:orders (in_loop=False)",
+          "resolution_status": "resolved",
+          "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+        }
+      ],
+      "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped.",
+      "metadata": {
+        "in_loop": false,
+        "operation": "SELECT"
+      }
+    },
+    {
+      "edge_id": "READS:sym:app.orders.OrdersService.count_orders->sql:sql_table:orders",
+      "source_id": "sym:app.orders.OrdersService.count_orders",
+      "target_id": "sql:sql_table:orders",
+      "edge_type": "READS",
+      "provenance": "statically_resolved",
+      "resolution_status": "resolved",
+      "revisions": [
+        "21e2dcfae64536225568169b5c789c1af8ae1ab7",
+        "27f8b95af5e33fd134581da87b8abf4a8656e3d7",
+        "85c2cf1c3c8e1e5cda6ba0bc2cdf0b26bf64e99f",
+        "db21e04a9e93a499ef9c4c53a5bc8ccc8f85737c"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [
+        {
+          "revision_sha": "db21e04a9e93a499ef9c4c53a5bc8ccc8f85737c",
+          "branch": "B",
+          "path": "app/orders.py",
+          "location": {
+            "path": "app/orders.py",
+            "start_line": 54,
+            "end_line": 54,
+            "start_col": 15,
+            "end_col": 63
+          },
+          "extraction_method": "conservative_static_sql",
+          "summary": "SELECT on sql_table:orders (in_loop=False)",
+          "resolution_status": "resolved",
+          "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+        },
+        {
+          "revision_sha": "27f8b95af5e33fd134581da87b8abf4a8656e3d7",
+          "branch": "X",
+          "path": "app/orders.py",
+          "location": {
+            "path": "app/orders.py",
+            "start_line": 54,
+            "end_line": 54,
+            "start_col": 15,
+            "end_col": 63
+          },
+          "extraction_method": "conservative_static_sql",
+          "summary": "SELECT on sql_table:orders (in_loop=False)",
+          "resolution_status": "resolved",
+          "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+        },
+        {
+          "revision_sha": "85c2cf1c3c8e1e5cda6ba0bc2cdf0b26bf64e99f",
+          "branch": "XY",
+          "path": "app/orders.py",
+          "location": {
+            "path": "app/orders.py",
+            "start_line": 54,
+            "end_line": 54,
+            "start_col": 15,
+            "end_col": 63
+          },
+          "extraction_method": "conservative_static_sql",
+          "summary": "SELECT on sql_table:orders (in_loop=False)",
+          "resolution_status": "resolved",
+          "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+        },
+        {
+          "revision_sha": "21e2dcfae64536225568169b5c789c1af8ae1ab7",
+          "branch": "Y",
+          "path": "app/orders.py",
+          "location": {
+            "path": "app/orders.py",
+            "start_line": 54,
+            "end_line": 54,
+            "start_col": 15,
+            "end_col": 63
+          },
+          "extraction_method": "conservative_static_sql",
+          "summary": "SELECT on sql_table:orders (in_loop=False)",
+          "resolution_status": "resolved",
+          "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+        }
+      ],
+      "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped.",
+      "metadata": {
+        "in_loop": false,
+        "operation": "SELECT"
+      }
+    }
+  ]
+}

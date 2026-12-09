@@ -1,0 +1,589 @@
+{
+  "protocol_version": "cp1-v1.0.0",
+  "protocol_sha256": "206c7e6299647f2cc9ba0d4c4f173d6c5dc085031cb71401f4fed23ade0465fd",
+  "runs_executed": 2,
+  "deterministic_match": true,
+  "excluded_variable_fields": [
+    "elapsed_seconds",
+    "execution_timestamp",
+    "temp_repo_dir"
+  ],
+  "mismatches": [],
+  "verified_signature": [
+    {
+      "scenario_id": "MF-001",
+      "classification": "combined_only_semantic_interference",
+      "contrast": 0,
+      "revisions": {
+        "B": {
+          "commit_sha": "19fb7b5143b1f2906afe9a4e262936d99c6aefc2",
+          "passed_tests": [
+            "mf001_base_rw",
+            "mf001_bulk_visibility"
+          ],
+          "failed_tests": [],
+          "inapplicable_tests": [
+            "mf001_cache_hits"
+          ],
+          "missing_tests": [],
+          "primary_cost": 37
+        },
+        "X": {
+          "commit_sha": "879b0426ef8a03530a2e46e5b34ac28c939f534b",
+          "passed_tests": [
+            "mf001_base_rw",
+            "mf001_cache_hits",
+            "mf001_bulk_visibility"
+          ],
+          "failed_tests": [],
+          "inapplicable_tests": [],
+          "missing_tests": [],
+          "primary_cost": 5
+        },
+        "XY": {
+          "commit_sha": "e72a87d1eee68890bee250c52ed1a0d81a8fbc43",
+          "passed_tests": [
+            "mf001_base_rw",
+            "mf001_cache_hits"
+          ],
+          "failed_tests": [
+            "mf001_bulk_visibility"
+          ],
+          "inapplicable_tests": [],
+          "missing_tests": [],
+          "primary_cost": 0
+        },
+        "Y": {
+          "commit_sha": "b326e124de245d0d73557614a46b049b38bc5513",
+          "passed_tests": [
+            "mf001_base_rw",
+            "mf001_bulk_visibility"
+          ],
+          "failed_tests": [],
+          "inapplicable_tests": [
+            "mf001_cache_hits"
+          ],
+          "missing_tests": [],
+          "primary_cost": 32
+        }
+      },
+      "policies": {
+        "baseline_b_first_correct": {
+          "sequence": [
+            "MF-001-C1"
+          ],
+          "selected": null,
+          "search_outcome": "NO_FEASIBLE_CANDIDATE_FOUND",
+          "units": 2,
+          "proposals": 1,
+          "final_outcome": null,
+          "final_cost": null
+        },
+        "baseline_c_strong_sequential": {
+          "sequence": [
+            "MF-001-C1",
+            "MF-001-C2",
+            "MF-001-C3",
+            "MF-001-C4"
+          ],
+          "selected": null,
+          "search_outcome": "BUDGET_EXHAUSTED",
+          "units": 5,
+          "proposals": 4,
+          "final_outcome": null,
+          "final_cost": null
+        },
+        "policy_d_joint_feedback": {
+          "sequence": [
+            "MF-001-C1",
+            "MF-001-C2",
+            "MF-001-C5"
+          ],
+          "selected": "MF-001-C5",
+          "search_outcome": "VERIFIED_FOR_SCOPE",
+          "units": 6,
+          "proposals": 3,
+          "final_outcome": "VERIFIED_FOR_SCOPE",
+          "final_cost": 10
+        }
+      }
+    },
+    {
+      "scenario_id": "MF-002",
+      "classification": "combined_only_semantic_interference",
+      "contrast": 0,
+      "revisions": {
+        "B": {
+          "commit_sha": "47fd05b8ec4714851b2f7d783936bb1c9338f1e3",
+          "passed_tests": [
+            "mf002_pagination_bounds",
+            "mf002_zero_item_orders_preserved"
+          ],
+          "failed_tests": [],
+          "inapplicable_tests": [
+            "mf002_priority_ordering",
+            "mf002_items_attached"
+          ],
+          "missing_tests": [],
+          "primary_cost": 2
+        },
+        "X": {
+          "commit_sha": "6bacecde3d7b9ff2abbef03d76d190052e0afdfa",
+          "passed_tests": [
+            "mf002_pagination_bounds",
+            "mf002_priority_ordering",
+            "mf002_zero_item_orders_preserved"
+          ],
+          "failed_tests": [],
+          "inapplicable_tests": [
+            "mf002_items_attached"
+          ],
+          "missing_tests": [],
+          "primary_cost": 2
+        },
+        "XY": {
+          "commit_sha": "75ff4a1d0b1655febce4b2f20f00bb35a1e5e40e",
+          "passed_tests": [
+            "mf002_pagination_bounds",
+            "mf002_items_attached",
+            "mf002_zero_item_orders_preserved"
+          ],
+          "failed_tests": [
+            "mf002_priority_ordering"
+          ],
+          "inapplicable_tests": [],
+          "missing_tests": [],
+          "primary_cost": 4
+        },
+        "Y": {
+          "commit_sha": "a13f539b20e8b2255a0418adde644e1a1c51f0ba",
+          "passed_tests": [
+            "mf002_pagination_bounds",
+            "mf002_items_attached",
+            "mf002_zero_item_orders_preserved"
+          ],
+          "failed_tests": [],
+          "inapplicable_tests": [
+            "mf002_priority_ordering"
+          ],
+          "missing_tests": [],
+          "primary_cost": 4
+        }
+      },
+      "policies": {
+        "baseline_b_first_correct": {
+          "sequence": [
+            "MF-002-C1"
+          ],
+          "selected": null,
+          "search_outcome": "NO_FEASIBLE_CANDIDATE_FOUND",
+          "units": 2,
+          "proposals": 1,
+          "final_outcome": null,
+          "final_cost": null
+        },
+        "baseline_c_strong_sequential": {
+          "sequence": [
+            "MF-002-C1",
+            "MF-002-C2",
+            "MF-002-C3",
+            "MF-002-C4"
+          ],
+          "selected": null,
+          "search_outcome": "BUDGET_EXHAUSTED",
+          "units": 6,
+          "proposals": 4,
+          "final_outcome": null,
+          "final_cost": null
+        },
+        "policy_d_joint_feedback": {
+          "sequence": [
+            "MF-002-C1",
+            "MF-002-C2",
+            "MF-002-C5"
+          ],
+          "selected": "MF-002-C5",
+          "search_outcome": "VERIFIED_FOR_SCOPE",
+          "units": 6,
+          "proposals": 3,
+          "final_outcome": "VERIFIED_FOR_SCOPE",
+          "final_cost": 4
+        }
+      }
+    },
+    {
+      "scenario_id": "MF-003",
+      "classification": "combined_only_semantic_interference",
+      "contrast": 14,
+      "revisions": {
+        "B": {
+          "commit_sha": "59296f270df850d9b048cd23e3e61697e1b28bdd",
+          "passed_tests": [
+            "mf003_category_filter"
+          ],
+          "failed_tests": [],
+          "inapplicable_tests": [
+            "mf003_stock_rating_filter",
+            "mf003_recs_preserved"
+          ],
+          "missing_tests": [],
+          "primary_cost": 1
+        },
+        "X": {
+          "commit_sha": "b3eeec5fa15f8e49a956fef85295dcbf1e83da3d",
+          "passed_tests": [
+            "mf003_category_filter",
+            "mf003_stock_rating_filter"
+          ],
+          "failed_tests": [],
+          "inapplicable_tests": [
+            "mf003_recs_preserved"
+          ],
+          "missing_tests": [],
+          "primary_cost": 1
+        },
+        "XY": {
+          "commit_sha": "a228213f3756a38d51b2c79a6d7d77820ba4df49",
+          "passed_tests": [
+            "mf003_category_filter",
+            "mf003_recs_preserved"
+          ],
+          "failed_tests": [
+            "mf003_stock_rating_filter"
+          ],
+          "inapplicable_tests": [],
+          "missing_tests": [],
+          "primary_cost": 21
+        },
+        "Y": {
+          "commit_sha": "c14817cf197328e7e6bf7d8860d686a6ccf5eb45",
+          "passed_tests": [
+            "mf003_category_filter",
+            "mf003_recs_preserved"
+          ],
+          "failed_tests": [],
+          "inapplicable_tests": [
+            "mf003_stock_rating_filter"
+          ],
+          "missing_tests": [],
+          "primary_cost": 7
+        }
+      },
+      "policies": {
+        "baseline_b_first_correct": {
+          "sequence": [
+            "MF-003-C1"
+          ],
+          "selected": null,
+          "search_outcome": "NO_FEASIBLE_CANDIDATE_FOUND",
+          "units": 2,
+          "proposals": 1,
+          "final_outcome": null,
+          "final_cost": null
+        },
+        "baseline_c_strong_sequential": {
+          "sequence": [
+            "MF-003-C1",
+            "MF-003-C4",
+            "MF-003-C2",
+            "MF-003-C3"
+          ],
+          "selected": null,
+          "search_outcome": "BUDGET_EXHAUSTED",
+          "units": 6,
+          "proposals": 4,
+          "final_outcome": null,
+          "final_cost": null
+        },
+        "policy_d_joint_feedback": {
+          "sequence": [
+            "MF-003-C1",
+            "MF-003-C4",
+            "MF-003-C2",
+            "MF-003-C5"
+          ],
+          "selected": "MF-003-C5",
+          "search_outcome": "VERIFIED_FOR_SCOPE",
+          "units": 8,
+          "proposals": 4,
+          "final_outcome": "VERIFIED_FOR_SCOPE",
+          "final_cost": 2
+        }
+      }
+    },
+    {
+      "scenario_id": "MF-004",
+      "classification": "no_conflict_detected",
+      "contrast": 0,
+      "revisions": {
+        "B": {
+          "commit_sha": "0f2b52c92052399e51c52216d4a245de37ea48dc",
+          "passed_tests": [
+            "mf004_get_user"
+          ],
+          "failed_tests": [],
+          "inapplicable_tests": [
+            "mf004_active_users",
+            "mf004_audit_log"
+          ],
+          "missing_tests": [],
+          "primary_cost": 1
+        },
+        "X": {
+          "commit_sha": "dfd427843525357ce53205017b662d1d3a9d06f6",
+          "passed_tests": [
+            "mf004_get_user",
+            "mf004_active_users"
+          ],
+          "failed_tests": [],
+          "inapplicable_tests": [
+            "mf004_audit_log"
+          ],
+          "missing_tests": [],
+          "primary_cost": 2
+        },
+        "XY": {
+          "commit_sha": "cca8727c7cb2bdb8f9ab4c05d8b7fad6856a888f",
+          "passed_tests": [
+            "mf004_get_user",
+            "mf004_active_users",
+            "mf004_audit_log"
+          ],
+          "failed_tests": [],
+          "inapplicable_tests": [],
+          "missing_tests": [],
+          "primary_cost": 4
+        },
+        "Y": {
+          "commit_sha": "759e95c79e2b50ac7adef2088e2dda749c9f81f7",
+          "passed_tests": [
+            "mf004_get_user",
+            "mf004_audit_log"
+          ],
+          "failed_tests": [],
+          "inapplicable_tests": [
+            "mf004_active_users"
+          ],
+          "missing_tests": [],
+          "primary_cost": 3
+        }
+      },
+      "policies": {
+        "baseline_b_first_correct": {
+          "sequence": [],
+          "selected": null,
+          "search_outcome": "NO_REPAIR_REQUIRED",
+          "units": 0,
+          "proposals": 0,
+          "final_outcome": null,
+          "final_cost": null
+        },
+        "baseline_c_strong_sequential": {
+          "sequence": [],
+          "selected": null,
+          "search_outcome": "NO_REPAIR_REQUIRED",
+          "units": 0,
+          "proposals": 0,
+          "final_outcome": null,
+          "final_cost": null
+        },
+        "policy_d_joint_feedback": {
+          "sequence": [],
+          "selected": null,
+          "search_outcome": "NO_REPAIR_REQUIRED",
+          "units": 0,
+          "proposals": 0,
+          "final_outcome": null,
+          "final_cost": null
+        }
+      }
+    },
+    {
+      "scenario_id": "MF-005",
+      "classification": "branch_x_failure",
+      "contrast": 0,
+      "revisions": {
+        "B": {
+          "commit_sha": "11a4f4d6edb7e9591682b59126addf4b53bd9246",
+          "passed_tests": [
+            "mf005_available_qty"
+          ],
+          "failed_tests": [],
+          "inapplicable_tests": [
+            "mf005_warehouses"
+          ],
+          "missing_tests": [],
+          "primary_cost": 1
+        },
+        "X": {
+          "commit_sha": "04dd3a1d6d5ba68044bae4a67cc67698d4e74830",
+          "passed_tests": [],
+          "failed_tests": [
+            "mf005_available_qty"
+          ],
+          "inapplicable_tests": [
+            "mf005_warehouses"
+          ],
+          "missing_tests": [],
+          "primary_cost": 1
+        },
+        "XY": {
+          "commit_sha": "3d07d48dbdd6ef22204a422de9a4312e9f67d9cc",
+          "passed_tests": [
+            "mf005_warehouses"
+          ],
+          "failed_tests": [
+            "mf005_available_qty"
+          ],
+          "inapplicable_tests": [],
+          "missing_tests": [],
+          "primary_cost": 2
+        },
+        "Y": {
+          "commit_sha": "5668fe6ccdd12b5ed0f530ae7993939a6af445b4",
+          "passed_tests": [
+            "mf005_available_qty",
+            "mf005_warehouses"
+          ],
+          "failed_tests": [],
+          "inapplicable_tests": [],
+          "missing_tests": [],
+          "primary_cost": 2
+        }
+      },
+      "policies": {
+        "baseline_b_first_correct": {
+          "sequence": [],
+          "selected": null,
+          "search_outcome": "SINGLE_BRANCH_FAILURE",
+          "units": 0,
+          "proposals": 0,
+          "final_outcome": null,
+          "final_cost": null
+        },
+        "baseline_c_strong_sequential": {
+          "sequence": [],
+          "selected": null,
+          "search_outcome": "SINGLE_BRANCH_FAILURE",
+          "units": 0,
+          "proposals": 0,
+          "final_outcome": null,
+          "final_cost": null
+        },
+        "policy_d_joint_feedback": {
+          "sequence": [],
+          "selected": null,
+          "search_outcome": "SINGLE_BRANCH_FAILURE",
+          "units": 0,
+          "proposals": 0,
+          "final_outcome": null,
+          "final_cost": null
+        }
+      }
+    },
+    {
+      "scenario_id": "MF-006",
+      "classification": "combination_requirement_failure_unattributed",
+      "contrast": 0,
+      "revisions": {
+        "B": {
+          "commit_sha": "584145105f680b03e73be0555484d175eb2f7166",
+          "passed_tests": [
+            "mf006_base_subtotal"
+          ],
+          "failed_tests": [],
+          "inapplicable_tests": [
+            "mf006_discount_only",
+            "mf006_tax_only",
+            "mf006_combined_post_discount_tax"
+          ],
+          "missing_tests": [],
+          "primary_cost": 0
+        },
+        "X": {
+          "commit_sha": "615d10857ba8884001de8084f20e226efd694d9d",
+          "passed_tests": [
+            "mf006_base_subtotal",
+            "mf006_discount_only"
+          ],
+          "failed_tests": [],
+          "inapplicable_tests": [
+            "mf006_tax_only",
+            "mf006_combined_post_discount_tax"
+          ],
+          "missing_tests": [],
+          "primary_cost": 1
+        },
+        "XY": {
+          "commit_sha": "03a4c519fcf68bd0af1a31990b430791e86c1c10",
+          "passed_tests": [
+            "mf006_base_subtotal",
+            "mf006_discount_only",
+            "mf006_tax_only"
+          ],
+          "failed_tests": [
+            "mf006_combined_post_discount_tax"
+          ],
+          "inapplicable_tests": [],
+          "missing_tests": [],
+          "primary_cost": 2
+        },
+        "Y": {
+          "commit_sha": "d93aa1967958deaaddebc88781a79d5351f7637d",
+          "passed_tests": [
+            "mf006_base_subtotal",
+            "mf006_tax_only"
+          ],
+          "failed_tests": [],
+          "inapplicable_tests": [
+            "mf006_discount_only",
+            "mf006_combined_post_discount_tax"
+          ],
+          "missing_tests": [],
+          "primary_cost": 1
+        }
+      },
+      "policies": {
+        "baseline_b_first_correct": {
+          "sequence": [
+            "MF-006-C1",
+            "MF-006-C2",
+            "MF-006-C3"
+          ],
+          "selected": "MF-006-C3",
+          "search_outcome": "VERIFIED_FOR_SCOPE",
+          "units": 4,
+          "proposals": 3,
+          "final_outcome": "VERIFIED_FOR_SCOPE",
+          "final_cost": 2
+        },
+        "baseline_c_strong_sequential": {
+          "sequence": [
+            "MF-006-C1",
+            "MF-006-C2",
+            "MF-006-C3"
+          ],
+          "selected": "MF-006-C3",
+          "search_outcome": "VERIFIED_FOR_SCOPE",
+          "units": 4,
+          "proposals": 3,
+          "final_outcome": "VERIFIED_FOR_SCOPE",
+          "final_cost": 2
+        },
+        "policy_d_joint_feedback": {
+          "sequence": [
+            "MF-006-C1",
+            "MF-006-C2",
+            "MF-006-C3"
+          ],
+          "selected": "MF-006-C3",
+          "search_outcome": "VERIFIED_FOR_SCOPE",
+          "units": 6,
+          "proposals": 3,
+          "final_outcome": "VERIFIED_FOR_SCOPE",
+          "final_cost": 2
+        }
+      }
+    }
+  ]
+}

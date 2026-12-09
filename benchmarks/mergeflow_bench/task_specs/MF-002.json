@@ -1,0 +1,48 @@
+{
+  "author_exposure_note": "CP1 development task preserved; inspected during prompt development.",
+  "authorized_production_paths": [
+    "app/orders.py"
+  ],
+  "dataset_split": "development",
+  "development_check_identity": [
+    "mf002_pagination_bounds",
+    "mf002_priority_ordering",
+    "mf002_items_attached",
+    "mf002_zero_item_orders_preserved"
+  ],
+  "development_resource_budget": 4,
+  "development_workload_identity": "mf002_dev_wl_v1",
+  "development_workload_metric": "read_queries",
+  "difficulty_label": "medium",
+  "execution_adapter": "builtin_mf002_orders",
+  "is_negative_control": false,
+  "is_repair_eligible": true,
+  "known_limitations": [
+    "Synthetic Python+SQLite single-connection fixture."
+  ],
+  "measurement_convention": "cp4-broker-query-count-v1",
+  "mechanism_summary": "Batched item hydration (Y) re-sorts orders by id, breaking priority DESC pagination (X).",
+  "protected_final_resource_budget_identity": "protected-final-budget:8ef2270368a31281",
+  "protected_final_spec_identity": "protected-final-spec:b90cb70e68c674a1",
+  "protected_final_workload_identity": "mf002_final_wl_v1",
+  "revisions": {
+    "base": "47dbdbd23df38948680e40a29b3d5e0c863abfe6",
+    "branch_x": "ddec63adcaefb30d9b9c35e1fa12e8757121daab",
+    "branch_y": "8c4685d0f8a313b7967d6c0373eb4cf0b383287c",
+    "merged": "1f2b5915b46ee4b768796930fef29a945332efa3"
+  },
+  "scenario_classification": "COMBINED_ONLY_SEMANTIC_INTERFERENCE",
+  "supported_execution_backends": [
+    "hardened-docker"
+  ],
+  "task_family": "pagination_batched_retrieval",
+  "task_id": "MF-002",
+  "task_version": "1.0.0",
+  "title": "Pagination Ordering and Batched Detail Retrieval",
+  "visible_feature_requirements": [
+    "mf002_pagination_bounds: Pagination boundaries cover disjoint pages",
+    "mf002_priority_ordering: Page ordered by priority DESC, id ASC",
+    "mf002_items_attached: Batched order items are attached",
+    "mf002_zero_item_orders_preserved: Orders with zero items remain in page results"
+  ]
+}

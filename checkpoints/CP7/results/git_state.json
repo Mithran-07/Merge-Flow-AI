@@ -1,0 +1,34 @@
+{
+  "checkpoint": "CP7",
+  "head_unborn": true,
+  "commits_created": 0,
+  "tags_created": 0,
+  "pushed_to_remote": false,
+  "head_check": {
+    "command": "git rev-parse --verify HEAD",
+    "cwd": ".",
+    "returncode": 128,
+    "duration_s": 0.011,
+    "stdout": "",
+    "stderr": "fatal: Needed a single revision"
+  },
+  "remotes": "origin\thttps://github.com/Mithran-07/Merge-Flow-AI.git (fetch)\norigin\thttps://github.com/Mithran-07/Merge-Flow-AI.git (push)",
+  "local_config_has_user_identity": false,
+  "untracked_or_modified_summary_lines": 14,
+  "status_sample": [
+    "?? .env.example",
+    "?? .github/",
+    "?? .gitignore",
+    "?? AGENTS.md",
+    "?? README.md",
+    "?? apps/",
+    "?? benchmarks/",
+    "?? checkpoints/",
+    "?? docs/",
+    "?? pyproject.toml",
+    "?? requirements/",
+    "?? scripts/",
+    "?? src/",
+    "?? tests/"
+  ]
+}

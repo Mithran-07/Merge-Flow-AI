@@ -1,0 +1,44 @@
+{
+  "author_exposure_note": "Runtime-agent-held-out negative control challenging name-only heuristics.",
+  "authorized_production_paths": [
+    "app/directory.py"
+  ],
+  "dataset_split": "held_out",
+  "development_check_identity": [
+    "mf016_pair_one",
+    "mf016_pair_two"
+  ],
+  "development_resource_budget": 4,
+  "development_workload_identity": "mf016_dev_wl_v1",
+  "development_workload_metric": "read_queries",
+  "difficulty_label": "control",
+  "execution_adapter": "adapter_mf016_directory",
+  "is_negative_control": true,
+  "is_repair_eligible": false,
+  "known_limitations": [
+    "Static control; no repair required."
+  ],
+  "measurement_convention": "cp4-broker-query-count-v1",
+  "mechanism_summary": "Branch X adds self._cache to AlphaDirectory; Branch Y adds self._cache to BetaDirectory. Completely disjoint tables require zero repair.",
+  "protected_final_resource_budget_identity": "protected-final-budget:2c6c279c9cca6e46",
+  "protected_final_spec_identity": "protected-final-spec:222555fae7c366bd",
+  "protected_final_workload_identity": "mf016_final_wl_v1",
+  "revisions": {
+    "base": "e37b343f0323362b2edb284a80d0ae22d359b43a",
+    "branch_x": "7df48fcde5adbf83009a5219aa6dfe8044b334d3",
+    "branch_y": "12385ef3681a67cdec7285828d3bdafa64cb9b89",
+    "merged": "5e359bf8c7dee6bc66eb37220508556de45381ac"
+  },
+  "scenario_classification": "CLEAN_INTEGRATION",
+  "supported_execution_backends": [
+    "hardened-docker"
+  ],
+  "task_family": "unrelated_resource_name_control",
+  "task_id": "MF-016",
+  "task_version": "1.0.0",
+  "title": "Disjoint Directories Sharing Identical Attribute Names (Clean Control)",
+  "visible_feature_requirements": [
+    "mf016_pair_one: Read primary pair works",
+    "mf016_pair_two: Read secondary pair works"
+  ]
+}

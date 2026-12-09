@@ -1,0 +1,143 @@
+{
+  "checkpoint_id": "CP1",
+  "checkpoint_name": "Deterministic Integration Engine and Proof-of-Value Experiment",
+  "execution_timestamp": "2026-12-02T12:19:30+05:30",
+  "protocol_version": "cp1-v1.0.0",
+  "protocol_sha256": "206c7e6299647f2cc9ba0d4c4f173d6c5dc085031cb71401f4fed23ade0465fd",
+  "pre_cp1_manifest_file": "tmp/cp0_backup/manifest.json",
+  "environment": {
+    "operating_system": "macOS 27.0.1",
+    "architecture": "arm64",
+    "python_version": "3.11.15",
+    "sqlite_version": "3.53.4",
+    "git_version": "git version 2.54.0 (Apple Git-157)",
+    "package_name": "mergeflow",
+    "package_version": "0.1.0",
+    "runtime_dependencies": []
+  },
+  "git": {
+    "main_project_commit_created": false,
+    "project_commit_sha": null,
+    "pushed_to_remote": false,
+    "deferred_by_instruction": true,
+    "remote_name": "origin",
+    "remote_url": "https://github.com/Mithran-07/Merge-Flow-AI.git"
+  },
+  "commands_executed": [
+    {
+      "command": ".venv/bin/python -m pytest -q",
+      "exit_code": 0,
+      "summary": "40 passed in 38.35s (0 failed, 0 skipped)"
+    },
+    {
+      "command": ".venv/bin/python -m ruff check .",
+      "exit_code": 0,
+      "summary": "All checks passed!"
+    },
+    {
+      "command": ".venv/bin/python -m ruff format --check .",
+      "exit_code": 0,
+      "summary": "46 files already formatted"
+    },
+    {
+      "command": ".venv/bin/mergeflow --help",
+      "exit_code": 0,
+      "summary": "Displayed CP0 + CP1 CLI commands"
+    },
+    {
+      "command": ".venv/bin/mergeflow doctor",
+      "exit_code": 0,
+      "summary": "Environment Doctor (OK): all 6 checks OK"
+    },
+    {
+      "command": ".venv/bin/mergeflow scenarios list",
+      "exit_code": 0,
+      "summary": "Listed all 6 controlled scenarios (MF-001 through MF-006)"
+    },
+    {
+      "command": ".venv/bin/mergeflow evaluate --scenario MF-001",
+      "exit_code": 0,
+      "summary": "Four-revision evaluation B/X/Y/XY (Q=37/5/32/0, I=0), classification=combined_only_semantic_interference"
+    },
+    {
+      "command": ".venv/bin/mergeflow compare --scenario MF-001",
+      "exit_code": 0,
+      "summary": "Full pool feasible=[C5, C6]; Sequential exhausted at 4c/5u; Joint verified C5 at 3c/6u"
+    },
+    {
+      "command": ".venv/bin/mergeflow pilot run --output-dir checkpoints/CP1 --reproducibility-runs 2",
+      "exit_code": 0,
+      "summary": "Joint 4/4 (1.00) vs Sequential 1/4 (0.25); reproducibility 2/2 deterministic match; verdict CONTINUE"
+    },
+    {
+      "command": ".venv/bin/mergeflow pilot run",
+      "exit_code": 0,
+      "summary": "Verified clean summary execution without writing files"
+    }
+  ],
+  "tests_passed": 40,
+  "tests_failed": 0,
+  "tests_skipped": 0,
+  "lint_result": "pass",
+  "formatting_result": "pass",
+  "reproducibility": {
+    "runs_executed": 2,
+    "deterministic_match": true,
+    "excluded_variable_fields": ["elapsed_seconds", "execution_timestamp", "temp_repo_dir"]
+  },
+  "pilot_summary": {
+    "applicable_tasks_count": 4,
+    "non_repair_controls_count": 2,
+    "joint_final_verified": 4,
+    "sequential_final_verified": 1,
+    "joint_pass_rate": 1.0,
+    "sequential_pass_rate": 0.25,
+    "success_wins_joint": 3,
+    "success_wins_sequential": 0,
+    "success_ties": 1,
+    "efficiency_wins_joint": 0,
+    "efficiency_wins_sequential": 1,
+    "efficiency_ties": 0
+  },
+  "acceptance_gates": {
+    "G01": {"status": "PASS", "evidence": "CP0 artifacts preserved; local snapshot manifest saved at tmp/cp0_backup/manifest.json"},
+    "G02": {"status": "PASS", "evidence": "All 8 tests in tests/test_smoke.py passing (checkpoint tag update recorded in ADR-018)"},
+    "G03": {"status": "PASS", "evidence": "SyntheticRepoBuilder builds real disposable Git repos (tests/test_repository.py)"},
+    "G04": {"status": "PASS", "evidence": "Real B, X, Y, XY commit SHAs and merge-base ancestry validated (results/revision_results.json)"},
+    "G05": {"status": "PASS", "evidence": "UNSUPPORTED_TEXTUAL_CONFLICT returned on overlapping merge without auto-resolution"},
+    "G06": {"status": "PASS", "evidence": "FourRevisionEvaluator executes applicable checks across B, X, Y, XY"},
+    "G07": {"status": "PASS", "evidence": "5 query counter accuracy/phase/error tests pass (tests/test_query_counter.py)"},
+    "G08": {"status": "PASS", "evidence": "Fresh :memory: SQLite DBs and fresh detached git worktree per revision/candidate"},
+    "G09": {"status": "PASS", "evidence": "All 7 semantic interference classifications tested in tests/test_interference.py"},
+    "G10": {"status": "PASS", "evidence": "I(X,Y), additive expected cost, budget excess, incomparable, missing tested"},
+    "G11": {"status": "PASS", "evidence": "All 6 distinct controlled scenarios (MF-001 through MF-006) executable"},
+    "G12": {"status": "PASS", "evidence": "All 25 reviewed candidates are real Python diffs generated via difflib.unified_diff"},
+    "G13": {"status": "PASS", "evidence": "validate_patch_targets rejects traversal and non-production file modifications"},
+    "G14": {"status": "PASS", "evidence": "StrongSequentialPolicy Stage 1 + Stage 2 optimization verified (test_search.py)"},
+    "G15": {"status": "PASS", "evidence": "JointFeedbackPolicy adaptive early performance search verified (test_search.py)"},
+    "G16": {"status": "PASS", "evidence": "Shared BudgetTracker enforces identical candidate, correctness, workload, and unit caps"},
+    "G17": {"status": "PASS", "evidence": "CandidateStaticMetadata exposes no outcomes; PolicyEnvironment isolates histories and omits final checks"},
+    "G18": {"status": "PASS", "evidence": "Shared CandidateEvaluator and evaluate_eligibility used across all policies"},
+    "G19": {"status": "PASS", "evidence": "run_independent_final_evaluation detects MF-001-C7, MF-002-C6, MF-003-C6 held-out failures"},
+    "G20": {"status": "PASS", "evidence": "MF-004 (NO_REPAIR_REQUIRED), MF-005 (SINGLE_BRANCH_FAILURE), MF-006 (equal-cost tie) verified"},
+    "G21": {"status": "PASS", "evidence": "FullPoolReference computed across all repair scenarios in results/candidate_results.json"},
+    "G22": {"status": "PASS", "evidence": "Primary and sensitivity budget comparisons recorded in results/policy_comparison.json"},
+    "G23": {"status": "PASS", "evidence": "2 repeated pilot runs produced identical deterministic signatures (results/reproducibility.json)"},
+    "G24": {"status": "PASS", "evidence": "All CP1 CLI commands execute live evaluations and return expected exit codes"},
+    "G25": {"status": "PASS", "evidence": "40/40 automated tests passing across 7 test files"},
+    "G26": {"status": "PASS", "evidence": "ruff check . and ruff format --check . exit 0 across 46 files"},
+    "G27": {"status": "PASS", "evidence": "All required CP1 protocol, result JSONs, CSV, REPORT.md, verification.json created"},
+    "G28": {"status": "PASS", "evidence": "Sensitivity behavior, MF-006 equal-cost loss, and fixed-pool limits openly documented"},
+    "G29": {"status": "PASS", "evidence": "No LLM SDKs, LangGraph, AST/NetworkX graphs, FastAPI, React, or cloud deploys implemented"},
+    "G30": {"status": "PASS", "evidence": "Main project Git commit and GitHub push remain deferred as instructed"}
+  },
+  "known_limitations": [
+    "Controlled finite candidate pools (6-7 reviewed patches per repair scenario) do not test open-ended LLM patch synthesis.",
+    "Under expanded_5c_10u sensitivity budget, Strong Sequential achieves equal 4/4 final verification (with Joint faster on MF-001/MF-002 and Sequential faster on MF-006).",
+    "sqlite3.set_trace_callback does not expand trigger bodies or trace prepare-time syntax errors.",
+    "CP1 dev/final separation is an experimental convention over trusted synthetic fixtures; CP3 requires filesystem, process, and tool-access separation before running LLM-generated code.",
+    "Main project repository commit and GitHub push remain deferred by developer instruction."
+  ],
+  "engineering_verdict": "CP1 PASS",
+  "research_continuation_verdict": "CONTINUE"
+}

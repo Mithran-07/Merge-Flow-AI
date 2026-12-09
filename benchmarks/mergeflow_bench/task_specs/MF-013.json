@@ -1,0 +1,46 @@
+{
+  "author_exposure_note": "Runtime-agent-held-out unseen task family constructed in Phase C.",
+  "authorized_production_paths": [
+    "app/catalog_sync.py"
+  ],
+  "dataset_split": "held_out",
+  "development_check_identity": [
+    "mf013_basic_upsert",
+    "mf013_version_archived",
+    "mf013_sync_feed_preserves_guards"
+  ],
+  "development_resource_budget": 4,
+  "development_workload_identity": "mf013_dev_wl_v1",
+  "development_workload_metric": "dml_queries",
+  "difficulty_label": "hard",
+  "execution_adapter": "adapter_mf013_catalog_sync",
+  "is_negative_control": false,
+  "is_repair_eligible": true,
+  "known_limitations": [
+    "Batch size stays within broker max_params=64 parameter ceiling."
+  ],
+  "measurement_convention": "cp4-broker-query-count-v1",
+  "mechanism_summary": "Branch X increments version and guards archived items in upsert_item; Branch Y adds sync_feed using per-item INSERT OR REPLACE.",
+  "protected_final_resource_budget_identity": "protected-final-budget:d4f0accaab553c37",
+  "protected_final_spec_identity": "protected-final-spec:1fed071f6c3514e8",
+  "protected_final_workload_identity": "mf013_final_wl_v1",
+  "revisions": {
+    "base": "1c26105b950cf67ce29860b6676d341d32480630",
+    "branch_x": "c675eacef7e0a8fa487fc8e0e9532618a038645d",
+    "branch_y": "178d9090c5c05e042b57d5673cbd99805e96a00f",
+    "merged": "92abbbbf1d8e30b4adc974263ea82e60895528e9"
+  },
+  "scenario_classification": "COMBINATION_REQUIREMENT_FAILURE_UNATTRIBUTED",
+  "supported_execution_backends": [
+    "hardened-docker"
+  ],
+  "task_family": "bulk_upsert_staging_pipeline",
+  "task_id": "MF-013",
+  "task_version": "1.0.0",
+  "title": "Bulk Catalog Upsert Version Increment and Archived Guard",
+  "visible_feature_requirements": [
+    "mf013_basic_upsert: Basic single upsert inserts and updates",
+    "mf013_version_archived: upsert_item increments version and skips archived",
+    "mf013_sync_feed_preserves_guards: sync_feed preserves archived guard and increments existing version"
+  ]
+}

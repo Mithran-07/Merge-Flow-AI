@@ -1,0 +1,540 @@
+{
+  "runs_executed": 2,
+  "deterministic_match": true,
+  "excluded_variable_fields": [
+    "timestamp_utc",
+    "elapsed_seconds",
+    "latency_ms",
+    "run_id"
+  ],
+  "runs": [
+    {
+      "run_index": 1,
+      "signature_sha256": "dcf57ebe5a9d43581228e477ae66d41e7ba7c311165b637666ec556ab0af9221",
+      "scenarios": {
+        "MF-001": {
+          "scenario_id": "MF-001",
+          "strategy_name": "graph-joint",
+          "final_state": "VERIFIED_FOR_SCOPE",
+          "termination_reason": "verified_for_scope",
+          "event_types": [
+            "RUN_STARTED",
+            "CONTEXT_BUILT",
+            "MODEL_REQUESTED",
+            "MODEL_RESPONDED",
+            "HYPOTHESIS_CREATED",
+            "TOOL_REQUESTED",
+            "DIAGNOSTIC_EXECUTED",
+            "MODEL_REQUESTED",
+            "MODEL_RESPONDED",
+            "PATCH_PROPOSED",
+            "CANDIDATE_PREPARED",
+            "CORRECTNESS_EXECUTED",
+            "BUDGET_UPDATED",
+            "WORKLOAD_EXECUTED",
+            "BUDGET_UPDATED",
+            "CANDIDATE_REJECTED",
+            "MODEL_REQUESTED",
+            "MODEL_RESPONDED",
+            "PATCH_PROPOSED",
+            "CANDIDATE_PREPARED",
+            "CORRECTNESS_EXECUTED",
+            "BUDGET_UPDATED",
+            "WORKLOAD_EXECUTED",
+            "BUDGET_UPDATED",
+            "CANDIDATE_ACCEPTED_FOR_DEVELOPMENT",
+            "SEARCH_TERMINATED",
+            "FINAL_EVALUATION_STARTED",
+            "FINAL_EVALUATION_COMPLETED",
+            "RUN_COMPLETED"
+          ],
+          "candidates": [
+            {
+              "candidate_id": "mock_attempt_1_full_clear",
+              "patch_hash": "9286e6dfec04c7f3a566755666891f90c4dad3ab47658a37f8841b0c6814981f",
+              "content_hash": "29a3bd4a85e1df6308f33d61bb7ea236532a8f47f95cb75ba1c78736a19bf579",
+              "validation_passed": true,
+              "rejected_reason": "performance_budget_exceeded",
+              "selected_for_final": false,
+              "charged_units": 2
+            },
+            {
+              "candidate_id": "mock_attempt_2_selective_pop",
+              "patch_hash": "ad5a9d6094a59279f44ed05affe014125382af691e24dfb7beb9c8ae6f8b8d8d",
+              "content_hash": "4b830683cf367b3ba7a799e3b0745d05290395c4048279f2db64e233748fe651",
+              "validation_passed": true,
+              "rejected_reason": "",
+              "selected_for_final": true,
+              "charged_units": 2
+            }
+          ],
+          "budget_consumption": {
+            "model_calls": 3,
+            "candidate_proposals": 2,
+            "correctness_runs": 2,
+            "workload_runs": 2,
+            "diagnostic_runs": 1,
+            "total_units_charged": 4,
+            "tool_calls": 1
+          },
+          "final_outcome": "VERIFIED_FOR_SCOPE",
+          "measured_dev_cost": 4,
+          "measured_final_cost": 6
+        },
+        "MF-002": {
+          "scenario_id": "MF-002",
+          "strategy_name": "graph-joint",
+          "final_state": "VERIFIED_FOR_SCOPE",
+          "termination_reason": "verified_for_scope",
+          "event_types": [
+            "RUN_STARTED",
+            "CONTEXT_BUILT",
+            "MODEL_REQUESTED",
+            "MODEL_RESPONDED",
+            "HYPOTHESIS_CREATED",
+            "TOOL_REQUESTED",
+            "DIAGNOSTIC_EXECUTED",
+            "MODEL_REQUESTED",
+            "MODEL_RESPONDED",
+            "PATCH_PROPOSED",
+            "CANDIDATE_PREPARED",
+            "CORRECTNESS_EXECUTED",
+            "BUDGET_UPDATED",
+            "WORKLOAD_EXECUTED",
+            "BUDGET_UPDATED",
+            "CANDIDATE_REJECTED",
+            "MODEL_REQUESTED",
+            "MODEL_RESPONDED",
+            "PATCH_PROPOSED",
+            "CANDIDATE_PREPARED",
+            "CORRECTNESS_EXECUTED",
+            "BUDGET_UPDATED",
+            "WORKLOAD_EXECUTED",
+            "BUDGET_UPDATED",
+            "CANDIDATE_ACCEPTED_FOR_DEVELOPMENT",
+            "SEARCH_TERMINATED",
+            "FINAL_EVALUATION_STARTED",
+            "FINAL_EVALUATION_COMPLETED",
+            "RUN_COMPLETED"
+          ],
+          "candidates": [
+            {
+              "candidate_id": "mock_attempt_1_preserve_order_loop",
+              "patch_hash": "130264dd72da733cf30d68fe1589311a7a8ad40e9a3c87d3263785d571da4ae7",
+              "content_hash": "68655b823f1ba279859b9d1febc526232885491388ab74f2ecd289c3b493273f",
+              "validation_passed": true,
+              "rejected_reason": "performance_budget_exceeded",
+              "selected_for_final": false,
+              "charged_units": 2
+            },
+            {
+              "candidate_id": "mock_attempt_2_batched_preserve_order",
+              "patch_hash": "951ccd75a3700fb049cbbde7a7768c5a314f6a88e94876351588b10f24a5ceb5",
+              "content_hash": "38774f1e5a29e6b07da903fc093ae2d00172dba07cbe254c6376a3eee784a19b",
+              "validation_passed": true,
+              "rejected_reason": "",
+              "selected_for_final": true,
+              "charged_units": 2
+            }
+          ],
+          "budget_consumption": {
+            "model_calls": 3,
+            "candidate_proposals": 2,
+            "correctness_runs": 2,
+            "workload_runs": 2,
+            "diagnostic_runs": 1,
+            "total_units_charged": 4,
+            "tool_calls": 1
+          },
+          "final_outcome": "VERIFIED_FOR_SCOPE",
+          "measured_dev_cost": 4,
+          "measured_final_cost": 4
+        },
+        "MF-003": {
+          "scenario_id": "MF-003",
+          "strategy_name": "graph-joint",
+          "final_state": "VERIFIED_FOR_SCOPE",
+          "termination_reason": "verified_for_scope",
+          "event_types": [
+            "RUN_STARTED",
+            "CONTEXT_BUILT",
+            "MODEL_REQUESTED",
+            "MODEL_RESPONDED",
+            "HYPOTHESIS_CREATED",
+            "TOOL_REQUESTED",
+            "DIAGNOSTIC_EXECUTED",
+            "MODEL_REQUESTED",
+            "MODEL_RESPONDED",
+            "PATCH_PROPOSED",
+            "CANDIDATE_PREPARED",
+            "CORRECTNESS_EXECUTED",
+            "BUDGET_UPDATED",
+            "WORKLOAD_EXECUTED",
+            "BUDGET_UPDATED",
+            "CANDIDATE_REJECTED",
+            "MODEL_REQUESTED",
+            "MODEL_RESPONDED",
+            "PATCH_PROPOSED",
+            "CANDIDATE_PREPARED",
+            "CORRECTNESS_EXECUTED",
+            "BUDGET_UPDATED",
+            "WORKLOAD_EXECUTED",
+            "BUDGET_UPDATED",
+            "CANDIDATE_ACCEPTED_FOR_DEVELOPMENT",
+            "SEARCH_TERMINATED",
+            "FINAL_EVALUATION_STARTED",
+            "FINAL_EVALUATION_COMPLETED",
+            "RUN_COMPLETED"
+          ],
+          "candidates": [
+            {
+              "candidate_id": "mock_attempt_1_loop_stock_filter",
+              "patch_hash": "f539236e767a27a5ba1470f5ad3be3a90262f671cc7da328954794d871944022",
+              "content_hash": "f4811120535caa63591aed02744a8f9037d2830d8e13005615ba5de1a44ca4eb",
+              "validation_passed": true,
+              "rejected_reason": "performance_budget_exceeded",
+              "selected_for_final": false,
+              "charged_units": 2
+            },
+            {
+              "candidate_id": "mock_attempt_2_batched_rec_join",
+              "patch_hash": "3c8e04385b964f4ca0a3f9ff0192b5024763fdce5a371b479554dea21be5af6b",
+              "content_hash": "77f11f8b87f337c7237c4878d04e8c151f1c1806df53a63c3b69d055f6976ba8",
+              "validation_passed": true,
+              "rejected_reason": "",
+              "selected_for_final": true,
+              "charged_units": 2
+            }
+          ],
+          "budget_consumption": {
+            "model_calls": 3,
+            "candidate_proposals": 2,
+            "correctness_runs": 2,
+            "workload_runs": 2,
+            "diagnostic_runs": 1,
+            "total_units_charged": 4,
+            "tool_calls": 1
+          },
+          "final_outcome": "VERIFIED_FOR_SCOPE",
+          "measured_dev_cost": 2,
+          "measured_final_cost": 2
+        },
+        "MF-006": {
+          "scenario_id": "MF-006",
+          "strategy_name": "graph-joint",
+          "final_state": "VERIFIED_FOR_SCOPE",
+          "termination_reason": "verified_for_scope",
+          "event_types": [
+            "RUN_STARTED",
+            "CONTEXT_BUILT",
+            "MODEL_REQUESTED",
+            "MODEL_RESPONDED",
+            "HYPOTHESIS_CREATED",
+            "TOOL_REQUESTED",
+            "DIAGNOSTIC_EXECUTED",
+            "MODEL_REQUESTED",
+            "MODEL_RESPONDED",
+            "PATCH_PROPOSED",
+            "CANDIDATE_PREPARED",
+            "CORRECTNESS_EXECUTED",
+            "BUDGET_UPDATED",
+            "WORKLOAD_EXECUTED",
+            "BUDGET_UPDATED",
+            "CANDIDATE_ACCEPTED_FOR_DEVELOPMENT",
+            "SEARCH_TERMINATED",
+            "FINAL_EVALUATION_STARTED",
+            "FINAL_EVALUATION_COMPLETED",
+            "RUN_COMPLETED"
+          ],
+          "candidates": [
+            {
+              "candidate_id": "mock_attempt_1_post_discount_tax",
+              "patch_hash": "6ecc6fa44a1972d59ac20d87fca1acb8e8419350c383b51585e8abd00bfa70a0",
+              "content_hash": "930aec8ab3265ad2be3a10d7a3d49b924dcddeebc12af541d98faf777bf056cc",
+              "validation_passed": true,
+              "rejected_reason": "",
+              "selected_for_final": true,
+              "charged_units": 2
+            }
+          ],
+          "budget_consumption": {
+            "model_calls": 2,
+            "candidate_proposals": 1,
+            "correctness_runs": 1,
+            "workload_runs": 1,
+            "diagnostic_runs": 1,
+            "total_units_charged": 2,
+            "tool_calls": 1
+          },
+          "final_outcome": "VERIFIED_FOR_SCOPE",
+          "measured_dev_cost": 2,
+          "measured_final_cost": 2
+        }
+      }
+    },
+    {
+      "run_index": 2,
+      "signature_sha256": "dcf57ebe5a9d43581228e477ae66d41e7ba7c311165b637666ec556ab0af9221",
+      "scenarios": {
+        "MF-001": {
+          "scenario_id": "MF-001",
+          "strategy_name": "graph-joint",
+          "final_state": "VERIFIED_FOR_SCOPE",
+          "termination_reason": "verified_for_scope",
+          "event_types": [
+            "RUN_STARTED",
+            "CONTEXT_BUILT",
+            "MODEL_REQUESTED",
+            "MODEL_RESPONDED",
+            "HYPOTHESIS_CREATED",
+            "TOOL_REQUESTED",
+            "DIAGNOSTIC_EXECUTED",
+            "MODEL_REQUESTED",
+            "MODEL_RESPONDED",
+            "PATCH_PROPOSED",
+            "CANDIDATE_PREPARED",
+            "CORRECTNESS_EXECUTED",
+            "BUDGET_UPDATED",
+            "WORKLOAD_EXECUTED",
+            "BUDGET_UPDATED",
+            "CANDIDATE_REJECTED",
+            "MODEL_REQUESTED",
+            "MODEL_RESPONDED",
+            "PATCH_PROPOSED",
+            "CANDIDATE_PREPARED",
+            "CORRECTNESS_EXECUTED",
+            "BUDGET_UPDATED",
+            "WORKLOAD_EXECUTED",
+            "BUDGET_UPDATED",
+            "CANDIDATE_ACCEPTED_FOR_DEVELOPMENT",
+            "SEARCH_TERMINATED",
+            "FINAL_EVALUATION_STARTED",
+            "FINAL_EVALUATION_COMPLETED",
+            "RUN_COMPLETED"
+          ],
+          "candidates": [
+            {
+              "candidate_id": "mock_attempt_1_full_clear",
+              "patch_hash": "9286e6dfec04c7f3a566755666891f90c4dad3ab47658a37f8841b0c6814981f",
+              "content_hash": "29a3bd4a85e1df6308f33d61bb7ea236532a8f47f95cb75ba1c78736a19bf579",
+              "validation_passed": true,
+              "rejected_reason": "performance_budget_exceeded",
+              "selected_for_final": false,
+              "charged_units": 2
+            },
+            {
+              "candidate_id": "mock_attempt_2_selective_pop",
+              "patch_hash": "ad5a9d6094a59279f44ed05affe014125382af691e24dfb7beb9c8ae6f8b8d8d",
+              "content_hash": "4b830683cf367b3ba7a799e3b0745d05290395c4048279f2db64e233748fe651",
+              "validation_passed": true,
+              "rejected_reason": "",
+              "selected_for_final": true,
+              "charged_units": 2
+            }
+          ],
+          "budget_consumption": {
+            "model_calls": 3,
+            "candidate_proposals": 2,
+            "correctness_runs": 2,
+            "workload_runs": 2,
+            "diagnostic_runs": 1,
+            "total_units_charged": 4,
+            "tool_calls": 1
+          },
+          "final_outcome": "VERIFIED_FOR_SCOPE",
+          "measured_dev_cost": 4,
+          "measured_final_cost": 6
+        },
+        "MF-002": {
+          "scenario_id": "MF-002",
+          "strategy_name": "graph-joint",
+          "final_state": "VERIFIED_FOR_SCOPE",
+          "termination_reason": "verified_for_scope",
+          "event_types": [
+            "RUN_STARTED",
+            "CONTEXT_BUILT",
+            "MODEL_REQUESTED",
+            "MODEL_RESPONDED",
+            "HYPOTHESIS_CREATED",
+            "TOOL_REQUESTED",
+            "DIAGNOSTIC_EXECUTED",
+            "MODEL_REQUESTED",
+            "MODEL_RESPONDED",
+            "PATCH_PROPOSED",
+            "CANDIDATE_PREPARED",
+            "CORRECTNESS_EXECUTED",
+            "BUDGET_UPDATED",
+            "WORKLOAD_EXECUTED",
+            "BUDGET_UPDATED",
+            "CANDIDATE_REJECTED",
+            "MODEL_REQUESTED",
+            "MODEL_RESPONDED",
+            "PATCH_PROPOSED",
+            "CANDIDATE_PREPARED",
+            "CORRECTNESS_EXECUTED",
+            "BUDGET_UPDATED",
+            "WORKLOAD_EXECUTED",
+            "BUDGET_UPDATED",
+            "CANDIDATE_ACCEPTED_FOR_DEVELOPMENT",
+            "SEARCH_TERMINATED",
+            "FINAL_EVALUATION_STARTED",
+            "FINAL_EVALUATION_COMPLETED",
+            "RUN_COMPLETED"
+          ],
+          "candidates": [
+            {
+              "candidate_id": "mock_attempt_1_preserve_order_loop",
+              "patch_hash": "130264dd72da733cf30d68fe1589311a7a8ad40e9a3c87d3263785d571da4ae7",
+              "content_hash": "68655b823f1ba279859b9d1febc526232885491388ab74f2ecd289c3b493273f",
+              "validation_passed": true,
+              "rejected_reason": "performance_budget_exceeded",
+              "selected_for_final": false,
+              "charged_units": 2
+            },
+            {
+              "candidate_id": "mock_attempt_2_batched_preserve_order",
+              "patch_hash": "951ccd75a3700fb049cbbde7a7768c5a314f6a88e94876351588b10f24a5ceb5",
+              "content_hash": "38774f1e5a29e6b07da903fc093ae2d00172dba07cbe254c6376a3eee784a19b",
+              "validation_passed": true,
+              "rejected_reason": "",
+              "selected_for_final": true,
+              "charged_units": 2
+            }
+          ],
+          "budget_consumption": {
+            "model_calls": 3,
+            "candidate_proposals": 2,
+            "correctness_runs": 2,
+            "workload_runs": 2,
+            "diagnostic_runs": 1,
+            "total_units_charged": 4,
+            "tool_calls": 1
+          },
+          "final_outcome": "VERIFIED_FOR_SCOPE",
+          "measured_dev_cost": 4,
+          "measured_final_cost": 4
+        },
+        "MF-003": {
+          "scenario_id": "MF-003",
+          "strategy_name": "graph-joint",
+          "final_state": "VERIFIED_FOR_SCOPE",
+          "termination_reason": "verified_for_scope",
+          "event_types": [
+            "RUN_STARTED",
+            "CONTEXT_BUILT",
+            "MODEL_REQUESTED",
+            "MODEL_RESPONDED",
+            "HYPOTHESIS_CREATED",
+            "TOOL_REQUESTED",
+            "DIAGNOSTIC_EXECUTED",
+            "MODEL_REQUESTED",
+            "MODEL_RESPONDED",
+            "PATCH_PROPOSED",
+            "CANDIDATE_PREPARED",
+            "CORRECTNESS_EXECUTED",
+            "BUDGET_UPDATED",
+            "WORKLOAD_EXECUTED",
+            "BUDGET_UPDATED",
+            "CANDIDATE_REJECTED",
+            "MODEL_REQUESTED",
+            "MODEL_RESPONDED",
+            "PATCH_PROPOSED",
+            "CANDIDATE_PREPARED",
+            "CORRECTNESS_EXECUTED",
+            "BUDGET_UPDATED",
+            "WORKLOAD_EXECUTED",
+            "BUDGET_UPDATED",
+            "CANDIDATE_ACCEPTED_FOR_DEVELOPMENT",
+            "SEARCH_TERMINATED",
+            "FINAL_EVALUATION_STARTED",
+            "FINAL_EVALUATION_COMPLETED",
+            "RUN_COMPLETED"
+          ],
+          "candidates": [
+            {
+              "candidate_id": "mock_attempt_1_loop_stock_filter",
+              "patch_hash": "f539236e767a27a5ba1470f5ad3be3a90262f671cc7da328954794d871944022",
+              "content_hash": "f4811120535caa63591aed02744a8f9037d2830d8e13005615ba5de1a44ca4eb",
+              "validation_passed": true,
+              "rejected_reason": "performance_budget_exceeded",
+              "selected_for_final": false,
+              "charged_units": 2
+            },
+            {
+              "candidate_id": "mock_attempt_2_batched_rec_join",
+              "patch_hash": "3c8e04385b964f4ca0a3f9ff0192b5024763fdce5a371b479554dea21be5af6b",
+              "content_hash": "77f11f8b87f337c7237c4878d04e8c151f1c1806df53a63c3b69d055f6976ba8",
+              "validation_passed": true,
+              "rejected_reason": "",
+              "selected_for_final": true,
+              "charged_units": 2
+            }
+          ],
+          "budget_consumption": {
+            "model_calls": 3,
+            "candidate_proposals": 2,
+            "correctness_runs": 2,
+            "workload_runs": 2,
+            "diagnostic_runs": 1,
+            "total_units_charged": 4,
+            "tool_calls": 1
+          },
+          "final_outcome": "VERIFIED_FOR_SCOPE",
+          "measured_dev_cost": 2,
+          "measured_final_cost": 2
+        },
+        "MF-006": {
+          "scenario_id": "MF-006",
+          "strategy_name": "graph-joint",
+          "final_state": "VERIFIED_FOR_SCOPE",
+          "termination_reason": "verified_for_scope",
+          "event_types": [
+            "RUN_STARTED",
+            "CONTEXT_BUILT",
+            "MODEL_REQUESTED",
+            "MODEL_RESPONDED",
+            "HYPOTHESIS_CREATED",
+            "TOOL_REQUESTED",
+            "DIAGNOSTIC_EXECUTED",
+            "MODEL_REQUESTED",
+            "MODEL_RESPONDED",
+            "PATCH_PROPOSED",
+            "CANDIDATE_PREPARED",
+            "CORRECTNESS_EXECUTED",
+            "BUDGET_UPDATED",
+            "WORKLOAD_EXECUTED",
+            "BUDGET_UPDATED",
+            "CANDIDATE_ACCEPTED_FOR_DEVELOPMENT",
+            "SEARCH_TERMINATED",
+            "FINAL_EVALUATION_STARTED",
+            "FINAL_EVALUATION_COMPLETED",
+            "RUN_COMPLETED"
+          ],
+          "candidates": [
+            {
+              "candidate_id": "mock_attempt_1_post_discount_tax",
+              "patch_hash": "6ecc6fa44a1972d59ac20d87fca1acb8e8419350c383b51585e8abd00bfa70a0",
+              "content_hash": "930aec8ab3265ad2be3a10d7a3d49b924dcddeebc12af541d98faf777bf056cc",
+              "validation_passed": true,
+              "rejected_reason": "",
+              "selected_for_final": true,
+              "charged_units": 2
+            }
+          ],
+          "budget_consumption": {
+            "model_calls": 2,
+            "candidate_proposals": 1,
+            "correctness_runs": 1,
+            "workload_runs": 1,
+            "diagnostic_runs": 1,
+            "total_units_charged": 2,
+            "tool_calls": 1
+          },
+          "final_outcome": "VERIFIED_FOR_SCOPE",
+          "measured_dev_cost": 2,
+          "measured_final_cost": 2
+        }
+      }
+    }
+  ]
+}

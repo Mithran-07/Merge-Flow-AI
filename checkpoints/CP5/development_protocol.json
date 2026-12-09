@@ -1,0 +1,78 @@
+{
+  "protocol_version": "cp5-dev-validation-v1.1.0",
+  "created_at_utc": "2026-12-02T23:11:00Z",
+  "code_provenance": "cp5-v1.1.0",
+  "prompt_version": "cp5-prompts-v1.1.0",
+  "schema_version": "cp5-schemas-v1.0.0",
+  "single_generic_refinement_note": {
+    "baseline_preserved_dir": "checkpoints/CP5/runs/dev_phase_b_v1",
+    "baseline_prompt_version": "cp5-prompts-v1.0.0",
+    "motivation": "Bounded single generic prompt/editing interface refinement addressing MF-003 120s timeout (~17k prompt chars), MF-002 64-char SHA-256 copy errors, and 12-space class-method body indentation overhead.",
+    "changes": [
+      "12-char exact prefix anchor SHA-256 matching (rejecting mismatches or <12-char prefixes)",
+      "0-space def + 8-space class-method body indentation normalization",
+      "Lean ContextBudgetSpec (12k prompt ceiling), callable-first anchor_catalog, and stripped context_allocation payload echo",
+      "Request timeout calibrated from 120s to 180s"
+    ],
+    "zero_task_specific_logic": true
+  },
+  "runtime_environment": {
+    "provider": "ollama",
+    "provider_version": "0.40.13",
+    "model_id": "qwen2.5-coder:7b",
+    "model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+    "execution_backend": "hardened",
+    "container_image": "python@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34",
+    "docker_version": "29.6.1"
+  },
+  "matched_budget_and_generation": {
+    "budget_name": "cp3_matched_default",
+    "max_candidates": 4,
+    "max_model_calls": 12,
+    "max_validation_retries": 4,
+    "max_correctness_runs": 4,
+    "max_workload_runs": 4,
+    "max_total_units": 8,
+    "max_diagnostic_runs": 2,
+    "max_tool_calls": 24,
+    "max_duplicate_proposals": 2,
+    "wall_clock_seconds": 360.0,
+    "request_timeout_seconds": 180.0,
+    "num_ctx": 12288,
+    "keep_alive": "10m",
+    "seed": 42,
+    "temperature": 0.0
+  },
+  "primary_ast_guided_runs": {
+    "strategy": "graph-joint",
+    "repair_format": "ast-guided",
+    "repair_scenarios": [
+      "MF-001",
+      "MF-002",
+      "MF-003",
+      "MF-006"
+    ],
+    "control_scenarios": [
+      "MF-004",
+      "MF-005"
+    ],
+    "output_dir": "checkpoints/CP5/runs/dev_phase_b"
+  },
+  "matched_editing_interface_comparison": {
+    "strategy": "graph-joint",
+    "scenarios": [
+      "MF-001",
+      "MF-003"
+    ],
+    "formats_compared": [
+      "ast-guided",
+      "structured-edits"
+    ],
+    "structured_edits_output_dir": "checkpoints/CP5/runs/dev_phase_b_structured"
+  },
+  "pre_registered_readiness_stopping_rule": {
+    "proceed_primary_block_criterion": ">= 1 original LLM-generated candidate repair achieves VERIFIED_FOR_SCOPE with a RECEIPT_VALID independent verification receipt.",
+    "fallback_criterion_if_zero_verified": "Hand back to planner and select the pre-registered diagnostic held-out block."
+  },
+  "concurrency_policy": "Strict sequential execution (1 live model + Docker run at a time)."
+}

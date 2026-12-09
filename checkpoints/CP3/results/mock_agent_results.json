@@ -1,0 +1,83 @@
+{
+  "notice": "Engineering verification via MockModelProvider test double ONLY; NOT live LLM research evidence.",
+  "scenarios": [
+    {
+      "scenario_id": "MF-001",
+      "run_id": "MF-001_graph-joint_mock",
+      "is_mock": true,
+      "final_state": "VERIFIED_FOR_SCOPE",
+      "outcome": "VERIFIED_FOR_SCOPE",
+      "termination_reason": "verified_for_scope",
+      "selected_candidate_id": "mock_attempt_2_selective_pop",
+      "attempts": 2,
+      "units_charged": 4,
+      "measured_dev_cost": 4,
+      "measured_final_cost": 6
+    },
+    {
+      "scenario_id": "MF-002",
+      "run_id": "MF-002_graph-joint_mock",
+      "is_mock": true,
+      "final_state": "VERIFIED_FOR_SCOPE",
+      "outcome": "VERIFIED_FOR_SCOPE",
+      "termination_reason": "verified_for_scope",
+      "selected_candidate_id": "mock_attempt_2_batched_preserve_order",
+      "attempts": 2,
+      "units_charged": 4,
+      "measured_dev_cost": 4,
+      "measured_final_cost": 4
+    },
+    {
+      "scenario_id": "MF-003",
+      "run_id": "MF-003_graph-joint_mock",
+      "is_mock": true,
+      "final_state": "VERIFIED_FOR_SCOPE",
+      "outcome": "VERIFIED_FOR_SCOPE",
+      "termination_reason": "verified_for_scope",
+      "selected_candidate_id": "mock_attempt_2_batched_rec_join",
+      "attempts": 2,
+      "units_charged": 4,
+      "measured_dev_cost": 2,
+      "measured_final_cost": 2
+    },
+    {
+      "scenario_id": "MF-004",
+      "run_id": "MF-004_graph-joint_mock",
+      "is_mock": true,
+      "final_state": "VERIFIED_FOR_SCOPE",
+      "outcome": "NO_REPAIR_REQUIRED",
+      "termination_reason": "no_repair_required",
+      "selected_candidate_id": null,
+      "attempts": 0,
+      "units_charged": 0,
+      "measured_dev_cost": 4,
+      "measured_final_cost": null
+    },
+    {
+      "scenario_id": "MF-005",
+      "run_id": "MF-005_graph-joint_mock",
+      "is_mock": true,
+      "final_state": "ESCALATED",
+      "outcome": "SINGLE_BRANCH_FAILURE",
+      "termination_reason": "single_branch_failure",
+      "selected_candidate_id": null,
+      "attempts": 0,
+      "units_charged": 0,
+      "measured_dev_cost": 2,
+      "measured_final_cost": null
+    },
+    {
+      "scenario_id": "MF-006",
+      "run_id": "MF-006_graph-joint_mock",
+      "is_mock": true,
+      "final_state": "VERIFIED_FOR_SCOPE",
+      "outcome": "VERIFIED_FOR_SCOPE",
+      "termination_reason": "verified_for_scope",
+      "selected_candidate_id": "mock_attempt_1_post_discount_tax",
+      "attempts": 1,
+      "units_charged": 2,
+      "measured_dev_cost": 2,
+      "measured_final_cost": 2
+    }
+  ]
+}

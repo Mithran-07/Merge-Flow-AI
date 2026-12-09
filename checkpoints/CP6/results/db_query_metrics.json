@@ -1,0 +1,39 @@
+{
+  "schema_version": "cp6-db-query-metrics-v1",
+  "database_size_bytes": 843776,
+  "row_counts": {
+    "agent_runs": 57,
+    "analyses": 7,
+    "artifacts": 172,
+    "benchmark_campaigns": 1,
+    "jobs": 3,
+    "receipts": 7,
+    "repositories": 18,
+    "review_markers": 1,
+    "run_events": 1370,
+    "runtime_preferences": 1,
+    "schema_versions": 1
+  },
+  "queries_ms": {
+    "count_repositories": {
+      "median_ms": 0.001,
+      "max_ms": 0.008
+    },
+    "list_agent_runs": {
+      "median_ms": 0.149,
+      "max_ms": 2.319
+    },
+    "list_run_events": {
+      "median_ms": 0.018,
+      "max_ms": 0.46
+    },
+    "search_artifacts": {
+      "median_ms": 0.027,
+      "max_ms": 0.714
+    },
+    "list_receipts": {
+      "median_ms": 0.031,
+      "max_ms": 0.38
+    }
+  }
+}

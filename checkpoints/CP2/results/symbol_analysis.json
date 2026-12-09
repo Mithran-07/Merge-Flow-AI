@@ -1,0 +1,1490 @@
+[
+  {
+    "fixture_id": "MF-001",
+    "symbol_changes_x": [
+      {
+        "branch": "X",
+        "base_sha": "0107e8065e11928f90616fbbc822f4ac6fa2c893",
+        "revision_sha": "3c0cbf660c7a294e1c135924c36cc4159470f516",
+        "qualified_name": "app.store",
+        "kind": "module",
+        "change_kind": "modified",
+        "path": "app/store.py",
+        "old_path": "app/store.py",
+        "old_location": {
+          "path": "app/store.py",
+          "start_line": 1,
+          "end_line": 61,
+          "start_col": null,
+          "end_col": null
+        },
+        "new_location": {
+          "path": "app/store.py",
+          "start_line": 1,
+          "end_line": 68,
+          "start_col": null,
+          "end_col": null
+        },
+        "textual_changed": true,
+        "structural_changed": true,
+        "renamed_from": null,
+        "extraction_method": "git_hunk_ast_localization",
+        "evidence": [
+          {
+            "revision_sha": "3c0cbf660c7a294e1c135924c36cc4159470f516",
+            "branch": "X",
+            "path": "app/store.py",
+            "location": {
+              "path": "app/store.py",
+              "start_line": 1,
+              "end_line": 68,
+              "start_col": null,
+              "end_col": null
+            },
+            "extraction_method": "module_top_level_hunk",
+            "summary": "Top-level module change in app/store.py",
+            "resolution_status": "resolved",
+            "uncertainty": ""
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": ""
+      },
+      {
+        "branch": "X",
+        "base_sha": "0107e8065e11928f90616fbbc822f4ac6fa2c893",
+        "revision_sha": "3c0cbf660c7a294e1c135924c36cc4159470f516",
+        "qualified_name": "app.store.ProductStore.__init__",
+        "kind": "method",
+        "change_kind": "modified",
+        "path": "app/store.py",
+        "old_path": "app/store.py",
+        "old_location": {
+          "path": "app/store.py",
+          "start_line": 22,
+          "end_line": 25,
+          "start_col": 5,
+          "end_col": 30
+        },
+        "new_location": {
+          "path": "app/store.py",
+          "start_line": 22,
+          "end_line": 26,
+          "start_col": 5,
+          "end_col": 47
+        },
+        "textual_changed": true,
+        "structural_changed": true,
+        "renamed_from": null,
+        "extraction_method": "git_hunk_ast_localization",
+        "evidence": [
+          {
+            "revision_sha": "3c0cbf660c7a294e1c135924c36cc4159470f516",
+            "branch": "X",
+            "path": "app/store.py",
+            "location": {
+              "path": "app/store.py",
+              "start_line": 22,
+              "end_line": 26,
+              "start_col": 5,
+              "end_col": 47
+            },
+            "extraction_method": "git_hunk_ast_fingerprint",
+            "summary": "modified: app.store.ProductStore.__init__",
+            "resolution_status": "resolved",
+            "uncertainty": ""
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": ""
+      },
+      {
+        "branch": "X",
+        "base_sha": "0107e8065e11928f90616fbbc822f4ac6fa2c893",
+        "revision_sha": "3c0cbf660c7a294e1c135924c36cc4159470f516",
+        "qualified_name": "app.store.ProductStore.get_price",
+        "kind": "method",
+        "change_kind": "modified",
+        "path": "app/store.py",
+        "old_path": "app/store.py",
+        "old_location": {
+          "path": "app/store.py",
+          "start_line": 27,
+          "end_line": 35,
+          "start_col": 5,
+          "end_col": 27
+        },
+        "new_location": {
+          "path": "app/store.py",
+          "start_line": 28,
+          "end_line": 41,
+          "start_col": 5,
+          "end_col": 21
+        },
+        "textual_changed": true,
+        "structural_changed": true,
+        "renamed_from": null,
+        "extraction_method": "git_hunk_ast_localization",
+        "evidence": [
+          {
+            "revision_sha": "3c0cbf660c7a294e1c135924c36cc4159470f516",
+            "branch": "X",
+            "path": "app/store.py",
+            "location": {
+              "path": "app/store.py",
+              "start_line": 28,
+              "end_line": 41,
+              "start_col": 5,
+              "end_col": 21
+            },
+            "extraction_method": "git_hunk_ast_fingerprint",
+            "summary": "modified: app.store.ProductStore.get_price",
+            "resolution_status": "resolved",
+            "uncertainty": ""
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": ""
+      },
+      {
+        "branch": "X",
+        "base_sha": "0107e8065e11928f90616fbbc822f4ac6fa2c893",
+        "revision_sha": "3c0cbf660c7a294e1c135924c36cc4159470f516",
+        "qualified_name": "app.store.ProductStore.update_price",
+        "kind": "method",
+        "change_kind": "modified",
+        "path": "app/store.py",
+        "old_path": "app/store.py",
+        "old_location": {
+          "path": "app/store.py",
+          "start_line": 37,
+          "end_line": 42,
+          "start_col": 5,
+          "end_col": 27
+        },
+        "new_location": {
+          "path": "app/store.py",
+          "start_line": 43,
+          "end_line": 49,
+          "start_col": 5,
+          "end_col": 48
+        },
+        "textual_changed": true,
+        "structural_changed": true,
+        "renamed_from": null,
+        "extraction_method": "git_hunk_ast_localization",
+        "evidence": [
+          {
+            "revision_sha": "3c0cbf660c7a294e1c135924c36cc4159470f516",
+            "branch": "X",
+            "path": "app/store.py",
+            "location": {
+              "path": "app/store.py",
+              "start_line": 43,
+              "end_line": 49,
+              "start_col": 5,
+              "end_col": 48
+            },
+            "extraction_method": "git_hunk_ast_fingerprint",
+            "summary": "modified: app.store.ProductStore.update_price",
+            "resolution_status": "resolved",
+            "uncertainty": ""
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": ""
+      }
+    ],
+    "symbol_changes_y": [
+      {
+        "branch": "Y",
+        "base_sha": "0107e8065e11928f90616fbbc822f4ac6fa2c893",
+        "revision_sha": "1f1753025f35893df6b0a643ddf96b8d8291db8f",
+        "qualified_name": "app.store.ProductStore.apply_bulk_adjustment",
+        "kind": "method",
+        "change_kind": "modified",
+        "path": "app/store.py",
+        "old_path": "app/store.py",
+        "old_location": {
+          "path": "app/store.py",
+          "start_line": 55,
+          "end_line": 61,
+          "start_col": 5,
+          "end_col": 23
+        },
+        "new_location": {
+          "path": "app/store.py",
+          "start_line": 55,
+          "end_line": 61,
+          "start_col": 5,
+          "end_col": 33
+        },
+        "textual_changed": true,
+        "structural_changed": true,
+        "renamed_from": null,
+        "extraction_method": "git_hunk_ast_localization",
+        "evidence": [
+          {
+            "revision_sha": "1f1753025f35893df6b0a643ddf96b8d8291db8f",
+            "branch": "Y",
+            "path": "app/store.py",
+            "location": {
+              "path": "app/store.py",
+              "start_line": 55,
+              "end_line": 61,
+              "start_col": 5,
+              "end_col": 33
+            },
+            "extraction_method": "git_hunk_ast_fingerprint",
+            "summary": "modified: app.store.ProductStore.apply_bulk_adjustment",
+            "resolution_status": "resolved",
+            "uncertainty": ""
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": ""
+      }
+    ],
+    "ast_symbol_ms": 51.715
+  },
+  {
+    "fixture_id": "MF-002",
+    "symbol_changes_x": [
+      {
+        "branch": "X",
+        "base_sha": "db21e04a9e93a499ef9c4c53a5bc8ccc8f85737c",
+        "revision_sha": "27f8b95af5e33fd134581da87b8abf4a8656e3d7",
+        "qualified_name": "app.orders.OrdersService._fetch_page",
+        "kind": "method",
+        "change_kind": "modified",
+        "path": "app/orders.py",
+        "old_path": "app/orders.py",
+        "old_location": {
+          "path": "app/orders.py",
+          "start_line": 36,
+          "end_line": 51,
+          "start_col": 5,
+          "end_col": 10
+        },
+        "new_location": {
+          "path": "app/orders.py",
+          "start_line": 36,
+          "end_line": 51,
+          "start_col": 5,
+          "end_col": 10
+        },
+        "textual_changed": true,
+        "structural_changed": true,
+        "renamed_from": null,
+        "extraction_method": "git_hunk_ast_localization",
+        "evidence": [
+          {
+            "revision_sha": "27f8b95af5e33fd134581da87b8abf4a8656e3d7",
+            "branch": "X",
+            "path": "app/orders.py",
+            "location": {
+              "path": "app/orders.py",
+              "start_line": 36,
+              "end_line": 51,
+              "start_col": 5,
+              "end_col": 10
+            },
+            "extraction_method": "git_hunk_ast_fingerprint",
+            "summary": "modified: app.orders.OrdersService._fetch_page",
+            "resolution_status": "resolved",
+            "uncertainty": ""
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": ""
+      }
+    ],
+    "symbol_changes_y": [
+      {
+        "branch": "Y",
+        "base_sha": "db21e04a9e93a499ef9c4c53a5bc8ccc8f85737c",
+        "revision_sha": "21e2dcfae64536225568169b5c789c1af8ae1ab7",
+        "qualified_name": "app.orders.OrdersService._attach_items",
+        "kind": "method",
+        "change_kind": "modified",
+        "path": "app/orders.py",
+        "old_path": "app/orders.py",
+        "old_location": {
+          "path": "app/orders.py",
+          "start_line": 61,
+          "end_line": 62,
+          "start_col": 5,
+          "end_col": 59
+        },
+        "new_location": {
+          "path": "app/orders.py",
+          "start_line": 61,
+          "end_line": 74,
+          "start_col": 5,
+          "end_col": 87
+        },
+        "textual_changed": true,
+        "structural_changed": true,
+        "renamed_from": null,
+        "extraction_method": "git_hunk_ast_localization",
+        "evidence": [
+          {
+            "revision_sha": "21e2dcfae64536225568169b5c789c1af8ae1ab7",
+            "branch": "Y",
+            "path": "app/orders.py",
+            "location": {
+              "path": "app/orders.py",
+              "start_line": 61,
+              "end_line": 74,
+              "start_col": 5,
+              "end_col": 87
+            },
+            "extraction_method": "git_hunk_ast_fingerprint",
+            "summary": "modified: app.orders.OrdersService._attach_items",
+            "resolution_status": "resolved",
+            "uncertainty": ""
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": ""
+      }
+    ],
+    "ast_symbol_ms": 37.435
+  },
+  {
+    "fixture_id": "MF-003",
+    "symbol_changes_x": [
+      {
+        "branch": "X",
+        "base_sha": "297ee8a53e142952ed8aa901f5d7c1c68fcf4af0",
+        "revision_sha": "ef0ac8c0cdc85d53ea86e2eabb756f77a728fd57",
+        "qualified_name": "app.catalog.CatalogService._query_products",
+        "kind": "method",
+        "change_kind": "modified",
+        "path": "app/catalog.py",
+        "old_path": "app/catalog.py",
+        "old_location": {
+          "path": "app/catalog.py",
+          "start_line": 36,
+          "end_line": 63,
+          "start_col": 5,
+          "end_col": 10
+        },
+        "new_location": {
+          "path": "app/catalog.py",
+          "start_line": 36,
+          "end_line": 66,
+          "start_col": 5,
+          "end_col": 10
+        },
+        "textual_changed": true,
+        "structural_changed": true,
+        "renamed_from": null,
+        "extraction_method": "git_hunk_ast_localization",
+        "evidence": [
+          {
+            "revision_sha": "ef0ac8c0cdc85d53ea86e2eabb756f77a728fd57",
+            "branch": "X",
+            "path": "app/catalog.py",
+            "location": {
+              "path": "app/catalog.py",
+              "start_line": 36,
+              "end_line": 66,
+              "start_col": 5,
+              "end_col": 10
+            },
+            "extraction_method": "git_hunk_ast_fingerprint",
+            "summary": "modified: app.catalog.CatalogService._query_products",
+            "resolution_status": "resolved",
+            "uncertainty": ""
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": ""
+      }
+    ],
+    "symbol_changes_y": [
+      {
+        "branch": "Y",
+        "base_sha": "297ee8a53e142952ed8aa901f5d7c1c68fcf4af0",
+        "revision_sha": "9a89a8a2f96a9c827c911e40e769baf72da282c6",
+        "qualified_name": "app.catalog.CatalogService._attach_recommendations",
+        "kind": "method",
+        "change_kind": "modified",
+        "path": "app/catalog.py",
+        "old_path": "app/catalog.py",
+        "old_location": {
+          "path": "app/catalog.py",
+          "start_line": 83,
+          "end_line": 89,
+          "start_col": 5,
+          "end_col": 63
+        },
+        "new_location": {
+          "path": "app/catalog.py",
+          "start_line": 83,
+          "end_line": 113,
+          "start_col": 5,
+          "end_col": 24
+        },
+        "textual_changed": true,
+        "structural_changed": true,
+        "renamed_from": null,
+        "extraction_method": "git_hunk_ast_localization",
+        "evidence": [
+          {
+            "revision_sha": "9a89a8a2f96a9c827c911e40e769baf72da282c6",
+            "branch": "Y",
+            "path": "app/catalog.py",
+            "location": {
+              "path": "app/catalog.py",
+              "start_line": 83,
+              "end_line": 113,
+              "start_col": 5,
+              "end_col": 24
+            },
+            "extraction_method": "git_hunk_ast_fingerprint",
+            "summary": "modified: app.catalog.CatalogService._attach_recommendations",
+            "resolution_status": "resolved",
+            "uncertainty": ""
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": ""
+      }
+    ],
+    "ast_symbol_ms": 43.942
+  },
+  {
+    "fixture_id": "MF-004",
+    "symbol_changes_x": [
+      {
+        "branch": "X",
+        "base_sha": "157f0c12f2cb6c7f3b6c999916ee80e09460442b",
+        "revision_sha": "4453e6fbd92ee964198997e0c9e761caef7d54f3",
+        "qualified_name": "app.accounts.AccountService.list_active_users",
+        "kind": "method",
+        "change_kind": "modified",
+        "path": "app/accounts.py",
+        "old_path": "app/accounts.py",
+        "old_location": {
+          "path": "app/accounts.py",
+          "start_line": 47,
+          "end_line": 48,
+          "start_col": 5,
+          "end_col": 81
+        },
+        "new_location": {
+          "path": "app/accounts.py",
+          "start_line": 47,
+          "end_line": 51,
+          "start_col": 5,
+          "end_col": 88
+        },
+        "textual_changed": true,
+        "structural_changed": true,
+        "renamed_from": null,
+        "extraction_method": "git_hunk_ast_localization",
+        "evidence": [
+          {
+            "revision_sha": "4453e6fbd92ee964198997e0c9e761caef7d54f3",
+            "branch": "X",
+            "path": "app/accounts.py",
+            "location": {
+              "path": "app/accounts.py",
+              "start_line": 47,
+              "end_line": 51,
+              "start_col": 5,
+              "end_col": 88
+            },
+            "extraction_method": "git_hunk_ast_fingerprint",
+            "summary": "modified: app.accounts.AccountService.list_active_users",
+            "resolution_status": "resolved",
+            "uncertainty": ""
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": ""
+      }
+    ],
+    "symbol_changes_y": [
+      {
+        "branch": "Y",
+        "base_sha": "157f0c12f2cb6c7f3b6c999916ee80e09460442b",
+        "revision_sha": "aa3b93171ea84a37aa11021caab273288a525582",
+        "qualified_name": "app.accounts.AccountService.count_audits",
+        "kind": "method",
+        "change_kind": "modified",
+        "path": "app/accounts.py",
+        "old_path": "app/accounts.py",
+        "old_location": {
+          "path": "app/accounts.py",
+          "start_line": 53,
+          "end_line": 54,
+          "start_col": 5,
+          "end_col": 76
+        },
+        "new_location": {
+          "path": "app/accounts.py",
+          "start_line": 57,
+          "end_line": 62,
+          "start_col": 5,
+          "end_col": 27
+        },
+        "textual_changed": true,
+        "structural_changed": true,
+        "renamed_from": null,
+        "extraction_method": "git_hunk_ast_localization",
+        "evidence": [
+          {
+            "revision_sha": "aa3b93171ea84a37aa11021caab273288a525582",
+            "branch": "Y",
+            "path": "app/accounts.py",
+            "location": {
+              "path": "app/accounts.py",
+              "start_line": 57,
+              "end_line": 62,
+              "start_col": 5,
+              "end_col": 27
+            },
+            "extraction_method": "git_hunk_ast_fingerprint",
+            "summary": "modified: app.accounts.AccountService.count_audits",
+            "resolution_status": "resolved",
+            "uncertainty": ""
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": ""
+      },
+      {
+        "branch": "Y",
+        "base_sha": "157f0c12f2cb6c7f3b6c999916ee80e09460442b",
+        "revision_sha": "aa3b93171ea84a37aa11021caab273288a525582",
+        "qualified_name": "app.accounts.AccountService.record_audit",
+        "kind": "method",
+        "change_kind": "modified",
+        "path": "app/accounts.py",
+        "old_path": "app/accounts.py",
+        "old_location": {
+          "path": "app/accounts.py",
+          "start_line": 50,
+          "end_line": 51,
+          "start_col": 5,
+          "end_col": 75
+        },
+        "new_location": {
+          "path": "app/accounts.py",
+          "start_line": 50,
+          "end_line": 55,
+          "start_col": 5,
+          "end_col": 27
+        },
+        "textual_changed": true,
+        "structural_changed": true,
+        "renamed_from": null,
+        "extraction_method": "git_hunk_ast_localization",
+        "evidence": [
+          {
+            "revision_sha": "aa3b93171ea84a37aa11021caab273288a525582",
+            "branch": "Y",
+            "path": "app/accounts.py",
+            "location": {
+              "path": "app/accounts.py",
+              "start_line": 50,
+              "end_line": 55,
+              "start_col": 5,
+              "end_col": 27
+            },
+            "extraction_method": "git_hunk_ast_fingerprint",
+            "summary": "modified: app.accounts.AccountService.record_audit",
+            "resolution_status": "resolved",
+            "uncertainty": ""
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": ""
+      }
+    ],
+    "ast_symbol_ms": 41.014
+  },
+  {
+    "fixture_id": "MF-005",
+    "symbol_changes_x": [
+      {
+        "branch": "X",
+        "base_sha": "824adb85bb878d97d3ab24b3e2b63b2df867bb13",
+        "revision_sha": "e12face2d6c4402aac620ac2a25a09cc24906d31",
+        "qualified_name": "app.inventory.InventoryService.available_qty",
+        "kind": "method",
+        "change_kind": "modified",
+        "path": "app/inventory.py",
+        "old_path": "app/inventory.py",
+        "old_location": {
+          "path": "app/inventory.py",
+          "start_line": 26,
+          "end_line": 33,
+          "start_col": 5,
+          "end_col": 41
+        },
+        "new_location": {
+          "path": "app/inventory.py",
+          "start_line": 26,
+          "end_line": 33,
+          "start_col": 5,
+          "end_col": 27
+        },
+        "textual_changed": true,
+        "structural_changed": true,
+        "renamed_from": null,
+        "extraction_method": "git_hunk_ast_localization",
+        "evidence": [
+          {
+            "revision_sha": "e12face2d6c4402aac620ac2a25a09cc24906d31",
+            "branch": "X",
+            "path": "app/inventory.py",
+            "location": {
+              "path": "app/inventory.py",
+              "start_line": 26,
+              "end_line": 33,
+              "start_col": 5,
+              "end_col": 27
+            },
+            "extraction_method": "git_hunk_ast_fingerprint",
+            "summary": "modified: app.inventory.InventoryService.available_qty",
+            "resolution_status": "resolved",
+            "uncertainty": ""
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": ""
+      }
+    ],
+    "symbol_changes_y": [
+      {
+        "branch": "Y",
+        "base_sha": "824adb85bb878d97d3ab24b3e2b63b2df867bb13",
+        "revision_sha": "3f78083c3ceb971ccb6391aae283cd00906d78fd",
+        "qualified_name": "app.inventory.InventoryService.list_warehouses",
+        "kind": "method",
+        "change_kind": "modified",
+        "path": "app/inventory.py",
+        "old_path": "app/inventory.py",
+        "old_location": {
+          "path": "app/inventory.py",
+          "start_line": 39,
+          "end_line": 40,
+          "start_col": 5,
+          "end_col": 79
+        },
+        "new_location": {
+          "path": "app/inventory.py",
+          "start_line": 39,
+          "end_line": 43,
+          "start_col": 5,
+          "end_col": 41
+        },
+        "textual_changed": true,
+        "structural_changed": true,
+        "renamed_from": null,
+        "extraction_method": "git_hunk_ast_localization",
+        "evidence": [
+          {
+            "revision_sha": "3f78083c3ceb971ccb6391aae283cd00906d78fd",
+            "branch": "Y",
+            "path": "app/inventory.py",
+            "location": {
+              "path": "app/inventory.py",
+              "start_line": 39,
+              "end_line": 43,
+              "start_col": 5,
+              "end_col": 41
+            },
+            "extraction_method": "git_hunk_ast_fingerprint",
+            "summary": "modified: app.inventory.InventoryService.list_warehouses",
+            "resolution_status": "resolved",
+            "uncertainty": ""
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": ""
+      }
+    ],
+    "ast_symbol_ms": 36.757
+  },
+  {
+    "fixture_id": "MF-006",
+    "symbol_changes_x": [
+      {
+        "branch": "X",
+        "base_sha": "93a6e59df02944000857fe1b55b5b6e1c7adbf27",
+        "revision_sha": "58326bc577ebd679771552cfaa8585f4872e2fb9",
+        "qualified_name": "app.checkout.CheckoutService._compute_discount_amount",
+        "kind": "method",
+        "change_kind": "modified",
+        "path": "app/checkout.py",
+        "old_path": "app/checkout.py",
+        "old_location": {
+          "path": "app/checkout.py",
+          "start_line": 32,
+          "end_line": 33,
+          "start_col": 5,
+          "end_col": 17
+        },
+        "new_location": {
+          "path": "app/checkout.py",
+          "start_line": 32,
+          "end_line": 35,
+          "start_col": 5,
+          "end_col": 45
+        },
+        "textual_changed": true,
+        "structural_changed": true,
+        "renamed_from": null,
+        "extraction_method": "git_hunk_ast_localization",
+        "evidence": [
+          {
+            "revision_sha": "58326bc577ebd679771552cfaa8585f4872e2fb9",
+            "branch": "X",
+            "path": "app/checkout.py",
+            "location": {
+              "path": "app/checkout.py",
+              "start_line": 32,
+              "end_line": 35,
+              "start_col": 5,
+              "end_col": 45
+            },
+            "extraction_method": "git_hunk_ast_fingerprint",
+            "summary": "modified: app.checkout.CheckoutService._compute_discount_amount",
+            "resolution_status": "resolved",
+            "uncertainty": ""
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": ""
+      }
+    ],
+    "symbol_changes_y": [
+      {
+        "branch": "Y",
+        "base_sha": "93a6e59df02944000857fe1b55b5b6e1c7adbf27",
+        "revision_sha": "1c925b7b3fd190c7c293249c480a1e4a3a827b5e",
+        "qualified_name": "app.checkout.CheckoutService._add_tax",
+        "kind": "method",
+        "change_kind": "modified",
+        "path": "app/checkout.py",
+        "old_path": "app/checkout.py",
+        "old_location": {
+          "path": "app/checkout.py",
+          "start_line": 44,
+          "end_line": 45,
+          "start_col": 5,
+          "end_col": 77
+        },
+        "new_location": {
+          "path": "app/checkout.py",
+          "start_line": 47,
+          "end_line": 48,
+          "start_col": 5,
+          "end_col": 70
+        },
+        "textual_changed": true,
+        "structural_changed": true,
+        "renamed_from": null,
+        "extraction_method": "git_hunk_ast_localization",
+        "evidence": [
+          {
+            "revision_sha": "1c925b7b3fd190c7c293249c480a1e4a3a827b5e",
+            "branch": "Y",
+            "path": "app/checkout.py",
+            "location": {
+              "path": "app/checkout.py",
+              "start_line": 47,
+              "end_line": 48,
+              "start_col": 5,
+              "end_col": 70
+            },
+            "extraction_method": "git_hunk_ast_fingerprint",
+            "summary": "modified: app.checkout.CheckoutService._add_tax",
+            "resolution_status": "resolved",
+            "uncertainty": ""
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": ""
+      },
+      {
+        "branch": "Y",
+        "base_sha": "93a6e59df02944000857fe1b55b5b6e1c7adbf27",
+        "revision_sha": "1c925b7b3fd190c7c293249c480a1e4a3a827b5e",
+        "qualified_name": "app.checkout.CheckoutService._get_tax_rate_pct",
+        "kind": "method",
+        "change_kind": "modified",
+        "path": "app/checkout.py",
+        "old_path": "app/checkout.py",
+        "old_location": {
+          "path": "app/checkout.py",
+          "start_line": 35,
+          "end_line": 36,
+          "start_col": 5,
+          "end_col": 17
+        },
+        "new_location": {
+          "path": "app/checkout.py",
+          "start_line": 35,
+          "end_line": 39,
+          "start_col": 5,
+          "end_col": 53
+        },
+        "textual_changed": true,
+        "structural_changed": true,
+        "renamed_from": null,
+        "extraction_method": "git_hunk_ast_localization",
+        "evidence": [
+          {
+            "revision_sha": "1c925b7b3fd190c7c293249c480a1e4a3a827b5e",
+            "branch": "Y",
+            "path": "app/checkout.py",
+            "location": {
+              "path": "app/checkout.py",
+              "start_line": 35,
+              "end_line": 39,
+              "start_col": 5,
+              "end_col": 53
+            },
+            "extraction_method": "git_hunk_ast_fingerprint",
+            "summary": "modified: app.checkout.CheckoutService._get_tax_rate_pct",
+            "resolution_status": "resolved",
+            "uncertainty": ""
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": ""
+      }
+    ],
+    "ast_symbol_ms": 38.737
+  },
+  {
+    "fixture_id": "SA-001",
+    "symbol_changes_x": [
+      {
+        "branch": "X",
+        "base_sha": "1e7b7f00433dcb6fe7ec1962179b6c22e4e37551",
+        "revision_sha": "46ac4b375186c378e18f6554d470c3d620ce8035",
+        "qualified_name": "db_writer.updater.adjust_stock",
+        "kind": "function",
+        "change_kind": "modified",
+        "path": "db_writer/updater.py",
+        "old_path": "db_writer/updater.py",
+        "old_location": {
+          "path": "db_writer/updater.py",
+          "start_line": 4,
+          "end_line": 5,
+          "start_col": 1,
+          "end_col": 9
+        },
+        "new_location": {
+          "path": "db_writer/updater.py",
+          "start_line": 4,
+          "end_line": 6,
+          "start_col": 1,
+          "end_col": 18
+        },
+        "textual_changed": true,
+        "structural_changed": true,
+        "renamed_from": null,
+        "extraction_method": "git_hunk_ast_localization",
+        "evidence": [
+          {
+            "revision_sha": "46ac4b375186c378e18f6554d470c3d620ce8035",
+            "branch": "X",
+            "path": "db_writer/updater.py",
+            "location": {
+              "path": "db_writer/updater.py",
+              "start_line": 4,
+              "end_line": 6,
+              "start_col": 1,
+              "end_col": 18
+            },
+            "extraction_method": "git_hunk_ast_fingerprint",
+            "summary": "modified: db_writer.updater.adjust_stock",
+            "resolution_status": "resolved",
+            "uncertainty": ""
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": ""
+      }
+    ],
+    "symbol_changes_y": [
+      {
+        "branch": "Y",
+        "base_sha": "1e7b7f00433dcb6fe7ec1962179b6c22e4e37551",
+        "revision_sha": "ee1118ca82e78dc0ca3aab091a72d96a9a6e62c8",
+        "qualified_name": "db_reader.reporter.stock_report",
+        "kind": "function",
+        "change_kind": "modified",
+        "path": "db_reader/reporter.py",
+        "old_path": "db_reader/reporter.py",
+        "old_location": {
+          "path": "db_reader/reporter.py",
+          "start_line": 4,
+          "end_line": 5,
+          "start_col": 1,
+          "end_col": 14
+        },
+        "new_location": {
+          "path": "db_reader/reporter.py",
+          "start_line": 4,
+          "end_line": 5,
+          "start_col": 1,
+          "end_col": 88
+        },
+        "textual_changed": true,
+        "structural_changed": true,
+        "renamed_from": null,
+        "extraction_method": "git_hunk_ast_localization",
+        "evidence": [
+          {
+            "revision_sha": "ee1118ca82e78dc0ca3aab091a72d96a9a6e62c8",
+            "branch": "Y",
+            "path": "db_reader/reporter.py",
+            "location": {
+              "path": "db_reader/reporter.py",
+              "start_line": 4,
+              "end_line": 5,
+              "start_col": 1,
+              "end_col": 88
+            },
+            "extraction_method": "git_hunk_ast_fingerprint",
+            "summary": "modified: db_reader.reporter.stock_report",
+            "resolution_status": "resolved",
+            "uncertainty": ""
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": ""
+      }
+    ],
+    "ast_symbol_ms": 56.031
+  },
+  {
+    "fixture_id": "SA-002",
+    "symbol_changes_x": [
+      {
+        "branch": "X",
+        "base_sha": "30a1b620804c1911d58087c2f01835fb68f5ae0b",
+        "revision_sha": "8d92ccdf38c58602b5752d7120927267ade2f648",
+        "qualified_name": "services.alpha.AlphaService.put_alpha",
+        "kind": "method",
+        "change_kind": "modified",
+        "path": "services/alpha.py",
+        "old_path": "services/alpha.py",
+        "old_location": {
+          "path": "services/alpha.py",
+          "start_line": 6,
+          "end_line": 7,
+          "start_col": 5,
+          "end_col": 33
+        },
+        "new_location": {
+          "path": "services/alpha.py",
+          "start_line": 6,
+          "end_line": 7,
+          "start_col": 5,
+          "end_col": 37
+        },
+        "textual_changed": true,
+        "structural_changed": true,
+        "renamed_from": null,
+        "extraction_method": "git_hunk_ast_localization",
+        "evidence": [
+          {
+            "revision_sha": "8d92ccdf38c58602b5752d7120927267ade2f648",
+            "branch": "X",
+            "path": "services/alpha.py",
+            "location": {
+              "path": "services/alpha.py",
+              "start_line": 6,
+              "end_line": 7,
+              "start_col": 5,
+              "end_col": 37
+            },
+            "extraction_method": "git_hunk_ast_fingerprint",
+            "summary": "modified: services.alpha.AlphaService.put_alpha",
+            "resolution_status": "resolved",
+            "uncertainty": ""
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": ""
+      }
+    ],
+    "symbol_changes_y": [
+      {
+        "branch": "Y",
+        "base_sha": "30a1b620804c1911d58087c2f01835fb68f5ae0b",
+        "revision_sha": "c93540ef562de4d41c9ac90a1ae0ae250a8c3b72",
+        "qualified_name": "services.beta.BetaService.put_beta",
+        "kind": "method",
+        "change_kind": "modified",
+        "path": "services/beta.py",
+        "old_path": "services/beta.py",
+        "old_location": {
+          "path": "services/beta.py",
+          "start_line": 6,
+          "end_line": 7,
+          "start_col": 5,
+          "end_col": 33
+        },
+        "new_location": {
+          "path": "services/beta.py",
+          "start_line": 6,
+          "end_line": 7,
+          "start_col": 5,
+          "end_col": 41
+        },
+        "textual_changed": true,
+        "structural_changed": true,
+        "renamed_from": null,
+        "extraction_method": "git_hunk_ast_localization",
+        "evidence": [
+          {
+            "revision_sha": "c93540ef562de4d41c9ac90a1ae0ae250a8c3b72",
+            "branch": "Y",
+            "path": "services/beta.py",
+            "location": {
+              "path": "services/beta.py",
+              "start_line": 6,
+              "end_line": 7,
+              "start_col": 5,
+              "end_col": 41
+            },
+            "extraction_method": "git_hunk_ast_fingerprint",
+            "summary": "modified: services.beta.BetaService.put_beta",
+            "resolution_status": "resolved",
+            "uncertainty": ""
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": ""
+      }
+    ],
+    "ast_symbol_ms": 53.778
+  },
+  {
+    "fixture_id": "SA-003",
+    "symbol_changes_x": [
+      {
+        "branch": "X",
+        "base_sha": "957547101658dd6a877755ce8fe4ec79ddb9d911",
+        "revision_sha": "2abdee39f585fe5093523f5e4e8a3ebbf3bcc82e",
+        "qualified_name": "pricing.fees.compute_surcharge",
+        "kind": "function",
+        "change_kind": "modified",
+        "path": "pricing/fees.py",
+        "old_path": "pricing/fees.py",
+        "old_location": {
+          "path": "pricing/fees.py",
+          "start_line": 2,
+          "end_line": 3,
+          "start_col": 1,
+          "end_col": 24
+        },
+        "new_location": {
+          "path": "pricing/fees.py",
+          "start_line": 2,
+          "end_line": 3,
+          "start_col": 1,
+          "end_col": 32
+        },
+        "textual_changed": true,
+        "structural_changed": true,
+        "renamed_from": null,
+        "extraction_method": "git_hunk_ast_localization",
+        "evidence": [
+          {
+            "revision_sha": "2abdee39f585fe5093523f5e4e8a3ebbf3bcc82e",
+            "branch": "X",
+            "path": "pricing/fees.py",
+            "location": {
+              "path": "pricing/fees.py",
+              "start_line": 2,
+              "end_line": 3,
+              "start_col": 1,
+              "end_col": 32
+            },
+            "extraction_method": "git_hunk_ast_fingerprint",
+            "summary": "modified: pricing.fees.compute_surcharge",
+            "resolution_status": "resolved",
+            "uncertainty": ""
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": ""
+      }
+    ],
+    "symbol_changes_y": [
+      {
+        "branch": "Y",
+        "base_sha": "957547101658dd6a877755ce8fe4ec79ddb9d911",
+        "revision_sha": "dcdf3cf464cefc83b186cda383840b1d789c189c",
+        "qualified_name": "billing.invoice.build_invoice",
+        "kind": "function",
+        "change_kind": "modified",
+        "path": "billing/invoice.py",
+        "old_path": "billing/invoice.py",
+        "old_location": {
+          "path": "billing/invoice.py",
+          "start_line": 4,
+          "end_line": 5,
+          "start_col": 1,
+          "end_col": 20
+        },
+        "new_location": {
+          "path": "billing/invoice.py",
+          "start_line": 4,
+          "end_line": 5,
+          "start_col": 1,
+          "end_col": 41
+        },
+        "textual_changed": true,
+        "structural_changed": true,
+        "renamed_from": null,
+        "extraction_method": "git_hunk_ast_localization",
+        "evidence": [
+          {
+            "revision_sha": "dcdf3cf464cefc83b186cda383840b1d789c189c",
+            "branch": "Y",
+            "path": "billing/invoice.py",
+            "location": {
+              "path": "billing/invoice.py",
+              "start_line": 4,
+              "end_line": 5,
+              "start_col": 1,
+              "end_col": 41
+            },
+            "extraction_method": "git_hunk_ast_fingerprint",
+            "summary": "modified: billing.invoice.build_invoice",
+            "resolution_status": "resolved",
+            "uncertainty": ""
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": ""
+      }
+    ],
+    "ast_symbol_ms": 50.39
+  },
+  {
+    "fixture_id": "SA-004",
+    "symbol_changes_x": [
+      {
+        "branch": "X",
+        "base_sha": "1ceb2cb7118739126038ad6eb2437c606fa0821d",
+        "revision_sha": "77bbff8b18fce78e7378171e1e0a8179b0c61f1b",
+        "qualified_name": "core.rules.validate_order",
+        "kind": "function",
+        "change_kind": "modified",
+        "path": "core/rules.py",
+        "old_path": "core/rules.py",
+        "old_location": {
+          "path": "core/rules.py",
+          "start_line": 2,
+          "end_line": 3,
+          "start_col": 1,
+          "end_col": 19
+        },
+        "new_location": {
+          "path": "core/rules.py",
+          "start_line": 2,
+          "end_line": 3,
+          "start_col": 1,
+          "end_col": 49
+        },
+        "textual_changed": true,
+        "structural_changed": true,
+        "renamed_from": null,
+        "extraction_method": "git_hunk_ast_localization",
+        "evidence": [
+          {
+            "revision_sha": "77bbff8b18fce78e7378171e1e0a8179b0c61f1b",
+            "branch": "X",
+            "path": "core/rules.py",
+            "location": {
+              "path": "core/rules.py",
+              "start_line": 2,
+              "end_line": 3,
+              "start_col": 1,
+              "end_col": 49
+            },
+            "extraction_method": "git_hunk_ast_fingerprint",
+            "summary": "modified: core.rules.validate_order",
+            "resolution_status": "resolved",
+            "uncertainty": ""
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": ""
+      }
+    ],
+    "symbol_changes_y": [
+      {
+        "branch": "Y",
+        "base_sha": "1ceb2cb7118739126038ad6eb2437c606fa0821d",
+        "revision_sha": "c8bd65419449be939c8e7f96de8caa46ee5fd45d",
+        "qualified_name": "api.handler.submit_order",
+        "kind": "function",
+        "change_kind": "modified",
+        "path": "api/handler.py",
+        "old_path": "api/handler.py",
+        "old_location": {
+          "path": "api/handler.py",
+          "start_line": 4,
+          "end_line": 7,
+          "start_col": 1,
+          "end_col": 22
+        },
+        "new_location": {
+          "path": "api/handler.py",
+          "start_line": 4,
+          "end_line": 6,
+          "start_col": 1,
+          "end_col": 40
+        },
+        "textual_changed": true,
+        "structural_changed": true,
+        "renamed_from": null,
+        "extraction_method": "git_hunk_ast_localization",
+        "evidence": [
+          {
+            "revision_sha": "c8bd65419449be939c8e7f96de8caa46ee5fd45d",
+            "branch": "Y",
+            "path": "api/handler.py",
+            "location": {
+              "path": "api/handler.py",
+              "start_line": 4,
+              "end_line": 6,
+              "start_col": 1,
+              "end_col": 40
+            },
+            "extraction_method": "git_hunk_ast_fingerprint",
+            "summary": "modified: api.handler.submit_order",
+            "resolution_status": "resolved",
+            "uncertainty": ""
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": ""
+      }
+    ],
+    "ast_symbol_ms": 58.079
+  },
+  {
+    "fixture_id": "SA-005",
+    "symbol_changes_x": [
+      {
+        "branch": "X",
+        "base_sha": "9b1868cb5293c6d28a34c1d48ff4070c6195382b",
+        "revision_sha": "5c99c5fdf72e3ba3eeacbf446700876cea1f621a",
+        "qualified_name": "dyn.executor.run_dynamic_query",
+        "kind": "function",
+        "change_kind": "modified",
+        "path": "dyn/executor.py",
+        "old_path": "dyn/executor.py",
+        "old_location": {
+          "path": "dyn/executor.py",
+          "start_line": 4,
+          "end_line": 5,
+          "start_col": 1,
+          "end_col": 14
+        },
+        "new_location": {
+          "path": "dyn/executor.py",
+          "start_line": 4,
+          "end_line": 5,
+          "start_col": 1,
+          "end_col": 67
+        },
+        "textual_changed": true,
+        "structural_changed": true,
+        "renamed_from": null,
+        "extraction_method": "git_hunk_ast_localization",
+        "evidence": [
+          {
+            "revision_sha": "5c99c5fdf72e3ba3eeacbf446700876cea1f621a",
+            "branch": "X",
+            "path": "dyn/executor.py",
+            "location": {
+              "path": "dyn/executor.py",
+              "start_line": 4,
+              "end_line": 5,
+              "start_col": 1,
+              "end_col": 67
+            },
+            "extraction_method": "git_hunk_ast_fingerprint",
+            "summary": "modified: dyn.executor.run_dynamic_query",
+            "resolution_status": "resolved",
+            "uncertainty": ""
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": ""
+      }
+    ],
+    "symbol_changes_y": [
+      {
+        "branch": "Y",
+        "base_sha": "9b1868cb5293c6d28a34c1d48ff4070c6195382b",
+        "revision_sha": "d418016cb130f10bf9ed34363afa2258866143c3",
+        "qualified_name": "dyn.executor.dispatch_hook",
+        "kind": "function",
+        "change_kind": "modified",
+        "path": "dyn/executor.py",
+        "old_path": "dyn/executor.py",
+        "old_location": {
+          "path": "dyn/executor.py",
+          "start_line": 7,
+          "end_line": 8,
+          "start_col": 1,
+          "end_col": 16
+        },
+        "new_location": {
+          "path": "dyn/executor.py",
+          "start_line": 7,
+          "end_line": 8,
+          "start_col": 1,
+          "end_col": 40
+        },
+        "textual_changed": true,
+        "structural_changed": true,
+        "renamed_from": null,
+        "extraction_method": "git_hunk_ast_localization",
+        "evidence": [
+          {
+            "revision_sha": "d418016cb130f10bf9ed34363afa2258866143c3",
+            "branch": "Y",
+            "path": "dyn/executor.py",
+            "location": {
+              "path": "dyn/executor.py",
+              "start_line": 7,
+              "end_line": 8,
+              "start_col": 1,
+              "end_col": 40
+            },
+            "extraction_method": "git_hunk_ast_fingerprint",
+            "summary": "modified: dyn.executor.dispatch_hook",
+            "resolution_status": "resolved",
+            "uncertainty": ""
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": ""
+      }
+    ],
+    "ast_symbol_ms": 37.05
+  },
+  {
+    "fixture_id": "SA-006",
+    "symbol_changes_x": [
+      {
+        "branch": "X",
+        "base_sha": "fdf40e5d7d7a62e4f140a638c4751e7c09500533",
+        "revision_sha": "c1edae2a8e946f98ebc5df5ff877a5b02f600f48",
+        "qualified_name": "auth.tokens.format_token",
+        "kind": "function",
+        "change_kind": "modified",
+        "path": "auth/tokens.py",
+        "old_path": "auth/tokens.py",
+        "old_location": {
+          "path": "auth/tokens.py",
+          "start_line": 2,
+          "end_line": 3,
+          "start_col": 1,
+          "end_col": 23
+        },
+        "new_location": {
+          "path": "auth/tokens.py",
+          "start_line": 2,
+          "end_line": 3,
+          "start_col": 1,
+          "end_col": 32
+        },
+        "textual_changed": true,
+        "structural_changed": true,
+        "renamed_from": null,
+        "extraction_method": "git_hunk_ast_localization",
+        "evidence": [
+          {
+            "revision_sha": "c1edae2a8e946f98ebc5df5ff877a5b02f600f48",
+            "branch": "X",
+            "path": "auth/tokens.py",
+            "location": {
+              "path": "auth/tokens.py",
+              "start_line": 2,
+              "end_line": 3,
+              "start_col": 1,
+              "end_col": 32
+            },
+            "extraction_method": "git_hunk_ast_fingerprint",
+            "summary": "modified: auth.tokens.format_token",
+            "resolution_status": "resolved",
+            "uncertainty": ""
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": ""
+      }
+    ],
+    "symbol_changes_y": [
+      {
+        "branch": "Y",
+        "base_sha": "fdf40e5d7d7a62e4f140a638c4751e7c09500533",
+        "revision_sha": "33b516cd6d2aba9a46283853d67c476ca06d585d",
+        "qualified_name": "metrics.export.build_csv_header",
+        "kind": "function",
+        "change_kind": "modified",
+        "path": "metrics/export.py",
+        "old_path": "metrics/export.py",
+        "old_location": {
+          "path": "metrics/export.py",
+          "start_line": 2,
+          "end_line": 3,
+          "start_col": 1,
+          "end_col": 26
+        },
+        "new_location": {
+          "path": "metrics/export.py",
+          "start_line": 2,
+          "end_line": 3,
+          "start_col": 1,
+          "end_col": 26
+        },
+        "textual_changed": true,
+        "structural_changed": true,
+        "renamed_from": null,
+        "extraction_method": "git_hunk_ast_localization",
+        "evidence": [
+          {
+            "revision_sha": "33b516cd6d2aba9a46283853d67c476ca06d585d",
+            "branch": "Y",
+            "path": "metrics/export.py",
+            "location": {
+              "path": "metrics/export.py",
+              "start_line": 2,
+              "end_line": 3,
+              "start_col": 1,
+              "end_col": 26
+            },
+            "extraction_method": "git_hunk_ast_fingerprint",
+            "summary": "modified: metrics.export.build_csv_header",
+            "resolution_status": "resolved",
+            "uncertainty": ""
+          }
+        ],
+        "resolution_status": "resolved",
+        "uncertainty": ""
+      }
+    ],
+    "ast_symbol_ms": 55.487
+  }
+]

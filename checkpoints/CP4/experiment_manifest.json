@@ -1,0 +1,363 @@
+{
+  "checkpoint": "CP4",
+  "experiment_protocol_version": "cp4-v1.0.0",
+  "prompt_version": "cp3-prompts-v2.0.0",
+  "response_schema_version": "cp3-schemas-v2.0.0",
+  "live_model_protocol_sha256": "9f38b905539478765bf6fa89f671327830af04a9104c87d1c2ef6ef8f07b4701",
+  "execution_protocol_sha256": "50aa6719f82783d87bfc55544df66f75ca090132d509a8c4c79586714e2330d9",
+  "scenarios": {
+    "MF-001": {
+      "protocol_version": "cp4-v1.0.0",
+      "scenario_id": "MF-001",
+      "scenario_source_sha256": "a46abad1e665b492b0772b6fcd12e8f789897c2fcaca43e12ba7e26388daa999",
+      "immutable_revision_identities": {
+        "B": "0a9136cf664318c38c4a39a9e5c865597403c0cc",
+        "X": "818b5d057dc148a2188d1698540a1d3659a1d27e",
+        "Y": "43ee9d51c5ad5b7258b8924ffec76fa1e54a3006",
+        "XY": "448c69063dd36a8f6b8f96ed9bee9e48c558fc8e"
+      },
+      "development_correctness_specs": {
+        "checks": [
+          {
+            "test_id": "mf001_base_rw",
+            "description": "Single-item price read/update works",
+            "protected": false
+          },
+          {
+            "test_id": "mf001_cache_hits",
+            "description": "Repeated reads utilize price cache",
+            "protected": true
+          },
+          {
+            "test_id": "mf001_bulk_visibility",
+            "description": "Bulk price updates are immediately visible on reads",
+            "protected": false
+          }
+        ],
+        "required_combined_checks": [
+          "mf001_base_rw",
+          "mf001_cache_hits",
+          "mf001_bulk_visibility"
+        ],
+        "dev_harness_source_sha256": "b99cf05370ab5b6529157c1c859b9599d723a900f1fb8f7a65b47e43ed779666"
+      },
+      "development_workloads": {
+        "workload_id": "mf001_dev_wl_v1",
+        "metric_type": "read_queries",
+        "description": "Warm 12 products, bulk-update electronics (4 items), 2 read rounds across all categories",
+        "dev_harness_source_sha256": "b99cf05370ab5b6529157c1c859b9599d723a900f1fb8f7a65b47e43ed779666"
+      },
+      "budgets": {
+        "dev_query_budget": 6,
+        "agent_budget": {
+          "name": "cp3_matched_default",
+          "max_candidates": 4,
+          "max_model_calls": 12,
+          "max_validation_retries": 4,
+          "max_correctness_runs": 4,
+          "max_workload_runs": 4,
+          "max_total_units": 8,
+          "max_diagnostic_runs": 2,
+          "max_tool_calls": 24,
+          "max_duplicate_proposals": 2,
+          "max_wall_clock_seconds": 120.0,
+          "correctness_unit_cost": 1,
+          "workload_unit_cost": 1
+        }
+      },
+      "instrumentation_implementation": {
+        "src/mergeflow/evaluation/query_counter.py": "2f01645e37e1855750b1a689ef26ad8ffe04222f2094862375985a5cf97f1a65",
+        "src/mergeflow/execution/worker.py": "26af2c3782849958d989cd6621d28ec56fa903fd79442adc137b8f43ae7c6244",
+        "src/mergeflow/execution/protocol.py": "5039d26a4c8642004d42cdeaf27352cdc2e5bf5c71b2406151a5d75a595a9e26",
+        "src/mergeflow/execution/resource_broker.py": "31e733487d71bd1ef32563f5b2e4fd67ad08b9f2c13d1d78a562007ce2b44b26",
+        "src/mergeflow/execution/candidate_worker.py": "d625d4e281d6ff3c22d5b894f2a5f998b0345258c7f41a06eb57b8440dcbe473"
+      },
+      "agent_controller_implementation": {
+        "src/mergeflow/agents/models.py": "c4573a003809023d8e87d9fd267dc6d4d16b56313916eeec220f31b8fe05bad5",
+        "src/mergeflow/agents/controller.py": "5302a09ba1b4b0b658ce7e88f94126e729641bcbd2018aadff7351fdc5690f50",
+        "src/mergeflow/agents/investigator.py": "443c685c24f1630e1c344e9ad0fa0591820fa9147a3884c27e647107f8d06359",
+        "src/mergeflow/agents/reconciler.py": "4b5229c5d5732c9b50350d5e0902d7b570458349bf961cf04932826e3e5422d2",
+        "src/mergeflow/agents/memory.py": "c4238353f21e959eab30138742d0b7874ea18195230aa5e7331d8ee3e873f906",
+        "src/mergeflow/agents/budgets.py": "64c381d88e48323d19a5695299ce1474f30c6d932a5dfa3d12665cd8eabe4499"
+      },
+      "search_policies": {
+        "src/mergeflow/agents/strategies.py": "16b988e7b0794b5553a61755ba415f24a856da0a622fcb8117ac821e880ee7e7",
+        "src/mergeflow/search/base.py": "d8e7f03755dccb1c05aee604a90400826d81d34695e886f2171c3e4b1ca80ed6",
+        "src/mergeflow/search/baselines.py": "98f0b96555be50aed17aeb3f42994edde4ca064f8d1568f53f37994c005a9f72",
+        "src/mergeflow/search/joint.py": "7f7626be76fb8a6dc53c123d175fc9d9722817de75d752e8eaee4c11ca96ad0c"
+      },
+      "model_prompts": {
+        "prompt_version": "cp3-prompts-v2.0.0",
+        "source_hashes": {
+          "src/mergeflow/agents/prompts.py": "32d4aa11c4dbcbef9e0184a7ce6357a5e8ea2e104378e125aab4cd5e7d40cc8c"
+        }
+      },
+      "model_configuration": {
+        "provider_name": "ollama",
+        "model_id": "qwen2.5-coder:7b",
+        "is_mock_provider": false,
+        "temperature": 0.0,
+        "max_output_tokens": 1200,
+        "request_timeout_seconds": 150.0,
+        "seed": 42,
+        "strategy_name": "graph-joint",
+        "repair_representation": "structured_edits",
+        "num_ctx": 12288,
+        "keep_alive": "10m"
+      },
+      "tool_schemas": {
+        "response_schema_version": "cp3-schemas-v2.0.0",
+        "allowed_tools": [
+          "get_changed_files",
+          "read_source",
+          "inspect_symbol",
+          "inspect_dependencies",
+          "inspect_interaction",
+          "request_diagnostic",
+          "propose_patch",
+          "run_correctness",
+          "measure_queries",
+          "read_experiment_history",
+          "get_remaining_budget",
+          "escalate"
+        ],
+        "response_schemas_sha256": "2e08738e98ee0b355699de0fb344521b8a859b582127febb74b661db5d14915a",
+        "source_hashes": {
+          "src/mergeflow/agents/tools.py": "72f4d7c2136ac1796a8ddab39897a7194661a082465f7ddf7dab05fe7e924201"
+        }
+      },
+      "execution_configuration": {
+        "execution_backend": "hardened_trusted_evaluator",
+        "policy": {
+          "container_image": "python@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34",
+          "network_disabled": true,
+          "read_only_root_fs": true,
+          "drop_all_capabilities": true,
+          "no_new_privileges": true,
+          "non_root_user": "65534:65534",
+          "cpu_limit": "1.0",
+          "memory_limit": "256m",
+          "pids_limit": 64,
+          "tmpfs_size": "64m",
+          "timeout_seconds": 15.0,
+          "max_output_bytes": 65536,
+          "max_patch_bytes": 32768,
+          "max_changed_files": 4,
+          "max_changed_lines": 200,
+          "allow_host_fallback": false,
+          "allowed_env_vars": [
+            "PYTHONUNBUFFERED",
+            "PYTHONDONTWRITEBYTECODE",
+            "PYTHONHASHSEED"
+          ]
+        },
+        "source_hashes": {
+          "src/mergeflow/execution/models.py": "f9ca6475bd048fa1c33b063b7c4d30794f42a4be94c29f7af2db45359bc865fe",
+          "src/mergeflow/execution/policy.py": "a84d969c4dca6a1a9f10e1967b290366bbd28db162b98603116568c20bf87895",
+          "src/mergeflow/execution/patch_validator.py": "397ab332d8436f75e36f824119717661b659bf806b41a4c7a5dc01d439894eb5",
+          "src/mergeflow/execution/structured_edits.py": "843086197aaabad6e4327245e57f2bbdb67542e260489f91fe1236c9f0cdb02f",
+          "src/mergeflow/execution/workspace.py": "32d119c2b92881299e966020645b24c0c9a924ea676f4b9f0da1ce4b8726cd3a",
+          "src/mergeflow/execution/container_runner.py": "4b4dfbae1c2f113e6319ebbb99cc495e9c37aa269d8d548be82d81de1aee7476",
+          "src/mergeflow/execution/trusted_evaluator.py": "f398f3d0a8bc800d28c2546e125c0823179df25cbd635d0a7204b8071ba8bb99",
+          "src/mergeflow/execution/integrity.py": "a6bd8655784d31c60933f8d4a4b7824d9bdc3381bd768eec60b670d6e50b654e",
+          "src/mergeflow/execution/runner.py": "bf2a88bcde63134d2b65e80437b560a2e8baa29eae56f58fe6dc3c2bb2d582c5",
+          "src/mergeflow/verification/models.py": "64e8c7c7d93b632c54b381927d4871ff7a401ede3cf3e770b4d3c01656a8ebbc",
+          "src/mergeflow/verification/acceptance.py": "3bc19a78c188a90a8a95a675364ba1e71539381d6efc9e3c465ed21c3c1969e0",
+          "src/mergeflow/verification/receipts.py": "002e06180b7c8fd80dc79c10c6b236c1e2a9796e996ed4e2d96db2cf2c450abe",
+          "src/mergeflow/verification/independent_grader.py": "a0999b83c833e8e13c465c456b8b3c92fef4260619bf807fba93f1c0d34bd8bf",
+          "src/mergeflow/performance/models.py": "c4f8076d9b57c026e1a7ac5320dd6ad4f61e2f551ba177b757f47b8a3a46ba69",
+          "src/mergeflow/performance/workload.py": "0718c3fcba542d42206191914b309c81758361ba25844acf8f37f61082cd146d",
+          "src/mergeflow/performance/statistics.py": "c18b0291c8dc639f8677e68f14b64e1137093e2c7a3606c27251c48e9dff97e4",
+          "src/mergeflow/performance/benchmark.py": "2ebf2eccc65b5249220ec4842a8442bd36d4a558170ddbc9fd68af2d41aca652",
+          "src/mergeflow/performance/comparison.py": "3ca6f5ffc32fbea79f66ef064a8d46ff6b4cfab38b09864cd0af7224320a26f6"
+        }
+      },
+      "model_provider_identity": {
+        "provider_capabilities_sha256": "affc0597f1105ed4b1e0bde12901180a6d3aa9ed5c34b8af640e8324965f17b0",
+        "provider_name": "ollama",
+        "version": "0.40.13",
+        "recommended_model": "qwen2.5-coder:7b"
+      },
+      "provenance_disclaimer": "SHA-256 digests establish artifact identity and support reproducibility audits; hashing alone does not provide OS isolation or prevent information leakage.",
+      "experiment_manifest_sha256": "2eaa053b6999c95b6e8e7fc1f32aa4afdec3a3cf771ced77eb5870a35f2443eb",
+      "protected_final_manifest_sha256": "ed4a0a4442fa24b831770b95182169f18f97e18619c8634ca2b8ffac6115d07d"
+    },
+    "MF-003": {
+      "protocol_version": "cp4-v1.0.0",
+      "scenario_id": "MF-003",
+      "scenario_source_sha256": "620ccbbb9155c8f7c1a278068b62eb7e62943c26364ece1efb332ce921752f01",
+      "immutable_revision_identities": {
+        "B": "5b7f1ec54123882fce2987cc10de2092a13992e8",
+        "X": "4d9927a433c492b250fd2325d171f339b0fcf6d6",
+        "Y": "5174f2492b16207199f2ebc7ad17dec3696272d8",
+        "XY": "fff94785e7f5b30640b89f531f2f198b8013f7de"
+      },
+      "development_correctness_specs": {
+        "checks": [
+          {
+            "test_id": "mf003_category_filter",
+            "description": "Category filter selects requested categories",
+            "protected": false
+          },
+          {
+            "test_id": "mf003_stock_rating_filter",
+            "description": "Stock and rating filters hold across products and recommendations",
+            "protected": false
+          },
+          {
+            "test_id": "mf003_recs_preserved",
+            "description": "In-stock recommendations remain populated",
+            "protected": true
+          }
+        ],
+        "required_combined_checks": [
+          "mf003_category_filter",
+          "mf003_stock_rating_filter",
+          "mf003_recs_preserved"
+        ],
+        "dev_harness_source_sha256": "b99cf05370ab5b6529157c1c859b9599d723a900f1fb8f7a65b47e43ed779666"
+      },
+      "development_workloads": {
+        "workload_id": "mf003_dev_wl_v1",
+        "metric_type": "read_queries",
+        "description": "Search audio+tech catalog (rating >= 4.0, in_stock_only=True)",
+        "dev_harness_source_sha256": "b99cf05370ab5b6529157c1c859b9599d723a900f1fb8f7a65b47e43ed779666"
+      },
+      "budgets": {
+        "dev_query_budget": 3,
+        "agent_budget": {
+          "name": "cp3_matched_default",
+          "max_candidates": 4,
+          "max_model_calls": 12,
+          "max_validation_retries": 4,
+          "max_correctness_runs": 4,
+          "max_workload_runs": 4,
+          "max_total_units": 8,
+          "max_diagnostic_runs": 2,
+          "max_tool_calls": 24,
+          "max_duplicate_proposals": 2,
+          "max_wall_clock_seconds": 120.0,
+          "correctness_unit_cost": 1,
+          "workload_unit_cost": 1
+        }
+      },
+      "instrumentation_implementation": {
+        "src/mergeflow/evaluation/query_counter.py": "2f01645e37e1855750b1a689ef26ad8ffe04222f2094862375985a5cf97f1a65",
+        "src/mergeflow/execution/worker.py": "26af2c3782849958d989cd6621d28ec56fa903fd79442adc137b8f43ae7c6244",
+        "src/mergeflow/execution/protocol.py": "5039d26a4c8642004d42cdeaf27352cdc2e5bf5c71b2406151a5d75a595a9e26",
+        "src/mergeflow/execution/resource_broker.py": "31e733487d71bd1ef32563f5b2e4fd67ad08b9f2c13d1d78a562007ce2b44b26",
+        "src/mergeflow/execution/candidate_worker.py": "d625d4e281d6ff3c22d5b894f2a5f998b0345258c7f41a06eb57b8440dcbe473"
+      },
+      "agent_controller_implementation": {
+        "src/mergeflow/agents/models.py": "c4573a003809023d8e87d9fd267dc6d4d16b56313916eeec220f31b8fe05bad5",
+        "src/mergeflow/agents/controller.py": "5302a09ba1b4b0b658ce7e88f94126e729641bcbd2018aadff7351fdc5690f50",
+        "src/mergeflow/agents/investigator.py": "443c685c24f1630e1c344e9ad0fa0591820fa9147a3884c27e647107f8d06359",
+        "src/mergeflow/agents/reconciler.py": "4b5229c5d5732c9b50350d5e0902d7b570458349bf961cf04932826e3e5422d2",
+        "src/mergeflow/agents/memory.py": "c4238353f21e959eab30138742d0b7874ea18195230aa5e7331d8ee3e873f906",
+        "src/mergeflow/agents/budgets.py": "64c381d88e48323d19a5695299ce1474f30c6d932a5dfa3d12665cd8eabe4499"
+      },
+      "search_policies": {
+        "src/mergeflow/agents/strategies.py": "16b988e7b0794b5553a61755ba415f24a856da0a622fcb8117ac821e880ee7e7",
+        "src/mergeflow/search/base.py": "d8e7f03755dccb1c05aee604a90400826d81d34695e886f2171c3e4b1ca80ed6",
+        "src/mergeflow/search/baselines.py": "98f0b96555be50aed17aeb3f42994edde4ca064f8d1568f53f37994c005a9f72",
+        "src/mergeflow/search/joint.py": "7f7626be76fb8a6dc53c123d175fc9d9722817de75d752e8eaee4c11ca96ad0c"
+      },
+      "model_prompts": {
+        "prompt_version": "cp3-prompts-v2.0.0",
+        "source_hashes": {
+          "src/mergeflow/agents/prompts.py": "32d4aa11c4dbcbef9e0184a7ce6357a5e8ea2e104378e125aab4cd5e7d40cc8c"
+        }
+      },
+      "model_configuration": {
+        "provider_name": "ollama",
+        "model_id": "qwen2.5-coder:7b",
+        "is_mock_provider": false,
+        "temperature": 0.0,
+        "max_output_tokens": 1200,
+        "request_timeout_seconds": 150.0,
+        "seed": 42,
+        "strategy_name": "graph-joint",
+        "repair_representation": "structured_edits",
+        "num_ctx": 12288,
+        "keep_alive": "10m"
+      },
+      "tool_schemas": {
+        "response_schema_version": "cp3-schemas-v2.0.0",
+        "allowed_tools": [
+          "get_changed_files",
+          "read_source",
+          "inspect_symbol",
+          "inspect_dependencies",
+          "inspect_interaction",
+          "request_diagnostic",
+          "propose_patch",
+          "run_correctness",
+          "measure_queries",
+          "read_experiment_history",
+          "get_remaining_budget",
+          "escalate"
+        ],
+        "response_schemas_sha256": "2e08738e98ee0b355699de0fb344521b8a859b582127febb74b661db5d14915a",
+        "source_hashes": {
+          "src/mergeflow/agents/tools.py": "72f4d7c2136ac1796a8ddab39897a7194661a082465f7ddf7dab05fe7e924201"
+        }
+      },
+      "execution_configuration": {
+        "execution_backend": "hardened_trusted_evaluator",
+        "policy": {
+          "container_image": "python@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34",
+          "network_disabled": true,
+          "read_only_root_fs": true,
+          "drop_all_capabilities": true,
+          "no_new_privileges": true,
+          "non_root_user": "65534:65534",
+          "cpu_limit": "1.0",
+          "memory_limit": "256m",
+          "pids_limit": 64,
+          "tmpfs_size": "64m",
+          "timeout_seconds": 15.0,
+          "max_output_bytes": 65536,
+          "max_patch_bytes": 32768,
+          "max_changed_files": 4,
+          "max_changed_lines": 200,
+          "allow_host_fallback": false,
+          "allowed_env_vars": [
+            "PYTHONUNBUFFERED",
+            "PYTHONDONTWRITEBYTECODE",
+            "PYTHONHASHSEED"
+          ]
+        },
+        "source_hashes": {
+          "src/mergeflow/execution/models.py": "f9ca6475bd048fa1c33b063b7c4d30794f42a4be94c29f7af2db45359bc865fe",
+          "src/mergeflow/execution/policy.py": "a84d969c4dca6a1a9f10e1967b290366bbd28db162b98603116568c20bf87895",
+          "src/mergeflow/execution/patch_validator.py": "397ab332d8436f75e36f824119717661b659bf806b41a4c7a5dc01d439894eb5",
+          "src/mergeflow/execution/structured_edits.py": "843086197aaabad6e4327245e57f2bbdb67542e260489f91fe1236c9f0cdb02f",
+          "src/mergeflow/execution/workspace.py": "32d119c2b92881299e966020645b24c0c9a924ea676f4b9f0da1ce4b8726cd3a",
+          "src/mergeflow/execution/container_runner.py": "4b4dfbae1c2f113e6319ebbb99cc495e9c37aa269d8d548be82d81de1aee7476",
+          "src/mergeflow/execution/trusted_evaluator.py": "f398f3d0a8bc800d28c2546e125c0823179df25cbd635d0a7204b8071ba8bb99",
+          "src/mergeflow/execution/integrity.py": "a6bd8655784d31c60933f8d4a4b7824d9bdc3381bd768eec60b670d6e50b654e",
+          "src/mergeflow/execution/runner.py": "bf2a88bcde63134d2b65e80437b560a2e8baa29eae56f58fe6dc3c2bb2d582c5",
+          "src/mergeflow/verification/models.py": "64e8c7c7d93b632c54b381927d4871ff7a401ede3cf3e770b4d3c01656a8ebbc",
+          "src/mergeflow/verification/acceptance.py": "3bc19a78c188a90a8a95a675364ba1e71539381d6efc9e3c465ed21c3c1969e0",
+          "src/mergeflow/verification/receipts.py": "002e06180b7c8fd80dc79c10c6b236c1e2a9796e996ed4e2d96db2cf2c450abe",
+          "src/mergeflow/verification/independent_grader.py": "a0999b83c833e8e13c465c456b8b3c92fef4260619bf807fba93f1c0d34bd8bf",
+          "src/mergeflow/performance/models.py": "c4f8076d9b57c026e1a7ac5320dd6ad4f61e2f551ba177b757f47b8a3a46ba69",
+          "src/mergeflow/performance/workload.py": "0718c3fcba542d42206191914b309c81758361ba25844acf8f37f61082cd146d",
+          "src/mergeflow/performance/statistics.py": "c18b0291c8dc639f8677e68f14b64e1137093e2c7a3606c27251c48e9dff97e4",
+          "src/mergeflow/performance/benchmark.py": "2ebf2eccc65b5249220ec4842a8442bd36d4a558170ddbc9fd68af2d41aca652",
+          "src/mergeflow/performance/comparison.py": "3ca6f5ffc32fbea79f66ef064a8d46ff6b4cfab38b09864cd0af7224320a26f6"
+        }
+      },
+      "model_provider_identity": {
+        "provider_capabilities_sha256": "affc0597f1105ed4b1e0bde12901180a6d3aa9ed5c34b8af640e8324965f17b0",
+        "provider_name": "ollama",
+        "version": "0.40.13",
+        "recommended_model": "qwen2.5-coder:7b"
+      },
+      "provenance_disclaimer": "SHA-256 digests establish artifact identity and support reproducibility audits; hashing alone does not provide OS isolation or prevent information leakage.",
+      "experiment_manifest_sha256": "fc57ecb7b4d8d938357f4745b4bb68226b4c7f938970675b3fc1f12d4ec5ecfe",
+      "protected_final_manifest_sha256": "e2d7ce0aec938540e4ce115b38c3878e0d87dcc16656377cb6f35957f4a2e34b"
+    }
+  },
+  "experiment_manifest_sha256": "0f2cd16ee4af302a909b91ba26dc2dc0ce257362a7e613403870c47933ab4ae6"
+}

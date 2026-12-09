@@ -1,0 +1,76 @@
+{
+  "complete_matched_blocks": 6,
+  "aggregation_method": "equal_weight_per_complete_task_block_unique_families",
+  "mean_graph_effect": 0.0,
+  "mean_feedback_effect": 0.0,
+  "mean_interaction": 0.0,
+  "causal_scope_disclaimer": "Descriptive matched factorial contrasts within fixed model/prompt harness; no causal generalization beyond this controlled synthetic benchmark.",
+  "per_task_contrasts": [
+    {
+      "task_id": "MF-010",
+      "task_family": "deduplication_uniqueness_constraint",
+      "s1": 0,
+      "s2": 0,
+      "s3": 0,
+      "s4": 0,
+      "graph_effect": 0.0,
+      "feedback_effect": 0.0,
+      "interaction": 0.0
+    },
+    {
+      "task_id": "MF-011",
+      "task_family": "read_modify_write_counter",
+      "s1": 0,
+      "s2": 0,
+      "s3": 0,
+      "s4": 0,
+      "graph_effect": 0.0,
+      "feedback_effect": 0.0,
+      "interaction": 0.0
+    },
+    {
+      "task_id": "MF-012",
+      "task_family": "aggregation_soft_delete_rollups",
+      "s1": 0,
+      "s2": 0,
+      "s3": 0,
+      "s4": 0,
+      "graph_effect": 0.0,
+      "feedback_effect": 0.0,
+      "interaction": 0.0
+    },
+    {
+      "task_id": "MF-013",
+      "task_family": "bulk_upsert_staging_pipeline",
+      "s1": 0,
+      "s2": 0,
+      "s3": 0,
+      "s4": 0,
+      "graph_effect": 0.0,
+      "feedback_effect": 0.0,
+      "interaction": 0.0
+    },
+    {
+      "task_id": "MF-014",
+      "task_family": "data_transformation_priority_ordering",
+      "s1": 0,
+      "s2": 0,
+      "s3": 0,
+      "s4": 0,
+      "graph_effect": 0.0,
+      "feedback_effect": 0.0,
+      "interaction": 0.0
+    },
+    {
+      "task_id": "MF-015",
+      "task_family": "status_transition_audit_guard",
+      "s1": 0,
+      "s2": 0,
+      "s3": 0,
+      "s4": 0,
+      "graph_effect": 0.0,
+      "feedback_effect": 0.0,
+      "interaction": 0.0
+    }
+  ]
+}

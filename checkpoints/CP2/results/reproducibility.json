@@ -1,0 +1,28 @@
+{
+  "reproducibility_version": "cp2-reproducibility-v1",
+  "runs_executed": 2,
+  "excluded_volatile_fields": [
+    "timing_ms",
+    "temp_repo_dir",
+    "git_commit_shas_identical_via_synthetic_date"
+  ],
+  "deterministic_match": true,
+  "per_run_scenario_sha256": [
+    {
+      "MF-001": "40ffd37526a77ab08fa96db46392e65681ad247a84af217905cdada69bcbd2b4",
+      "MF-002": "210995a5cdc55dcba54d1867c232606041ae2419180c46833f2831c0b6a4910a",
+      "MF-003": "4ab0e66d5362c3359e3b665dd79162337dcbfeb2a84edc618e440725cc10c631",
+      "MF-004": "7a02e2bd99e71c9271710e025356e48de1faef084043377e543c85718e23ce13",
+      "MF-005": "de595056b65b7fb698044514670df6fc84e67679694f3a762af05e718e0ce521",
+      "MF-006": "c57910f9a35d67262df35525da20f42d70b318a0758856c1f4c674c22b16c0a9"
+    },
+    {
+      "MF-001": "40ffd37526a77ab08fa96db46392e65681ad247a84af217905cdada69bcbd2b4",
+      "MF-002": "210995a5cdc55dcba54d1867c232606041ae2419180c46833f2831c0b6a4910a",
+      "MF-003": "4ab0e66d5362c3359e3b665dd79162337dcbfeb2a84edc618e440725cc10c631",
+      "MF-004": "7a02e2bd99e71c9271710e025356e48de1faef084043377e543c85718e23ce13",
+      "MF-005": "de595056b65b7fb698044514670df6fc84e67679694f3a762af05e718e0ce521",
+      "MF-006": "c57910f9a35d67262df35525da20f42d70b318a0758856c1f4c674c22b16c0a9"
+    }
+  ]
+}

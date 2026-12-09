@@ -1,0 +1,13 @@
+{
+  "schema_version": "cp7-clean-install-python-v1",
+  "python_executable": "python3.11 (3.11.15)",
+  "wheel_installed": "mergeflow-0.1.0rc1-py3-none-any.whl",
+  "core_profile_excludes_web_stack": true,
+  "outside_repo_cli_version_rc": 0,
+  "outside_repo_cli_version_output": "mergeflow 0.1.0rc1",
+  "outside_repo_cli_help_rc": 0,
+  "outside_repo_cli_doctor_rc": 0,
+  "outside_repo_scenarios_list_rc": 0,
+  "clean_full_profile_smoke_security_rc": 0,
+  "clean_full_profile_smoke_security_summary": "10 passed, 1 warning in 10.65s"
+}

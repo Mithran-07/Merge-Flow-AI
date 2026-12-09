@@ -1,0 +1,39 @@
+{
+  "total_receipts_checked": 0,
+  "valid_receipts": 0,
+  "all_valid": true,
+  "records": [],
+  "held_out_campaign": {
+    "total_receipts_checked": 0,
+    "valid_receipts": 0,
+    "all_valid": true,
+    "note": "0 held-out repair runs achieved VERIFIED_FOR_SCOPE, so 0 final verification receipts were emitted during the held-out campaign."
+  },
+  "development_phase_b_receipts": {
+    "total_receipts_checked": 2,
+    "valid_receipts": 2,
+    "all_valid": true,
+    "records": [
+      {
+        "split": "development_phase_b",
+        "receipt_path": "checkpoints/CP5/runs/dev_phase_b_v1/MF-001_graph-joint_231914a4/receipt.json",
+        "receipt_id": "rcpt-MF-001_graph-joint_231914a4-XY_try1",
+        "status": "RECEIPT_VALID",
+        "valid": true,
+        "recomputed_verified_for_scope": true,
+        "failures": [],
+        "note": "Original LLM-generated repair receipt on dev scenario MF-001 (dev only; excluded from held-out numerator)."
+      },
+      {
+        "split": "development_phase_b",
+        "receipt_path": "checkpoints/CP5/runs/dev_phase_b_structured/MF-001_graph-joint_50618226/receipt.json",
+        "receipt_id": "rcpt-MF-001_graph-joint_50618226-new_candidate",
+        "status": "RECEIPT_VALID",
+        "valid": true,
+        "recomputed_verified_for_scope": true,
+        "failures": [],
+        "note": "Original LLM-generated repair receipt on dev scenario MF-001 (dev only; excluded from held-out numerator)."
+      }
+    ]
+  }
+}

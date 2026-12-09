@@ -1,0 +1,71 @@
+{
+  "schema_version": "cp7-cp6-gate-reconciliation-v1",
+  "cp6_manifest_gates_G01_to_G29": "All 29 consolidated gates recorded PASS in checkpoints/CP6/verification.json",
+  "key_capabilities_audit": [
+    {
+      "capability": "Actual cancellation behavior & PID reaping",
+      "classification": "VERIFIED",
+      "evidence": "tests/test_studio_jobs.py::test_controlled_job_cancellation_and_partial_events"
+    },
+    {
+      "capability": "Timeout enforcement",
+      "classification": "VERIFIED",
+      "evidence": "tests/test_studio_jobs.py::test_job_watchdog_timeout_enforcement"
+    },
+    {
+      "capability": "Interrupted-job startup recovery",
+      "classification": "VERIFIED",
+      "evidence": "tests/test_studio_jobs.py::test_job_concurrency_cap_and_startup_recovery"
+    },
+    {
+      "capability": "SSE reconnect and Last-Event-ID replay dedup",
+      "classification": "VERIFIED",
+      "evidence": "tests/test_studio_events.py::test_sse_stream_replay_and_last_event_id_dedup"
+    },
+    {
+      "capability": "Loopback session auth & CSRF token enforcement",
+      "classification": "VERIFIED",
+      "evidence": "tests/test_studio_security.py + src/test/studio.test.tsx"
+    },
+    {
+      "capability": "Repository path allowlist & traversal/symlink defense",
+      "classification": "VERIFIED",
+      "evidence": "tests/test_studio_security.py::test_host_origin_csrf_and_path_traversal_protections"
+    },
+    {
+      "capability": "Artifact download path sanitization",
+      "classification": "VERIFIED",
+      "evidence": "tests/test_studio_artifacts.py::test_historical_provenance_distinction_and_sanitized_download"
+    },
+    {
+      "capability": "Protected final evaluator material exclusion from public API",
+      "classification": "VERIFIED",
+      "evidence": "test_host_origin_csrf_and_path_traversal_protections checks MF-010; benchmark_service omits protected_specs"
+    },
+    {
+      "capability": "Live model integration (Ollama + hardened Docker)",
+      "classification": "VERIFIED",
+      "evidence": "checkpoints/CP6/runs/MF-001_graph-joint_studio_558382d6 (COMPLETED job, 22/22 events, BUDGET_EXHAUSTED)"
+    },
+    {
+      "capability": "Browser refresh persistence (human review marker & theme)",
+      "classification": "VERIFIED",
+      "evidence": "apps/studio-web/e2e/studio.spec.ts Flow D page.reload() persistence"
+    },
+    {
+      "capability": "Benchmark campaign planning vs Studio campaign execution",
+      "classification": "INTENTIONALLY_UNSUPPORTED",
+      "evidence": "POST /api/v1/benchmarks/plans freezes SHA-256 dry-run schedules (executed_runs=0, excludes MF-018); full campaigns run strictly via CLI `mergeflow bench run` to avoid multi-hour web lockouts"
+    },
+    {
+      "capability": "Single-agent vs Studio package wheel packaging",
+      "classification": "IMPLEMENTED_SEPARATE_BUILD",
+      "evidence": "Studio UI builds separately into apps/studio-web/dist/; CP7 builds PEP 517 Python wheel/sdist and verifies clean-install workflow"
+    },
+    {
+      "capability": "Direct code reference protection in source distro if public",
+      "classification": "DEVELOPER_APPROVAL_REQUIRED",
+      "evidence": "src/mergeflow/bench/{protected_specs,tasks_extra}.py and src/mergeflow/pilot/scenarios.py contain reference patches & final assertions needed by local CLI evaluator; documented in publication_inventory.json"
+    }
+  ]
+}

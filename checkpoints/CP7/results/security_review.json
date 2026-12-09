@@ -1,0 +1,24 @@
+{
+  "schema_version": "cp7-security-review-v1",
+  "review_type": "first_party_release_readiness_self_review_not_independent_audit",
+  "studio_boundary": {
+    "loopback_only_default": "PASS",
+    "host_origin_csrf_enforced": "PASS (test_host_origin_csrf_and_path_traversal_protections)",
+    "sse_session_cookie_required": "PASS",
+    "repo_allowlist_and_symlink_blocking": "PASS",
+    "authorized_local_repo_readonly_only": "PASS (live repair 400 UNSUPPORTED_REPOSITORY_MODE)",
+    "artifact_download_sanitized": "PASS"
+  },
+  "execution_boundary": {
+    "docker_flags_hardened": "PASS (--network=none --read-only --cap-drop=ALL --security-opt=no-new-privileges:true --user=65534:65534)",
+    "allow_host_fallback": false,
+    "trusted_evaluator_and_sqlite_on_host": "PASS",
+    "job_label_container_cleanup": "PASS (0 orphans)"
+  },
+  "evidence_boundary": {
+    "protected_specs_excluded_from_public_exports_and_studio_api": "PASS",
+    "receipt_tamper_verification": "PASS (cp4 receipt_verification + cp6 live verify)",
+    "historical_files_immutable": "PASS (673 CP0-CP6 files)"
+  },
+  "limitations_disclosed": "Relies on Docker Desktop Linux VM boundaries, unkeyed SHA-256 digests, single-developer loopback access; independent OpenAI Codex audit remains pending."
+}

@@ -1,0 +1,284 @@
+{
+  "primary_hypothesis_test": {
+    "comparison": "S4 (graph-joint) vs S1 (diff-sequential)",
+    "matched_pairs": 6,
+    "rate_s4": 0.0,
+    "rate_s1": 0.0,
+    "absolute_rate_diff": 0.0,
+    "mcnemar_exact": {
+      "discordant_pairs": 0,
+      "b_wins": 0,
+      "c_losses": 0,
+      "p_value": null,
+      "undefined_zero_discordant": true,
+      "note": "No discordant pairs; exact two-sided McNemar p-value is undefined."
+    },
+    "family_bootstrap_ci": {
+      "family_count": 6,
+      "resamples": 2000,
+      "seed": 202605,
+      "point_estimate_diff": 0.0,
+      "ci_95_low": 0.0,
+      "ci_95_high": 0.0,
+      "small_sample_caution": true,
+      "note": "Small sample size (< 8 independent task families); bootstrap interval is wide and descriptive."
+    }
+  },
+  "secondary_comparisons": [
+    {
+      "strategy_a": "graph-sequential",
+      "strategy_b": "diff-sequential",
+      "matched_pairs": 6,
+      "a_wins_b_fails": 0,
+      "b_wins_a_fails": 0,
+      "both_succeed": 0,
+      "both_fail": 6,
+      "rate_a": 0.0,
+      "rate_b": 0.0,
+      "absolute_rate_diff": 0.0,
+      "mcnemar_exact": {
+        "discordant_pairs": 0,
+        "b_wins": 0,
+        "c_losses": 0,
+        "p_value": null,
+        "undefined_zero_discordant": true,
+        "note": "No discordant pairs; exact two-sided McNemar p-value is undefined."
+      },
+      "per_task": [
+        {
+          "task_id": "MF-010",
+          "task_family": "deduplication_uniqueness_constraint",
+          "a_success": false,
+          "b_success": false
+        },
+        {
+          "task_id": "MF-011",
+          "task_family": "read_modify_write_counter",
+          "a_success": false,
+          "b_success": false
+        },
+        {
+          "task_id": "MF-012",
+          "task_family": "aggregation_soft_delete_rollups",
+          "a_success": false,
+          "b_success": false
+        },
+        {
+          "task_id": "MF-013",
+          "task_family": "bulk_upsert_staging_pipeline",
+          "a_success": false,
+          "b_success": false
+        },
+        {
+          "task_id": "MF-014",
+          "task_family": "data_transformation_priority_ordering",
+          "a_success": false,
+          "b_success": false
+        },
+        {
+          "task_id": "MF-015",
+          "task_family": "status_transition_audit_guard",
+          "a_success": false,
+          "b_success": false
+        }
+      ],
+      "comparison_key": "graph-sequential_vs_diff-sequential",
+      "holm_adjusted_p_value": null,
+      "exploratory_note": "Secondary comparison; Holm-Bonferroni adjusted across secondary arms."
+    },
+    {
+      "strategy_a": "graph-joint",
+      "strategy_b": "diff-joint",
+      "matched_pairs": 6,
+      "a_wins_b_fails": 0,
+      "b_wins_a_fails": 0,
+      "both_succeed": 0,
+      "both_fail": 6,
+      "rate_a": 0.0,
+      "rate_b": 0.0,
+      "absolute_rate_diff": 0.0,
+      "mcnemar_exact": {
+        "discordant_pairs": 0,
+        "b_wins": 0,
+        "c_losses": 0,
+        "p_value": null,
+        "undefined_zero_discordant": true,
+        "note": "No discordant pairs; exact two-sided McNemar p-value is undefined."
+      },
+      "per_task": [
+        {
+          "task_id": "MF-010",
+          "task_family": "deduplication_uniqueness_constraint",
+          "a_success": false,
+          "b_success": false
+        },
+        {
+          "task_id": "MF-011",
+          "task_family": "read_modify_write_counter",
+          "a_success": false,
+          "b_success": false
+        },
+        {
+          "task_id": "MF-012",
+          "task_family": "aggregation_soft_delete_rollups",
+          "a_success": false,
+          "b_success": false
+        },
+        {
+          "task_id": "MF-013",
+          "task_family": "bulk_upsert_staging_pipeline",
+          "a_success": false,
+          "b_success": false
+        },
+        {
+          "task_id": "MF-014",
+          "task_family": "data_transformation_priority_ordering",
+          "a_success": false,
+          "b_success": false
+        },
+        {
+          "task_id": "MF-015",
+          "task_family": "status_transition_audit_guard",
+          "a_success": false,
+          "b_success": false
+        }
+      ],
+      "comparison_key": "graph-joint_vs_diff-joint",
+      "holm_adjusted_p_value": null,
+      "exploratory_note": "Secondary comparison; Holm-Bonferroni adjusted across secondary arms."
+    },
+    {
+      "strategy_a": "diff-joint",
+      "strategy_b": "diff-sequential",
+      "matched_pairs": 6,
+      "a_wins_b_fails": 0,
+      "b_wins_a_fails": 0,
+      "both_succeed": 0,
+      "both_fail": 6,
+      "rate_a": 0.0,
+      "rate_b": 0.0,
+      "absolute_rate_diff": 0.0,
+      "mcnemar_exact": {
+        "discordant_pairs": 0,
+        "b_wins": 0,
+        "c_losses": 0,
+        "p_value": null,
+        "undefined_zero_discordant": true,
+        "note": "No discordant pairs; exact two-sided McNemar p-value is undefined."
+      },
+      "per_task": [
+        {
+          "task_id": "MF-010",
+          "task_family": "deduplication_uniqueness_constraint",
+          "a_success": false,
+          "b_success": false
+        },
+        {
+          "task_id": "MF-011",
+          "task_family": "read_modify_write_counter",
+          "a_success": false,
+          "b_success": false
+        },
+        {
+          "task_id": "MF-012",
+          "task_family": "aggregation_soft_delete_rollups",
+          "a_success": false,
+          "b_success": false
+        },
+        {
+          "task_id": "MF-013",
+          "task_family": "bulk_upsert_staging_pipeline",
+          "a_success": false,
+          "b_success": false
+        },
+        {
+          "task_id": "MF-014",
+          "task_family": "data_transformation_priority_ordering",
+          "a_success": false,
+          "b_success": false
+        },
+        {
+          "task_id": "MF-015",
+          "task_family": "status_transition_audit_guard",
+          "a_success": false,
+          "b_success": false
+        }
+      ],
+      "comparison_key": "diff-joint_vs_diff-sequential",
+      "holm_adjusted_p_value": null,
+      "exploratory_note": "Secondary comparison; Holm-Bonferroni adjusted across secondary arms."
+    },
+    {
+      "strategy_a": "graph-joint",
+      "strategy_b": "graph-sequential",
+      "matched_pairs": 6,
+      "a_wins_b_fails": 0,
+      "b_wins_a_fails": 0,
+      "both_succeed": 0,
+      "both_fail": 6,
+      "rate_a": 0.0,
+      "rate_b": 0.0,
+      "absolute_rate_diff": 0.0,
+      "mcnemar_exact": {
+        "discordant_pairs": 0,
+        "b_wins": 0,
+        "c_losses": 0,
+        "p_value": null,
+        "undefined_zero_discordant": true,
+        "note": "No discordant pairs; exact two-sided McNemar p-value is undefined."
+      },
+      "per_task": [
+        {
+          "task_id": "MF-010",
+          "task_family": "deduplication_uniqueness_constraint",
+          "a_success": false,
+          "b_success": false
+        },
+        {
+          "task_id": "MF-011",
+          "task_family": "read_modify_write_counter",
+          "a_success": false,
+          "b_success": false
+        },
+        {
+          "task_id": "MF-012",
+          "task_family": "aggregation_soft_delete_rollups",
+          "a_success": false,
+          "b_success": false
+        },
+        {
+          "task_id": "MF-013",
+          "task_family": "bulk_upsert_staging_pipeline",
+          "a_success": false,
+          "b_success": false
+        },
+        {
+          "task_id": "MF-014",
+          "task_family": "data_transformation_priority_ordering",
+          "a_success": false,
+          "b_success": false
+        },
+        {
+          "task_id": "MF-015",
+          "task_family": "status_transition_audit_guard",
+          "a_success": false,
+          "b_success": false
+        }
+      ],
+      "comparison_key": "graph-joint_vs_graph-sequential",
+      "holm_adjusted_p_value": null,
+      "exploratory_note": "Secondary comparison; Holm-Bonferroni adjusted across secondary arms."
+    }
+  ],
+  "factorial_summary": {
+    "complete_matched_blocks": 6,
+    "mean_graph_effect": 0.0,
+    "mean_feedback_effect": 0.0,
+    "mean_interaction": 0.0
+  },
+  "statistical_limitations": [
+    "Matched non-independent within-task outcomes evaluated only via paired exact tests.",
+    "Related tasks are aggregated by task_family before bootstrap resampling.",
+    "Small held-out repair sample size constrains statistical power for small/moderate effects."
+  ]
+}

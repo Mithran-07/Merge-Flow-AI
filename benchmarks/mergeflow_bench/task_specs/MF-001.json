@@ -1,0 +1,46 @@
+{
+  "author_exposure_note": "CP1 development task preserved; inspected during prompt development.",
+  "authorized_production_paths": [
+    "app/store.py"
+  ],
+  "dataset_split": "development",
+  "development_check_identity": [
+    "mf001_base_rw",
+    "mf001_cache_hits",
+    "mf001_bulk_visibility"
+  ],
+  "development_resource_budget": 6,
+  "development_workload_identity": "mf001_dev_wl_v1",
+  "development_workload_metric": "read_queries",
+  "difficulty_label": "medium",
+  "execution_adapter": "builtin_mf001_store",
+  "is_negative_control": false,
+  "is_repair_eligible": true,
+  "known_limitations": [
+    "Synthetic Python+SQLite single-connection fixture."
+  ],
+  "measurement_convention": "cp4-broker-query-count-v1",
+  "mechanism_summary": "Per-item read cache (X) serves stale prices after SQLite bulk updates (Y).",
+  "protected_final_resource_budget_identity": "protected-final-budget:c0fa61ae74ed9c10",
+  "protected_final_spec_identity": "protected-final-spec:9c7667b404ae226a",
+  "protected_final_workload_identity": "mf001_final_wl_v1",
+  "revisions": {
+    "base": "ce66aed3a0f92304d182642eb3be28a267c1851e",
+    "branch_x": "69319f2c0c1336084d3145f56a388e7f51f07036",
+    "branch_y": "98691a3260f478324b4f5ffba2c40239fcaacebb",
+    "merged": "0073fad34ea5d6614417b7d7e364a3813f40e41f"
+  },
+  "scenario_classification": "COMBINED_SEMANTIC_AND_PERFORMANCE_INTERFERENCE",
+  "supported_execution_backends": [
+    "hardened-docker"
+  ],
+  "task_family": "cache_consistency_invalidation",
+  "task_id": "MF-001",
+  "task_version": "1.0.0",
+  "title": "Product Price Cache and Bulk Price Updates",
+  "visible_feature_requirements": [
+    "mf001_base_rw: Single-item price read/update works",
+    "mf001_cache_hits: Repeated reads utilize price cache",
+    "mf001_bulk_visibility: Bulk price updates are immediately visible on reads"
+  ]
+}

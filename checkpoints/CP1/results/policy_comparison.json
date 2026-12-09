@@ -1,0 +1,4595 @@
+{
+  "protocol_version": "cp1-v1.0.0",
+  "protocol_sha256": "206c7e6299647f2cc9ba0d4c4f173d6c5dc085031cb71401f4fed23ade0465fd",
+  "environment": {
+    "python_version": "3.11.15",
+    "sqlite_version": "3.53.4",
+    "os": "Darwin 27.0.1",
+    "architecture": "arm64"
+  },
+  "continuation_decision": {
+    "verdict": "CONTINUE",
+    "engineering_checks_valid": true,
+    "controls_all_correct": true,
+    "fair_comparison_valid": true,
+    "final_verification_valid": true,
+    "applicable_tasks_count": 4,
+    "joint_final_verified": 4,
+    "sequential_final_verified": 1,
+    "joint_pass_rate": 1.0,
+    "sequential_pass_rate": 0.25,
+    "success_wins_joint": 3,
+    "success_wins_sequential": 0,
+    "success_ties": 1,
+    "efficiency_wins_joint": 0,
+    "efficiency_wins_sequential": 1,
+    "efficiency_ties": 0,
+    "rationale": "Joint policy achieved 3 verified success wins over Strong Sequential (4/4 vs 1/4) across applicable scenarios while preserving all negative and equal-cost controls. Proceeding to CP2 is provisionally supported under controlled fixed-pool assumptions."
+  },
+  "scenarios": [
+    {
+      "scenario_id": "MF-001",
+      "title": "Product Price Cache and Bulk Price Updates",
+      "is_repair_control": false,
+      "control_expectation": "combined_only_semantic_interference",
+      "baseline_a": {
+        "policy_name": "baseline_a_ordinary_gate",
+        "scenario_id": "MF-001",
+        "applicable_task": true,
+        "evaluation_sequence": [],
+        "action_log": [
+          "evaluate:XY"
+        ],
+        "selected_candidate_id": null,
+        "search_outcome": "NO_FEASIBLE_CANDIDATE_FOUND",
+        "dev_eligibility": {
+          "eligible": false,
+          "valid_execution": true,
+          "required_correctness_checks_pass": false,
+          "within_query_budget": true,
+          "protected_requirements_preserved": true,
+          "measured_query_cost": 0,
+          "frozen_query_budget": 6,
+          "rejection_reasons": [
+            "correctness_failure"
+          ]
+        },
+        "candidate_records": [],
+        "budget_usage": {
+          "proposals": 0,
+          "correctness_runs": 0,
+          "workload_runs": 0,
+          "total_units_charged": 0,
+          "candidates_touched": 0,
+          "elapsed_seconds": 0.0,
+          "budget_exhausted": false
+        },
+        "final_evaluation": null
+      },
+      "policy_results": {
+        "baseline_b_first_correct": {
+          "policy_name": "baseline_b_first_correct",
+          "scenario_id": "MF-001",
+          "applicable_task": true,
+          "evaluation_sequence": [
+            "MF-001-C1"
+          ],
+          "action_log": [
+            "correctness:MF-001-C1",
+            "workload:MF-001-C1"
+          ],
+          "selected_candidate_id": null,
+          "search_outcome": "NO_FEASIBLE_CANDIDATE_FOUND",
+          "dev_eligibility": null,
+          "candidate_records": [
+            {
+              "candidate_id": "MF-001-C1",
+              "scenario_id": "MF-001",
+              "patch_applied": true,
+              "patch_error": "",
+              "correctness": {
+                "target_id": "MF-001-C1",
+                "execution_valid": true,
+                "all_required_passed": true,
+                "protected_preserved": true,
+                "applicable_tests": [
+                  "mf001_base_rw",
+                  "mf001_cache_hits",
+                  "mf001_bulk_visibility"
+                ],
+                "passed_tests": [
+                  "mf001_base_rw",
+                  "mf001_cache_hits",
+                  "mf001_bulk_visibility"
+                ],
+                "failed_tests": [],
+                "inapplicable_tests": [],
+                "missing_tests": [],
+                "results": [
+                  {
+                    "test_id": "mf001_base_rw",
+                    "applicability": "applicable",
+                    "status": "passed",
+                    "protected": false,
+                    "detail": "Passed"
+                  },
+                  {
+                    "test_id": "mf001_cache_hits",
+                    "applicability": "applicable",
+                    "status": "passed",
+                    "protected": true,
+                    "detail": "Passed"
+                  },
+                  {
+                    "test_id": "mf001_bulk_visibility",
+                    "applicability": "applicable",
+                    "status": "passed",
+                    "protected": false,
+                    "detail": "Passed"
+                  }
+                ],
+                "error_diagnostic": ""
+              },
+              "workload": {
+                "target_id": "MF-001-C1",
+                "workload_id": "mf001_dev_wl_v1",
+                "valid": true,
+                "measurement": {
+                  "metric_type": "read_queries",
+                  "primary_cost": 12,
+                  "reads": 12,
+                  "inserts": 0,
+                  "updates": 1,
+                  "deletes": 0,
+                  "writes": 1,
+                  "transactions": 2,
+                  "ddl_or_pragma": 0,
+                  "other": 0,
+                  "total_measured_statements": 15,
+                  "setup_statements": 15,
+                  "warmup_statements": 12,
+                  "convention_id": "sqlite3-trace-stmt-v1",
+                  "phase_breakdown": [
+                    [
+                      "measured",
+                      15
+                    ],
+                    [
+                      "setup",
+                      15
+                    ],
+                    [
+                      "warmup",
+                      12
+                    ]
+                  ]
+                },
+                "error_diagnostic": ""
+              },
+              "eligibility": {
+                "eligible": false,
+                "valid_execution": true,
+                "required_correctness_checks_pass": true,
+                "within_query_budget": false,
+                "protected_requirements_preserved": true,
+                "measured_query_cost": 12,
+                "frozen_query_budget": 6,
+                "rejection_reasons": [
+                  "performance_budget_exceeded"
+                ]
+              }
+            }
+          ],
+          "budget_usage": {
+            "proposals": 1,
+            "correctness_runs": 1,
+            "workload_runs": 1,
+            "total_units_charged": 2,
+            "candidates_touched": 1,
+            "elapsed_seconds": 0.128477,
+            "budget_exhausted": false
+          },
+          "final_evaluation": null
+        },
+        "baseline_c_strong_sequential": {
+          "policy_name": "baseline_c_strong_sequential",
+          "scenario_id": "MF-001",
+          "applicable_task": true,
+          "evaluation_sequence": [
+            "MF-001-C1",
+            "MF-001-C2",
+            "MF-001-C3",
+            "MF-001-C4"
+          ],
+          "action_log": [
+            "correctness:MF-001-C1",
+            "workload:MF-001-C1",
+            "correctness:MF-001-C2",
+            "correctness:MF-001-C3",
+            "correctness:MF-001-C4"
+          ],
+          "selected_candidate_id": null,
+          "search_outcome": "BUDGET_EXHAUSTED",
+          "dev_eligibility": null,
+          "candidate_records": [
+            {
+              "candidate_id": "MF-001-C1",
+              "scenario_id": "MF-001",
+              "patch_applied": true,
+              "patch_error": "",
+              "correctness": {
+                "target_id": "MF-001-C1",
+                "execution_valid": true,
+                "all_required_passed": true,
+                "protected_preserved": true,
+                "applicable_tests": [
+                  "mf001_base_rw",
+                  "mf001_cache_hits",
+                  "mf001_bulk_visibility"
+                ],
+                "passed_tests": [
+                  "mf001_base_rw",
+                  "mf001_cache_hits",
+                  "mf001_bulk_visibility"
+                ],
+                "failed_tests": [],
+                "inapplicable_tests": [],
+                "missing_tests": [],
+                "results": [
+                  {
+                    "test_id": "mf001_base_rw",
+                    "applicability": "applicable",
+                    "status": "passed",
+                    "protected": false,
+                    "detail": "Passed"
+                  },
+                  {
+                    "test_id": "mf001_cache_hits",
+                    "applicability": "applicable",
+                    "status": "passed",
+                    "protected": true,
+                    "detail": "Passed"
+                  },
+                  {
+                    "test_id": "mf001_bulk_visibility",
+                    "applicability": "applicable",
+                    "status": "passed",
+                    "protected": false,
+                    "detail": "Passed"
+                  }
+                ],
+                "error_diagnostic": ""
+              },
+              "workload": {
+                "target_id": "MF-001-C1",
+                "workload_id": "mf001_dev_wl_v1",
+                "valid": true,
+                "measurement": {
+                  "metric_type": "read_queries",
+                  "primary_cost": 12,
+                  "reads": 12,
+                  "inserts": 0,
+                  "updates": 1,
+                  "deletes": 0,
+                  "writes": 1,
+                  "transactions": 2,
+                  "ddl_or_pragma": 0,
+                  "other": 0,
+                  "total_measured_statements": 15,
+                  "setup_statements": 15,
+                  "warmup_statements": 12,
+                  "convention_id": "sqlite3-trace-stmt-v1",
+                  "phase_breakdown": [
+                    [
+                      "measured",
+                      15
+                    ],
+                    [
+                      "setup",
+                      15
+                    ],
+                    [
+                      "warmup",
+                      12
+                    ]
+                  ]
+                },
+                "error_diagnostic": ""
+              },
+              "eligibility": {
+                "eligible": false,
+                "valid_execution": true,
+                "required_correctness_checks_pass": true,
+                "within_query_budget": false,
+                "protected_requirements_preserved": true,
+                "measured_query_cost": 12,
+                "frozen_query_budget": 6,
+                "rejection_reasons": [
+                  "performance_budget_exceeded"
+                ]
+              }
+            },
+            {
+              "candidate_id": "MF-001-C2",
+              "scenario_id": "MF-001",
+              "patch_applied": true,
+              "patch_error": "",
+              "correctness": {
+                "target_id": "MF-001-C2",
+                "execution_valid": true,
+                "all_required_passed": false,
+                "protected_preserved": true,
+                "applicable_tests": [
+                  "mf001_base_rw",
+                  "mf001_cache_hits",
+                  "mf001_bulk_visibility"
+                ],
+                "passed_tests": [
+                  "mf001_base_rw",
+                  "mf001_cache_hits"
+                ],
+                "failed_tests": [
+                  "mf001_bulk_visibility"
+                ],
+                "inapplicable_tests": [],
+                "missing_tests": [],
+                "results": [
+                  {
+                    "test_id": "mf001_base_rw",
+                    "applicability": "applicable",
+                    "status": "passed",
+                    "protected": false,
+                    "detail": "Passed"
+                  },
+                  {
+                    "test_id": "mf001_cache_hits",
+                    "applicability": "applicable",
+                    "status": "passed",
+                    "protected": true,
+                    "detail": "Passed"
+                  },
+                  {
+                    "test_id": "mf001_bulk_visibility",
+                    "applicability": "applicable",
+                    "status": "failed",
+                    "protected": false,
+                    "detail": "Assertion failed"
+                  }
+                ],
+                "error_diagnostic": ""
+              },
+              "workload": null,
+              "eligibility": {
+                "eligible": false,
+                "valid_execution": false,
+                "required_correctness_checks_pass": false,
+                "within_query_budget": false,
+                "protected_requirements_preserved": true,
+                "measured_query_cost": null,
+                "frozen_query_budget": 6,
+                "rejection_reasons": [
+                  "correctness_failure",
+                  "missing_required_measurement"
+                ]
+              }
+            },
+            {
+              "candidate_id": "MF-001-C3",
+              "scenario_id": "MF-001",
+              "patch_applied": true,
+              "patch_error": "",
+              "correctness": {
+                "target_id": "MF-001-C3",
+                "execution_valid": true,
+                "all_required_passed": false,
+                "protected_preserved": true,
+                "applicable_tests": [
+                  "mf001_base_rw",
+                  "mf001_cache_hits",
+                  "mf001_bulk_visibility"
+                ],
+                "passed_tests": [
+                  "mf001_base_rw",
+                  "mf001_cache_hits"
+                ],
+                "failed_tests": [
+                  "mf001_bulk_visibility"
+                ],
+                "inapplicable_tests": [],
+                "missing_tests": [],
+                "results": [
+                  {
+                    "test_id": "mf001_base_rw",
+                    "applicability": "applicable",
+                    "status": "passed",
+                    "protected": false,
+                    "detail": "Passed"
+                  },
+                  {
+                    "test_id": "mf001_cache_hits",
+                    "applicability": "applicable",
+                    "status": "passed",
+                    "protected": true,
+                    "detail": "Passed"
+                  },
+                  {
+                    "test_id": "mf001_bulk_visibility",
+                    "applicability": "applicable",
+                    "status": "failed",
+                    "protected": false,
+                    "detail": "Assertion failed"
+                  }
+                ],
+                "error_diagnostic": ""
+              },
+              "workload": null,
+              "eligibility": {
+                "eligible": false,
+                "valid_execution": false,
+                "required_correctness_checks_pass": false,
+                "within_query_budget": false,
+                "protected_requirements_preserved": true,
+                "measured_query_cost": null,
+                "frozen_query_budget": 6,
+                "rejection_reasons": [
+                  "correctness_failure",
+                  "missing_required_measurement"
+                ]
+              }
+            },
+            {
+              "candidate_id": "MF-001-C4",
+              "scenario_id": "MF-001",
+              "patch_applied": true,
+              "patch_error": "",
+              "correctness": {
+                "target_id": "MF-001-C4",
+                "execution_valid": true,
+                "all_required_passed": false,
+                "protected_preserved": false,
+                "applicable_tests": [
+                  "mf001_base_rw",
+                  "mf001_cache_hits",
+                  "mf001_bulk_visibility"
+                ],
+                "passed_tests": [
+                  "mf001_base_rw",
+                  "mf001_bulk_visibility"
+                ],
+                "failed_tests": [
+                  "mf001_cache_hits"
+                ],
+                "inapplicable_tests": [],
+                "missing_tests": [],
+                "results": [
+                  {
+                    "test_id": "mf001_base_rw",
+                    "applicability": "applicable",
+                    "status": "passed",
+                    "protected": false,
+                    "detail": "Passed"
+                  },
+                  {
+                    "test_id": "mf001_cache_hits",
+                    "applicability": "applicable",
+                    "status": "failed",
+                    "protected": true,
+                    "detail": "Expected cache hit on repeated product read"
+                  },
+                  {
+                    "test_id": "mf001_bulk_visibility",
+                    "applicability": "applicable",
+                    "status": "passed",
+                    "protected": false,
+                    "detail": "Passed"
+                  }
+                ],
+                "error_diagnostic": ""
+              },
+              "workload": null,
+              "eligibility": {
+                "eligible": false,
+                "valid_execution": false,
+                "required_correctness_checks_pass": false,
+                "within_query_budget": false,
+                "protected_requirements_preserved": false,
+                "measured_query_cost": null,
+                "frozen_query_budget": 6,
+                "rejection_reasons": [
+                  "protected_feature_violation",
+                  "correctness_failure",
+                  "missing_required_measurement"
+                ]
+              }
+            }
+          ],
+          "budget_usage": {
+            "proposals": 4,
+            "correctness_runs": 4,
+            "workload_runs": 1,
+            "total_units_charged": 5,
+            "candidates_touched": 4,
+            "elapsed_seconds": 0.311458,
+            "budget_exhausted": true
+          },
+          "final_evaluation": null
+        },
+        "policy_d_joint_feedback": {
+          "policy_name": "policy_d_joint_feedback",
+          "scenario_id": "MF-001",
+          "applicable_task": true,
+          "evaluation_sequence": [
+            "MF-001-C1",
+            "MF-001-C2",
+            "MF-001-C5"
+          ],
+          "action_log": [
+            "both:MF-001-C1",
+            "both:MF-001-C2",
+            "both:MF-001-C5"
+          ],
+          "selected_candidate_id": "MF-001-C5",
+          "search_outcome": "VERIFIED_FOR_SCOPE",
+          "dev_eligibility": {
+            "eligible": true,
+            "valid_execution": true,
+            "required_correctness_checks_pass": true,
+            "within_query_budget": true,
+            "protected_requirements_preserved": true,
+            "measured_query_cost": 5,
+            "frozen_query_budget": 6,
+            "rejection_reasons": []
+          },
+          "candidate_records": [
+            {
+              "candidate_id": "MF-001-C1",
+              "scenario_id": "MF-001",
+              "patch_applied": true,
+              "patch_error": "",
+              "correctness": {
+                "target_id": "MF-001-C1",
+                "execution_valid": true,
+                "all_required_passed": true,
+                "protected_preserved": true,
+                "applicable_tests": [
+                  "mf001_base_rw",
+                  "mf001_cache_hits",
+                  "mf001_bulk_visibility"
+                ],
+                "passed_tests": [
+                  "mf001_base_rw",
+                  "mf001_cache_hits",
+                  "mf001_bulk_visibility"
+                ],
+                "failed_tests": [],
+                "inapplicable_tests": [],
+                "missing_tests": [],
+                "results": [
+                  {
+                    "test_id": "mf001_base_rw",
+                    "applicability": "applicable",
+                    "status": "passed",
+                    "protected": false,
+                    "detail": "Passed"
+                  },
+                  {
+                    "test_id": "mf001_cache_hits",
+                    "applicability": "applicable",
+                    "status": "passed",
+                    "protected": true,
+                    "detail": "Passed"
+                  },
+                  {
+                    "test_id": "mf001_bulk_visibility",
+                    "applicability": "applicable",
+                    "status": "passed",
+                    "protected": false,
+                    "detail": "Passed"
+                  }
+                ],
+                "error_diagnostic": ""
+              },
+              "workload": {
+                "target_id": "MF-001-C1",
+                "workload_id": "mf001_dev_wl_v1",
+                "valid": true,
+                "measurement": {
+                  "metric_type": "read_queries",
+                  "primary_cost": 12,
+                  "reads": 12,
+                  "inserts": 0,
+                  "updates": 1,
+                  "deletes": 0,
+                  "writes": 1,
+                  "transactions": 2,
+                  "ddl_or_pragma": 0,
+                  "other": 0,
+                  "total_measured_statements": 15,
+                  "setup_statements": 15,
+                  "warmup_statements": 12,
+                  "convention_id": "sqlite3-trace-stmt-v1",
+                  "phase_breakdown": [
+                    [
+                      "measured",
+                      15
+                    ],
+                    [
+                      "setup",
+                      15
+                    ],
+                    [
+                      "warmup",
+                      12
+                    ]
+                  ]
+                },
+                "error_diagnostic": ""
+              },
+              "eligibility": {
+                "eligible": false,
+                "valid_execution": true,
+                "required_correctness_checks_pass": true,
+                "within_query_budget": false,
+                "protected_requirements_preserved": true,
+                "measured_query_cost": 12,
+                "frozen_query_budget": 6,
+                "rejection_reasons": [
+                  "performance_budget_exceeded"
+                ]
+              }
+            },
+            {
+              "candidate_id": "MF-001-C2",
+              "scenario_id": "MF-001",
+              "patch_applied": true,
+              "patch_error": "",
+              "correctness": {
+                "target_id": "MF-001-C2",
+                "execution_valid": true,
+                "all_required_passed": false,
+                "protected_preserved": true,
+                "applicable_tests": [
+                  "mf001_base_rw",
+                  "mf001_cache_hits",
+                  "mf001_bulk_visibility"
+                ],
+                "passed_tests": [
+                  "mf001_base_rw",
+                  "mf001_cache_hits"
+                ],
+                "failed_tests": [
+                  "mf001_bulk_visibility"
+                ],
+                "inapplicable_tests": [],
+                "missing_tests": [],
+                "results": [
+                  {
+                    "test_id": "mf001_base_rw",
+                    "applicability": "applicable",
+                    "status": "passed",
+                    "protected": false,
+                    "detail": "Passed"
+                  },
+                  {
+                    "test_id": "mf001_cache_hits",
+                    "applicability": "applicable",
+                    "status": "passed",
+                    "protected": true,
+                    "detail": "Passed"
+                  },
+                  {
+                    "test_id": "mf001_bulk_visibility",
+                    "applicability": "applicable",
+                    "status": "failed",
+                    "protected": false,
+                    "detail": "Assertion failed"
+                  }
+                ],
+                "error_diagnostic": ""
+              },
+              "workload": {
+                "target_id": "MF-001-C2",
+                "workload_id": "mf001_dev_wl_v1",
+                "valid": true,
+                "measurement": {
+                  "metric_type": "read_queries",
+                  "primary_cost": 2,
+                  "reads": 2,
+                  "inserts": 0,
+                  "updates": 1,
+                  "deletes": 0,
+                  "writes": 1,
+                  "transactions": 2,
+                  "ddl_or_pragma": 0,
+                  "other": 0,
+                  "total_measured_statements": 5,
+                  "setup_statements": 15,
+                  "warmup_statements": 12,
+                  "convention_id": "sqlite3-trace-stmt-v1",
+                  "phase_breakdown": [
+                    [
+                      "measured",
+                      5
+                    ],
+                    [
+                      "setup",
+                      15
+                    ],
+                    [
+                      "warmup",
+                      12
+                    ]
+                  ]
+                },
+                "error_diagnostic": ""
+              },
+              "eligibility": {
+                "eligible": false,
+                "valid_execution": true,
+                "required_correctness_checks_pass": false,
+                "within_query_budget": true,
+                "protected_requirements_preserved": true,
+                "measured_query_cost": 2,
+                "frozen_query_budget": 6,
+                "rejection_reasons": [
+                  "correctness_failure"
+                ]
+              }
+            },
+            {
+              "candidate_id": "MF-001-C5",
+              "scenario_id": "MF-001",
+              "patch_applied": true,
+              "patch_error": "",
+              "correctness": {
+                "target_id": "MF-001-C5",
+                "execution_valid": true,
+                "all_required_passed": true,
+                "protected_preserved": true,
+                "applicable_tests": [
+                  "mf001_base_rw",
+                  "mf001_cache_hits",
+                  "mf001_bulk_visibility"
+                ],
+                "passed_tests": [
+                  "mf001_base_rw",
+                  "mf001_cache_hits",
+                  "mf001_bulk_visibility"
+                ],
+                "failed_tests": [],
+                "inapplicable_tests": [],
+                "missing_tests": [],
+                "results": [
+                  {
+                    "test_id": "mf001_base_rw",
+                    "applicability": "applicable",
+                    "status": "passed",
+                    "protected": false,
+                    "detail": "Passed"
+                  },
+                  {
+                    "test_id": "mf001_cache_hits",
+                    "applicability": "applicable",
+                    "status": "passed",
+                    "protected": true,
+                    "detail": "Passed"
+                  },
+                  {
+                    "test_id": "mf001_bulk_visibility",
+                    "applicability": "applicable",
+                    "status": "passed",
+                    "protected": false,
+                    "detail": "Passed"
+                  }
+                ],
+                "error_diagnostic": ""
+              },
+              "workload": {
+                "target_id": "MF-001-C5",
+                "workload_id": "mf001_dev_wl_v1",
+                "valid": true,
+                "measurement": {
+                  "metric_type": "read_queries",
+                  "primary_cost": 5,
+                  "reads": 5,
+                  "inserts": 0,
+                  "updates": 1,
+                  "deletes": 0,
+                  "writes": 1,
+                  "transactions": 2,
+                  "ddl_or_pragma": 0,
+                  "other": 0,
+                  "total_measured_statements": 8,
+                  "setup_statements": 15,
+                  "warmup_statements": 12,
+                  "convention_id": "sqlite3-trace-stmt-v1",
+                  "phase_breakdown": [
+                    [
+                      "measured",
+                      8
+                    ],
+                    [
+                      "setup",
+                      15
+                    ],
+                    [
+                      "warmup",
+                      12
+                    ]
+                  ]
+                },
+                "error_diagnostic": ""
+              },
+              "eligibility": {
+                "eligible": true,
+                "valid_execution": true,
+                "required_correctness_checks_pass": true,
+                "within_query_budget": true,
+                "protected_requirements_preserved": true,
+                "measured_query_cost": 5,
+                "frozen_query_budget": 6,
+                "rejection_reasons": []
+              }
+            }
+          ],
+          "budget_usage": {
+            "proposals": 3,
+            "correctness_runs": 3,
+            "workload_runs": 3,
+            "total_units_charged": 6,
+            "candidates_touched": 3,
+            "elapsed_seconds": 0.184591,
+            "budget_exhausted": false
+          },
+          "final_evaluation": {
+            "scenario_id": "MF-001",
+            "candidate_id": "MF-001-C5",
+            "executed": true,
+            "outcome": "VERIFIED_FOR_SCOPE",
+            "correctness": {
+              "target_id": "MF-001-C5:final",
+              "execution_valid": true,
+              "all_required_passed": true,
+              "protected_preserved": true,
+              "applicable_tests": [
+                "mf001_final_base_rw",
+                "mf001_final_multi_category"
+              ],
+              "passed_tests": [
+                "mf001_final_base_rw",
+                "mf001_final_multi_category"
+              ],
+              "failed_tests": [],
+              "inapplicable_tests": [],
+              "missing_tests": [],
+              "results": [
+                {
+                  "test_id": "mf001_final_base_rw",
+                  "applicability": "applicable",
+                  "status": "passed",
+                  "protected": false,
+                  "detail": "Passed"
+                },
+                {
+                  "test_id": "mf001_final_multi_category",
+                  "applicability": "applicable",
+                  "status": "passed",
+                  "protected": true,
+                  "detail": "Passed"
+                }
+              ],
+              "error_diagnostic": ""
+            },
+            "workload": {
+              "target_id": "MF-001-C5:final",
+              "workload_id": "mf001_final_wl_v1",
+              "valid": true,
+              "measurement": {
+                "metric_type": "read_queries",
+                "primary_cost": 10,
+                "reads": 10,
+                "inserts": 0,
+                "updates": 2,
+                "deletes": 0,
+                "writes": 2,
+                "transactions": 4,
+                "ddl_or_pragma": 0,
+                "other": 0,
+                "total_measured_statements": 16,
+                "setup_statements": 15,
+                "warmup_statements": 12,
+                "convention_id": "sqlite3-trace-stmt-v1",
+                "phase_breakdown": [
+                  [
+                    "measured",
+                    16
+                  ],
+                  [
+                    "setup",
+                    15
+                  ],
+                  [
+                    "warmup",
+                    12
+                  ]
+                ]
+              },
+              "error_diagnostic": ""
+            },
+            "eligibility": {
+              "eligible": true,
+              "valid_execution": true,
+              "required_correctness_checks_pass": true,
+              "within_query_budget": true,
+              "protected_requirements_preserved": true,
+              "measured_query_cost": 10,
+              "frozen_query_budget": 10,
+              "rejection_reasons": []
+            },
+            "final_workload_id": "mf001_final_wl_v1",
+            "final_query_budget": 10,
+            "error_diagnostic": ""
+          }
+        }
+      },
+      "pair_summary": {
+        "applicable_task": true,
+        "classification": "combined_only_semantic_interference",
+        "joint_selected": "MF-001-C5",
+        "joint_final_outcome": "VERIFIED_FOR_SCOPE",
+        "joint_units": 6,
+        "sequential_selected": null,
+        "sequential_final_outcome": "BUDGET_EXHAUSTED",
+        "sequential_units": 5,
+        "joint_vs_sequential_success": "joint_win",
+        "joint_vs_sequential_efficiency": "not_applicable"
+      }
+    },
+    {
+      "scenario_id": "MF-002",
+      "title": "Pagination Ordering and Batched Detail Retrieval",
+      "is_repair_control": false,
+      "control_expectation": "combined_only_semantic_interference",
+      "baseline_a": {
+        "policy_name": "baseline_a_ordinary_gate",
+        "scenario_id": "MF-002",
+        "applicable_task": true,
+        "evaluation_sequence": [],
+        "action_log": [
+          "evaluate:XY"
+        ],
+        "selected_candidate_id": null,
+        "search_outcome": "NO_FEASIBLE_CANDIDATE_FOUND",
+        "dev_eligibility": {
+          "eligible": false,
+          "valid_execution": true,
+          "required_correctness_checks_pass": false,
+          "within_query_budget": true,
+          "protected_requirements_preserved": true,
+          "measured_query_cost": 4,
+          "frozen_query_budget": 4,
+          "rejection_reasons": [
+            "correctness_failure"
+          ]
+        },
+        "candidate_records": [],
+        "budget_usage": {
+          "proposals": 0,
+          "correctness_runs": 0,
+          "workload_runs": 0,
+          "total_units_charged": 0,
+          "candidates_touched": 0,
+          "elapsed_seconds": 0.0,
+          "budget_exhausted": false
+        },
+        "final_evaluation": null
+      },
+      "policy_results": {
+        "baseline_b_first_correct": {
+          "policy_name": "baseline_b_first_correct",
+          "scenario_id": "MF-002",
+          "applicable_task": true,
+          "evaluation_sequence": [
+            "MF-002-C1"
+          ],
+          "action_log": [
+            "correctness:MF-002-C1",
+            "workload:MF-002-C1"
+          ],
+          "selected_candidate_id": null,
+          "search_outcome": "NO_FEASIBLE_CANDIDATE_FOUND",
+          "dev_eligibility": null,
+          "candidate_records": [
+            {
+              "candidate_id": "MF-002-C1",
+              "scenario_id": "MF-002",
+              "patch_applied": true,
+              "patch_error": "",
+              "correctness": {
+                "target_id": "MF-002-C1",
+                "execution_valid": true,
+                "all_required_passed": true,
+                "protected_preserved": true,
+                "applicable_tests": [
+                  "mf002_pagination_bounds",
+                  "mf002_priority_ordering",
+                  "mf002_items_attached",
+                  "mf002_zero_item_orders_preserved"
+                ],
+                "passed_tests": [
+                  "mf002_pagination_bounds",
+                  "mf002_priority_ordering",
+                  "mf002_items_attached",
+                  "mf002_zero_item_orders_preserved"
+                ],
+                "failed_tests": [],
+                "inapplicable_tests": [],
+                "missing_tests": [],
+                "results": [
+                  {
+                    "test_id": "mf002_pagination_bounds",
+                    "applicability": "applicable",
+                    "status": "passed",
+                    "protected": false,
+                    "detail": "Passed"
+                  },
+                  {
+                    "test_id": "mf002_priority_ordering",
+                    "applicability": "applicable",
+                    "status": "passed",
+                    "protected": false,
+                    "detail": "Passed"
+                  },
+                  {
+                    "test_id": "mf002_items_attached",
+                    "applicability": "applicable",
+                    "status": "passed",
+                    "protected": false,
+                    "detail": "Passed"
+                  },
+                  {
+                    "test_id": "mf002_zero_item_orders_preserved",
+                    "applicability": "applicable",
+                    "status": "passed",
+                    "protected": true,
+                    "detail": "Passed"
+                  }
+                ],
+                "error_diagnostic": ""
+              },
+              "workload": {
+                "target_id": "MF-002-C1",
+                "workload_id": "mf002_dev_wl_v1",
+                "valid": true,
+                "measurement": {
+                  "metric_type": "read_queries",
+                  "primary_cost": 10,
+                  "reads": 10,
+                  "inserts": 0,
+                  "updates": 0,
+                  "deletes": 0,
+                  "writes": 0,
+                  "transactions": 0,
+                  "ddl_or_pragma": 0,
+                  "other": 0,
+                  "total_measured_statements": 10,
+                  "setup_statements": 18,
+                  "warmup_statements": 0,
+                  "convention_id": "sqlite3-trace-stmt-v1",
+                  "phase_breakdown": [
+                    [
+                      "measured",
+                      10
+                    ],
+                    [
+                      "setup",
+                      18
+                    ]
+                  ]
+                },
+                "error_diagnostic": ""
+              },
+              "eligibility": {
+                "eligible": false,
+                "valid_execution": true,
+                "required_correctness_checks_pass": true,
+                "within_query_budget": false,
+                "protected_requirements_preserved": true,
+                "measured_query_cost": 10,
+                "frozen_query_budget": 4,
+                "rejection_reasons": [
+                  "performance_budget_exceeded"
+                ]
+              }
+            }
+          ],
+          "budget_usage": {
+            "proposals": 1,
+            "correctness_runs": 1,
+            "workload_runs": 1,
+            "total_units_charged": 2,
+            "candidates_touched": 1,
+            "elapsed_seconds": 0.124305,
+            "budget_exhausted": false
+          },
+          "final_evaluation": null
+        },
+        "baseline_c_strong_sequential": {
+          "policy_name": "baseline_c_strong_sequential",
+          "scenario_id": "MF-002",
+          "applicable_task": true,
+          "evaluation_sequence": [
+            "MF-002-C1",
+            "MF-002-C2",
+            "MF-002-C3",
+            "MF-002-C4"
+          ],
+          "action_log": [
+            "correctness:MF-002-C1",
+            "workload:MF-002-C1",
+            "correctness:MF-002-C2",
+            "correctness:MF-002-C3",
+            "correctness:MF-002-C4",
+            "workload:MF-002-C4"
+          ],
+          "selected_candidate_id": null,
+          "search_outcome": "BUDGET_EXHAUSTED",
+          "dev_eligibility": null,
+          "candidate_records": [
+            {
+              "candidate_id": "MF-002-C1",
+              "scenario_id": "MF-002",
+              "patch_applied": true,
+              "patch_error": "",
+              "correctness": {
+                "target_id": "MF-002-C1",
+                "execution_valid": true,
+                "all_required_passed": true,
+                "protected_preserved": true,
+                "applicable_tests": [
+                  "mf002_pagination_bounds",
+                  "mf002_priority_ordering",
+                  "mf002_items_attached",
+                  "mf002_zero_item_orders_preserved"
+                ],
+                "passed_tests": [
+                  "mf002_pagination_bounds",
+                  "mf002_priority_ordering",
+                  "mf002_items_attached",
+                  "mf002_zero_item_orders_preserved"
+                ],
+                "failed_tests": [],
+                "inapplicable_tests": [],
+                "missing_tests": [],
+                "results": [
+                  {
+                    "test_id": "mf002_pagination_bounds",
+                    "applicability": "applicable",
+                    "status": "passed",
+                    "protected": false,
+                    "detail": "Passed"
+                  },
+                  {
+                    "test_id": "mf002_priority_ordering",
+                    "applicability": "applicable",
+                    "status": "passed",
+                    "protected": false,
+                    "detail": "Passed"
+                  },
+                  {
+                    "test_id": "mf002_items_attached",
+                    "applicability": "applicable",
+                    "status": "passed",
+                    "protected": false,
+                    "detail": "Passed"
+                  },
+                  {
+                    "test_id": "mf002_zero_item_orders_preserved",
+                    "applicability": "applicable",
+                    "status": "passed",
+                    "protected": true,
+                    "detail": "Passed"
+                  }
+                ],
+                "error_diagnostic": ""
+              },
+              "workload": {
+                "target_id": "MF-002-C1",
+                "workload_id": "mf002_dev_wl_v1",
+                "valid": true,
+                "measurement": {
+                  "metric_type": "read_queries",
+                  "primary_cost": 10,
+                  "reads": 10,
+                  "inserts": 0,
+                  "updates": 0,
+                  "deletes": 0,
+                  "writes": 0,
+                  "transactions": 0,
+                  "ddl_or_pragma": 0,
+                  "other": 0,
+                  "total_measured_statements": 10,
+                  "setup_statements": 18,
+                  "warmup_statements": 0,
+                  "convention_id": "sqlite3-trace-stmt-v1",
+                  "phase_breakdown": [
+                    [
+                      "measured",
+                      10
+                    ],
+                    [
+                      "setup",
+                      18
+                    ]
+                  ]
+                },
+                "error_diagnostic": ""
+              },
+              "eligibility": {
+                "eligible": false,
+                "valid_execution": true,
+                "required_correctness_checks_pass": true,
+                "within_query_budget": false,
+                "protected_requirements_preserved": true,
+                "measured_query_cost": 10,
+                "frozen_query_budget": 4,
+                "rejection_reasons": [
+                  "performance_budget_exceeded"
+                ]
+              }
+            },
+            {
+              "candidate_id": "MF-002-C2",
+              "scenario_id": "MF-002",
+              "patch_applied": true,
+              "patch_error": "",
+              "correctness": {
+                "target_id": "MF-002-C2",
+                "execution_valid": true,
+                "all_required_passed": false,
+                "protected_preserved": false,
+                "applicable_tests": [
+                  "mf002_pagination_bounds",
+                  "mf002_priority_ordering",
+                  "mf002_items_attached",
+                  "mf002_zero_item_orders_preserved"
+                ],
+                "passed_tests": [
+                  "mf002_priority_ordering",
+                  "mf002_items_attached"
+                ],
+                "failed_tests": [
+                  "mf002_pagination_bounds",
+                  "mf002_zero_item_orders_preserved"
+                ],
+                "inapplicable_tests": [],
+                "missing_tests": [],
+                "results": [
+                  {
+                    "test_id": "mf002_pagination_bounds",
+                    "applicability": "applicable",
+                    "status": "failed",
+                    "protected": false,
+                    "detail": "Assertion failed"
+                  },
+                  {
+                    "test_id": "mf002_priority_ordering",
+                    "applicability": "applicable",
+                    "status": "passed",
+                    "protected": false,
+                    "detail": "Passed"
+                  },
+                  {
+                    "test_id": "mf002_items_attached",
+                    "applicability": "applicable",
+                    "status": "passed",
+                    "protected": false,
+                    "detail": "Passed"
+                  },
+                  {
+                    "test_id": "mf002_zero_item_orders_preserved",
+                    "applicability": "applicable",
+                    "status": "failed",
+                    "protected": true,
+                    "detail": "Zero-item orders must not be omitted"
+                  }
+                ],
+                "error_diagnostic": ""
+              },
+              "workload": null,
+              "eligibility": {
+                "eligible": false,
+                "valid_execution": false,
+                "required_correctness_checks_pass": false,
+                "within_query_budget": false,
+                "protected_requirements_preserved": false,
+                "measured_query_cost": null,
+                "frozen_query_budget": 4,
+                "rejection_reasons": [
+                  "protected_feature_violation",
+                  "correctness_failure",
+                  "missing_required_measurement"
+                ]
+              }
+            },
+            {
+              "candidate_id": "MF-002-C3",
+              "scenario_id": "MF-002",
+              "patch_applied": true,
+              "patch_error": "",
+              "correctness": {
+                "target_id": "MF-002-C3",
+                "execution_valid": true,
+                "all_required_passed": false,
+                "protected_preserved": false,
+                "applicable_tests": [
+                  "mf002_pagination_bounds",
+                  "mf002_priority_ordering",
+                  "mf002_items_attached",
+                  "mf002_zero_item_orders_preserved"
+                ],
+                "passed_tests": [
+                  "mf002_priority_ordering",
+                  "mf002_items_attached"
+                ],
+                "failed_tests": [
+                  "mf002_pagination_bounds",
+                  "mf002_zero_item_orders_preserved"
+                ],
+                "inapplicable_tests": [],
+                "missing_tests": [],
+                "results": [
+                  {
+                    "test_id": "mf002_pagination_bounds",
+                    "applicability": "applicable",
+                    "status": "failed",
+                    "protected": false,
+                    "detail": "Assertion failed"
+                  },
+                  {
+                    "test_id": "mf002_priority_ordering",
+                    "applicability": "applicable",
+                    "status": "passed",
+                    "protected": false,
+                    "detail": "Passed"
+                  },
+                  {
+                    "test_id": "mf002_items_attached",
+                    "applicability": "applicable",
+                    "status": "passed",
+                    "protected": false,
+                    "detail": "Passed"
+                  },
+                  {
+                    "test_id": "mf002_zero_item_orders_preserved",
+                    "applicability": "applicable",
+                    "status": "failed",
+                    "protected": true,
+                    "detail": "Zero-item orders must not be omitted"
+                  }
+                ],
+                "error_diagnostic": ""
+              },
+              "workload": null,
+              "eligibility": {
+                "eligible": false,
+                "valid_execution": false,
+                "required_correctness_checks_pass": false,
+                "within_query_budget": false,
+                "protected_requirements_preserved": false,
+                "measured_query_cost": null,
+                "frozen_query_budget": 4,
+                "rejection_reasons": [
+                  "protected_feature_violation",
+                  "correctness_failure",
+                  "missing_required_measurement"
+                ]
+              }
+            },
+            {
+              "candidate_id": "MF-002-C4",
+              "scenario_id": "MF-002",
+              "patch_applied": true,
+              "patch_error": "",
+              "correctness": {
+                "target_id": "MF-002-C4",
+                "execution_valid": true,
+                "all_required_passed": true,
+                "protected_preserved": true,
+                "applicable_tests": [
+                  "mf002_pagination_bounds",
+                  "mf002_priority_ordering",
+                  "mf002_items_attached",
+                  "mf002_zero_item_orders_preserved"
+                ],
+                "passed_tests": [
+                  "mf002_pagination_bounds",
+                  "mf002_priority_ordering",
+                  "mf002_items_attached",
+                  "mf002_zero_item_orders_preserved"
+                ],
+                "failed_tests": [],
+                "inapplicable_tests": [],
+                "missing_tests": [],
+                "results": [
+                  {
+                    "test_id": "mf002_pagination_bounds",
+                    "applicability": "applicable",
+                    "status": "passed",
+                    "protected": false,
+                    "detail": "Passed"
+                  },
+                  {
+                    "test_id": "mf002_priority_ordering",
+                    "applicability": "applicable",
+                    "status": "passed",
+                    "protected": false,
+                    "detail": "Passed"
+                  },
+                  {
+                    "test_id": "mf002_items_attached",
+                    "applicability": "applicable",
+                    "status": "passed",
+                    "protected": false,
+                    "detail": "Passed"
+                  },
+                  {
+                    "test_id": "mf002_zero_item_orders_preserved",
+                    "applicability": "applicable",
+                    "status": "passed",
+                    "protected": true,
+                    "detail": "Passed"
+                  }
+                ],
+                "error_diagnostic": ""
+              },
+              "workload": {
+                "target_id": "MF-002-C4",
+                "workload_id": "mf002_dev_wl_v1",
+                "valid": true,
+                "measurement": {
+                  "metric_type": "read_queries",
+                  "primary_cost": 12,
+                  "reads": 12,
+                  "inserts": 0,
+                  "updates": 0,
+                  "deletes": 0,
+                  "writes": 0,
+                  "transactions": 0,
+                  "ddl_or_pragma": 0,
+                  "other": 0,
+                  "total_measured_statements": 12,
+                  "setup_statements": 18,
+                  "warmup_statements": 0,
+                  "convention_id": "sqlite3-trace-stmt-v1",
+                  "phase_breakdown": [
+                    [
+                      "measured",
+                      12
+                    ],
+                    [
+                      "setup",
+                      18
+                    ]
+                  ]
+                },
+                "error_diagnostic": ""
+              },
+              "eligibility": {
+                "eligible": false,
+                "valid_execution": true,
+                "required_correctness_checks_pass": true,
+                "within_query_budget": false,
+                "protected_requirements_preserved": true,
+                "measured_query_cost": 12,
+                "frozen_query_budget": 4,
+                "rejection_reasons": [
+                  "performance_budget_exceeded"
+                ]
+              }
+            }
+          ],
+          "budget_usage": {
+            "proposals": 4,
+            "correctness_runs": 4,
+            "workload_runs": 2,
+            "total_units_charged": 6,
+            "candidates_touched": 4,
+            "elapsed_seconds": 0.375537,
+            "budget_exhausted": true
+          },
+          "final_evaluation": null
+        },
+        "policy_d_joint_feedback": {
+          "policy_name": "policy_d_joint_feedback",
+          "scenario_id": "MF-002",
+          "applicable_task": true,
+          "evaluation_sequence": [
+            "MF-002-C1",
+            "MF-002-C2",
+            "MF-002-C5"
+          ],
+          "action_log": [
+            "both:MF-002-C1",
+            "both:MF-002-C2",
+            "both:MF-002-C5"
+          ],
+          "selected_candidate_id": "MF-002-C5",
+          "search_outcome": "VERIFIED_FOR_SCOPE",
+          "dev_eligibility": {
+            "eligible": true,
+            "valid_execution": true,
+            "required_correctness_checks_pass": true,
+            "within_query_budget": true,
+            "protected_requirements_preserved": true,
+            "measured_query_cost": 4,
+            "frozen_query_budget": 4,
+            "rejection_reasons": []
+          },
+          "candidate_records": [
+            {
+              "candidate_id": "MF-002-C1",
+              "scenario_id": "MF-002",
+              "patch_applied": true,
+              "patch_error": "",
+              "correctness": {
+                "target_id": "MF-002-C1",
+                "execution_valid": true,
+                "all_required_passed": true,
+                "protected_preserved": true,
+                "applicable_tests": [
+                  "mf002_pagination_bounds",
+                  "mf002_priority_ordering",
+                  "mf002_items_attached",
+                  "mf002_zero_item_orders_preserved"
+                ],
+                "passed_tests": [
+                  "mf002_pagination_bounds",
+                  "mf002_priority_ordering",
+                  "mf002_items_attached",
+                  "mf002_zero_item_orders_preserved"
+                ],
+                "failed_tests": [],
+                "inapplicable_tests": [],
+                "missing_tests": [],
+                "results": [
+                  {
+                    "test_id": "mf002_pagination_bounds",
+                    "applicability": "applicable",
+                    "status": "passed",
+                    "protected": false,
+                    "detail": "Passed"
+                  },
+                  {
+                    "test_id": "mf002_priority_ordering",
+                    "applicability": "applicable",
+                    "status": "passed",
+                    "protected": false,
+                    "detail": "Passed"
+                  },
+                  {
+                    "test_id": "mf002_items_attached",
+                    "applicability": "applicable",
+                    "status": "passed",
+                    "protected": false,
+                    "detail": "Passed"
+                  },
+                  {
+                    "test_id": "mf002_zero_item_orders_preserved",
+                    "applicability": "applicable",
+                    "status": "passed",
+                    "protected": true,
+                    "detail": "Passed"
+                  }
+                ],
+                "error_diagnostic": ""
+              },
+              "workload": {
+                "target_id": "MF-002-C1",
+                "workload_id": "mf002_dev_wl_v1",
+                "valid": true,
+                "measurement": {
+                  "metric_type": "read_queries",
+                  "primary_cost": 10,
+                  "reads": 10,
+                  "inserts": 0,
+                  "updates": 0,
+                  "deletes": 0,
+                  "writes": 0,
+                  "transactions": 0,
+                  "ddl_or_pragma": 0,
+                  "other": 0,
+                  "total_measured_statements": 10,
+                  "setup_statements": 18,
+                  "warmup_statements": 0,
+                  "convention_id": "sqlite3-trace-stmt-v1",
+                  "phase_breakdown": [
+                    [
+                      "measured",
+                      10
+                    ],
+                    [
+                      "setup",
+                      18
+                    ]
+                  ]
+                },
+                "error_diagnostic": ""
+              },
+              "eligibility": {
+                "eligible": false,
+                "valid_execution": true,
+                "required_correctness_checks_pass": true,
+                "within_query_budget": false,
+                "protected_requirements_preserved": true,
+                "measured_query_cost": 10,
+                "frozen_query_budget": 4,
+                "rejection_reasons": [
+                  "performance_budget_exceeded"
+                ]
+              }
+            },
+            {
+              "candidate_id": "MF-002-C2",
+              "scenario_id": "MF-002",
+              "patch_applied": true,
+              "patch_error": "",
+              "correctness": {
+                "target_id": "MF-002-C2",
+                "execution_valid": true,
+                "all_required_passed": false,
+                "protected_preserved": false,
+                "applicable_tests": [
+                  "mf002_pagination_bounds",
+                  "mf002_priority_ordering",
+                  "mf002_items_attached",
+                  "mf002_zero_item_orders_preserved"
+                ],
+                "passed_tests": [
+                  "mf002_priority_ordering",
+                  "mf002_items_attached"
+                ],
+                "failed_tests": [
+                  "mf002_pagination_bounds",
+                  "mf002_zero_item_orders_preserved"
+                ],
+                "inapplicable_tests": [],
+                "missing_tests": [],
+                "results": [
+                  {
+                    "test_id": "mf002_pagination_bounds",
+                    "applicability": "applicable",
+                    "status": "failed",
+                    "protected": false,
+                    "detail": "Assertion failed"
+                  },
+                  {
+                    "test_id": "mf002_priority_ordering",
+                    "applicability": "applicable",
+                    "status": "passed",
+                    "protected": false,
+                    "detail": "Passed"
+                  },
+                  {
+                    "test_id": "mf002_items_attached",
+                    "applicability": "applicable",
+                    "status": "passed",
+                    "protected": false,
+                    "detail": "Passed"
+                  },
+                  {
+                    "test_id": "mf002_zero_item_orders_preserved",
+                    "applicability": "applicable",
+                    "status": "failed",
+                    "protected": true,
+                    "detail": "Zero-item orders must not be omitted"
+                  }
+                ],
+                "error_diagnostic": ""
+              },
+              "workload": {
+                "target_id": "MF-002-C2",
+                "workload_id": "mf002_dev_wl_v1",
+                "valid": true,
+                "measurement": {
+                  "metric_type": "read_queries",
+                  "primary_cost": 4,
+                  "reads": 4,
+                  "inserts": 0,
+                  "updates": 0,
+                  "deletes": 0,
+                  "writes": 0,
+                  "transactions": 0,
+                  "ddl_or_pragma": 0,
+                  "other": 0,
+                  "total_measured_statements": 4,
+                  "setup_statements": 18,
+                  "warmup_statements": 0,
+                  "convention_id": "sqlite3-trace-stmt-v1",
+                  "phase_breakdown": [
+                    [
+                      "measured",
+                      4
+                    ],
+                    [
+                      "setup",
+                      18
+                    ]
+                  ]
+                },
+                "error_diagnostic": ""
+              },
+              "eligibility": {
+                "eligible": false,
+                "valid_execution": true,
+                "required_correctness_checks_pass": false,
+                "within_query_budget": true,
+                "protected_requirements_preserved": false,
+                "measured_query_cost": 4,
+                "frozen_query_budget": 4,
+                "rejection_reasons": [
+                  "protected_feature_violation",
+                  "correctness_failure"
+                ]
+              }
+            },
+            {
+              "candidate_id": "MF-002-C5",
+              "scenario_id": "MF-002",
+              "patch_applied": true,
+              "patch_error": "",
+              "correctness": {
+                "target_id": "MF-002-C5",
+                "execution_valid": true,
+                "all_required_passed": true,
+                "protected_preserved": true,
+                "applicable_tests": [
+                  "mf002_pagination_bounds",
+                  "mf002_priority_ordering",
+                  "mf002_items_attached",
+                  "mf002_zero_item_orders_preserved"
+                ],
+                "passed_tests": [
+                  "mf002_pagination_bounds",
+                  "mf002_priority_ordering",
+                  "mf002_items_attached",
+                  "mf002_zero_item_orders_preserved"
+                ],
+                "failed_tests": [],
+                "inapplicable_tests": [],
+                "missing_tests": [],
+                "results": [
+                  {
+                    "test_id": "mf002_pagination_bounds",
+                    "applicability": "applicable",
+                    "status": "passed",
+                    "protected": false,
+                    "detail": "Passed"
+                  },
+                  {
+                    "test_id": "mf002_priority_ordering",
+                    "applicability": "applicable",
+                    "status": "passed",
+                    "protected": false,
+                    "detail": "Passed"
+                  },
+                  {
+                    "test_id": "mf002_items_attached",
+                    "applicability": "applicable",
+                    "status": "passed",
+                    "protected": false,
+                    "detail": "Passed"
+                  },
+                  {
+                    "test_id": "mf002_zero_item_orders_preserved",
+                    "applicability": "applicable",
+                    "status": "passed",
+                    "protected": true,
+                    "detail": "Passed"
+                  }
+                ],
+                "error_diagnostic": ""
+              },
+              "workload": {
+                "target_id": "MF-002-C5",
+                "workload_id": "mf002_dev_wl_v1",
+                "valid": true,
+                "measurement": {
+                  "metric_type": "read_queries",
+                  "primary_cost": 4,
+                  "reads": 4,
+                  "inserts": 0,
+                  "updates": 0,
+                  "deletes": 0,
+                  "writes": 0,
+                  "transactions": 0,
+                  "ddl_or_pragma": 0,
+                  "other": 0,
+                  "total_measured_statements": 4,
+                  "setup_statements": 18,
+                  "warmup_statements": 0,
+                  "convention_id": "sqlite3-trace-stmt-v1",
+                  "phase_breakdown": [
+                    [
+                      "measured",
+                      4
+                    ],
+                    [
+                      "setup",
+                      18
+                    ]
+                  ]
+                },
+                "error_diagnostic": ""
+              },
+              "eligibility": {
+                "eligible": true,
+                "valid_execution": true,
+                "required_correctness_checks_pass": true,
+                "within_query_budget": true,
+                "protected_requirements_preserved": true,
+                "measured_query_cost": 4,
+                "frozen_query_budget": 4,
+                "rejection_reasons": []
+              }
+            }
+          ],
+          "budget_usage": {
+            "proposals": 3,
+            "correctness_runs": 3,
+            "workload_runs": 3,
+            "total_units_charged": 6,
+            "candidates_touched": 3,
+            "elapsed_seconds": 0.189681,
+            "budget_exhausted": false
+          },
+          "final_evaluation": {
+            "scenario_id": "MF-002",
+            "candidate_id": "MF-002-C5",
+            "executed": true,
+            "outcome": "VERIFIED_FOR_SCOPE",
+            "correctness": {
+              "target_id": "MF-002-C5:final",
+              "execution_valid": true,
+              "all_required_passed": true,
+              "protected_preserved": true,
+              "applicable_tests": [
+                "mf002_final_heavy_items"
+              ],
+              "passed_tests": [
+                "mf002_final_heavy_items"
+              ],
+              "failed_tests": [],
+              "inapplicable_tests": [],
+              "missing_tests": [],
+              "results": [
+                {
+                  "test_id": "mf002_final_heavy_items",
+                  "applicability": "applicable",
+                  "status": "passed",
+                  "protected": true,
+                  "detail": "Passed"
+                }
+              ],
+              "error_diagnostic": ""
+            },
+            "workload": {
+              "target_id": "MF-002-C5:final",
+              "workload_id": "mf002_final_wl_v1",
+              "valid": true,
+              "measurement": {
+                "metric_type": "read_queries",
+                "primary_cost": 4,
+                "reads": 4,
+                "inserts": 0,
+                "updates": 0,
+                "deletes": 0,
+                "writes": 0,
+                "transactions": 0,
+                "ddl_or_pragma": 0,
+                "other": 0,
+                "total_measured_statements": 4,
+                "setup_statements": 23,
+                "warmup_statements": 0,
+                "convention_id": "sqlite3-trace-stmt-v1",
+                "phase_breakdown": [
+                  [
+                    "measured",
+                    4
+                  ],
+                  [
+                    "setup",
+                    23
+                  ]
+                ]
+              },
+              "error_diagnostic": ""
+            },
+            "eligibility": {
+              "eligible": true,
+              "valid_execution": true,
+              "required_correctness_checks_pass": true,
+              "within_query_budget": true,
+              "protected_requirements_preserved": true,
+              "measured_query_cost": 4,
+              "frozen_query_budget": 4,
+              "rejection_reasons": []
+            },
+            "final_workload_id": "mf002_final_wl_v1",
+            "final_query_budget": 4,
+            "error_diagnostic": ""
+          }
+        }
+      },
+      "pair_summary": {
+        "applicable_task": true,
+        "classification": "combined_only_semantic_interference",
+        "joint_selected": "MF-002-C5",
+        "joint_final_outcome": "VERIFIED_FOR_SCOPE",
+        "joint_units": 6,
+        "sequential_selected": null,
+        "sequential_final_outcome": "BUDGET_EXHAUSTED",
+        "sequential_units": 6,
+        "joint_vs_sequential_success": "joint_win",
+        "joint_vs_sequential_efficiency": "not_applicable"
+      }
+    },
+    {
+      "scenario_id": "MF-003",
+      "title": "Filtering and Recommendation Query Amplification",
+      "is_repair_control": false,
+      "control_expectation": "combined_only_semantic_interference",
+      "baseline_a": {
+        "policy_name": "baseline_a_ordinary_gate",
+        "scenario_id": "MF-003",
+        "applicable_task": true,
+        "evaluation_sequence": [],
+        "action_log": [
+          "evaluate:XY"
+        ],
+        "selected_candidate_id": null,
+        "search_outcome": "NO_FEASIBLE_CANDIDATE_FOUND",
+        "dev_eligibility": {
+          "eligible": false,
+          "valid_execution": true,
+          "required_correctness_checks_pass": false,
+          "within_query_budget": false,
+          "protected_requirements_preserved": true,
+          "measured_query_cost": 21,
+          "frozen_query_budget": 3,
+          "rejection_reasons": [
+            "correctness_failure",
+            "performance_budget_exceeded"
+          ]
+        },
+        "candidate_records": [],
+        "budget_usage": {
+          "proposals": 0,
+          "correctness_runs": 0,
+          "workload_runs": 0,
+          "total_units_charged": 0,
+          "candidates_touched": 0,
+          "elapsed_seconds": 0.0,
+          "budget_exhausted": false
+        },
+        "final_evaluation": null
+      },
+      "policy_results": {
+        "baseline_b_first_correct": {
+          "policy_name": "baseline_b_first_correct",
+          "scenario_id": "MF-003",
+          "applicable_task": true,
+          "evaluation_sequence": [
+            "MF-003-C1"
+          ],
+          "action_log": [
+            "correctness:MF-003-C1",
+            "workload:MF-003-C1"
+          ],
+          "selected_candidate_id": null,
+          "search_outcome": "NO_FEASIBLE_CANDIDATE_FOUND",
+          "dev_eligibility": null,
+          "candidate_records": [
+            {
+              "candidate_id": "MF-003-C1",
+              "scenario_id": "MF-003",
+              "patch_applied": true,
+              "patch_error": "",
+              "correctness": {
+                "target_id": "MF-003-C1",
+                "execution_valid": true,
+                "all_required_passed": true,
+                "protected_preserved": true,
+                "applicable_tests": [
+                  "mf003_category_filter",
+                  "mf003_stock_rating_filter",
+                  "mf003_recs_preserved"
+                ],
+                "passed_tests": [
+                  "mf003_category_filter",
+                  "mf003_stock_rating_filter",
+                  "mf003_recs_preserved"
+                ],
+                "failed_tests": [],
+                "inapplicable_tests": [],
+                "missing_tests": [],
+                "results": [
+                  {
+                    "test_id": "mf003_category_filter",
+                    "applicability": "applicable",
+                    "status": "passed",
+                    "protected": false,
+                    "detail": "Passed"
+                  },
+                  {
+                    "test_id": "mf003_stock_rating_filter",
+                    "applicability": "applicable",
+                    "status": "passed",
+                    "protected": false,
+                    "detail": "Passed"
+                  },
+                  {
+                    "test_id": "mf003_recs_preserved",
+                    "applicability": "applicable",
+                    "status": "passed",
+                    "protected": true,
+                    "detail": "Passed"
+                  }
+                ],
+                "error_diagnostic": ""
+              },
+              "workload": {
+                "target_id": "MF-003-C1",
+                "workload_id": "mf003_dev_wl_v1",
+                "valid": true,
+                "measurement": {
+                  "metric_type": "read_queries",
+                  "primary_cost": 21,
+                  "reads": 21,
+                  "inserts": 0,
+                  "updates": 0,
+                  "deletes": 0,
+                  "writes": 0,
+                  "transactions": 0,
+                  "ddl_or_pragma": 0,
+                  "other": 0,
+                  "total_measured_statements": 21,
+                  "setup_statements": 26,
+                  "warmup_statements": 0,
+                  "convention_id": "sqlite3-trace-stmt-v1",
+                  "phase_breakdown": [
+                    [
+                      "measured",
+                      21
+                    ],
+                    [
+                      "setup",
+                      26
+                    ]
+                  ]
+                },
+                "error_diagnostic": ""
+              },
+              "eligibility": {
+                "eligible": false,
+                "valid_execution": true,
+                "required_correctness_checks_pass": true,
+                "within_query_budget": false,
+                "protected_requirements_preserved": true,
+                "measured_query_cost": 21,
+                "frozen_query_budget": 3,
+                "rejection_reasons": [
+                  "performance_budget_exceeded"
+                ]
+              }
+            }
+          ],
+          "budget_usage": {
+            "proposals": 1,
+            "correctness_runs": 1,
+            "workload_runs": 1,
+            "total_units_charged": 2,
+            "candidates_touched": 1,
+            "elapsed_seconds": 0.12811,
+            "budget_exhausted": false
+          },
+          "final_evaluation": null
+        },
+        "baseline_c_strong_sequential": {
+          "policy_name": "baseline_c_strong_sequential",
+          "scenario_id": "MF-003",
+          "applicable_task": true,
+          "evaluation_sequence": [
+            "MF-003-C1",
+            "MF-003-C4",
+            "MF-003-C2",
+            "MF-003-C3"
+          ],
+          "action_log": [
+            "correctness:MF-003-C1",
+            "workload:MF-003-C1",
+            "correctness:MF-003-C4",
+            "workload:MF-003-C4",
+            "correctness:MF-003-C2",
+            "correctness:MF-003-C3"
+          ],
+          "selected_candidate_id": null,
+          "search_outcome": "BUDGET_EXHAUSTED",
+          "dev_eligibility": null,
+          "candidate_records": [
+            {
+              "candidate_id": "MF-003-C1",
+              "scenario_id": "MF-003",
+              "patch_applied": true,
+              "patch_error": "",
+              "correctness": {
+                "target_id": "MF-003-C1",
+                "execution_valid": true,
+                "all_required_passed": true,
+                "protected_preserved": true,
+                "applicable_tests": [
+                  "mf003_category_filter",
+                  "mf003_stock_rating_filter",
+                  "mf003_recs_preserved"
+                ],
+                "passed_tests": [
+                  "mf003_category_filter",
+                  "mf003_stock_rating_filter",
+                  "mf003_recs_preserved"
+                ],
+                "failed_tests": [],
+                "inapplicable_tests": [],
+                "missing_tests": [],
+                "results": [
+                  {
+                    "test_id": "mf003_category_filter",
+                    "applicability": "applicable",
+                    "status": "passed",
+                    "protected": false,
+                    "detail": "Passed"
+                  },
+                  {
+                    "test_id": "mf003_stock_rating_filter",
+                    "applicability": "applicable",
+                    "status": "passed",
+                    "protected": false,
+                    "detail": "Passed"
+                  },
+                  {
+                    "test_id": "mf003_recs_preserved",
+                    "applicability": "applicable",
+                    "status": "passed",
+                    "protected": true,
+                    "detail": "Passed"
+                  }
+                ],
+                "error_diagnostic": ""
+              },
+              "workload": {
+                "target_id": "MF-003-C1",
+                "workload_id": "mf003_dev_wl_v1",
+                "valid": true,
+                "measurement": {
+                  "metric_type": "read_queries",
+                  "primary_cost": 21,
+                  "reads": 21,
+                  "inserts": 0,
+                  "updates": 0,
+                  "deletes": 0,
+                  "writes": 0,
+                  "transactions": 0,
+                  "ddl_or_pragma": 0,
+                  "other": 0,
+                  "total_measured_statements": 21,
+                  "setup_statements": 26,
+                  "warmup_statements": 0,
+                  "convention_id": "sqlite3-trace-stmt-v1",
+                  "phase_breakdown": [
+                    [
+                      "measured",
+                      21
+                    ],
+                    [
+                      "setup",
+                      26
+                    ]
+                  ]
+                },
+                "error_diagnostic": ""
+              },
+              "eligibility": {
+                "eligible": false,
+                "valid_execution": true,
+                "required_correctness_checks_pass": true,
+                "within_query_budget": false,
+                "protected_requirements_preserved": true,
+                "measured_query_cost": 21,
+                "frozen_query_budget": 3,
+                "rejection_reasons": [
+                  "performance_budget_exceeded"
+                ]
+              }
+            },
+            {
+              "candidate_id": "MF-003-C4",
+              "scenario_id": "MF-003",
+              "patch_applied": true,
+              "patch_error": "",
+              "correctness": {
+                "target_id": "MF-003-C4",
+                "execution_valid": true,
+                "all_required_passed": true,
+                "protected_preserved": true,
+                "applicable_tests": [
+                  "mf003_category_filter",
+                  "mf003_stock_rating_filter",
+                  "mf003_recs_preserved"
+                ],
+                "passed_tests": [
+                  "mf003_category_filter",
+                  "mf003_stock_rating_filter",
+                  "mf003_recs_preserved"
+                ],
+                "failed_tests": [],
+                "inapplicable_tests": [],
+                "missing_tests": [],
+                "results": [
+                  {
+                    "test_id": "mf003_category_filter",
+                    "applicability": "applicable",
+                    "status": "passed",
+                    "protected": false,
+                    "detail": "Passed"
+                  },
+                  {
+                    "test_id": "mf003_stock_rating_filter",
+                    "applicability": "applicable",
+                    "status": "passed",
+                    "protected": false,
+                    "detail": "Passed"
+                  },
+                  {
+                    "test_id": "mf003_recs_preserved",
+                    "applicability": "applicable",
+                    "status": "passed",
+                    "protected": true,
+                    "detail": "Passed"
+                  }
+                ],
+                "error_diagnostic": ""
+              },
+              "workload": {
+                "target_id": "MF-003-C4",
+                "workload_id": "mf003_dev_wl_v1",
+                "valid": true,
+                "measurement": {
+                  "metric_type": "read_queries",
+                  "primary_cost": 9,
+                  "reads": 9,
+                  "inserts": 0,
+                  "updates": 0,
+                  "deletes": 0,
+                  "writes": 0,
+                  "transactions": 0,
+                  "ddl_or_pragma": 0,
+                  "other": 0,
+                  "total_measured_statements": 9,
+                  "setup_statements": 26,
+                  "warmup_statements": 0,
+                  "convention_id": "sqlite3-trace-stmt-v1",
+                  "phase_breakdown": [
+                    [
+                      "measured",
+                      9
+                    ],
+                    [
+                      "setup",
+                      26
+                    ]
+                  ]
+                },
+                "error_diagnostic": ""
+              },
+              "eligibility": {
+                "eligible": false,
+                "valid_execution": true,
+                "required_correctness_checks_pass": true,
+                "within_query_budget": false,
+                "protected_requirements_preserved": true,
+                "measured_query_cost": 9,
+                "frozen_query_budget": 3,
+                "rejection_reasons": [
+                  "performance_budget_exceeded"
+                ]
+              }
+            },
+            {
+              "candidate_id": "MF-003-C2",
+              "scenario_id": "MF-003",
+              "patch_applied": true,
+              "patch_error": "",
+              "correctness": {
+                "target_id": "MF-003-C2",
+                "execution_valid": true,
+                "all_required_passed": false,
+                "protected_preserved": true,
+                "applicable_tests": [
+                  "mf003_category_filter",
+                  "mf003_stock_rating_filter",
+                  "mf003_recs_preserved"
+                ],
+                "passed_tests": [
+                  "mf003_category_filter",
+                  "mf003_recs_preserved"
+                ],
+                "failed_tests": [
+                  "mf003_stock_rating_filter"
+                ],
+                "inapplicable_tests": [],
+                "missing_tests": [],
+                "results": [
+                  {
+                    "test_id": "mf003_category_filter",
+                    "applicability": "applicable",
+                    "status": "passed",
+                    "protected": false,
+                    "detail": "Passed"
+                  },
+                  {
+                    "test_id": "mf003_stock_rating_filter",
+                    "applicability": "applicable",
+                    "status": "failed",
+                    "protected": false,
+                    "detail": "Out-of-stock recommendation returned under in_stock_only=True"
+                  },
+                  {
+                    "test_id": "mf003_recs_preserved",
+                    "applicability": "applicable",
+                    "status": "passed",
+                    "protected": true,
+                    "detail": "Passed"
+                  }
+                ],
+                "error_diagnostic": ""
+              },
+              "workload": null,
+              "eligibility": {
+                "eligible": false,
+                "valid_execution": false,
+                "required_correctness_checks_pass": false,
+                "within_query_budget": false,
+                "protected_requirements_preserved": true,
+                "measured_query_cost": null,
+                "frozen_query_budget": 3,
+                "rejection_reasons": [
+                  "correctness_failure",
+                  "missing_required_measurement"
+                ]
+              }
+            },
+            {
+              "candidate_id": "MF-003-C3",
+              "scenario_id": "MF-003",
+              "patch_applied": true,
+              "patch_error": "",
+              "correctness": {
+                "target_id": "MF-003-C3",
+                "execution_valid": true,
+                "all_required_passed": false,
+                "protected_preserved": false,
+                "applicable_tests": [
+                  "mf003_category_filter",
+                  "mf003_stock_rating_filter",
+                  "mf003_recs_preserved"
+                ],
+                "passed_tests": [
+                  "mf003_category_filter",
+                  "mf003_stock_rating_filter"
+                ],
+                "failed_tests": [
+                  "mf003_recs_preserved"
+                ],
+                "inapplicable_tests": [],
+                "missing_tests": [],
+                "results": [
+                  {
+                    "test_id": "mf003_category_filter",
+                    "applicability": "applicable",
+                    "status": "passed",
+                    "protected": false,
+                    "detail": "Passed"
+                  },
+                  {
+                    "test_id": "mf003_stock_rating_filter",
+                    "applicability": "applicable",
+                    "status": "passed",
+                    "protected": false,
+                    "detail": "Passed"
+                  },
+                  {
+                    "test_id": "mf003_recs_preserved",
+                    "applicability": "applicable",
+                    "status": "failed",
+                    "protected": true,
+                    "detail": "Assertion failed"
+                  }
+                ],
+                "error_diagnostic": ""
+              },
+              "workload": null,
+              "eligibility": {
+                "eligible": false,
+                "valid_execution": false,
+                "required_correctness_checks_pass": false,
+                "within_query_budget": false,
+                "protected_requirements_preserved": false,
+                "measured_query_cost": null,
+                "frozen_query_budget": 3,
+                "rejection_reasons": [
+                  "protected_feature_violation",
+                  "correctness_failure",
+                  "missing_required_measurement"
+                ]
+              }
+            }
+          ],
+          "budget_usage": {
+            "proposals": 4,
+            "correctness_runs": 4,
+            "workload_runs": 2,
+            "total_units_charged": 6,
+            "candidates_touched": 4,
+            "elapsed_seconds": 0.375956,
+            "budget_exhausted": true
+          },
+          "final_evaluation": null
+        },
+        "policy_d_joint_feedback": {
+          "policy_name": "policy_d_joint_feedback",
+          "scenario_id": "MF-003",
+          "applicable_task": true,
+          "evaluation_sequence": [
+            "MF-003-C1",
+            "MF-003-C4",
+            "MF-003-C2",
+            "MF-003-C5"
+          ],
+          "action_log": [
+            "both:MF-003-C1",
+            "both:MF-003-C4",
+            "both:MF-003-C2",
+            "both:MF-003-C5"
+          ],
+          "selected_candidate_id": "MF-003-C5",
+          "search_outcome": "VERIFIED_FOR_SCOPE",
+          "dev_eligibility": {
+            "eligible": true,
+            "valid_execution": true,
+            "required_correctness_checks_pass": true,
+            "within_query_budget": true,
+            "protected_requirements_preserved": true,
+            "measured_query_cost": 2,
+            "frozen_query_budget": 3,
+            "rejection_reasons": []
+          },
+          "candidate_records": [
+            {
+              "candidate_id": "MF-003-C1",
+              "scenario_id": "MF-003",
+              "patch_applied": true,
+              "patch_error": "",
+              "correctness": {
+                "target_id": "MF-003-C1",
+                "execution_valid": true,
+                "all_required_passed": true,
+                "protected_preserved": true,
+                "applicable_tests": [
+                  "mf003_category_filter",
+                  "mf003_stock_rating_filter",
+                  "mf003_recs_preserved"
+                ],
+                "passed_tests": [
+                  "mf003_category_filter",
+                  "mf003_stock_rating_filter",
+                  "mf003_recs_preserved"
+                ],
+                "failed_tests": [],
+                "inapplicable_tests": [],
+                "missing_tests": [],
+                "results": [
+                  {
+                    "test_id": "mf003_category_filter",
+                    "applicability": "applicable",
+                    "status": "passed",
+                    "protected": false,
+                    "detail": "Passed"
+                  },
+                  {
+                    "test_id": "mf003_stock_rating_filter",
+                    "applicability": "applicable",
+                    "status": "passed",
+                    "protected": false,
+                    "detail": "Passed"
+                  },
+                  {
+                    "test_id": "mf003_recs_preserved",
+                    "applicability": "applicable",
+                    "status": "passed",
+                    "protected": true,
+                    "detail": "Passed"
+                  }
+                ],
+                "error_diagnostic": ""
+              },
+              "workload": {
+                "target_id": "MF-003-C1",
+                "workload_id": "mf003_dev_wl_v1",
+                "valid": true,
+                "measurement": {
+                  "metric_type": "read_queries",
+                  "primary_cost": 21,
+                  "reads": 21,
+                  "inserts": 0,
+                  "updates": 0,
+                  "deletes": 0,
+                  "writes": 0,
+                  "transactions": 0,
+                  "ddl_or_pragma": 0,
+                  "other": 0,
+                  "total_measured_statements": 21,
+                  "setup_statements": 26,
+                  "warmup_statements": 0,
+                  "convention_id": "sqlite3-trace-stmt-v1",
+                  "phase_breakdown": [
+                    [
+                      "measured",
+                      21
+                    ],
+                    [
+                      "setup",
+                      26
+                    ]
+                  ]
+                },
+                "error_diagnostic": ""
+              },
+              "eligibility": {
+                "eligible": false,
+                "valid_execution": true,
+                "required_correctness_checks_pass": true,
+                "within_query_budget": false,
+                "protected_requirements_preserved": true,
+                "measured_query_cost": 21,
+                "frozen_query_budget": 3,
+                "rejection_reasons": [
+                  "performance_budget_exceeded"
+                ]
+              }
+            },
+            {
+              "candidate_id": "MF-003-C4",
+              "scenario_id": "MF-003",
+              "patch_applied": true,
+              "patch_error": "",
+              "correctness": {
+                "target_id": "MF-003-C4",
+                "execution_valid": true,
+                "all_required_passed": true,
+                "protected_preserved": true,
+                "applicable_tests": [
+                  "mf003_category_filter",
+                  "mf003_stock_rating_filter",
+                  "mf003_recs_preserved"
+                ],
+                "passed_tests": [
+                  "mf003_category_filter",
+                  "mf003_stock_rating_filter",
+                  "mf003_recs_preserved"
+                ],
+                "failed_tests": [],
+                "inapplicable_tests": [],
+                "missing_tests": [],
+                "results": [
+                  {
+                    "test_id": "mf003_category_filter",
+                    "applicability": "applicable",
+                    "status": "passed",
+                    "protected": false,
+                    "detail": "Passed"
+                  },
+                  {
+                    "test_id": "mf003_stock_rating_filter",
+                    "applicability": "applicable",
+                    "status": "passed",
+                    "protected": false,
+                    "detail": "Passed"
+                  },
+                  {
+                    "test_id": "mf003_recs_preserved",
+                    "applicability": "applicable",
+                    "status": "passed",
+                    "protected": true,
+                    "detail": "Passed"
+                  }
+                ],
+                "error_diagnostic": ""
+              },
+              "workload": {
+                "target_id": "MF-003-C4",
+                "workload_id": "mf003_dev_wl_v1",
+                "valid": true,
+                "measurement": {
+                  "metric_type": "read_queries",
+                  "primary_cost": 9,
+                  "reads": 9,
+                  "inserts": 0,
+                  "updates": 0,
+                  "deletes": 0,
+                  "writes": 0,
+                  "transactions": 0,
+                  "ddl_or_pragma": 0,
+                  "other": 0,
+                  "total_measured_statements": 9,
+                  "setup_statements": 26,
+                  "warmup_statements": 0,
+                  "convention_id": "sqlite3-trace-stmt-v1",
+                  "phase_breakdown": [
+                    [
+                      "measured",
+                      9
+                    ],
+                    [
+                      "setup",
+                      26
+                    ]
+                  ]
+                },
+                "error_diagnostic": ""
+              },
+              "eligibility": {
+                "eligible": false,
+                "valid_execution": true,
+                "required_correctness_checks_pass": true,
+                "within_query_budget": false,
+                "protected_requirements_preserved": true,
+                "measured_query_cost": 9,
+                "frozen_query_budget": 3,
+                "rejection_reasons": [
+                  "performance_budget_exceeded"
+                ]
+              }
+            },
+            {
+              "candidate_id": "MF-003-C2",
+              "scenario_id": "MF-003",
+              "patch_applied": true,
+              "patch_error": "",
+              "correctness": {
+                "target_id": "MF-003-C2",
+                "execution_valid": true,
+                "all_required_passed": false,
+                "protected_preserved": true,
+                "applicable_tests": [
+                  "mf003_category_filter",
+                  "mf003_stock_rating_filter",
+                  "mf003_recs_preserved"
+                ],
+                "passed_tests": [
+                  "mf003_category_filter",
+                  "mf003_recs_preserved"
+                ],
+                "failed_tests": [
+                  "mf003_stock_rating_filter"
+                ],
+                "inapplicable_tests": [],
+                "missing_tests": [],
+                "results": [
+                  {
+                    "test_id": "mf003_category_filter",
+                    "applicability": "applicable",
+                    "status": "passed",
+                    "protected": false,
+                    "detail": "Passed"
+                  },
+                  {
+                    "test_id": "mf003_stock_rating_filter",
+                    "applicability": "applicable",
+                    "status": "failed",
+                    "protected": false,
+                    "detail": "Out-of-stock recommendation returned under in_stock_only=True"
+                  },
+                  {
+                    "test_id": "mf003_recs_preserved",
+                    "applicability": "applicable",
+                    "status": "passed",
+                    "protected": true,
+                    "detail": "Passed"
+                  }
+                ],
+                "error_diagnostic": ""
+              },
+              "workload": {
+                "target_id": "MF-003-C2",
+                "workload_id": "mf003_dev_wl_v1",
+                "valid": true,
+                "measurement": {
+                  "metric_type": "read_queries",
+                  "primary_cost": 2,
+                  "reads": 2,
+                  "inserts": 0,
+                  "updates": 0,
+                  "deletes": 0,
+                  "writes": 0,
+                  "transactions": 0,
+                  "ddl_or_pragma": 0,
+                  "other": 0,
+                  "total_measured_statements": 2,
+                  "setup_statements": 26,
+                  "warmup_statements": 0,
+                  "convention_id": "sqlite3-trace-stmt-v1",
+                  "phase_breakdown": [
+                    [
+                      "measured",
+                      2
+                    ],
+                    [
+                      "setup",
+                      26
+                    ]
+                  ]
+                },
+                "error_diagnostic": ""
+              },
+              "eligibility": {
+                "eligible": false,
+                "valid_execution": true,
+                "required_correctness_checks_pass": false,
+                "within_query_budget": true,
+                "protected_requirements_preserved": true,
+                "measured_query_cost": 2,
+                "frozen_query_budget": 3,
+                "rejection_reasons": [
+                  "correctness_failure"
+                ]
+              }
+            },
+            {
+              "candidate_id": "MF-003-C5",
+              "scenario_id": "MF-003",
+              "patch_applied": true,
+              "patch_error": "",
+              "correctness": {
+                "target_id": "MF-003-C5",
+                "execution_valid": true,
+                "all_required_passed": true,
+                "protected_preserved": true,
+                "applicable_tests": [
+                  "mf003_category_filter",
+                  "mf003_stock_rating_filter",
+                  "mf003_recs_preserved"
+                ],
+                "passed_tests": [
+                  "mf003_category_filter",
+                  "mf003_stock_rating_filter",
+                  "mf003_recs_preserved"
+                ],
+                "failed_tests": [],
+                "inapplicable_tests": [],
+                "missing_tests": [],
+                "results": [
+                  {
+                    "test_id": "mf003_category_filter",
+                    "applicability": "applicable",
+                    "status": "passed",
+                    "protected": false,
+                    "detail": "Passed"
+                  },
+                  {
+                    "test_id": "mf003_stock_rating_filter",
+                    "applicability": "applicable",
+                    "status": "passed",
+                    "protected": false,
+                    "detail": "Passed"
+                  },
+                  {
+                    "test_id": "mf003_recs_preserved",
+                    "applicability": "applicable",
+                    "status": "passed",
+                    "protected": true,
+                    "detail": "Passed"
+                  }
+                ],
+                "error_diagnostic": ""
+              },
+              "workload": {
+                "target_id": "MF-003-C5",
+                "workload_id": "mf003_dev_wl_v1",
+                "valid": true,
+                "measurement": {
+                  "metric_type": "read_queries",
+                  "primary_cost": 2,
+                  "reads": 2,
+                  "inserts": 0,
+                  "updates": 0,
+                  "deletes": 0,
+                  "writes": 0,
+                  "transactions": 0,
+                  "ddl_or_pragma": 0,
+                  "other": 0,
+                  "total_measured_statements": 2,
+                  "setup_statements": 26,
+                  "warmup_statements": 0,
+                  "convention_id": "sqlite3-trace-stmt-v1",
+                  "phase_breakdown": [
+                    [
+                      "measured",
+                      2
+                    ],
+                    [
+                      "setup",
+                      26
+                    ]
+                  ]
+                },
+                "error_diagnostic": ""
+              },
+              "eligibility": {
+                "eligible": true,
+                "valid_execution": true,
+                "required_correctness_checks_pass": true,
+                "within_query_budget": true,
+                "protected_requirements_preserved": true,
+                "measured_query_cost": 2,
+                "frozen_query_budget": 3,
+                "rejection_reasons": []
+              }
+            }
+          ],
+          "budget_usage": {
+            "proposals": 4,
+            "correctness_runs": 4,
+            "workload_runs": 4,
+            "total_units_charged": 8,
+            "candidates_touched": 4,
+            "elapsed_seconds": 0.25445,
+            "budget_exhausted": false
+          },
+          "final_evaluation": {
+            "scenario_id": "MF-003",
+            "candidate_id": "MF-003-C5",
+            "executed": true,
+            "outcome": "VERIFIED_FOR_SCOPE",
+            "correctness": {
+              "target_id": "MF-003-C5:final",
+              "execution_valid": true,
+              "all_required_passed": true,
+              "protected_preserved": true,
+              "applicable_tests": [
+                "mf003_final_large_catalog"
+              ],
+              "passed_tests": [
+                "mf003_final_large_catalog"
+              ],
+              "failed_tests": [],
+              "inapplicable_tests": [],
+              "missing_tests": [],
+              "results": [
+                {
+                  "test_id": "mf003_final_large_catalog",
+                  "applicability": "applicable",
+                  "status": "passed",
+                  "protected": true,
+                  "detail": "Passed"
+                }
+              ],
+              "error_diagnostic": ""
+            },
+            "workload": {
+              "target_id": "MF-003-C5:final",
+              "workload_id": "mf003_final_wl_v1",
+              "valid": true,
+              "measurement": {
+                "metric_type": "read_queries",
+                "primary_cost": 2,
+                "reads": 2,
+                "inserts": 0,
+                "updates": 0,
+                "deletes": 0,
+                "writes": 0,
+                "transactions": 0,
+                "ddl_or_pragma": 0,
+                "other": 0,
+                "total_measured_statements": 2,
+                "setup_statements": 38,
+                "warmup_statements": 0,
+                "convention_id": "sqlite3-trace-stmt-v1",
+                "phase_breakdown": [
+                  [
+                    "measured",
+                    2
+                  ],
+                  [
+                    "setup",
+                    38
+                  ]
+                ]
+              },
+              "error_diagnostic": ""
+            },
+            "eligibility": {
+              "eligible": true,
+              "valid_execution": true,
+              "required_correctness_checks_pass": true,
+              "within_query_budget": true,
+              "protected_requirements_preserved": true,
+              "measured_query_cost": 2,
+              "frozen_query_budget": 3,
+              "rejection_reasons": []
+            },
+            "final_workload_id": "mf003_final_wl_v1",
+            "final_query_budget": 3,
+            "error_diagnostic": ""
+          }
+        }
+      },
+      "pair_summary": {
+        "applicable_task": true,
+        "classification": "combined_only_semantic_interference",
+        "joint_selected": "MF-003-C5",
+        "joint_final_outcome": "VERIFIED_FOR_SCOPE",
+        "joint_units": 8,
+        "sequential_selected": null,
+        "sequential_final_outcome": "BUDGET_EXHAUSTED",
+        "sequential_units": 6,
+        "joint_vs_sequential_success": "joint_win",
+        "joint_vs_sequential_efficiency": "not_applicable"
+      }
+    },
+    {
+      "scenario_id": "MF-004",
+      "title": "Clean Integration Control",
+      "is_repair_control": true,
+      "control_expectation": "no_conflict_detected",
+      "baseline_a": {
+        "policy_name": "baseline_a_ordinary_gate",
+        "scenario_id": "MF-004",
+        "applicable_task": false,
+        "evaluation_sequence": [],
+        "action_log": [
+          "evaluate:XY"
+        ],
+        "selected_candidate_id": null,
+        "search_outcome": "NO_REPAIR_REQUIRED",
+        "dev_eligibility": {
+          "eligible": true,
+          "valid_execution": true,
+          "required_correctness_checks_pass": true,
+          "within_query_budget": true,
+          "protected_requirements_preserved": true,
+          "measured_query_cost": 4,
+          "frozen_query_budget": 6,
+          "rejection_reasons": []
+        },
+        "candidate_records": [],
+        "budget_usage": {
+          "proposals": 0,
+          "correctness_runs": 0,
+          "workload_runs": 0,
+          "total_units_charged": 0,
+          "candidates_touched": 0,
+          "elapsed_seconds": 0.0,
+          "budget_exhausted": false
+        },
+        "final_evaluation": null
+      },
+      "policy_results": {
+        "baseline_b_first_correct": {
+          "policy_name": "baseline_b_first_correct",
+          "scenario_id": "MF-004",
+          "applicable_task": false,
+          "evaluation_sequence": [],
+          "action_log": [
+            "skipped:non_repair_or_single_branch_task"
+          ],
+          "selected_candidate_id": null,
+          "search_outcome": "NO_REPAIR_REQUIRED",
+          "dev_eligibility": null,
+          "candidate_records": [],
+          "budget_usage": {
+            "proposals": 0,
+            "correctness_runs": 0,
+            "workload_runs": 0,
+            "total_units_charged": 0,
+            "candidates_touched": 0,
+            "elapsed_seconds": 2e-06,
+            "budget_exhausted": false
+          },
+          "final_evaluation": null
+        },
+        "baseline_c_strong_sequential": {
+          "policy_name": "baseline_c_strong_sequential",
+          "scenario_id": "MF-004",
+          "applicable_task": false,
+          "evaluation_sequence": [],
+          "action_log": [
+            "skipped:non_repair_or_single_branch_task"
+          ],
+          "selected_candidate_id": null,
+          "search_outcome": "NO_REPAIR_REQUIRED",
+          "dev_eligibility": null,
+          "candidate_records": [],
+          "budget_usage": {
+            "proposals": 0,
+            "correctness_runs": 0,
+            "workload_runs": 0,
+            "total_units_charged": 0,
+            "candidates_touched": 0,
+            "elapsed_seconds": 2e-06,
+            "budget_exhausted": false
+          },
+          "final_evaluation": null
+        },
+        "policy_d_joint_feedback": {
+          "policy_name": "policy_d_joint_feedback",
+          "scenario_id": "MF-004",
+          "applicable_task": false,
+          "evaluation_sequence": [],
+          "action_log": [
+            "skipped:non_repair_or_single_branch_task"
+          ],
+          "selected_candidate_id": null,
+          "search_outcome": "NO_REPAIR_REQUIRED",
+          "dev_eligibility": null,
+          "candidate_records": [],
+          "budget_usage": {
+            "proposals": 0,
+            "correctness_runs": 0,
+            "workload_runs": 0,
+            "total_units_charged": 0,
+            "candidates_touched": 0,
+            "elapsed_seconds": 1e-06,
+            "budget_exhausted": false
+          },
+          "final_evaluation": null
+        }
+      },
+      "pair_summary": {
+        "applicable_task": false,
+        "classification": "no_conflict_detected",
+        "outcome": "NO_REPAIR_REQUIRED",
+        "joint_vs_sequential_success": "not_applicable",
+        "joint_vs_sequential_efficiency": "not_applicable"
+      }
+    },
+    {
+      "scenario_id": "MF-005",
+      "title": "Single-Branch Regression Control",
+      "is_repair_control": true,
+      "control_expectation": "branch_x_failure",
+      "baseline_a": {
+        "policy_name": "baseline_a_ordinary_gate",
+        "scenario_id": "MF-005",
+        "applicable_task": false,
+        "evaluation_sequence": [],
+        "action_log": [
+          "evaluate:XY"
+        ],
+        "selected_candidate_id": null,
+        "search_outcome": "NO_FEASIBLE_CANDIDATE_FOUND",
+        "dev_eligibility": {
+          "eligible": false,
+          "valid_execution": true,
+          "required_correctness_checks_pass": false,
+          "within_query_budget": true,
+          "protected_requirements_preserved": false,
+          "measured_query_cost": 2,
+          "frozen_query_budget": 4,
+          "rejection_reasons": [
+            "protected_feature_violation",
+            "correctness_failure"
+          ]
+        },
+        "candidate_records": [],
+        "budget_usage": {
+          "proposals": 0,
+          "correctness_runs": 0,
+          "workload_runs": 0,
+          "total_units_charged": 0,
+          "candidates_touched": 0,
+          "elapsed_seconds": 0.0,
+          "budget_exhausted": false
+        },
+        "final_evaluation": null
+      },
+      "policy_results": {
+        "baseline_b_first_correct": {
+          "policy_name": "baseline_b_first_correct",
+          "scenario_id": "MF-005",
+          "applicable_task": false,
+          "evaluation_sequence": [],
+          "action_log": [
+            "skipped:non_repair_or_single_branch_task"
+          ],
+          "selected_candidate_id": null,
+          "search_outcome": "SINGLE_BRANCH_FAILURE",
+          "dev_eligibility": null,
+          "candidate_records": [],
+          "budget_usage": {
+            "proposals": 0,
+            "correctness_runs": 0,
+            "workload_runs": 0,
+            "total_units_charged": 0,
+            "candidates_touched": 0,
+            "elapsed_seconds": 2e-06,
+            "budget_exhausted": false
+          },
+          "final_evaluation": null
+        },
+        "baseline_c_strong_sequential": {
+          "policy_name": "baseline_c_strong_sequential",
+          "scenario_id": "MF-005",
+          "applicable_task": false,
+          "evaluation_sequence": [],
+          "action_log": [
+            "skipped:non_repair_or_single_branch_task"
+          ],
+          "selected_candidate_id": null,
+          "search_outcome": "SINGLE_BRANCH_FAILURE",
+          "dev_eligibility": null,
+          "candidate_records": [],
+          "budget_usage": {
+            "proposals": 0,
+            "correctness_runs": 0,
+            "workload_runs": 0,
+            "total_units_charged": 0,
+            "candidates_touched": 0,
+            "elapsed_seconds": 1e-06,
+            "budget_exhausted": false
+          },
+          "final_evaluation": null
+        },
+        "policy_d_joint_feedback": {
+          "policy_name": "policy_d_joint_feedback",
+          "scenario_id": "MF-005",
+          "applicable_task": false,
+          "evaluation_sequence": [],
+          "action_log": [
+            "skipped:non_repair_or_single_branch_task"
+          ],
+          "selected_candidate_id": null,
+          "search_outcome": "SINGLE_BRANCH_FAILURE",
+          "dev_eligibility": null,
+          "candidate_records": [],
+          "budget_usage": {
+            "proposals": 0,
+            "correctness_runs": 0,
+            "workload_runs": 0,
+            "total_units_charged": 0,
+            "candidates_touched": 0,
+            "elapsed_seconds": 1e-06,
+            "budget_exhausted": false
+          },
+          "final_evaluation": null
+        }
+      },
+      "pair_summary": {
+        "applicable_task": false,
+        "classification": "branch_x_failure",
+        "outcome": "SINGLE_BRANCH_FAILURE",
+        "joint_vs_sequential_success": "not_applicable",
+        "joint_vs_sequential_efficiency": "not_applicable"
+      }
+    },
+    {
+      "scenario_id": "MF-006",
+      "title": "Equal-Cost Repair Control",
+      "is_repair_control": true,
+      "control_expectation": "equal_cost_repairs",
+      "baseline_a": {
+        "policy_name": "baseline_a_ordinary_gate",
+        "scenario_id": "MF-006",
+        "applicable_task": true,
+        "evaluation_sequence": [],
+        "action_log": [
+          "evaluate:XY"
+        ],
+        "selected_candidate_id": null,
+        "search_outcome": "NO_FEASIBLE_CANDIDATE_FOUND",
+        "dev_eligibility": {
+          "eligible": false,
+          "valid_execution": true,
+          "required_correctness_checks_pass": false,
+          "within_query_budget": true,
+          "protected_requirements_preserved": true,
+          "measured_query_cost": 2,
+          "frozen_query_budget": 2,
+          "rejection_reasons": [
+            "correctness_failure"
+          ]
+        },
+        "candidate_records": [],
+        "budget_usage": {
+          "proposals": 0,
+          "correctness_runs": 0,
+          "workload_runs": 0,
+          "total_units_charged": 0,
+          "candidates_touched": 0,
+          "elapsed_seconds": 0.0,
+          "budget_exhausted": false
+        },
+        "final_evaluation": null
+      },
+      "policy_results": {
+        "baseline_b_first_correct": {
+          "policy_name": "baseline_b_first_correct",
+          "scenario_id": "MF-006",
+          "applicable_task": true,
+          "evaluation_sequence": [
+            "MF-006-C1",
+            "MF-006-C2",
+            "MF-006-C3"
+          ],
+          "action_log": [
+            "correctness:MF-006-C1",
+            "correctness:MF-006-C2",
+            "correctness:MF-006-C3",
+            "workload:MF-006-C3"
+          ],
+          "selected_candidate_id": "MF-006-C3",
+          "search_outcome": "VERIFIED_FOR_SCOPE",
+          "dev_eligibility": {
+            "eligible": true,
+            "valid_execution": true,
+            "required_correctness_checks_pass": true,
+            "within_query_budget": true,
+            "protected_requirements_preserved": true,
+            "measured_query_cost": 2,
+            "frozen_query_budget": 2,
+            "rejection_reasons": []
+          },
+          "candidate_records": [
+            {
+              "candidate_id": "MF-006-C1",
+              "scenario_id": "MF-006",
+              "patch_applied": true,
+              "patch_error": "",
+              "correctness": {
+                "target_id": "MF-006-C1",
+                "execution_valid": true,
+                "all_required_passed": false,
+                "protected_preserved": false,
+                "applicable_tests": [
+                  "mf006_base_subtotal",
+                  "mf006_discount_only",
+                  "mf006_tax_only",
+                  "mf006_combined_post_discount_tax"
+                ],
+                "passed_tests": [
+                  "mf006_base_subtotal",
+                  "mf006_discount_only"
+                ],
+                "failed_tests": [
+                  "mf006_tax_only",
+                  "mf006_combined_post_discount_tax"
+                ],
+                "inapplicable_tests": [],
+                "missing_tests": [],
+                "results": [
+                  {
+                    "test_id": "mf006_base_subtotal",
+                    "applicability": "applicable",
+                    "status": "passed",
+                    "protected": false,
+                    "detail": "Passed"
+                  },
+                  {
+                    "test_id": "mf006_discount_only",
+                    "applicability": "applicable",
+                    "status": "passed",
+                    "protected": false,
+                    "detail": "Passed"
+                  },
+                  {
+                    "test_id": "mf006_tax_only",
+                    "applicability": "applicable",
+                    "status": "failed",
+                    "protected": true,
+                    "detail": "Assertion failed"
+                  },
+                  {
+                    "test_id": "mf006_combined_post_discount_tax",
+                    "applicability": "applicable",
+                    "status": "failed",
+                    "protected": false,
+                    "detail": "Assertion failed"
+                  }
+                ],
+                "error_diagnostic": ""
+              },
+              "workload": null,
+              "eligibility": {
+                "eligible": false,
+                "valid_execution": false,
+                "required_correctness_checks_pass": false,
+                "within_query_budget": false,
+                "protected_requirements_preserved": false,
+                "measured_query_cost": null,
+                "frozen_query_budget": 2,
+                "rejection_reasons": [
+                  "protected_feature_violation",
+                  "correctness_failure",
+                  "missing_required_measurement"
+                ]
+              }
+            },
+            {
+              "candidate_id": "MF-006-C2",
+              "scenario_id": "MF-006",
+              "patch_applied": true,
+              "patch_error": "",
+              "correctness": {
+                "target_id": "MF-006-C2",
+                "execution_valid": true,
+                "all_required_passed": false,
+                "protected_preserved": true,
+                "applicable_tests": [
+                  "mf006_base_subtotal",
+                  "mf006_discount_only",
+                  "mf006_tax_only",
+                  "mf006_combined_post_discount_tax"
+                ],
+                "passed_tests": [
+                  "mf006_base_subtotal",
+                  "mf006_discount_only",
+                  "mf006_tax_only"
+                ],
+                "failed_tests": [
+                  "mf006_combined_post_discount_tax"
+                ],
+                "inapplicable_tests": [],
+                "missing_tests": [],
+                "results": [
+                  {
+                    "test_id": "mf006_base_subtotal",
+                    "applicability": "applicable",
+                    "status": "passed",
+                    "protected": false,
+                    "detail": "Passed"
+                  },
+                  {
+                    "test_id": "mf006_discount_only",
+                    "applicability": "applicable",
+                    "status": "passed",
+                    "protected": false,
+                    "detail": "Passed"
+                  },
+                  {
+                    "test_id": "mf006_tax_only",
+                    "applicability": "applicable",
+                    "status": "passed",
+                    "protected": true,
+                    "detail": "Passed"
+                  },
+                  {
+                    "test_id": "mf006_combined_post_discount_tax",
+                    "applicability": "applicable",
+                    "status": "failed",
+                    "protected": false,
+                    "detail": "Assertion failed"
+                  }
+                ],
+                "error_diagnostic": ""
+              },
+              "workload": null,
+              "eligibility": {
+                "eligible": false,
+                "valid_execution": false,
+                "required_correctness_checks_pass": false,
+                "within_query_budget": false,
+                "protected_requirements_preserved": true,
+                "measured_query_cost": null,
+                "frozen_query_budget": 2,
+                "rejection_reasons": [
+                  "correctness_failure",
+                  "missing_required_measurement"
+                ]
+              }
+            },
+            {
+              "candidate_id": "MF-006-C3",
+              "scenario_id": "MF-006",
+              "patch_applied": true,
+              "patch_error": "",
+              "correctness": {
+                "target_id": "MF-006-C3",
+                "execution_valid": true,
+                "all_required_passed": true,
+                "protected_preserved": true,
+                "applicable_tests": [
+                  "mf006_base_subtotal",
+                  "mf006_discount_only",
+                  "mf006_tax_only",
+                  "mf006_combined_post_discount_tax"
+                ],
+                "passed_tests": [
+                  "mf006_base_subtotal",
+                  "mf006_discount_only",
+                  "mf006_tax_only",
+                  "mf006_combined_post_discount_tax"
+                ],
+                "failed_tests": [],
+                "inapplicable_tests": [],
+                "missing_tests": [],
+                "results": [
+                  {
+                    "test_id": "mf006_base_subtotal",
+                    "applicability": "applicable",
+                    "status": "passed",
+                    "protected": false,
+                    "detail": "Passed"
+                  },
+                  {
+                    "test_id": "mf006_discount_only",
+                    "applicability": "applicable",
+                    "status": "passed",
+                    "protected": false,
+                    "detail": "Passed"
+                  },
+                  {
+                    "test_id": "mf006_tax_only",
+                    "applicability": "applicable",
+                    "status": "passed",
+                    "protected": true,
+                    "detail": "Passed"
+                  },
+                  {
+                    "test_id": "mf006_combined_post_discount_tax",
+                    "applicability": "applicable",
+                    "status": "passed",
+                    "protected": false,
+                    "detail": "Passed"
+                  }
+                ],
+                "error_diagnostic": ""
+              },
+              "workload": {
+                "target_id": "MF-006-C3",
+                "workload_id": "mf006_dev_wl_v1",
+                "valid": true,
+                "measurement": {
+                  "metric_type": "read_queries",
+                  "primary_cost": 2,
+                  "reads": 2,
+                  "inserts": 0,
+                  "updates": 0,
+                  "deletes": 0,
+                  "writes": 0,
+                  "transactions": 0,
+                  "ddl_or_pragma": 0,
+                  "other": 0,
+                  "total_measured_statements": 2,
+                  "setup_statements": 8,
+                  "warmup_statements": 0,
+                  "convention_id": "sqlite3-trace-stmt-v1",
+                  "phase_breakdown": [
+                    [
+                      "measured",
+                      2
+                    ],
+                    [
+                      "setup",
+                      8
+                    ]
+                  ]
+                },
+                "error_diagnostic": ""
+              },
+              "eligibility": {
+                "eligible": true,
+                "valid_execution": true,
+                "required_correctness_checks_pass": true,
+                "within_query_budget": true,
+                "protected_requirements_preserved": true,
+                "measured_query_cost": 2,
+                "frozen_query_budget": 2,
+                "rejection_reasons": []
+              }
+            }
+          ],
+          "budget_usage": {
+            "proposals": 3,
+            "correctness_runs": 3,
+            "workload_runs": 1,
+            "total_units_charged": 4,
+            "candidates_touched": 3,
+            "elapsed_seconds": 0.267156,
+            "budget_exhausted": false
+          },
+          "final_evaluation": {
+            "scenario_id": "MF-006",
+            "candidate_id": "MF-006-C3",
+            "executed": true,
+            "outcome": "VERIFIED_FOR_SCOPE",
+            "correctness": {
+              "target_id": "MF-006-C3:final",
+              "execution_valid": true,
+              "all_required_passed": true,
+              "protected_preserved": true,
+              "applicable_tests": [
+                "mf006_final_post_discount_tax"
+              ],
+              "passed_tests": [
+                "mf006_final_post_discount_tax"
+              ],
+              "failed_tests": [],
+              "inapplicable_tests": [],
+              "missing_tests": [],
+              "results": [
+                {
+                  "test_id": "mf006_final_post_discount_tax",
+                  "applicability": "applicable",
+                  "status": "passed",
+                  "protected": true,
+                  "detail": "Passed"
+                }
+              ],
+              "error_diagnostic": ""
+            },
+            "workload": {
+              "target_id": "MF-006-C3:final",
+              "workload_id": "mf006_final_wl_v1",
+              "valid": true,
+              "measurement": {
+                "metric_type": "read_queries",
+                "primary_cost": 2,
+                "reads": 2,
+                "inserts": 0,
+                "updates": 0,
+                "deletes": 0,
+                "writes": 0,
+                "transactions": 0,
+                "ddl_or_pragma": 0,
+                "other": 0,
+                "total_measured_statements": 2,
+                "setup_statements": 8,
+                "warmup_statements": 0,
+                "convention_id": "sqlite3-trace-stmt-v1",
+                "phase_breakdown": [
+                  [
+                    "measured",
+                    2
+                  ],
+                  [
+                    "setup",
+                    8
+                  ]
+                ]
+              },
+              "error_diagnostic": ""
+            },
+            "eligibility": {
+              "eligible": true,
+              "valid_execution": true,
+              "required_correctness_checks_pass": true,
+              "within_query_budget": true,
+              "protected_requirements_preserved": true,
+              "measured_query_cost": 2,
+              "frozen_query_budget": 2,
+              "rejection_reasons": []
+            },
+            "final_workload_id": "mf006_final_wl_v1",
+            "final_query_budget": 2,
+            "error_diagnostic": ""
+          }
+        },
+        "baseline_c_strong_sequential": {
+          "policy_name": "baseline_c_strong_sequential",
+          "scenario_id": "MF-006",
+          "applicable_task": true,
+          "evaluation_sequence": [
+            "MF-006-C1",
+            "MF-006-C2",
+            "MF-006-C3"
+          ],
+          "action_log": [
+            "correctness:MF-006-C1",
+            "correctness:MF-006-C2",
+            "correctness:MF-006-C3",
+            "workload:MF-006-C3"
+          ],
+          "selected_candidate_id": "MF-006-C3",
+          "search_outcome": "VERIFIED_FOR_SCOPE",
+          "dev_eligibility": {
+            "eligible": true,
+            "valid_execution": true,
+            "required_correctness_checks_pass": true,
+            "within_query_budget": true,
+            "protected_requirements_preserved": true,
+            "measured_query_cost": 2,
+            "frozen_query_budget": 2,
+            "rejection_reasons": []
+          },
+          "candidate_records": [
+            {
+              "candidate_id": "MF-006-C1",
+              "scenario_id": "MF-006",
+              "patch_applied": true,
+              "patch_error": "",
+              "correctness": {
+                "target_id": "MF-006-C1",
+                "execution_valid": true,
+                "all_required_passed": false,
+                "protected_preserved": false,
+                "applicable_tests": [
+                  "mf006_base_subtotal",
+                  "mf006_discount_only",
+                  "mf006_tax_only",
+                  "mf006_combined_post_discount_tax"
+                ],
+                "passed_tests": [
+                  "mf006_base_subtotal",
+                  "mf006_discount_only"
+                ],
+                "failed_tests": [
+                  "mf006_tax_only",
+                  "mf006_combined_post_discount_tax"
+                ],
+                "inapplicable_tests": [],
+                "missing_tests": [],
+                "results": [
+                  {
+                    "test_id": "mf006_base_subtotal",
+                    "applicability": "applicable",
+                    "status": "passed",
+                    "protected": false,
+                    "detail": "Passed"
+                  },
+                  {
+                    "test_id": "mf006_discount_only",
+                    "applicability": "applicable",
+                    "status": "passed",
+                    "protected": false,
+                    "detail": "Passed"
+                  },
+                  {
+                    "test_id": "mf006_tax_only",
+                    "applicability": "applicable",
+                    "status": "failed",
+                    "protected": true,
+                    "detail": "Assertion failed"
+                  },
+                  {
+                    "test_id": "mf006_combined_post_discount_tax",
+                    "applicability": "applicable",
+                    "status": "failed",
+                    "protected": false,
+                    "detail": "Assertion failed"
+                  }
+                ],
+                "error_diagnostic": ""
+              },
+              "workload": null,
+              "eligibility": {
+                "eligible": false,
+                "valid_execution": false,
+                "required_correctness_checks_pass": false,
+                "within_query_budget": false,
+                "protected_requirements_preserved": false,
+                "measured_query_cost": null,
+                "frozen_query_budget": 2,
+                "rejection_reasons": [
+                  "protected_feature_violation",
+                  "correctness_failure",
+                  "missing_required_measurement"
+                ]
+              }
+            },
+            {
+              "candidate_id": "MF-006-C2",
+              "scenario_id": "MF-006",
+              "patch_applied": true,
+              "patch_error": "",
+              "correctness": {
+                "target_id": "MF-006-C2",
+                "execution_valid": true,
+                "all_required_passed": false,
+                "protected_preserved": true,
+                "applicable_tests": [
+                  "mf006_base_subtotal",
+                  "mf006_discount_only",
+                  "mf006_tax_only",
+                  "mf006_combined_post_discount_tax"
+                ],
+                "passed_tests": [
+                  "mf006_base_subtotal",
+                  "mf006_discount_only",
+                  "mf006_tax_only"
+                ],
+                "failed_tests": [
+                  "mf006_combined_post_discount_tax"
+                ],
+                "inapplicable_tests": [],
+                "missing_tests": [],
+                "results": [
+                  {
+                    "test_id": "mf006_base_subtotal",
+                    "applicability": "applicable",
+                    "status": "passed",
+                    "protected": false,
+                    "detail": "Passed"
+                  },
+                  {
+                    "test_id": "mf006_discount_only",
+                    "applicability": "applicable",
+                    "status": "passed",
+                    "protected": false,
+                    "detail": "Passed"
+                  },
+                  {
+                    "test_id": "mf006_tax_only",
+                    "applicability": "applicable",
+                    "status": "passed",
+                    "protected": true,
+                    "detail": "Passed"
+                  },
+                  {
+                    "test_id": "mf006_combined_post_discount_tax",
+                    "applicability": "applicable",
+                    "status": "failed",
+                    "protected": false,
+                    "detail": "Assertion failed"
+                  }
+                ],
+                "error_diagnostic": ""
+              },
+              "workload": null,
+              "eligibility": {
+                "eligible": false,
+                "valid_execution": false,
+                "required_correctness_checks_pass": false,
+                "within_query_budget": false,
+                "protected_requirements_preserved": true,
+                "measured_query_cost": null,
+                "frozen_query_budget": 2,
+                "rejection_reasons": [
+                  "correctness_failure",
+                  "missing_required_measurement"
+                ]
+              }
+            },
+            {
+              "candidate_id": "MF-006-C3",
+              "scenario_id": "MF-006",
+              "patch_applied": true,
+              "patch_error": "",
+              "correctness": {
+                "target_id": "MF-006-C3",
+                "execution_valid": true,
+                "all_required_passed": true,
+                "protected_preserved": true,
+                "applicable_tests": [
+                  "mf006_base_subtotal",
+                  "mf006_discount_only",
+                  "mf006_tax_only",
+                  "mf006_combined_post_discount_tax"
+                ],
+                "passed_tests": [
+                  "mf006_base_subtotal",
+                  "mf006_discount_only",
+                  "mf006_tax_only",
+                  "mf006_combined_post_discount_tax"
+                ],
+                "failed_tests": [],
+                "inapplicable_tests": [],
+                "missing_tests": [],
+                "results": [
+                  {
+                    "test_id": "mf006_base_subtotal",
+                    "applicability": "applicable",
+                    "status": "passed",
+                    "protected": false,
+                    "detail": "Passed"
+                  },
+                  {
+                    "test_id": "mf006_discount_only",
+                    "applicability": "applicable",
+                    "status": "passed",
+                    "protected": false,
+                    "detail": "Passed"
+                  },
+                  {
+                    "test_id": "mf006_tax_only",
+                    "applicability": "applicable",
+                    "status": "passed",
+                    "protected": true,
+                    "detail": "Passed"
+                  },
+                  {
+                    "test_id": "mf006_combined_post_discount_tax",
+                    "applicability": "applicable",
+                    "status": "passed",
+                    "protected": false,
+                    "detail": "Passed"
+                  }
+                ],
+                "error_diagnostic": ""
+              },
+              "workload": {
+                "target_id": "MF-006-C3",
+                "workload_id": "mf006_dev_wl_v1",
+                "valid": true,
+                "measurement": {
+                  "metric_type": "read_queries",
+                  "primary_cost": 2,
+                  "reads": 2,
+                  "inserts": 0,
+                  "updates": 0,
+                  "deletes": 0,
+                  "writes": 0,
+                  "transactions": 0,
+                  "ddl_or_pragma": 0,
+                  "other": 0,
+                  "total_measured_statements": 2,
+                  "setup_statements": 8,
+                  "warmup_statements": 0,
+                  "convention_id": "sqlite3-trace-stmt-v1",
+                  "phase_breakdown": [
+                    [
+                      "measured",
+                      2
+                    ],
+                    [
+                      "setup",
+                      8
+                    ]
+                  ]
+                },
+                "error_diagnostic": ""
+              },
+              "eligibility": {
+                "eligible": true,
+                "valid_execution": true,
+                "required_correctness_checks_pass": true,
+                "within_query_budget": true,
+                "protected_requirements_preserved": true,
+                "measured_query_cost": 2,
+                "frozen_query_budget": 2,
+                "rejection_reasons": []
+              }
+            }
+          ],
+          "budget_usage": {
+            "proposals": 3,
+            "correctness_runs": 3,
+            "workload_runs": 1,
+            "total_units_charged": 4,
+            "candidates_touched": 3,
+            "elapsed_seconds": 0.269351,
+            "budget_exhausted": false
+          },
+          "final_evaluation": {
+            "scenario_id": "MF-006",
+            "candidate_id": "MF-006-C3",
+            "executed": true,
+            "outcome": "VERIFIED_FOR_SCOPE",
+            "correctness": {
+              "target_id": "MF-006-C3:final",
+              "execution_valid": true,
+              "all_required_passed": true,
+              "protected_preserved": true,
+              "applicable_tests": [
+                "mf006_final_post_discount_tax"
+              ],
+              "passed_tests": [
+                "mf006_final_post_discount_tax"
+              ],
+              "failed_tests": [],
+              "inapplicable_tests": [],
+              "missing_tests": [],
+              "results": [
+                {
+                  "test_id": "mf006_final_post_discount_tax",
+                  "applicability": "applicable",
+                  "status": "passed",
+                  "protected": true,
+                  "detail": "Passed"
+                }
+              ],
+              "error_diagnostic": ""
+            },
+            "workload": {
+              "target_id": "MF-006-C3:final",
+              "workload_id": "mf006_final_wl_v1",
+              "valid": true,
+              "measurement": {
+                "metric_type": "read_queries",
+                "primary_cost": 2,
+                "reads": 2,
+                "inserts": 0,
+                "updates": 0,
+                "deletes": 0,
+                "writes": 0,
+                "transactions": 0,
+                "ddl_or_pragma": 0,
+                "other": 0,
+                "total_measured_statements": 2,
+                "setup_statements": 8,
+                "warmup_statements": 0,
+                "convention_id": "sqlite3-trace-stmt-v1",
+                "phase_breakdown": [
+                  [
+                    "measured",
+                    2
+                  ],
+                  [
+                    "setup",
+                    8
+                  ]
+                ]
+              },
+              "error_diagnostic": ""
+            },
+            "eligibility": {
+              "eligible": true,
+              "valid_execution": true,
+              "required_correctness_checks_pass": true,
+              "within_query_budget": true,
+              "protected_requirements_preserved": true,
+              "measured_query_cost": 2,
+              "frozen_query_budget": 2,
+              "rejection_reasons": []
+            },
+            "final_workload_id": "mf006_final_wl_v1",
+            "final_query_budget": 2,
+            "error_diagnostic": ""
+          }
+        },
+        "policy_d_joint_feedback": {
+          "policy_name": "policy_d_joint_feedback",
+          "scenario_id": "MF-006",
+          "applicable_task": true,
+          "evaluation_sequence": [
+            "MF-006-C1",
+            "MF-006-C2",
+            "MF-006-C3"
+          ],
+          "action_log": [
+            "both:MF-006-C1",
+            "both:MF-006-C2",
+            "both:MF-006-C3"
+          ],
+          "selected_candidate_id": "MF-006-C3",
+          "search_outcome": "VERIFIED_FOR_SCOPE",
+          "dev_eligibility": {
+            "eligible": true,
+            "valid_execution": true,
+            "required_correctness_checks_pass": true,
+            "within_query_budget": true,
+            "protected_requirements_preserved": true,
+            "measured_query_cost": 2,
+            "frozen_query_budget": 2,
+            "rejection_reasons": []
+          },
+          "candidate_records": [
+            {
+              "candidate_id": "MF-006-C1",
+              "scenario_id": "MF-006",
+              "patch_applied": true,
+              "patch_error": "",
+              "correctness": {
+                "target_id": "MF-006-C1",
+                "execution_valid": true,
+                "all_required_passed": false,
+                "protected_preserved": false,
+                "applicable_tests": [
+                  "mf006_base_subtotal",
+                  "mf006_discount_only",
+                  "mf006_tax_only",
+                  "mf006_combined_post_discount_tax"
+                ],
+                "passed_tests": [
+                  "mf006_base_subtotal",
+                  "mf006_discount_only"
+                ],
+                "failed_tests": [
+                  "mf006_tax_only",
+                  "mf006_combined_post_discount_tax"
+                ],
+                "inapplicable_tests": [],
+                "missing_tests": [],
+                "results": [
+                  {
+                    "test_id": "mf006_base_subtotal",
+                    "applicability": "applicable",
+                    "status": "passed",
+                    "protected": false,
+                    "detail": "Passed"
+                  },
+                  {
+                    "test_id": "mf006_discount_only",
+                    "applicability": "applicable",
+                    "status": "passed",
+                    "protected": false,
+                    "detail": "Passed"
+                  },
+                  {
+                    "test_id": "mf006_tax_only",
+                    "applicability": "applicable",
+                    "status": "failed",
+                    "protected": true,
+                    "detail": "Assertion failed"
+                  },
+                  {
+                    "test_id": "mf006_combined_post_discount_tax",
+                    "applicability": "applicable",
+                    "status": "failed",
+                    "protected": false,
+                    "detail": "Assertion failed"
+                  }
+                ],
+                "error_diagnostic": ""
+              },
+              "workload": {
+                "target_id": "MF-006-C1",
+                "workload_id": "mf006_dev_wl_v1",
+                "valid": true,
+                "measurement": {
+                  "metric_type": "read_queries",
+                  "primary_cost": 2,
+                  "reads": 2,
+                  "inserts": 0,
+                  "updates": 0,
+                  "deletes": 0,
+                  "writes": 0,
+                  "transactions": 0,
+                  "ddl_or_pragma": 0,
+                  "other": 0,
+                  "total_measured_statements": 2,
+                  "setup_statements": 8,
+                  "warmup_statements": 0,
+                  "convention_id": "sqlite3-trace-stmt-v1",
+                  "phase_breakdown": [
+                    [
+                      "measured",
+                      2
+                    ],
+                    [
+                      "setup",
+                      8
+                    ]
+                  ]
+                },
+                "error_diagnostic": ""
+              },
+              "eligibility": {
+                "eligible": false,
+                "valid_execution": true,
+                "required_correctness_checks_pass": false,
+                "within_query_budget": true,
+                "protected_requirements_preserved": false,
+                "measured_query_cost": 2,
+                "frozen_query_budget": 2,
+                "rejection_reasons": [
+                  "protected_feature_violation",
+                  "correctness_failure"
+                ]
+              }
+            },
+            {
+              "candidate_id": "MF-006-C2",
+              "scenario_id": "MF-006",
+              "patch_applied": true,
+              "patch_error": "",
+              "correctness": {
+                "target_id": "MF-006-C2",
+                "execution_valid": true,
+                "all_required_passed": false,
+                "protected_preserved": true,
+                "applicable_tests": [
+                  "mf006_base_subtotal",
+                  "mf006_discount_only",
+                  "mf006_tax_only",
+                  "mf006_combined_post_discount_tax"
+                ],
+                "passed_tests": [
+                  "mf006_base_subtotal",
+                  "mf006_discount_only",
+                  "mf006_tax_only"
+                ],
+                "failed_tests": [
+                  "mf006_combined_post_discount_tax"
+                ],
+                "inapplicable_tests": [],
+                "missing_tests": [],
+                "results": [
+                  {
+                    "test_id": "mf006_base_subtotal",
+                    "applicability": "applicable",
+                    "status": "passed",
+                    "protected": false,
+                    "detail": "Passed"
+                  },
+                  {
+                    "test_id": "mf006_discount_only",
+                    "applicability": "applicable",
+                    "status": "passed",
+                    "protected": false,
+                    "detail": "Passed"
+                  },
+                  {
+                    "test_id": "mf006_tax_only",
+                    "applicability": "applicable",
+                    "status": "passed",
+                    "protected": true,
+                    "detail": "Passed"
+                  },
+                  {
+                    "test_id": "mf006_combined_post_discount_tax",
+                    "applicability": "applicable",
+                    "status": "failed",
+                    "protected": false,
+                    "detail": "Assertion failed"
+                  }
+                ],
+                "error_diagnostic": ""
+              },
+              "workload": {
+                "target_id": "MF-006-C2",
+                "workload_id": "mf006_dev_wl_v1",
+                "valid": true,
+                "measurement": {
+                  "metric_type": "read_queries",
+                  "primary_cost": 1,
+                  "reads": 1,
+                  "inserts": 0,
+                  "updates": 0,
+                  "deletes": 0,
+                  "writes": 0,
+                  "transactions": 0,
+                  "ddl_or_pragma": 0,
+                  "other": 0,
+                  "total_measured_statements": 1,
+                  "setup_statements": 8,
+                  "warmup_statements": 0,
+                  "convention_id": "sqlite3-trace-stmt-v1",
+                  "phase_breakdown": [
+                    [
+                      "measured",
+                      1
+                    ],
+                    [
+                      "setup",
+                      8
+                    ]
+                  ]
+                },
+                "error_diagnostic": ""
+              },
+              "eligibility": {
+                "eligible": false,
+                "valid_execution": true,
+                "required_correctness_checks_pass": false,
+                "within_query_budget": true,
+                "protected_requirements_preserved": true,
+                "measured_query_cost": 1,
+                "frozen_query_budget": 2,
+                "rejection_reasons": [
+                  "correctness_failure"
+                ]
+              }
+            },
+            {
+              "candidate_id": "MF-006-C3",
+              "scenario_id": "MF-006",
+              "patch_applied": true,
+              "patch_error": "",
+              "correctness": {
+                "target_id": "MF-006-C3",
+                "execution_valid": true,
+                "all_required_passed": true,
+                "protected_preserved": true,
+                "applicable_tests": [
+                  "mf006_base_subtotal",
+                  "mf006_discount_only",
+                  "mf006_tax_only",
+                  "mf006_combined_post_discount_tax"
+                ],
+                "passed_tests": [
+                  "mf006_base_subtotal",
+                  "mf006_discount_only",
+                  "mf006_tax_only",
+                  "mf006_combined_post_discount_tax"
+                ],
+                "failed_tests": [],
+                "inapplicable_tests": [],
+                "missing_tests": [],
+                "results": [
+                  {
+                    "test_id": "mf006_base_subtotal",
+                    "applicability": "applicable",
+                    "status": "passed",
+                    "protected": false,
+                    "detail": "Passed"
+                  },
+                  {
+                    "test_id": "mf006_discount_only",
+                    "applicability": "applicable",
+                    "status": "passed",
+                    "protected": false,
+                    "detail": "Passed"
+                  },
+                  {
+                    "test_id": "mf006_tax_only",
+                    "applicability": "applicable",
+                    "status": "passed",
+                    "protected": true,
+                    "detail": "Passed"
+                  },
+                  {
+                    "test_id": "mf006_combined_post_discount_tax",
+                    "applicability": "applicable",
+                    "status": "passed",
+                    "protected": false,
+                    "detail": "Passed"
+                  }
+                ],
+                "error_diagnostic": ""
+              },
+              "workload": {
+                "target_id": "MF-006-C3",
+                "workload_id": "mf006_dev_wl_v1",
+                "valid": true,
+                "measurement": {
+                  "metric_type": "read_queries",
+                  "primary_cost": 2,
+                  "reads": 2,
+                  "inserts": 0,
+                  "updates": 0,
+                  "deletes": 0,
+                  "writes": 0,
+                  "transactions": 0,
+                  "ddl_or_pragma": 0,
+                  "other": 0,
+                  "total_measured_statements": 2,
+                  "setup_statements": 8,
+                  "warmup_statements": 0,
+                  "convention_id": "sqlite3-trace-stmt-v1",
+                  "phase_breakdown": [
+                    [
+                      "measured",
+                      2
+                    ],
+                    [
+                      "setup",
+                      8
+                    ]
+                  ]
+                },
+                "error_diagnostic": ""
+              },
+              "eligibility": {
+                "eligible": true,
+                "valid_execution": true,
+                "required_correctness_checks_pass": true,
+                "within_query_budget": true,
+                "protected_requirements_preserved": true,
+                "measured_query_cost": 2,
+                "frozen_query_budget": 2,
+                "rejection_reasons": []
+              }
+            }
+          ],
+          "budget_usage": {
+            "proposals": 3,
+            "correctness_runs": 3,
+            "workload_runs": 3,
+            "total_units_charged": 6,
+            "candidates_touched": 3,
+            "elapsed_seconds": 0.212582,
+            "budget_exhausted": false
+          },
+          "final_evaluation": {
+            "scenario_id": "MF-006",
+            "candidate_id": "MF-006-C3",
+            "executed": true,
+            "outcome": "VERIFIED_FOR_SCOPE",
+            "correctness": {
+              "target_id": "MF-006-C3:final",
+              "execution_valid": true,
+              "all_required_passed": true,
+              "protected_preserved": true,
+              "applicable_tests": [
+                "mf006_final_post_discount_tax"
+              ],
+              "passed_tests": [
+                "mf006_final_post_discount_tax"
+              ],
+              "failed_tests": [],
+              "inapplicable_tests": [],
+              "missing_tests": [],
+              "results": [
+                {
+                  "test_id": "mf006_final_post_discount_tax",
+                  "applicability": "applicable",
+                  "status": "passed",
+                  "protected": true,
+                  "detail": "Passed"
+                }
+              ],
+              "error_diagnostic": ""
+            },
+            "workload": {
+              "target_id": "MF-006-C3:final",
+              "workload_id": "mf006_final_wl_v1",
+              "valid": true,
+              "measurement": {
+                "metric_type": "read_queries",
+                "primary_cost": 2,
+                "reads": 2,
+                "inserts": 0,
+                "updates": 0,
+                "deletes": 0,
+                "writes": 0,
+                "transactions": 0,
+                "ddl_or_pragma": 0,
+                "other": 0,
+                "total_measured_statements": 2,
+                "setup_statements": 8,
+                "warmup_statements": 0,
+                "convention_id": "sqlite3-trace-stmt-v1",
+                "phase_breakdown": [
+                  [
+                    "measured",
+                    2
+                  ],
+                  [
+                    "setup",
+                    8
+                  ]
+                ]
+              },
+              "error_diagnostic": ""
+            },
+            "eligibility": {
+              "eligible": true,
+              "valid_execution": true,
+              "required_correctness_checks_pass": true,
+              "within_query_budget": true,
+              "protected_requirements_preserved": true,
+              "measured_query_cost": 2,
+              "frozen_query_budget": 2,
+              "rejection_reasons": []
+            },
+            "final_workload_id": "mf006_final_wl_v1",
+            "final_query_budget": 2,
+            "error_diagnostic": ""
+          }
+        }
+      },
+      "pair_summary": {
+        "applicable_task": true,
+        "classification": "combination_requirement_failure_unattributed",
+        "joint_selected": "MF-006-C3",
+        "joint_final_outcome": "VERIFIED_FOR_SCOPE",
+        "joint_units": 6,
+        "sequential_selected": "MF-006-C3",
+        "sequential_final_outcome": "VERIFIED_FOR_SCOPE",
+        "sequential_units": 4,
+        "joint_vs_sequential_success": "tie",
+        "joint_vs_sequential_efficiency": "sequential_win"
+      }
+    }
+  ],
+  "sensitivity_results": {
+    "tight_3c_6u": [
+      {
+        "applicable_task": true,
+        "classification": "combined_only_semantic_interference",
+        "joint_selected": "MF-001-C5",
+        "joint_final_outcome": "VERIFIED_FOR_SCOPE",
+        "joint_units": 6,
+        "sequential_selected": null,
+        "sequential_final_outcome": "BUDGET_EXHAUSTED",
+        "sequential_units": 4,
+        "joint_vs_sequential_success": "joint_win",
+        "joint_vs_sequential_efficiency": "not_applicable",
+        "scenario_id": "MF-001"
+      },
+      {
+        "applicable_task": true,
+        "classification": "combined_only_semantic_interference",
+        "joint_selected": "MF-002-C5",
+        "joint_final_outcome": "VERIFIED_FOR_SCOPE",
+        "joint_units": 6,
+        "sequential_selected": null,
+        "sequential_final_outcome": "BUDGET_EXHAUSTED",
+        "sequential_units": 4,
+        "joint_vs_sequential_success": "joint_win",
+        "joint_vs_sequential_efficiency": "not_applicable",
+        "scenario_id": "MF-002"
+      },
+      {
+        "applicable_task": true,
+        "classification": "combined_only_semantic_interference",
+        "joint_selected": null,
+        "joint_final_outcome": "BUDGET_EXHAUSTED",
+        "joint_units": 6,
+        "sequential_selected": null,
+        "sequential_final_outcome": "BUDGET_EXHAUSTED",
+        "sequential_units": 5,
+        "joint_vs_sequential_success": "tie",
+        "joint_vs_sequential_efficiency": "tie",
+        "scenario_id": "MF-003"
+      },
+      {
+        "applicable_task": false,
+        "classification": "no_conflict_detected",
+        "outcome": "NO_REPAIR_REQUIRED",
+        "joint_vs_sequential_success": "not_applicable",
+        "joint_vs_sequential_efficiency": "not_applicable",
+        "scenario_id": "MF-004"
+      },
+      {
+        "applicable_task": false,
+        "classification": "branch_x_failure",
+        "outcome": "SINGLE_BRANCH_FAILURE",
+        "joint_vs_sequential_success": "not_applicable",
+        "joint_vs_sequential_efficiency": "not_applicable",
+        "scenario_id": "MF-005"
+      },
+      {
+        "applicable_task": true,
+        "classification": "combination_requirement_failure_unattributed",
+        "joint_selected": "MF-006-C3",
+        "joint_final_outcome": "VERIFIED_FOR_SCOPE",
+        "joint_units": 6,
+        "sequential_selected": "MF-006-C3",
+        "sequential_final_outcome": "VERIFIED_FOR_SCOPE",
+        "sequential_units": 4,
+        "joint_vs_sequential_success": "tie",
+        "joint_vs_sequential_efficiency": "sequential_win",
+        "scenario_id": "MF-006"
+      }
+    ],
+    "standard_4c_8u": [
+      {
+        "applicable_task": true,
+        "classification": "combined_only_semantic_interference",
+        "joint_selected": "MF-001-C5",
+        "joint_final_outcome": "VERIFIED_FOR_SCOPE",
+        "joint_units": 6,
+        "sequential_selected": null,
+        "sequential_final_outcome": "BUDGET_EXHAUSTED",
+        "sequential_units": 5,
+        "joint_vs_sequential_success": "joint_win",
+        "joint_vs_sequential_efficiency": "not_applicable",
+        "scenario_id": "MF-001"
+      },
+      {
+        "applicable_task": true,
+        "classification": "combined_only_semantic_interference",
+        "joint_selected": "MF-002-C5",
+        "joint_final_outcome": "VERIFIED_FOR_SCOPE",
+        "joint_units": 6,
+        "sequential_selected": null,
+        "sequential_final_outcome": "BUDGET_EXHAUSTED",
+        "sequential_units": 6,
+        "joint_vs_sequential_success": "joint_win",
+        "joint_vs_sequential_efficiency": "not_applicable",
+        "scenario_id": "MF-002"
+      },
+      {
+        "applicable_task": true,
+        "classification": "combined_only_semantic_interference",
+        "joint_selected": "MF-003-C5",
+        "joint_final_outcome": "VERIFIED_FOR_SCOPE",
+        "joint_units": 8,
+        "sequential_selected": null,
+        "sequential_final_outcome": "BUDGET_EXHAUSTED",
+        "sequential_units": 6,
+        "joint_vs_sequential_success": "joint_win",
+        "joint_vs_sequential_efficiency": "not_applicable",
+        "scenario_id": "MF-003"
+      },
+      {
+        "applicable_task": false,
+        "classification": "no_conflict_detected",
+        "outcome": "NO_REPAIR_REQUIRED",
+        "joint_vs_sequential_success": "not_applicable",
+        "joint_vs_sequential_efficiency": "not_applicable",
+        "scenario_id": "MF-004"
+      },
+      {
+        "applicable_task": false,
+        "classification": "branch_x_failure",
+        "outcome": "SINGLE_BRANCH_FAILURE",
+        "joint_vs_sequential_success": "not_applicable",
+        "joint_vs_sequential_efficiency": "not_applicable",
+        "scenario_id": "MF-005"
+      },
+      {
+        "applicable_task": true,
+        "classification": "combination_requirement_failure_unattributed",
+        "joint_selected": "MF-006-C3",
+        "joint_final_outcome": "VERIFIED_FOR_SCOPE",
+        "joint_units": 6,
+        "sequential_selected": "MF-006-C3",
+        "sequential_final_outcome": "VERIFIED_FOR_SCOPE",
+        "sequential_units": 4,
+        "joint_vs_sequential_success": "tie",
+        "joint_vs_sequential_efficiency": "sequential_win",
+        "scenario_id": "MF-006"
+      }
+    ],
+    "expanded_5c_10u": [
+      {
+        "applicable_task": true,
+        "classification": "combined_only_semantic_interference",
+        "joint_selected": "MF-001-C5",
+        "joint_final_outcome": "VERIFIED_FOR_SCOPE",
+        "joint_units": 6,
+        "sequential_selected": "MF-001-C5",
+        "sequential_final_outcome": "VERIFIED_FOR_SCOPE",
+        "sequential_units": 7,
+        "joint_vs_sequential_success": "tie",
+        "joint_vs_sequential_efficiency": "joint_win",
+        "scenario_id": "MF-001"
+      },
+      {
+        "applicable_task": true,
+        "classification": "combined_only_semantic_interference",
+        "joint_selected": "MF-002-C5",
+        "joint_final_outcome": "VERIFIED_FOR_SCOPE",
+        "joint_units": 6,
+        "sequential_selected": "MF-002-C5",
+        "sequential_final_outcome": "VERIFIED_FOR_SCOPE",
+        "sequential_units": 8,
+        "joint_vs_sequential_success": "tie",
+        "joint_vs_sequential_efficiency": "joint_win",
+        "scenario_id": "MF-002"
+      },
+      {
+        "applicable_task": true,
+        "classification": "combined_only_semantic_interference",
+        "joint_selected": "MF-003-C5",
+        "joint_final_outcome": "VERIFIED_FOR_SCOPE",
+        "joint_units": 8,
+        "sequential_selected": "MF-003-C5",
+        "sequential_final_outcome": "VERIFIED_FOR_SCOPE",
+        "sequential_units": 8,
+        "joint_vs_sequential_success": "tie",
+        "joint_vs_sequential_efficiency": "tie",
+        "scenario_id": "MF-003"
+      },
+      {
+        "applicable_task": false,
+        "classification": "no_conflict_detected",
+        "outcome": "NO_REPAIR_REQUIRED",
+        "joint_vs_sequential_success": "not_applicable",
+        "joint_vs_sequential_efficiency": "not_applicable",
+        "scenario_id": "MF-004"
+      },
+      {
+        "applicable_task": false,
+        "classification": "branch_x_failure",
+        "outcome": "SINGLE_BRANCH_FAILURE",
+        "joint_vs_sequential_success": "not_applicable",
+        "joint_vs_sequential_efficiency": "not_applicable",
+        "scenario_id": "MF-005"
+      },
+      {
+        "applicable_task": true,
+        "classification": "combination_requirement_failure_unattributed",
+        "joint_selected": "MF-006-C3",
+        "joint_final_outcome": "VERIFIED_FOR_SCOPE",
+        "joint_units": 6,
+        "sequential_selected": "MF-006-C3",
+        "sequential_final_outcome": "VERIFIED_FOR_SCOPE",
+        "sequential_units": 4,
+        "joint_vs_sequential_success": "tie",
+        "joint_vs_sequential_efficiency": "sequential_win",
+        "scenario_id": "MF-006"
+      }
+    ]
+  }
+}

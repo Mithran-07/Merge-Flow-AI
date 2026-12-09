@@ -1,0 +1,53 @@
+{
+  "checkpoint": "CP4",
+  "container_image": "python@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34",
+  "runs": {
+    "MF-001-C5": [
+      {
+        "run": 1,
+        "outcome": "VERIFIED_FOR_SCOPE",
+        "verified_for_scope": true,
+        "verdict_label": "VERIFIED_FOR_SCOPE",
+        "rejection_reasons": [],
+        "final_primary_cost": 10,
+        "content_hash": "8026c872498b79dee0758ec8e8be77e514bbe8f1ae586408bba0c8670e87677f"
+      },
+      {
+        "run": 2,
+        "outcome": "VERIFIED_FOR_SCOPE",
+        "verified_for_scope": true,
+        "verdict_label": "VERIFIED_FOR_SCOPE",
+        "rejection_reasons": [],
+        "final_primary_cost": 10,
+        "content_hash": "8026c872498b79dee0758ec8e8be77e514bbe8f1ae586408bba0c8670e87677f"
+      }
+    ],
+    "MF-001-C7": [
+      {
+        "run": 1,
+        "outcome": "HELD_OUT_FAILED",
+        "verified_for_scope": false,
+        "verdict_label": "REJECTED",
+        "rejection_reasons": [
+          "PROTECTED_REQUIREMENT_FAILED",
+          "CORRECTNESS_FAILED"
+        ],
+        "final_primary_cost": 0,
+        "content_hash": "3c20982e3eaac9d829ebc629acd985672fa747a9505e29dd9ba641f4e857f4a9"
+      },
+      {
+        "run": 2,
+        "outcome": "HELD_OUT_FAILED",
+        "verified_for_scope": false,
+        "verdict_label": "REJECTED",
+        "rejection_reasons": [
+          "PROTECTED_REQUIREMENT_FAILED",
+          "CORRECTNESS_FAILED"
+        ],
+        "final_primary_cost": 0,
+        "content_hash": "3c20982e3eaac9d829ebc629acd985672fa747a9505e29dd9ba641f4e857f4a9"
+      }
+    ]
+  },
+  "deterministic_match": true
+}

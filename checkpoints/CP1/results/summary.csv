@@ -1,0 +1,7 @@
+scenario_id,title,is_repair_control,classification,q_base,q_x,q_y,q_xy,interaction_contrast,dev_query_budget,applicable_task,sequential_selected,sequential_final_outcome,sequential_units,joint_selected,joint_final_outcome,joint_units,success_comparison,efficiency_comparison
+MF-001,Product Price Cache and Bulk Price Updates,False,combined_only_semantic_interference,37,5,32,0,0,6,True,,BUDGET_EXHAUSTED,5,MF-001-C5,VERIFIED_FOR_SCOPE,6,joint_win,not_applicable
+MF-002,Pagination Ordering and Batched Detail Retrieval,False,combined_only_semantic_interference,2,2,4,4,0,4,True,,BUDGET_EXHAUSTED,6,MF-002-C5,VERIFIED_FOR_SCOPE,6,joint_win,not_applicable
+MF-003,Filtering and Recommendation Query Amplification,False,combined_only_semantic_interference,1,1,7,21,14,3,True,,BUDGET_EXHAUSTED,6,MF-003-C5,VERIFIED_FOR_SCOPE,8,joint_win,not_applicable
+MF-004,Clean Integration Control,True,no_conflict_detected,1,2,3,4,0,6,False,,NO_REPAIR_REQUIRED,0,,NO_REPAIR_REQUIRED,0,not_applicable,not_applicable
+MF-005,Single-Branch Regression Control,True,branch_x_failure,1,1,2,2,0,4,False,,SINGLE_BRANCH_FAILURE,0,,SINGLE_BRANCH_FAILURE,0,not_applicable,not_applicable
+MF-006,Equal-Cost Repair Control,True,combination_requirement_failure_unattributed,0,1,1,2,0,2,True,MF-006-C3,VERIFIED_FOR_SCOPE,4,MF-006-C3,VERIFIED_FOR_SCOPE,6,tie,sequential_win

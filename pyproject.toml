@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mergeflow"
+version = "0.1.0rc3"
+description = "MergeFlow AI: Autonomous Multi-Agent Semantic Integration and Performance Reconciliation Engine"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+# MergeFlow-Core runtime dependencies are intentionally empty; only Python stdlib is used.
+# Web serving requires the [studio] optional extra (FastAPI + Uvicorn + Pydantic + HTTPX)
+# and a separate production build under apps/studio-web/dist/.
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+]
+studio = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.32",
+    "pydantic>=2.9",
+    "httpx>=0.27",
+]
+
+[project.scripts]
+mergeflow = "mergeflow.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = ["-ra"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]

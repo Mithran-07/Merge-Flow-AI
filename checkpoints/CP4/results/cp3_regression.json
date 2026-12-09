@@ -1,0 +1,18 @@
+{
+  "checkpoint": "CP4_baseline_regression",
+  "previous_verdict": "CP3 PASS (50/50 gates PASS after repair_interface finalization)",
+  "pytest": {
+    "total": 92,
+    "passed": 92,
+    "failed": 0,
+    "skipped": 0,
+    "elapsed_seconds": 181.85
+  },
+  "ruff_check": "All checks passed!",
+  "ruff_format_check": "112 files already formatted",
+  "cli_checks": {
+    "mergeflow_doctor": "OK (Python 3.11.15, macOS 27.0.1, arm64, git 2.54.0, sqlite 3.53.4, venv active)",
+    "mergeflow_agent_doctor": "Live execution ready: True (Docker + Ollama qwen2.5:3b-instruct + Mock + 6 scenarios)",
+    "mergeflow_agent_providers": "mock OK, ollama OK (qwen2.5:3b-instruct)"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "schema_version": "cp7-clean-install-studio-v1",
+  "mode": "fresh_studio_simulated_unavailable_static_and_historical_verify",
+  "health_status": "ok",
+  "health_version_or_checkpoint": "CP7",
+  "ready_for_live_execution": false,
+  "ready_for_static_analysis": true,
+  "overview_historical_runs": 55,
+  "dataset_total_tasks": 18,
+  "live_cp2_analysis_completed": true,
+  "live_cp2_graph_nodes": 24,
+  "receipt_verify_status": "RECEIPT_VALID",
+  "graceful_shutdown_handled": true
+}

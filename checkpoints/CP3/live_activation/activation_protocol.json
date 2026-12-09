@@ -1,0 +1,73 @@
+{
+  "protocol_id": "cp3-live-activation-v1.0.0",
+  "checkpoint_phase": "CP3_live_activation",
+  "frozen_before_measured_repair_runs": true,
+  "docker_execution": {
+    "backend_kind": "restricted_container",
+    "container_image_tag": "python:3.11-slim",
+    "resolved_immutable_image": "python@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34",
+    "image_id": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34",
+    "architecture": "arm64",
+    "os": "linux",
+    "container_timeout_seconds": 15.0,
+    "max_output_bytes": 65536,
+    "allow_host_fallback": false
+  },
+  "model_provider": {
+    "provider": "ollama",
+    "endpoint": "http://127.0.0.1:11434",
+    "ollama_version": "0.40.13",
+    "model_id": "qwen2.5:3b-instruct",
+    "model_digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+    "parameter_size": "3.1B",
+    "quantization_level": "Q4_K_M",
+    "temperature": 0.0,
+    "seed": 42,
+    "max_output_tokens": 1200,
+    "request_timeout_seconds": 90.0
+  },
+  "calibration_justification": {
+    "source_artifact": "checkpoints/CP3/live_activation/model_connectivity.json",
+    "observed_minimal_investigation_ms": 7885.878,
+    "observed_minimal_repair_ms": 19888.296,
+    "reason": "Measured live connectivity with qwen2.5:3b-instruct showed ~8s for a minimal investigation call and ~20s for a minimal repair call at ~1k input tokens. Full graph/branch-diff repair calls (~2-4k tokens, up to 1200 output tokens, up to 12 calls per run) can exceed the original 120s default wall-clock deadline and 45s default request timeout. We calibrate request_timeout_seconds=90.0 and max_wall_clock_seconds=360.0 prior to any repair attempt while keeping all search, candidate, and experiment unit caps unchanged from DEFAULT_MATCHED_BUDGET."
+  },
+  "budget": {
+    "name": "cp3_live_activation_v1",
+    "max_candidates": 4,
+    "max_model_calls": 12,
+    "max_validation_retries": 4,
+    "max_correctness_runs": 4,
+    "max_workload_runs": 4,
+    "max_total_units": 8,
+    "max_diagnostic_runs": 2,
+    "max_tool_calls": 24,
+    "max_duplicate_proposals": 2,
+    "max_wall_clock_seconds": 360.0,
+    "correctness_unit_cost": 1,
+    "workload_unit_cost": 1
+  },
+  "planned_cli_invocation_template": [
+    ".venv/bin/mergeflow",
+    "agent",
+    "run",
+    "--scenario",
+    "<SCENARIO_ID>",
+    "--provider",
+    "ollama",
+    "--model",
+    "qwen2.5:3b-instruct",
+    "--strategy",
+    "<STRATEGY>",
+    "--container-image",
+    "python@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34",
+    "--wall-clock-seconds",
+    "360.0",
+    "--request-timeout",
+    "90.0",
+    "--budget-name",
+    "cp3_live_activation_v1",
+    "--output-dir",
+    "checkpoints/CP3/live_activation/runs"
+  ]
+}

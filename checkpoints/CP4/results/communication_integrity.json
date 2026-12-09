@@ -1,0 +1,41 @@
+{
+  "checkpoint": "CP4",
+  "transport": "docker_container",
+  "all_passed": true,
+  "checks_total": 8,
+  "checks_passed": 8,
+  "checks": [
+    {
+      "name": "forged_success_message_rejected",
+      "passed": true
+    },
+    {
+      "name": "malformed_json_rejected",
+      "passed": true
+    },
+    {
+      "name": "oversized_message_rejected",
+      "passed": true
+    },
+    {
+      "name": "out_of_sequence_rejected",
+      "passed": true
+    },
+    {
+      "name": "broker_blocks_counter_reset_and_pragma",
+      "passed": true
+    },
+    {
+      "name": "incorrect_app_output_rejected_externally",
+      "passed": true
+    },
+    {
+      "name": "candidate_crash_distinguished_from_evaluator_failure",
+      "passed": true
+    },
+    {
+      "name": "hidden_final_defs_absent_from_worker",
+      "passed": true
+    }
+  ]
+}

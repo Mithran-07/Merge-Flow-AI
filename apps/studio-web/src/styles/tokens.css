@@ -1,0 +1,114 @@
+:root,
+html.light {
+  /* Warm Minimalism — Primary Cream Appearance */
+  --bg-canvas: #f7f4ed;
+  --bg-surface: #fffefa;
+  --bg-sidebar: #fbf9f4;
+  --bg-elevated: #ede6da;
+  --bg-inset: #f2ede3;
+  --border-subtle: #e4dfd4;
+  --border-strong: #d5cfc3;
+
+  --text-primary: #292c27;
+  --text-secondary: #5c6055;
+  --text-muted: #6f7267;
+
+  /* Coordinated Botanical & Earth Accents */
+  --accent-primary: #344b3c;
+  --accent-primary-hover: #293d30;
+  --accent-primary-dim: #e7ede4;
+  --accent-secondary: #a8b9a3;
+  --soft-sage: #a8b9a3;
+  --terracotta: #c89576;
+  --terracotta-strong: #8d5434;
+  --muted-lavender: #dcd6e8;
+  --lavender-strong: #51476b;
+  --warm-taupe: #d5cfc3;
+
+  /* Soft Branch & Agent Role Differentiation */
+  --branch-x: #344b3c;
+  --branch-x-bg: #e7ede4;
+  --branch-y: #9a5b38;
+  --branch-y-bg: #f4e8df;
+  --agent-investigator: #344b3c;
+  --agent-reconciler: #6c5b7b;
+
+  /* Muted Semantic Status Tones (WCAG AA on cream/white) */
+  --status-pass: #255c3a;
+  --status-pass-bg: #e6f0e8;
+  --status-warn: #8a5316;
+  --status-warn-bg: #f6ece0;
+  --status-fail: #9b3632;
+  --status-fail-bg: #f7e7e6;
+  --status-info: #3a5668;
+  --status-info-bg: #e8eef2;
+  --status-muted: #5c6055;
+  --status-muted-bg: #ede6da;
+
+  /* Restrained Diff Highlighting */
+  --diff-add-bg: #e9f2ea;
+  --diff-add-text: #215133;
+  --diff-del-bg: #f6e8e7;
+  --diff-del-text: #8c2f2b;
+
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --shadow-sm: 0 1px 2px rgba(41, 44, 39, 0.04);
+  --shadow-md: 0 4px 16px rgba(41, 44, 39, 0.06);
+}
+
+/* Optional warm stone theme (never default, no navy/black/purple) */
+html.dark {
+  --bg-canvas: #1f211d;
+  --bg-surface: #272a24;
+  --bg-sidebar: #232620;
+  --bg-elevated: #31352d;
+  --bg-inset: #1b1d19;
+  --border-subtle: #3a3e35;
+  --border-strong: #4d5246;
+
+  --text-primary: #efece3;
+  --text-secondary: #c3c0b5;
+  --text-muted: #98968a;
+
+  --accent-primary: #a8b9a3;
+  --accent-primary-hover: #bdd0b8;
+  --accent-primary-dim: rgba(168, 185, 163, 0.16);
+  --accent-secondary: #899d83;
+  --soft-sage: #a8b9a3;
+  --terracotta: #d4a385;
+  --terracotta-strong: #dfb49a;
+  --muted-lavender: #c2bad1;
+  --lavender-strong: #d4cde2;
+  --warm-taupe: #6f6c61;
+
+  --branch-x: #a8b9a3;
+  --branch-x-bg: rgba(168, 185, 163, 0.16);
+  --branch-y: #d4a385;
+  --branch-y-bg: rgba(212, 163, 133, 0.16);
+  --agent-investigator: #a8b9a3;
+  --agent-reconciler: #c2bad1;
+
+  --status-pass: #8fc09d;
+  --status-pass-bg: rgba(143, 192, 157, 0.15);
+  --status-warn: #ddb17b;
+  --status-warn-bg: rgba(221, 177, 123, 0.15);
+  --status-fail: #de928e;
+  --status-fail-bg: rgba(222, 146, 142, 0.15);
+  --status-info: #94b4c7;
+  --status-info-bg: rgba(148, 180, 199, 0.15);
+  --status-muted: #b0ada2;
+  --status-muted-bg: rgba(176, 173, 162, 0.14);
+
+  --diff-add-bg: rgba(143, 192, 157, 0.14);
+  --diff-add-text: #a9d3b4;
+  --diff-del-bg: rgba(222, 146, 142, 0.14);
+  --diff-del-text: #eab0ad;
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.22);
+  --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.3);
+}

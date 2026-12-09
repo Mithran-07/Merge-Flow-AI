@@ -1,0 +1,1405 @@
+{
+  "schema_version": "cp2-graph-v1",
+  "representation": "unified_revision_aware_directed_graph",
+  "summary": {
+    "node_count": 20,
+    "edge_count": 21,
+    "removed_in_branch_edge_count": 0,
+    "nodes_by_type": {
+      "BRANCH_CHANGE": 2,
+      "FILE": 1,
+      "MODULE": 3,
+      "REVISION": 4,
+      "SQL_RESOURCE": 2,
+      "SYMBOL": 8
+    },
+    "edges_by_type": {
+      "CHANGES": 5,
+      "CONTAINS": 8,
+      "DEFINES": 1,
+      "IMPORTS": 2,
+      "READS": 4,
+      "WRITES": 1
+    },
+    "edges_by_provenance": {
+      "direct_ast_or_git": 14,
+      "statically_resolved": 7
+    }
+  },
+  "nodes": [
+    {
+      "node_id": "branch_change:X",
+      "node_type": "BRANCH_CHANGE",
+      "label": "Branch X Changes",
+      "revisions": [
+        "4453e6fbd92ee964198997e0c9e761caef7d54f3"
+      ],
+      "branches": [
+        "X"
+      ],
+      "path": null,
+      "location": null,
+      "resolution_status": "resolved",
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "node_id": "branch_change:Y",
+      "node_type": "BRANCH_CHANGE",
+      "label": "Branch Y Changes",
+      "revisions": [
+        "aa3b93171ea84a37aa11021caab273288a525582"
+      ],
+      "branches": [
+        "Y"
+      ],
+      "path": null,
+      "location": null,
+      "resolution_status": "resolved",
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "node_id": "file:app/accounts.py",
+      "node_type": "FILE",
+      "label": "app/accounts.py",
+      "revisions": [
+        "011e01cee28b2e100ab699a84e96442eed66f1fe",
+        "157f0c12f2cb6c7f3b6c999916ee80e09460442b",
+        "4453e6fbd92ee964198997e0c9e761caef7d54f3",
+        "aa3b93171ea84a37aa11021caab273288a525582"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "path": "app/accounts.py",
+      "location": null,
+      "resolution_status": "resolved",
+      "uncertainty": "",
+      "metadata": {
+        "change_type": "modified",
+        "is_binary": false
+      }
+    },
+    {
+      "node_id": "mod:__future__.annotations",
+      "node_type": "MODULE",
+      "label": "__future__.annotations",
+      "revisions": [
+        "011e01cee28b2e100ab699a84e96442eed66f1fe",
+        "157f0c12f2cb6c7f3b6c999916ee80e09460442b",
+        "4453e6fbd92ee964198997e0c9e761caef7d54f3",
+        "aa3b93171ea84a37aa11021caab273288a525582"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "path": null,
+      "location": null,
+      "resolution_status": "external",
+      "uncertainty": "External library import boundary (not parsed statically).",
+      "metadata": {}
+    },
+    {
+      "node_id": "mod:app.accounts",
+      "node_type": "MODULE",
+      "label": "app.accounts",
+      "revisions": [
+        "011e01cee28b2e100ab699a84e96442eed66f1fe",
+        "157f0c12f2cb6c7f3b6c999916ee80e09460442b",
+        "4453e6fbd92ee964198997e0c9e761caef7d54f3",
+        "aa3b93171ea84a37aa11021caab273288a525582"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "path": "app/accounts.py",
+      "location": null,
+      "resolution_status": "resolved",
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "node_id": "mod:sqlite3",
+      "node_type": "MODULE",
+      "label": "sqlite3",
+      "revisions": [
+        "011e01cee28b2e100ab699a84e96442eed66f1fe",
+        "157f0c12f2cb6c7f3b6c999916ee80e09460442b",
+        "4453e6fbd92ee964198997e0c9e761caef7d54f3",
+        "aa3b93171ea84a37aa11021caab273288a525582"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "path": null,
+      "location": null,
+      "resolution_status": "external",
+      "uncertainty": "External library import boundary (not parsed statically).",
+      "metadata": {}
+    },
+    {
+      "node_id": "rev:B:157f0c12f2cb",
+      "node_type": "REVISION",
+      "label": "B@157f0c12f2cb",
+      "revisions": [
+        "157f0c12f2cb6c7f3b6c999916ee80e09460442b"
+      ],
+      "branches": [
+        "B"
+      ],
+      "path": null,
+      "location": null,
+      "resolution_status": "resolved",
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "node_id": "rev:X:4453e6fbd92e",
+      "node_type": "REVISION",
+      "label": "X@4453e6fbd92e",
+      "revisions": [
+        "4453e6fbd92ee964198997e0c9e761caef7d54f3"
+      ],
+      "branches": [
+        "X"
+      ],
+      "path": null,
+      "location": null,
+      "resolution_status": "resolved",
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "node_id": "rev:XY:011e01cee28b",
+      "node_type": "REVISION",
+      "label": "XY@011e01cee28b",
+      "revisions": [
+        "011e01cee28b2e100ab699a84e96442eed66f1fe"
+      ],
+      "branches": [
+        "XY"
+      ],
+      "path": null,
+      "location": null,
+      "resolution_status": "resolved",
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "node_id": "rev:Y:aa3b93171ea8",
+      "node_type": "REVISION",
+      "label": "Y@aa3b93171ea8",
+      "revisions": [
+        "aa3b93171ea84a37aa11021caab273288a525582"
+      ],
+      "branches": [
+        "Y"
+      ],
+      "path": null,
+      "location": null,
+      "resolution_status": "resolved",
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "node_id": "sql:sql_table:audit_log",
+      "node_type": "SQL_RESOURCE",
+      "label": "sql_table:audit_log",
+      "revisions": [
+        "011e01cee28b2e100ab699a84e96442eed66f1fe",
+        "aa3b93171ea84a37aa11021caab273288a525582"
+      ],
+      "branches": [
+        "XY",
+        "Y"
+      ],
+      "path": null,
+      "location": null,
+      "resolution_status": "resolved",
+      "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped.",
+      "metadata": {
+        "database_context": "unresolved_connection:self.conn"
+      }
+    },
+    {
+      "node_id": "sql:sql_table:users",
+      "node_type": "SQL_RESOURCE",
+      "label": "sql_table:users",
+      "revisions": [
+        "011e01cee28b2e100ab699a84e96442eed66f1fe",
+        "157f0c12f2cb6c7f3b6c999916ee80e09460442b",
+        "4453e6fbd92ee964198997e0c9e761caef7d54f3",
+        "aa3b93171ea84a37aa11021caab273288a525582"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "path": null,
+      "location": null,
+      "resolution_status": "resolved",
+      "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped.",
+      "metadata": {
+        "database_context": "unresolved_connection:self.conn"
+      }
+    },
+    {
+      "node_id": "sym:app.accounts.AccountService",
+      "node_type": "SYMBOL",
+      "label": "app.accounts.AccountService",
+      "revisions": [
+        "011e01cee28b2e100ab699a84e96442eed66f1fe",
+        "157f0c12f2cb6c7f3b6c999916ee80e09460442b",
+        "4453e6fbd92ee964198997e0c9e761caef7d54f3",
+        "aa3b93171ea84a37aa11021caab273288a525582"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "path": "app/accounts.py",
+      "location": {
+        "path": "app/accounts.py",
+        "start_line": 30,
+        "end_line": 54,
+        "start_col": 1,
+        "end_col": 76
+      },
+      "resolution_status": "resolved",
+      "uncertainty": "",
+      "metadata": {
+        "kind": "class"
+      }
+    },
+    {
+      "node_id": "sym:app.accounts.AccountService.__init__",
+      "node_type": "SYMBOL",
+      "label": "app.accounts.AccountService.__init__",
+      "revisions": [
+        "011e01cee28b2e100ab699a84e96442eed66f1fe",
+        "157f0c12f2cb6c7f3b6c999916ee80e09460442b",
+        "4453e6fbd92ee964198997e0c9e761caef7d54f3",
+        "aa3b93171ea84a37aa11021caab273288a525582"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "path": "app/accounts.py",
+      "location": {
+        "path": "app/accounts.py",
+        "start_line": 31,
+        "end_line": 32,
+        "start_col": 5,
+        "end_col": 25
+      },
+      "resolution_status": "resolved",
+      "uncertainty": "",
+      "metadata": {
+        "kind": "method"
+      }
+    },
+    {
+      "node_id": "sym:app.accounts.AccountService.count_audits",
+      "node_type": "SYMBOL",
+      "label": "app.accounts.AccountService.count_audits",
+      "revisions": [
+        "011e01cee28b2e100ab699a84e96442eed66f1fe",
+        "157f0c12f2cb6c7f3b6c999916ee80e09460442b",
+        "4453e6fbd92ee964198997e0c9e761caef7d54f3",
+        "aa3b93171ea84a37aa11021caab273288a525582"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "path": "app/accounts.py",
+      "location": {
+        "path": "app/accounts.py",
+        "start_line": 53,
+        "end_line": 54,
+        "start_col": 5,
+        "end_col": 76
+      },
+      "resolution_status": "resolved",
+      "uncertainty": "",
+      "metadata": {
+        "change_kind": "modified",
+        "kind": "method"
+      }
+    },
+    {
+      "node_id": "sym:app.accounts.AccountService.count_users",
+      "node_type": "SYMBOL",
+      "label": "app.accounts.AccountService.count_users",
+      "revisions": [
+        "011e01cee28b2e100ab699a84e96442eed66f1fe",
+        "157f0c12f2cb6c7f3b6c999916ee80e09460442b",
+        "4453e6fbd92ee964198997e0c9e761caef7d54f3",
+        "aa3b93171ea84a37aa11021caab273288a525582"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "path": "app/accounts.py",
+      "location": {
+        "path": "app/accounts.py",
+        "start_line": 43,
+        "end_line": 45,
+        "start_col": 5,
+        "end_col": 27
+      },
+      "resolution_status": "resolved",
+      "uncertainty": "",
+      "metadata": {
+        "kind": "method"
+      }
+    },
+    {
+      "node_id": "sym:app.accounts.AccountService.get_user",
+      "node_type": "SYMBOL",
+      "label": "app.accounts.AccountService.get_user",
+      "revisions": [
+        "011e01cee28b2e100ab699a84e96442eed66f1fe",
+        "157f0c12f2cb6c7f3b6c999916ee80e09460442b",
+        "4453e6fbd92ee964198997e0c9e761caef7d54f3",
+        "aa3b93171ea84a37aa11021caab273288a525582"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "path": "app/accounts.py",
+      "location": {
+        "path": "app/accounts.py",
+        "start_line": 34,
+        "end_line": 41,
+        "start_col": 5,
+        "end_col": 84
+      },
+      "resolution_status": "resolved",
+      "uncertainty": "",
+      "metadata": {
+        "kind": "method"
+      }
+    },
+    {
+      "node_id": "sym:app.accounts.AccountService.list_active_users",
+      "node_type": "SYMBOL",
+      "label": "app.accounts.AccountService.list_active_users",
+      "revisions": [
+        "011e01cee28b2e100ab699a84e96442eed66f1fe",
+        "157f0c12f2cb6c7f3b6c999916ee80e09460442b",
+        "4453e6fbd92ee964198997e0c9e761caef7d54f3",
+        "aa3b93171ea84a37aa11021caab273288a525582"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "path": "app/accounts.py",
+      "location": {
+        "path": "app/accounts.py",
+        "start_line": 47,
+        "end_line": 48,
+        "start_col": 5,
+        "end_col": 81
+      },
+      "resolution_status": "resolved",
+      "uncertainty": "",
+      "metadata": {
+        "change_kind": "modified",
+        "kind": "method"
+      }
+    },
+    {
+      "node_id": "sym:app.accounts.AccountService.record_audit",
+      "node_type": "SYMBOL",
+      "label": "app.accounts.AccountService.record_audit",
+      "revisions": [
+        "011e01cee28b2e100ab699a84e96442eed66f1fe",
+        "157f0c12f2cb6c7f3b6c999916ee80e09460442b",
+        "4453e6fbd92ee964198997e0c9e761caef7d54f3",
+        "aa3b93171ea84a37aa11021caab273288a525582"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "path": "app/accounts.py",
+      "location": {
+        "path": "app/accounts.py",
+        "start_line": 50,
+        "end_line": 51,
+        "start_col": 5,
+        "end_col": 75
+      },
+      "resolution_status": "resolved",
+      "uncertainty": "",
+      "metadata": {
+        "change_kind": "modified",
+        "kind": "method"
+      }
+    },
+    {
+      "node_id": "sym:app.accounts.init_schema",
+      "node_type": "SYMBOL",
+      "label": "app.accounts.init_schema",
+      "revisions": [
+        "011e01cee28b2e100ab699a84e96442eed66f1fe",
+        "157f0c12f2cb6c7f3b6c999916ee80e09460442b",
+        "4453e6fbd92ee964198997e0c9e761caef7d54f3",
+        "aa3b93171ea84a37aa11021caab273288a525582"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "path": "app/accounts.py",
+      "location": {
+        "path": "app/accounts.py",
+        "start_line": 8,
+        "end_line": 27,
+        "start_col": 1,
+        "end_col": 18
+      },
+      "resolution_status": "resolved",
+      "uncertainty": "",
+      "metadata": {
+        "kind": "function"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "edge_id": "CHANGES:branch_change:X->file:app/accounts.py",
+      "source_id": "branch_change:X",
+      "target_id": "file:app/accounts.py",
+      "edge_type": "CHANGES",
+      "provenance": "direct_ast_or_git",
+      "resolution_status": "resolved",
+      "revisions": [
+        "4453e6fbd92ee964198997e0c9e761caef7d54f3"
+      ],
+      "branches": [
+        "X",
+        "XY"
+      ],
+      "removed_in_branches": [],
+      "evidence": [],
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "edge_id": "CHANGES:branch_change:X->sym:app.accounts.AccountService.list_active_users",
+      "source_id": "branch_change:X",
+      "target_id": "sym:app.accounts.AccountService.list_active_users",
+      "edge_type": "CHANGES",
+      "provenance": "direct_ast_or_git",
+      "resolution_status": "resolved",
+      "revisions": [
+        "4453e6fbd92ee964198997e0c9e761caef7d54f3"
+      ],
+      "branches": [
+        "X",
+        "XY"
+      ],
+      "removed_in_branches": [],
+      "evidence": [
+        {
+          "revision_sha": "4453e6fbd92ee964198997e0c9e761caef7d54f3",
+          "branch": "X",
+          "path": "app/accounts.py",
+          "location": {
+            "path": "app/accounts.py",
+            "start_line": 47,
+            "end_line": 51,
+            "start_col": 5,
+            "end_col": 88
+          },
+          "extraction_method": "git_hunk_ast_fingerprint",
+          "summary": "modified: app.accounts.AccountService.list_active_users",
+          "resolution_status": "resolved",
+          "uncertainty": ""
+        }
+      ],
+      "uncertainty": "",
+      "metadata": {
+        "structural_changed": true
+      }
+    },
+    {
+      "edge_id": "CHANGES:branch_change:Y->file:app/accounts.py",
+      "source_id": "branch_change:Y",
+      "target_id": "file:app/accounts.py",
+      "edge_type": "CHANGES",
+      "provenance": "direct_ast_or_git",
+      "resolution_status": "resolved",
+      "revisions": [
+        "aa3b93171ea84a37aa11021caab273288a525582"
+      ],
+      "branches": [
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [],
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "edge_id": "CHANGES:branch_change:Y->sym:app.accounts.AccountService.count_audits",
+      "source_id": "branch_change:Y",
+      "target_id": "sym:app.accounts.AccountService.count_audits",
+      "edge_type": "CHANGES",
+      "provenance": "direct_ast_or_git",
+      "resolution_status": "resolved",
+      "revisions": [
+        "aa3b93171ea84a37aa11021caab273288a525582"
+      ],
+      "branches": [
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [
+        {
+          "revision_sha": "aa3b93171ea84a37aa11021caab273288a525582",
+          "branch": "Y",
+          "path": "app/accounts.py",
+          "location": {
+            "path": "app/accounts.py",
+            "start_line": 57,
+            "end_line": 62,
+            "start_col": 5,
+            "end_col": 27
+          },
+          "extraction_method": "git_hunk_ast_fingerprint",
+          "summary": "modified: app.accounts.AccountService.count_audits",
+          "resolution_status": "resolved",
+          "uncertainty": ""
+        }
+      ],
+      "uncertainty": "",
+      "metadata": {
+        "structural_changed": true
+      }
+    },
+    {
+      "edge_id": "CHANGES:branch_change:Y->sym:app.accounts.AccountService.record_audit",
+      "source_id": "branch_change:Y",
+      "target_id": "sym:app.accounts.AccountService.record_audit",
+      "edge_type": "CHANGES",
+      "provenance": "direct_ast_or_git",
+      "resolution_status": "resolved",
+      "revisions": [
+        "aa3b93171ea84a37aa11021caab273288a525582"
+      ],
+      "branches": [
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [
+        {
+          "revision_sha": "aa3b93171ea84a37aa11021caab273288a525582",
+          "branch": "Y",
+          "path": "app/accounts.py",
+          "location": {
+            "path": "app/accounts.py",
+            "start_line": 50,
+            "end_line": 55,
+            "start_col": 5,
+            "end_col": 27
+          },
+          "extraction_method": "git_hunk_ast_fingerprint",
+          "summary": "modified: app.accounts.AccountService.record_audit",
+          "resolution_status": "resolved",
+          "uncertainty": ""
+        }
+      ],
+      "uncertainty": "",
+      "metadata": {
+        "structural_changed": true
+      }
+    },
+    {
+      "edge_id": "CONTAINS:mod:app.accounts->sym:app.accounts.AccountService",
+      "source_id": "mod:app.accounts",
+      "target_id": "sym:app.accounts.AccountService",
+      "edge_type": "CONTAINS",
+      "provenance": "direct_ast_or_git",
+      "resolution_status": "resolved",
+      "revisions": [
+        "011e01cee28b2e100ab699a84e96442eed66f1fe",
+        "157f0c12f2cb6c7f3b6c999916ee80e09460442b",
+        "4453e6fbd92ee964198997e0c9e761caef7d54f3",
+        "aa3b93171ea84a37aa11021caab273288a525582"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [],
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "edge_id": "CONTAINS:mod:app.accounts->sym:app.accounts.init_schema",
+      "source_id": "mod:app.accounts",
+      "target_id": "sym:app.accounts.init_schema",
+      "edge_type": "CONTAINS",
+      "provenance": "direct_ast_or_git",
+      "resolution_status": "resolved",
+      "revisions": [
+        "011e01cee28b2e100ab699a84e96442eed66f1fe",
+        "157f0c12f2cb6c7f3b6c999916ee80e09460442b",
+        "4453e6fbd92ee964198997e0c9e761caef7d54f3",
+        "aa3b93171ea84a37aa11021caab273288a525582"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [],
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "edge_id": "CONTAINS:sym:app.accounts.AccountService->sym:app.accounts.AccountService.__init__",
+      "source_id": "sym:app.accounts.AccountService",
+      "target_id": "sym:app.accounts.AccountService.__init__",
+      "edge_type": "CONTAINS",
+      "provenance": "direct_ast_or_git",
+      "resolution_status": "resolved",
+      "revisions": [
+        "011e01cee28b2e100ab699a84e96442eed66f1fe",
+        "157f0c12f2cb6c7f3b6c999916ee80e09460442b",
+        "4453e6fbd92ee964198997e0c9e761caef7d54f3",
+        "aa3b93171ea84a37aa11021caab273288a525582"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [],
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "edge_id": "CONTAINS:sym:app.accounts.AccountService->sym:app.accounts.AccountService.count_audits",
+      "source_id": "sym:app.accounts.AccountService",
+      "target_id": "sym:app.accounts.AccountService.count_audits",
+      "edge_type": "CONTAINS",
+      "provenance": "direct_ast_or_git",
+      "resolution_status": "resolved",
+      "revisions": [
+        "011e01cee28b2e100ab699a84e96442eed66f1fe",
+        "157f0c12f2cb6c7f3b6c999916ee80e09460442b",
+        "4453e6fbd92ee964198997e0c9e761caef7d54f3",
+        "aa3b93171ea84a37aa11021caab273288a525582"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [],
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "edge_id": "CONTAINS:sym:app.accounts.AccountService->sym:app.accounts.AccountService.count_users",
+      "source_id": "sym:app.accounts.AccountService",
+      "target_id": "sym:app.accounts.AccountService.count_users",
+      "edge_type": "CONTAINS",
+      "provenance": "direct_ast_or_git",
+      "resolution_status": "resolved",
+      "revisions": [
+        "011e01cee28b2e100ab699a84e96442eed66f1fe",
+        "157f0c12f2cb6c7f3b6c999916ee80e09460442b",
+        "4453e6fbd92ee964198997e0c9e761caef7d54f3",
+        "aa3b93171ea84a37aa11021caab273288a525582"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [],
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "edge_id": "CONTAINS:sym:app.accounts.AccountService->sym:app.accounts.AccountService.get_user",
+      "source_id": "sym:app.accounts.AccountService",
+      "target_id": "sym:app.accounts.AccountService.get_user",
+      "edge_type": "CONTAINS",
+      "provenance": "direct_ast_or_git",
+      "resolution_status": "resolved",
+      "revisions": [
+        "011e01cee28b2e100ab699a84e96442eed66f1fe",
+        "157f0c12f2cb6c7f3b6c999916ee80e09460442b",
+        "4453e6fbd92ee964198997e0c9e761caef7d54f3",
+        "aa3b93171ea84a37aa11021caab273288a525582"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [],
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "edge_id": "CONTAINS:sym:app.accounts.AccountService->sym:app.accounts.AccountService.list_active_users",
+      "source_id": "sym:app.accounts.AccountService",
+      "target_id": "sym:app.accounts.AccountService.list_active_users",
+      "edge_type": "CONTAINS",
+      "provenance": "direct_ast_or_git",
+      "resolution_status": "resolved",
+      "revisions": [
+        "011e01cee28b2e100ab699a84e96442eed66f1fe",
+        "157f0c12f2cb6c7f3b6c999916ee80e09460442b",
+        "4453e6fbd92ee964198997e0c9e761caef7d54f3",
+        "aa3b93171ea84a37aa11021caab273288a525582"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [],
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "edge_id": "CONTAINS:sym:app.accounts.AccountService->sym:app.accounts.AccountService.record_audit",
+      "source_id": "sym:app.accounts.AccountService",
+      "target_id": "sym:app.accounts.AccountService.record_audit",
+      "edge_type": "CONTAINS",
+      "provenance": "direct_ast_or_git",
+      "resolution_status": "resolved",
+      "revisions": [
+        "011e01cee28b2e100ab699a84e96442eed66f1fe",
+        "157f0c12f2cb6c7f3b6c999916ee80e09460442b",
+        "4453e6fbd92ee964198997e0c9e761caef7d54f3",
+        "aa3b93171ea84a37aa11021caab273288a525582"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [],
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "edge_id": "DEFINES:file:app/accounts.py->mod:app.accounts",
+      "source_id": "file:app/accounts.py",
+      "target_id": "mod:app.accounts",
+      "edge_type": "DEFINES",
+      "provenance": "direct_ast_or_git",
+      "resolution_status": "resolved",
+      "revisions": [
+        "011e01cee28b2e100ab699a84e96442eed66f1fe",
+        "157f0c12f2cb6c7f3b6c999916ee80e09460442b",
+        "4453e6fbd92ee964198997e0c9e761caef7d54f3",
+        "aa3b93171ea84a37aa11021caab273288a525582"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [],
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "edge_id": "IMPORTS:mod:app.accounts->mod:__future__.annotations",
+      "source_id": "mod:app.accounts",
+      "target_id": "mod:__future__.annotations",
+      "edge_type": "IMPORTS",
+      "provenance": "statically_resolved",
+      "resolution_status": "external",
+      "revisions": [
+        "011e01cee28b2e100ab699a84e96442eed66f1fe",
+        "157f0c12f2cb6c7f3b6c999916ee80e09460442b",
+        "4453e6fbd92ee964198997e0c9e761caef7d54f3",
+        "aa3b93171ea84a37aa11021caab273288a525582"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [
+        {
+          "revision_sha": "157f0c12f2cb6c7f3b6c999916ee80e09460442b",
+          "branch": "B",
+          "path": "app/accounts.py",
+          "location": {
+            "path": "app/accounts.py",
+            "start_line": 3,
+            "end_line": 3,
+            "start_col": 1,
+            "end_col": 35
+          },
+          "extraction_method": "python_ast_import",
+          "summary": "Import binding annotations -> __future__.annotations",
+          "resolution_status": "external",
+          "uncertainty": "External library import boundary (not parsed statically)."
+        },
+        {
+          "revision_sha": "4453e6fbd92ee964198997e0c9e761caef7d54f3",
+          "branch": "X",
+          "path": "app/accounts.py",
+          "location": {
+            "path": "app/accounts.py",
+            "start_line": 3,
+            "end_line": 3,
+            "start_col": 1,
+            "end_col": 35
+          },
+          "extraction_method": "python_ast_import",
+          "summary": "Import binding annotations -> __future__.annotations",
+          "resolution_status": "external",
+          "uncertainty": "External library import boundary (not parsed statically)."
+        },
+        {
+          "revision_sha": "011e01cee28b2e100ab699a84e96442eed66f1fe",
+          "branch": "XY",
+          "path": "app/accounts.py",
+          "location": {
+            "path": "app/accounts.py",
+            "start_line": 3,
+            "end_line": 3,
+            "start_col": 1,
+            "end_col": 35
+          },
+          "extraction_method": "python_ast_import",
+          "summary": "Import binding annotations -> __future__.annotations",
+          "resolution_status": "external",
+          "uncertainty": "External library import boundary (not parsed statically)."
+        },
+        {
+          "revision_sha": "aa3b93171ea84a37aa11021caab273288a525582",
+          "branch": "Y",
+          "path": "app/accounts.py",
+          "location": {
+            "path": "app/accounts.py",
+            "start_line": 3,
+            "end_line": 3,
+            "start_col": 1,
+            "end_col": 35
+          },
+          "extraction_method": "python_ast_import",
+          "summary": "Import binding annotations -> __future__.annotations",
+          "resolution_status": "external",
+          "uncertainty": "External library import boundary (not parsed statically)."
+        }
+      ],
+      "uncertainty": "External library import boundary (not parsed statically).",
+      "metadata": {}
+    },
+    {
+      "edge_id": "IMPORTS:mod:app.accounts->mod:sqlite3",
+      "source_id": "mod:app.accounts",
+      "target_id": "mod:sqlite3",
+      "edge_type": "IMPORTS",
+      "provenance": "statically_resolved",
+      "resolution_status": "external",
+      "revisions": [
+        "011e01cee28b2e100ab699a84e96442eed66f1fe",
+        "157f0c12f2cb6c7f3b6c999916ee80e09460442b",
+        "4453e6fbd92ee964198997e0c9e761caef7d54f3",
+        "aa3b93171ea84a37aa11021caab273288a525582"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [
+        {
+          "revision_sha": "157f0c12f2cb6c7f3b6c999916ee80e09460442b",
+          "branch": "B",
+          "path": "app/accounts.py",
+          "location": {
+            "path": "app/accounts.py",
+            "start_line": 5,
+            "end_line": 5,
+            "start_col": 1,
+            "end_col": 15
+          },
+          "extraction_method": "python_ast_import",
+          "summary": "Import binding sqlite3 -> sqlite3",
+          "resolution_status": "external",
+          "uncertainty": "External library import boundary (not parsed statically)."
+        },
+        {
+          "revision_sha": "4453e6fbd92ee964198997e0c9e761caef7d54f3",
+          "branch": "X",
+          "path": "app/accounts.py",
+          "location": {
+            "path": "app/accounts.py",
+            "start_line": 5,
+            "end_line": 5,
+            "start_col": 1,
+            "end_col": 15
+          },
+          "extraction_method": "python_ast_import",
+          "summary": "Import binding sqlite3 -> sqlite3",
+          "resolution_status": "external",
+          "uncertainty": "External library import boundary (not parsed statically)."
+        },
+        {
+          "revision_sha": "011e01cee28b2e100ab699a84e96442eed66f1fe",
+          "branch": "XY",
+          "path": "app/accounts.py",
+          "location": {
+            "path": "app/accounts.py",
+            "start_line": 5,
+            "end_line": 5,
+            "start_col": 1,
+            "end_col": 15
+          },
+          "extraction_method": "python_ast_import",
+          "summary": "Import binding sqlite3 -> sqlite3",
+          "resolution_status": "external",
+          "uncertainty": "External library import boundary (not parsed statically)."
+        },
+        {
+          "revision_sha": "aa3b93171ea84a37aa11021caab273288a525582",
+          "branch": "Y",
+          "path": "app/accounts.py",
+          "location": {
+            "path": "app/accounts.py",
+            "start_line": 5,
+            "end_line": 5,
+            "start_col": 1,
+            "end_col": 15
+          },
+          "extraction_method": "python_ast_import",
+          "summary": "Import binding sqlite3 -> sqlite3",
+          "resolution_status": "external",
+          "uncertainty": "External library import boundary (not parsed statically)."
+        }
+      ],
+      "uncertainty": "External library import boundary (not parsed statically).",
+      "metadata": {}
+    },
+    {
+      "edge_id": "READS:sym:app.accounts.AccountService.count_audits->sql:sql_table:audit_log",
+      "source_id": "sym:app.accounts.AccountService.count_audits",
+      "target_id": "sql:sql_table:audit_log",
+      "edge_type": "READS",
+      "provenance": "statically_resolved",
+      "resolution_status": "resolved",
+      "revisions": [
+        "011e01cee28b2e100ab699a84e96442eed66f1fe",
+        "aa3b93171ea84a37aa11021caab273288a525582"
+      ],
+      "branches": [
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [
+        {
+          "revision_sha": "011e01cee28b2e100ab699a84e96442eed66f1fe",
+          "branch": "XY",
+          "path": "app/accounts.py",
+          "location": {
+            "path": "app/accounts.py",
+            "start_line": 61,
+            "end_line": 64,
+            "start_col": 15,
+            "end_col": 10
+          },
+          "extraction_method": "conservative_static_sql",
+          "summary": "SELECT on sql_table:audit_log (in_loop=False)",
+          "resolution_status": "resolved",
+          "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+        },
+        {
+          "revision_sha": "aa3b93171ea84a37aa11021caab273288a525582",
+          "branch": "Y",
+          "path": "app/accounts.py",
+          "location": {
+            "path": "app/accounts.py",
+            "start_line": 58,
+            "end_line": 61,
+            "start_col": 15,
+            "end_col": 10
+          },
+          "extraction_method": "conservative_static_sql",
+          "summary": "SELECT on sql_table:audit_log (in_loop=False)",
+          "resolution_status": "resolved",
+          "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+        }
+      ],
+      "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped.",
+      "metadata": {
+        "in_loop": false,
+        "operation": "SELECT"
+      }
+    },
+    {
+      "edge_id": "READS:sym:app.accounts.AccountService.count_users->sql:sql_table:users",
+      "source_id": "sym:app.accounts.AccountService.count_users",
+      "target_id": "sql:sql_table:users",
+      "edge_type": "READS",
+      "provenance": "statically_resolved",
+      "resolution_status": "resolved",
+      "revisions": [
+        "011e01cee28b2e100ab699a84e96442eed66f1fe",
+        "157f0c12f2cb6c7f3b6c999916ee80e09460442b",
+        "4453e6fbd92ee964198997e0c9e761caef7d54f3",
+        "aa3b93171ea84a37aa11021caab273288a525582"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [
+        {
+          "revision_sha": "157f0c12f2cb6c7f3b6c999916ee80e09460442b",
+          "branch": "B",
+          "path": "app/accounts.py",
+          "location": {
+            "path": "app/accounts.py",
+            "start_line": 44,
+            "end_line": 44,
+            "start_col": 15,
+            "end_col": 62
+          },
+          "extraction_method": "conservative_static_sql",
+          "summary": "SELECT on sql_table:users (in_loop=False)",
+          "resolution_status": "resolved",
+          "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+        },
+        {
+          "revision_sha": "4453e6fbd92ee964198997e0c9e761caef7d54f3",
+          "branch": "X",
+          "path": "app/accounts.py",
+          "location": {
+            "path": "app/accounts.py",
+            "start_line": 44,
+            "end_line": 44,
+            "start_col": 15,
+            "end_col": 62
+          },
+          "extraction_method": "conservative_static_sql",
+          "summary": "SELECT on sql_table:users (in_loop=False)",
+          "resolution_status": "resolved",
+          "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+        },
+        {
+          "revision_sha": "011e01cee28b2e100ab699a84e96442eed66f1fe",
+          "branch": "XY",
+          "path": "app/accounts.py",
+          "location": {
+            "path": "app/accounts.py",
+            "start_line": 44,
+            "end_line": 44,
+            "start_col": 15,
+            "end_col": 62
+          },
+          "extraction_method": "conservative_static_sql",
+          "summary": "SELECT on sql_table:users (in_loop=False)",
+          "resolution_status": "resolved",
+          "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+        },
+        {
+          "revision_sha": "aa3b93171ea84a37aa11021caab273288a525582",
+          "branch": "Y",
+          "path": "app/accounts.py",
+          "location": {
+            "path": "app/accounts.py",
+            "start_line": 44,
+            "end_line": 44,
+            "start_col": 15,
+            "end_col": 62
+          },
+          "extraction_method": "conservative_static_sql",
+          "summary": "SELECT on sql_table:users (in_loop=False)",
+          "resolution_status": "resolved",
+          "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+        }
+      ],
+      "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped.",
+      "metadata": {
+        "in_loop": false,
+        "operation": "SELECT"
+      }
+    },
+    {
+      "edge_id": "READS:sym:app.accounts.AccountService.get_user->sql:sql_table:users",
+      "source_id": "sym:app.accounts.AccountService.get_user",
+      "target_id": "sql:sql_table:users",
+      "edge_type": "READS",
+      "provenance": "statically_resolved",
+      "resolution_status": "resolved",
+      "revisions": [
+        "011e01cee28b2e100ab699a84e96442eed66f1fe",
+        "157f0c12f2cb6c7f3b6c999916ee80e09460442b",
+        "4453e6fbd92ee964198997e0c9e761caef7d54f3",
+        "aa3b93171ea84a37aa11021caab273288a525582"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [
+        {
+          "revision_sha": "157f0c12f2cb6c7f3b6c999916ee80e09460442b",
+          "branch": "B",
+          "path": "app/accounts.py",
+          "location": {
+            "path": "app/accounts.py",
+            "start_line": 35,
+            "end_line": 38,
+            "start_col": 15,
+            "end_col": 10
+          },
+          "extraction_method": "conservative_static_sql",
+          "summary": "SELECT on sql_table:users (in_loop=False)",
+          "resolution_status": "resolved",
+          "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+        },
+        {
+          "revision_sha": "4453e6fbd92ee964198997e0c9e761caef7d54f3",
+          "branch": "X",
+          "path": "app/accounts.py",
+          "location": {
+            "path": "app/accounts.py",
+            "start_line": 35,
+            "end_line": 38,
+            "start_col": 15,
+            "end_col": 10
+          },
+          "extraction_method": "conservative_static_sql",
+          "summary": "SELECT on sql_table:users (in_loop=False)",
+          "resolution_status": "resolved",
+          "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+        },
+        {
+          "revision_sha": "011e01cee28b2e100ab699a84e96442eed66f1fe",
+          "branch": "XY",
+          "path": "app/accounts.py",
+          "location": {
+            "path": "app/accounts.py",
+            "start_line": 35,
+            "end_line": 38,
+            "start_col": 15,
+            "end_col": 10
+          },
+          "extraction_method": "conservative_static_sql",
+          "summary": "SELECT on sql_table:users (in_loop=False)",
+          "resolution_status": "resolved",
+          "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+        },
+        {
+          "revision_sha": "aa3b93171ea84a37aa11021caab273288a525582",
+          "branch": "Y",
+          "path": "app/accounts.py",
+          "location": {
+            "path": "app/accounts.py",
+            "start_line": 35,
+            "end_line": 38,
+            "start_col": 15,
+            "end_col": 10
+          },
+          "extraction_method": "conservative_static_sql",
+          "summary": "SELECT on sql_table:users (in_loop=False)",
+          "resolution_status": "resolved",
+          "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+        }
+      ],
+      "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped.",
+      "metadata": {
+        "in_loop": false,
+        "operation": "SELECT"
+      }
+    },
+    {
+      "edge_id": "READS:sym:app.accounts.AccountService.list_active_users->sql:sql_table:users",
+      "source_id": "sym:app.accounts.AccountService.list_active_users",
+      "target_id": "sql:sql_table:users",
+      "edge_type": "READS",
+      "provenance": "statically_resolved",
+      "resolution_status": "resolved",
+      "revisions": [
+        "011e01cee28b2e100ab699a84e96442eed66f1fe",
+        "4453e6fbd92ee964198997e0c9e761caef7d54f3"
+      ],
+      "branches": [
+        "X",
+        "XY"
+      ],
+      "removed_in_branches": [],
+      "evidence": [
+        {
+          "revision_sha": "4453e6fbd92ee964198997e0c9e761caef7d54f3",
+          "branch": "X",
+          "path": "app/accounts.py",
+          "location": {
+            "path": "app/accounts.py",
+            "start_line": 48,
+            "end_line": 50,
+            "start_col": 16,
+            "end_col": 10
+          },
+          "extraction_method": "conservative_static_sql",
+          "summary": "SELECT on sql_table:users (in_loop=False)",
+          "resolution_status": "resolved",
+          "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+        },
+        {
+          "revision_sha": "011e01cee28b2e100ab699a84e96442eed66f1fe",
+          "branch": "XY",
+          "path": "app/accounts.py",
+          "location": {
+            "path": "app/accounts.py",
+            "start_line": 48,
+            "end_line": 50,
+            "start_col": 16,
+            "end_col": 10
+          },
+          "extraction_method": "conservative_static_sql",
+          "summary": "SELECT on sql_table:users (in_loop=False)",
+          "resolution_status": "resolved",
+          "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+        }
+      ],
+      "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped.",
+      "metadata": {
+        "in_loop": false,
+        "operation": "SELECT"
+      }
+    },
+    {
+      "edge_id": "WRITES:sym:app.accounts.AccountService.record_audit->sql:sql_table:audit_log",
+      "source_id": "sym:app.accounts.AccountService.record_audit",
+      "target_id": "sql:sql_table:audit_log",
+      "edge_type": "WRITES",
+      "provenance": "statically_resolved",
+      "resolution_status": "resolved",
+      "revisions": [
+        "011e01cee28b2e100ab699a84e96442eed66f1fe",
+        "aa3b93171ea84a37aa11021caab273288a525582"
+      ],
+      "branches": [
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [
+        {
+          "revision_sha": "011e01cee28b2e100ab699a84e96442eed66f1fe",
+          "branch": "XY",
+          "path": "app/accounts.py",
+          "location": {
+            "path": "app/accounts.py",
+            "start_line": 54,
+            "end_line": 57,
+            "start_col": 9,
+            "end_col": 10
+          },
+          "extraction_method": "conservative_static_sql",
+          "summary": "INSERT on sql_table:audit_log (in_loop=False)",
+          "resolution_status": "resolved",
+          "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+        },
+        {
+          "revision_sha": "aa3b93171ea84a37aa11021caab273288a525582",
+          "branch": "Y",
+          "path": "app/accounts.py",
+          "location": {
+            "path": "app/accounts.py",
+            "start_line": 51,
+            "end_line": 54,
+            "start_col": 9,
+            "end_col": 10
+          },
+          "extraction_method": "conservative_static_sql",
+          "summary": "INSERT on sql_table:audit_log (in_loop=False)",
+          "resolution_status": "resolved",
+          "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+        }
+      ],
+      "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped.",
+      "metadata": {
+        "in_loop": false,
+        "operation": "INSERT"
+      }
+    }
+  ]
+}

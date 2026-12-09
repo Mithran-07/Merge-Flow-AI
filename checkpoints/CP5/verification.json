@@ -1,0 +1,525 @@
+{
+  "checkpoint": "CP5",
+  "title": "Autonomous Agent Refinement, AST-Guided Repair, Performance-Aware Search and MergeFlow-Bench Scientific Evaluation",
+  "verified_at_utc": "2026-12-03T12:56:00Z",
+  "engineering_verdict": "CP5 PASS",
+  "autonomous_repair_verdict": "LIVE_REPAIR_FAILED",
+  "hypothesis_verdicts": {
+    "HYP-A": "NO_DEMONSTRATED_ADVANTAGE",
+    "HYP-B": "NO_DEMONSTRATED_ADVANTAGE",
+    "HYP-C": "NO_DEMONSTRATED_ADVANTAGE"
+  },
+  "independent_audit_status": "Deferred (implemented in Antigravity; OpenAI Codex comprehensive independent audit reserved for post-development)",
+  "repository_git_state": {
+    "main_project_committed": false,
+    "main_project_pushed": false,
+    "git_head_status": "unborn (git rev-parse --verify HEAD exit 128)",
+    "origin_remote": "https://github.com/Mithran-07/Merge-Flow-AI.git"
+  },
+  "environment": {
+    "os": "macOS 27.0.1 (arm64)",
+    "unified_memory_gb": 16.0,
+    "python_version": "3.11.15",
+    "git_version": "2.54.0 (Apple Git-157)",
+    "sqlite_version": "3.53.4",
+    "docker_version": "Docker version 29.6.1",
+    "pinned_container_image": "python@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34",
+    "ollama_version": "0.40.19",
+    "ollama_installed_models": [
+      "qwen2.5-coder:7b",
+      "qwen2.5:3b-instruct"
+    ],
+    "primary_model_digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+    "runtime_dependencies_count": 0
+  },
+  "dataset_and_protocol_identities": {
+    "dataset_id": "mergeflow-bench",
+    "dataset_version": "mergeflow-bench-v1.0.0",
+    "dataset_sha256": "9edcf5c55f6039d9c4df8297cbe7eb2d9568a57f76c41476f61f1c4fb36bb2ca",
+    "calibration_protocol_id": "cp5-calibration-v1.0.0",
+    "calibration_protocol_sha256": "715200bdc06046fab83af4d8fae534a7e9c27291f95b853697b4462f897e640f",
+    "held_out_protocol_id": "cp5-held-out-v1.0.0",
+    "held_out_protocol_sha256": "c9f1de52dca8e36fab0b538f9c524d6dff39a2c9f677adcdd8a19e30101dbf21"
+  },
+  "verification_summary": {
+    "gates_total": 75,
+    "gates_passed": 75,
+    "gates_failed": 0,
+    "gates_not_verified": 0,
+    "gates_not_applicable": 0,
+    "pytest_total": 170,
+    "pytest_passed": 170,
+    "pytest_failed": 0,
+    "pytest_skipped": 0,
+    "pytest_duration_seconds": 308.75,
+    "ruff_check": "All checks passed!",
+    "ruff_format_check": "173 files already formatted",
+    "cli_checks_passed": "10/10 exit code 0",
+    "historical_files_checked": 202,
+    "historical_files_drift": 0,
+    "reproducibility_checks": "11/11 match=True",
+    "path_leaks_count": 0,
+    "leftover_mergeflow_containers": 0,
+    "dataset_total_tasks": 18,
+    "dataset_validated_tasks": 17,
+    "dataset_unsupported_tasks": 1,
+    "dataset_rejected_tasks": 0,
+    "held_out_scheduled_runs": 26,
+    "held_out_completed_valid_runs": 26,
+    "held_out_repair_verified": 0,
+    "held_out_control_accuracy": "2/2 (1.0)",
+    "phase_b_dev_verified_repairs": 2
+  },
+  "gates": [
+    {
+      "gate_id": "G01",
+      "category": "Foundation",
+      "status": "PASS",
+      "evidence": "CP0-CP4 modules preserved; checkpoints/CP5/results/cp4_regression.json records 117/117 CP4 tests passing prior to CP5 edits and 170/170 full-suite pass after all CP5 edits."
+    },
+    {
+      "gate_id": "G02",
+      "category": "Foundation",
+      "status": "PASS",
+      "evidence": "Full previous regression suite (117/117 in 219.78s, cp4_regression.json) and complete final suite (170 passed in 308.75s, 0 failed, 0 skipped) executed."
+    },
+    {
+      "gate_id": "G03",
+      "category": "Foundation",
+      "status": "PASS",
+      "evidence": "Pre-CP5 recoverable snapshot stored in tmp/cp5_pre_snapshot with SHA-256 baseline in checkpoints/CP5/source_manifest.json (135 active + 202 historical files)."
+    },
+    {
+      "gate_id": "G04",
+      "category": "Foundation",
+      "status": "PASS",
+      "evidence": "All 202 historical evidence files across checkpoints/CP0..CP4 verified with 0 SHA-256 drift against checkpoints/CP5/source_manifest.json."
+    },
+    {
+      "gate_id": "G05",
+      "category": "Foundation",
+      "status": "PASS",
+      "evidence": "Hardened Docker + host TrustedEvaluator + SQLiteResourceBroker with allow_host_fallback=False enforced across all validation, dev, calibration, and held-out runs."
+    },
+    {
+      "gate_id": "G06",
+      "category": "Foundation",
+      "status": "PASS",
+      "evidence": "CP3 and CP4 live-agent failure modes systematically analyzed and recorded in checkpoints/CP5/results/historical_failure_analysis.json."
+    },
+    {
+      "gate_id": "G07",
+      "category": "AST-guided editing",
+      "status": "PASS",
+      "evidence": "Immutable content-addressed SourceAnchor indexing implemented in src/mergeflow/execution/source_anchors.py and verified in tests/test_ast_edits.py (17/17 pass)."
+    },
+    {
+      "gate_id": "G08",
+      "category": "AST-guided editing",
+      "status": "PASS",
+      "evidence": "Qualified symbol-based AST editing (replace_function, replace_method, replace_class, replace_statement, insert_before_symbol, insert_after_symbol) in src/mergeflow/execution/ast_edits.py."
+    },
+    {
+      "gate_id": "G09",
+      "category": "AST-guided editing",
+      "status": "PASS",
+      "evidence": "Rejects stale expected_source_sha256, ambiguous/<12-char prefixes, unknown symbols, and no_op_ast_edit identical replacements in ast_edits.py and tests/test_ast_edits.py."
+    },
+    {
+      "gate_id": "G10",
+      "category": "AST-guided editing",
+      "status": "PASS",
+      "evidence": "Deterministic edit-to-patch diff synthesis verified across 2x repeated runs in checkpoints/CP5/results/reproducibility.json (ast_transformation match=True)."
+    },
+    {
+      "gate_id": "G11",
+      "category": "AST-guided editing",
+      "status": "PASS",
+      "evidence": "Authorized production path allowlists enforced by ast_edits.py and patch_validator.py; unauthorized path edits rejected in tests/test_ast_edits.py."
+    },
+    {
+      "gate_id": "G12",
+      "category": "AST-guided editing",
+      "status": "PASS",
+      "evidence": "AST syntax validation, line-span overlap detection, and unified-diff validator integration verified in tests/test_ast_edits.py."
+    },
+    {
+      "gate_id": "G13",
+      "category": "AST-guided editing",
+      "status": "PASS",
+      "evidence": "Legacy structured_edits and unified_diff interfaces preserved and verified in tests/test_structured_edits.py plus live MF-001 structured-edits RECEIPT_VALID run."
+    },
+    {
+      "gate_id": "G14",
+      "category": "Agent refinement",
+      "status": "PASS",
+      "evidence": "Progressive symbol/anchor/source retrieval implemented in src/mergeflow/agents/context_manager.py and tools.py, verified by tests/test_agent_refinement.py."
+    },
+    {
+      "gate_id": "G15",
+      "category": "Agent refinement",
+      "status": "PASS",
+      "evidence": "12000-char ContextBudgetSpec with section limits, Stage-1 redaction, and truncation metadata implemented in context_manager.py; eliminated MF-003 120s timeout in v1.1.0."
+    },
+    {
+      "gate_id": "G16",
+      "category": "Agent refinement",
+      "status": "PASS",
+      "evidence": "Mechanism-level attempt memory implemented in src/mergeflow/agents/memory.py and tested in tests/test_agent_memory.py and tests/test_agent_refinement.py."
+    },
+    {
+      "gate_id": "G17",
+      "category": "Agent refinement",
+      "status": "PASS",
+      "evidence": "Canonical patch_hash and resulting_content_hash deduplication implemented in src/mergeflow/agents/diversity.py and controller.py."
+    },
+    {
+      "gate_id": "G18",
+      "category": "Agent refinement",
+      "status": "PASS",
+      "evidence": "Candidate lineage tracking (parent_candidate_id, lineage_depth) implemented in src/mergeflow/agents/provenance.py and controller.py."
+    },
+    {
+      "gate_id": "G19",
+      "category": "Agent refinement",
+      "status": "PASS",
+      "evidence": "Parent-aware source retrieval implemented in context_manager.py and verified in tests/test_agent_refinement.py."
+    },
+    {
+      "gate_id": "G20",
+      "category": "Agent refinement",
+      "status": "PASS",
+      "evidence": "Targeted parent refinement for dev-correct but over-budget candidates implemented in src/mergeflow/agents/repair_planner.py and observed on MF-001."
+    },
+    {
+      "gate_id": "G21",
+      "category": "Agent refinement",
+      "status": "PASS",
+      "evidence": "Alternative repair exploration and bounded stagnation escape (temp=0.2, seed shift, fallback from stuck refinement) implemented in repair_planner.py and controller.py."
+    },
+    {
+      "gate_id": "G22",
+      "category": "Agent refinement",
+      "status": "PASS",
+      "evidence": "Structured SQLite read/DML resource feedback implemented in src/mergeflow/agents/performance_feedback.py and verified in tests/test_agent_refinement.py."
+    },
+    {
+      "gate_id": "G23",
+      "category": "Agent refinement",
+      "status": "PASS",
+      "evidence": "Adaptive BoundedRepairPlanner + 16-state controller transitions verified in tests/test_agent_controller.py, tests/test_agent_refinement.py, and live runs."
+    },
+    {
+      "gate_id": "G24",
+      "category": "Agent refinement",
+      "status": "PASS",
+      "evidence": "Zero reference-solution or hidden-final leakage verified across all 18 tasks (protected_exclusion_all_clean=True) and tests/test_scientific_fairness.py."
+    },
+    {
+      "gate_id": "G25",
+      "category": "Development evaluation",
+      "status": "PASS",
+      "evidence": "Development protocol frozen and archived at checkpoints/CP5/development_protocol.json with preserved dev_phase_b_v1 and dev_phase_b directories."
+    },
+    {
+      "gate_id": "G26",
+      "category": "Development evaluation",
+      "status": "PASS",
+      "evidence": "Genuine live Ollama qwen2.5-coder:7b development repair runs executed across MF-001..MF-006 under cp5_v1.0.0 and cp5_v1.1.0 (development_results.json)."
+    },
+    {
+      "gate_id": "G27",
+      "category": "Development evaluation",
+      "status": "PASS",
+      "evidence": "2 original LLM-generated candidates on MF-001 (MF-001_graph-joint_231914a4 ast-guided, MF-001_graph-joint_50618226 structured-edits) verified RECEIPT_VALID through hardened Docker + IndependentFinalGrader."
+    },
+    {
+      "gate_id": "G28",
+      "category": "Development evaluation",
+      "status": "PASS",
+      "evidence": "Development failure modes (2x sha mismatch in v1.0.0, MF-003 120s timeout in v1.0.0, no_op_ast_edit loops in v1.1.0, missing_source_match in structured-edits) recorded accurately in development_results.json and ast_edit_verification.json."
+    },
+    {
+      "gate_id": "G29",
+      "category": "Development evaluation",
+      "status": "PASS",
+      "evidence": "Pre-registered readiness decision PROCEED_PRIMARY_BLOCK recorded in agent_refinement.json based on >=1 RECEIPT_VALID dev repair, followed by generic pre-freeze stagnation fix cp5-prompts-v1.2.0."
+    },
+    {
+      "gate_id": "G30",
+      "category": "Development evaluation",
+      "status": "PASS",
+      "evidence": "Matched editing-interface comparison (ast-guided vs structured-edits on MF-001 and MF-003) executed and archived in checkpoints/CP5/results/editing_interface_comparison.json."
+    },
+    {
+      "gate_id": "G31",
+      "category": "Benchmark construction",
+      "status": "PASS",
+      "evidence": "MergeFlow-Bench task schema implemented in src/mergeflow/bench/schema.py and validated in tests/test_bench_dataset.py."
+    },
+    {
+      "gate_id": "G32",
+      "category": "Benchmark construction",
+      "status": "PASS",
+      "evidence": "Benchmark task registry implemented in src/mergeflow/bench/registry.py and exposed via mergeflow bench list/inspect CLI commands (18 registered tasks)."
+    },
+    {
+      "gate_id": "G33",
+      "category": "Benchmark construction",
+      "status": "PASS",
+      "evidence": "Documented reduced-scope construction: 18 total controlled scenarios (MF-001..MF-018) across 18 unique task families vs nominal ~30 target, exceeding the 12-task practical minimum with 17 VALIDATED and 1 explicit UNSUPPORTED conflict control."
+    },
+    {
+      "gate_id": "G34",
+      "category": "Benchmark construction",
+      "status": "PASS",
+      "evidence": "Real deterministic Git B/X/Y/XY revision topology verified in dataset_validation.json (merge_clean=True across MF-001..017; merge_clean=False on MF-018; 2x init SHAs identical)."
+    },
+    {
+      "gate_id": "G35",
+      "category": "Benchmark construction",
+      "status": "PASS",
+      "evidence": "Task-family diversity (18 unique families, 0 cross-split family overlap) documented in checkpoints/CP5/results/task_family_summary.json and DATASET_CARD.md."
+    },
+    {
+      "gate_id": "G36",
+      "category": "Benchmark construction",
+      "status": "PASS",
+      "evidence": "Correctness, dev/final workloads, and authoritative broker query-counter parity (max_counter_drift=0) validated in Docker across all 17 clean tasks (dataset_validation.json)."
+    },
+    {
+      "gate_id": "G37",
+      "category": "Benchmark construction",
+      "status": "PASS",
+      "evidence": "Reference positive patch passed (pos_ok=True) and 2/2 negative patches rejected (neg_rejected=2/2) under hardened Docker across all 13 repair-eligible scenarios."
+    },
+    {
+      "gate_id": "G38",
+      "category": "Benchmark construction",
+      "status": "PASS",
+      "evidence": "Negative controls included and validated: MF-004/MF-005 (dev) and MF-016/MF-017 (held-out) plus UNSUPPORTED conflict boundary MF-018."
+    },
+    {
+      "gate_id": "G39",
+      "category": "Benchmark construction",
+      "status": "PASS",
+      "evidence": "Exact dataset counts (18 total, 17 VALIDATED, 0 CONDITIONALLY_VALIDATED, 0 REJECTED, 1 UNSUPPORTED MF-018 genuine_git_textual_merge_conflict:app/config_calc.py) disclosed in dataset_validation.json, DATASET_CARD.md, and REPORT.md."
+    },
+    {
+      "gate_id": "G40",
+      "category": "Benchmark construction",
+      "status": "PASS",
+      "evidence": "Comprehensive dataset card generated at checkpoints/CP5/DATASET_CARD.md and benchmarks/mergeflow_bench/README.md."
+    },
+    {
+      "gate_id": "G41",
+      "category": "Experimental separation",
+      "status": "PASS",
+      "evidence": "Strict split (development=6 MF-001..006, calibration=3 MF-007..009, held_out=9 MF-010..018) enforced in src/mergeflow/bench/splits.py and verified in split_validation.json."
+    },
+    {
+      "gate_id": "G42",
+      "category": "Experimental separation",
+      "status": "PASS",
+      "evidence": "All existing development scenarios MF-001..MF-006 are strictly isolated in development and excluded from held_out (split_validation.json)."
+    },
+    {
+      "gate_id": "G43",
+      "category": "Experimental separation",
+      "status": "PASS",
+      "evidence": "Task-family leakage audited in checkpoints/CP5/results/split_validation.json (zero_family_overlap=True, honest runtime-agent-held-out disclosure)."
+    },
+    {
+      "gate_id": "G44",
+      "category": "Experimental separation",
+      "status": "PASS",
+      "evidence": "Protected final assertions, workloads, budgets, and reference repairs excluded from public task exports (protected_exclusion_all_clean=True across 18/18 tasks)."
+    },
+    {
+      "gate_id": "G45",
+      "category": "Experimental separation",
+      "status": "PASS",
+      "evidence": "Dataset manifest frozen at benchmarks/mergeflow_bench/dataset_manifest.json with dataset_sha256=9edcf5c55f6039d9c4df8297cbe7eb2d9568a57f76c41476f61f1c4fb36bb2ca."
+    },
+    {
+      "gate_id": "G46",
+      "category": "Experimental separation",
+      "status": "PASS",
+      "evidence": "Pre-freeze calibration procedure (4 runs on MF-007..009) and uniform fixes CAL-FIX-1, CAL-FIX-2, CAL-PARAM-3 documented in calibration_protocol.json and calibration_results.json."
+    },
+    {
+      "gate_id": "G47",
+      "category": "Experimental separation",
+      "status": "PASS",
+      "evidence": "Primary held-out protocol frozen before Phase E execution in checkpoints/CP5/held_out_protocol.json (SHA-256 c9f1de52... verified valid post-campaign)."
+    },
+    {
+      "gate_id": "G48",
+      "category": "Matched strategy evaluation",
+      "status": "PASS",
+      "evidence": "All 4 arms S1 (diff-sequential), S2 (diff-joint), S3 (graph-sequential), S4 (graph-joint) implemented in agents/strategies.py and verified in tests/test_agent_strategies.py."
+    },
+    {
+      "gate_id": "G49",
+      "category": "Matched strategy evaluation",
+      "status": "PASS",
+      "evidence": "Identical model (qwen2.5-coder:7b), editing representation (ast-guided-v1), 18 common tools, and num_ctx=12288 enforced across S1-S4 and checked in tests/test_scientific_fairness.py."
+    },
+    {
+      "gate_id": "G50",
+      "category": "Matched strategy evaluation",
+      "status": "PASS",
+      "evidence": "Matched budgets (candidate=4, model_call=12, validation_retry=3, total_charged_unit=12, request_timeout=180s, run_deadline=450s) enforced equally across S1-S4."
+    },
+    {
+      "gate_id": "G51",
+      "category": "Matched strategy evaluation",
+      "status": "PASS",
+      "evidence": "Graph tool/context visibility strictly gated between diff-* (S1/S2) and graph-* (S3/S4) as intended; verified in tests/test_scientific_fairness.py."
+    },
+    {
+      "gate_id": "G52",
+      "category": "Matched strategy evaluation",
+      "status": "PASS",
+      "evidence": "Performance-feedback timing gated strictly between Stage-1 deferred sequential (S1/S3) and joint (S2/S4); verified in tests/test_scientific_fairness.py."
+    },
+    {
+      "gate_id": "G53",
+      "category": "Matched strategy evaluation",
+      "status": "PASS",
+      "evidence": "Fresh isolated RunWorkspace and per-run agent memory verified in tests/test_scientific_fairness.py."
+    },
+    {
+      "gate_id": "G54",
+      "category": "Matched strategy evaluation",
+      "status": "PASS",
+      "evidence": "Resumable sequential campaign runner (src/mergeflow/bench/runner.py) cleanly recovered __retry1 runs after host sleep without duplicating completed runs (extra resume executed 0 runs)."
+    },
+    {
+      "gate_id": "G55",
+      "category": "Matched strategy evaluation",
+      "status": "PASS",
+      "evidence": "Campaign resource caps enforced in campaign_status.json: 26/26 runs, 60/320 charged units, 8395.341s/14400.0s wall-clock."
+    },
+    {
+      "gate_id": "G56",
+      "category": "Matched strategy evaluation",
+      "status": "PASS",
+      "evidence": "Full 26-run sequential live held-out campaign (6 complete blocks MF-010..015 x S1..S4 + controls MF-016..017) executed on Ollama + hardened Docker under frozen cp5-held-out-v1.0.0."
+    },
+    {
+      "gate_id": "G57",
+      "category": "Matched strategy evaluation",
+      "status": "PASS",
+      "evidence": "All 26 scheduled runs accounted for in campaign_status.json and summary.csv (infra_blocked_runs=0, protocol_invalid_runs=0) with MF-018 explicitly documented as UNSUPPORTED."
+    },
+    {
+      "gate_id": "G58",
+      "category": "Scientific reporting",
+      "status": "PASS",
+      "evidence": "Primary final-repair success rates accurately calculated in strategy_results.json: 0/6 across all 4 arms; Phase B dev wins on MF-001 strictly excluded from held-out counts."
+    },
+    {
+      "gate_id": "G59",
+      "category": "Scientific reporting",
+      "status": "PASS",
+      "evidence": "Held-out controls MF-016 (NO_REPAIR_REQUIRED) and MF-017 (PREEXISTING_FAILURE) reported separately in strategy_results.json (2/2 = 1.0) and excluded from failure totals via bench/reporting.py."
+    },
+    {
+      "gate_id": "G60",
+      "category": "Scientific reporting",
+      "status": "PASS",
+      "evidence": "Paired wins, losses, ties, and exact two-sided McNemar comparisons computed in paired_comparisons.json (6 matched pairs: 0/0 wins, 6 both fail, p_value=None)."
+    },
+    {
+      "gate_id": "G61",
+      "category": "Scientific reporting",
+      "status": "PASS",
+      "evidence": "6-block factorial contrasts (mean_graph_effect=0.0, mean_feedback_effect=0.0, mean_interaction=0.0) computed in factorial_analysis.json."
+    },
+    {
+      "gate_id": "G62",
+      "category": "Scientific reporting",
+      "status": "PASS",
+      "evidence": "Family block-bootstrap CIs (resamples=2000, seed=202605, [0.0, 0.0], small_sample_caution=True) and full caveats documented in statistical_analysis.json and RESEARCH_LIMITATIONS.md."
+    },
+    {
+      "gate_id": "G63",
+      "category": "Scientific reporting",
+      "status": "PASS",
+      "evidence": "All-run resource efficiency metrics and conditional efficiency pair_count=0 with selection_bias_disclosure recorded in resource_efficiency.json."
+    },
+    {
+      "gate_id": "G64",
+      "category": "Scientific reporting",
+      "status": "PASS",
+      "evidence": "24-run failure taxonomy (earliest + all contributing factors) and 6 representative trajectories reported in failure_analysis.json and REPORT.md."
+    },
+    {
+      "gate_id": "G65",
+      "category": "Scientific reporting",
+      "status": "PASS",
+      "evidence": "No post-hoc tuning applied after held_out_protocol.json SHA-256 freeze; Phase B and calibration fixes occurred strictly prior to held-out execution."
+    },
+    {
+      "gate_id": "G66",
+      "category": "Scientific reporting",
+      "status": "PASS",
+      "evidence": "Verdicts faithfully match empirical outcomes: Engineering CP5 PASS, Autonomous Repair LIVE_REPAIR_FAILED, HYP-A/B/C NO_DEMONSTRATED_ADVANTAGE."
+    },
+    {
+      "gate_id": "G67",
+      "category": "Engineering quality",
+      "status": "PASS",
+      "evidence": "Full automated test suite passed after final code edits: 170 passed, 0 failed, 0 skipped in 308.75s (pytest -q)."
+    },
+    {
+      "gate_id": "G68",
+      "category": "Engineering quality",
+      "status": "PASS",
+      "evidence": "ruff format --check . (173 files already formatted) and ruff check . (All checks passed!) clean after all code edits."
+    },
+    {
+      "gate_id": "G69",
+      "category": "Engineering quality",
+      "status": "PASS",
+      "evidence": "All 10 CLI commands (status, doctor, agent doctor/providers, scenarios list, bench --help/list/inspect/plan/validate/analyze/report) executed with exit code 0."
+    },
+    {
+      "gate_id": "G70",
+      "category": "Engineering quality",
+      "status": "PASS",
+      "evidence": "11 deterministic components verified across 2x independent runs in checkpoints/CP5/results/reproducibility.json (11/11 match=True)."
+    },
+    {
+      "gate_id": "G71",
+      "category": "Engineering quality",
+      "status": "PASS",
+      "evidence": "Held-out emitted 0/0 receipts cleanly (0/24 verified), and both Phase B dev MF-001 receipts verified RECEIPT_VALID in receipt_verification.json and receipts/INDEX.json."
+    },
+    {
+      "gate_id": "G72",
+      "category": "Engineering quality",
+      "status": "PASS",
+      "evidence": "All structured JSON, CSV, INDEX, and Markdown evidence artifacts generated under checkpoints/CP5/ and checkpoints/CP5/results/."
+    },
+    {
+      "gate_id": "G73",
+      "category": "Engineering quality",
+      "status": "PASS",
+      "evidence": "Updated README.md, benchmarks/README.md, docs/{MASTER_SPECIFICATION,ARCHITECTURE,PROJECT_STATUS,DECISION_LOG,DEVELOPMENT_ROADMAP}.md, and checkpoints/CP5/{REPORT,DATASET_CARD,RESEARCH_LIMITATIONS}.md."
+    },
+    {
+      "gate_id": "G74",
+      "category": "Engineering quality",
+      "status": "PASS",
+      "evidence": "Zero unauthorized CP6 (MergeFlow Studio) or CP7 implementation started."
+    },
+    {
+      "gate_id": "G75",
+      "category": "Engineering quality",
+      "status": "PASS",
+      "evidence": "Git HEAD remains unborn (git rev-parse --verify HEAD exit 128); no main-project commit, push, or global git config modification occurred; Codex audit remains deferred."
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "index_version": "cp5-receipt-index-v1",
+  "held_out_receipts_count": 0,
+  "held_out_note": "0/24 held-out repair runs reached independent final verification (0 held-out receipts emitted).",
+  "development_phase_b_receipts_count": 2,
+  "development_receipts_valid_count": 2,
+  "development_receipts": [
+    {
+      "split": "development_phase_b",
+      "receipt_path": "checkpoints/CP5/runs/dev_phase_b_v1/MF-001_graph-joint_231914a4/receipt.json",
+      "receipt_id": "rcpt-MF-001_graph-joint_231914a4-XY_try1",
+      "status": "RECEIPT_VALID",
+      "valid": true,
+      "recomputed_verified_for_scope": true,
+      "failures": [],
+      "note": "Original LLM-generated repair receipt on dev scenario MF-001 (dev only; excluded from held-out numerator)."
+    },
+    {
+      "split": "development_phase_b",
+      "receipt_path": "checkpoints/CP5/runs/dev_phase_b_structured/MF-001_graph-joint_50618226/receipt.json",
+      "receipt_id": "rcpt-MF-001_graph-joint_50618226-new_candidate",
+      "status": "RECEIPT_VALID",
+      "valid": true,
+      "recomputed_verified_for_scope": true,
+      "failures": [],
+      "note": "Original LLM-generated repair receipt on dev scenario MF-001 (dev only; excluded from held-out numerator)."
+    }
+  ],
+  "separation_note": "Development-split receipts verify pipeline end-to-end receipt integrity and satisfy Phase B readiness gating; they do not qualify held-out repair claims."
+}

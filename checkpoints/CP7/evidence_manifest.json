@@ -1,0 +1,113 @@
+{
+  "schema_version": "cp7-evidence-manifest-v1",
+  "release_candidate_version": "v0.1.0-rc.1",
+  "historical_integrity_verified": true,
+  "historical_files_preserved": 673,
+  "test_count_progression_python_pytest": [
+    {
+      "checkpoint": "CP0",
+      "passed": 8,
+      "note": "Historical reported baseline"
+    },
+    {
+      "checkpoint": "CP1",
+      "passed": 40,
+      "note": "Historical reported baseline"
+    },
+    {
+      "checkpoint": "CP2",
+      "passed": 61,
+      "note": "Historical reported baseline"
+    },
+    {
+      "checkpoint": "CP3",
+      "passed": 92,
+      "note": "Historical reported baseline"
+    },
+    {
+      "checkpoint": "CP4",
+      "passed": 117,
+      "note": "Historical reported baseline"
+    },
+    {
+      "checkpoint": "CP5",
+      "passed": 170,
+      "note": "Historical reported baseline"
+    },
+    {
+      "checkpoint": "CP6",
+      "passed": 183,
+      "note": "Historical reported baseline"
+    },
+    {
+      "checkpoint": "CP7",
+      "passed": 183,
+      "failed": 0,
+      "skipped": 0,
+      "warnings": 1,
+      "duration_s": 381.124
+    }
+  ],
+  "frontend_tests_cp7": {
+    "vitest_unit_passed": 6,
+    "vitest_unit_failed": 0,
+    "playwright_e2e_specs_passed": 2,
+    "playwright_e2e_skipped": 0,
+    "playwright_e2e_failed": 0
+  },
+  "experimental_milestones": {
+    "cp1_deterministic_pilot": {
+      "protocol": "checkpoints/CP1/PROTOCOL.md",
+      "robustness_caveat": "checkpoints/CP2/results/cp1_robustness.json (fixed-order 4/4 vs 1/4 degraded to 24/40 vs 23/40 randomized and disappeared without author links)"
+    },
+    "cp2_graph_ablation": {
+      "protocol": "checkpoints/CP2/PROTOCOL.md",
+      "results": "checkpoints/CP2/results/graph_ablation.json (12 small synthetic fixtures: full_graph precision 0.7273 / recall 1.000 vs diff_only 0.4545 / 0.625)"
+    },
+    "cp4_controlled_performance": {
+      "protocol": "checkpoints/CP4/PROTOCOL.md",
+      "results": "checkpoints/CP4/results/statistical_analysis.json (30 paired trials x 3 scenarios = 90 valid pairs comparing pre-written reference naive vs efficient implementations: MF-001 -16.16%, MF-002 -45.15%, MF-003 -81.03%)",
+      "controlled_receipts": "checkpoints/CP4/receipts/controlled/"
+    },
+    "cp5_mergeflow_bench_and_matched_eval": {
+      "dataset_id": "mergeflow-bench-v1.0.0",
+      "tasks": "18 scenarios across 18 families (6 dev, 3 cal, 9 held-out; 17 VALIDATED, 1 UNSUPPORTED MF-018)",
+      "protocol": "checkpoints/CP5/PROTOCOL.md",
+      "model": "qwen2.5-coder:7b (dae161e27b0e)",
+      "phase_b_dev_successes": "2 verified MF-001 repairs (RECEIPT_VALID, excluded from held-out numerator)",
+      "held_out_outcome": "0/24 verified repairs across MF-010..MF-015 x S1..S4 (LIVE_REPAIR_FAILED), 2/2 held-out negative controls accurate, NO_DEMONSTRATED_ADVANTAGE across HYP-A, HYP-B, HYP-C ([0.0, 0.0] floor effect)",
+      "receipts_index": "checkpoints/CP5/receipts/INDEX.json",
+      "limitations": "checkpoints/CP5/RESEARCH_LIMITATIONS.md"
+    },
+    "cp6_studio_live_demo": {
+      "run_id": "MF-001_graph-joint_studio_558382d6",
+      "outcome": "BUDGET_EXHAUSTED (229.1s, 3 model calls, 2 candidate attempts, 22/22 SSE/persisted events, verified_for_scope=false)"
+    }
+  },
+  "cp7_result_artifacts_sha256": {
+    "checkpoints/CP7/results/audit_readiness.json": "65a25690425be777a6855927cdf2175a732dfc6d2f994ba06b0c58fadb4ac966",
+    "checkpoints/CP7/results/browser_verification.json": "242ff6a686246e52037793ba41212f4e0721687383a472a55cffac8e4ff3b28f",
+    "checkpoints/CP7/results/clean_install_frontend.json": "8fd760b9a39c3c6fbe6c9ed7af90931ec603bfaaa18fe8cc6a7d93e808d23dd9",
+    "checkpoints/CP7/results/clean_install_python.json": "a34bac2940bebeafa2abee72e7f04739966055480dea68f569872772c6e3530e",
+    "checkpoints/CP7/results/clean_install_studio.json": "d0834e48084ee265d16668889b72452e52b0536332b6a3bb2b4d9d4525172c08",
+    "checkpoints/CP7/results/cli_verification.json": "9cc3165bc9b0ebfb58644c4eb327c0f7195294ea77a4c4860c48fa58c1a581fa",
+    "checkpoints/CP7/results/cp6_gate_reconciliation.json": "c8e4ab7aca1a34e886e73400d48e54251bcdc32aa58d40583a8ed8e3080dd61c",
+    "checkpoints/CP7/results/cp6_regression.json": "1b6bf5192de02e403e688f730aade24542d08020338921c08e3d2a867c09007b",
+    "checkpoints/CP7/results/dependency_audit.json": "0513e8ad72ee1adf1c16b8e4ac7b3fb5e2a27d36a78db5d2d081303f9772e636",
+    "checkpoints/CP7/results/dependency_resolution.json": "2aba6bf59c488f09544da2c2e508b9933b057c75c1681ca932809f5d6107dba1",
+    "checkpoints/CP7/results/final_regression.json": "be5071e2dab3f336ab5a717d998d466bf15d2b5e89e2efa1d879d6eab034a184",
+    "checkpoints/CP7/results/frontend_packaging.json": "4b46db44315b1ebe0e45265ef7ead76cfa05b38135ea533d95a17f598b1127c2",
+    "checkpoints/CP7/results/git_state.json": "ac35c7b2ec948c4620e448d7a3ef66082410729810de858b67bd89b6bce37a0c",
+    "checkpoints/CP7/results/historical_integrity.json": "46b5b1cb9fd2b4342219a4b2121978bf8f5f10d9d72e3def16236c62e84dbb3c",
+    "checkpoints/CP7/results/python_packaging.json": "8f29cb2173a6b0c85f1839ec2e81b0218c29f538dcdc9e80e5701dc00cc62d09",
+    "checkpoints/CP7/results/receipt_verification.json": "3fc4d41a6212a67d0ec9ecd2b52a13e0000c7feea30031069a59d27ce86b0b16",
+    "checkpoints/CP7/results/screenshot_review.json": "88773b23e2a18c257f943eaf5b2dade48e2d803c1588ccfc1efda5cdb6b90a1e",
+    "checkpoints/CP7/results/secret_scan.json": "2ca1edeb0df677fcc51320bab161f163a8c60c327e6e1cb9ec50d4a069392029",
+    "checkpoints/CP7/results/security_review.json": "485c3448280106eddd74b6f4816268056a9dbb5aff66a5eabe36185246fb5f0d"
+  },
+  "secret_scan_summary": {
+    "scanned_text_files_count": 970,
+    "real_secret_findings_count": 0,
+    "personal_path_findings_count": 0
+  }
+}

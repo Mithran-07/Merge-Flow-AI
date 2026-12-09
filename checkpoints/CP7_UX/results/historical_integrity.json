@@ -1,0 +1,10 @@
+{
+  "schema_version": "cp7-ux-historical-integrity-v1",
+  "cp0_to_cp6_expected": 673,
+  "cp0_to_cp6_verified": 673,
+  "cp0_to_cp6_missing": [],
+  "cp0_to_cp6_mismatches": [],
+  "cp7_tracked_files": 31,
+  "cp7_mismatches": [],
+  "zero_drift_passed": true
+}

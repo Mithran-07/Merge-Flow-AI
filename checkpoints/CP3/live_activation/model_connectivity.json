@@ -1,0 +1,94 @@
+{
+  "provider": "ollama",
+  "endpoint": "http://127.0.0.1:11434",
+  "server_version": "0.40.13",
+  "requested_model_id": "qwen2.5:3b-instruct",
+  "probes": [
+    {
+      "probe_name": "minimal_investigation_response",
+      "request_config": {
+        "temperature": 0.0,
+        "seed": 42,
+        "max_output_tokens": 800,
+        "timeout_seconds": 90.0,
+        "schema_name": "investigation_response"
+      },
+      "observed_model_id": "qwen2.5:3b-instruct",
+      "finish_reason": "stop",
+      "latency_ms": 7885.878,
+      "json_valid": true,
+      "validation_status": "valid",
+      "error_message": "",
+      "usage": {
+        "input_tokens": 1014,
+        "output_tokens": 189,
+        "total_tokens": 1203,
+        "usage_source": "provider_reported"
+      },
+      "structured_output": {
+        "hypothesis_id": "HYP-001",
+        "affected_symbols": [
+          "ProductStore",
+          "update_price",
+          "get_price"
+        ],
+        "suspected_resources": [
+          "sqlite3.Connection"
+        ],
+        "evidence_references": [
+          "combined_file_store_py"
+        ],
+        "expected_failure_mechanism": "The `update_price` method might cause a failure if the `products` table is not properly updated, leading to incorrect price updates.",
+        "requested_diagnostic_probe": "probe_cache_read_update_read",
+        "uncertainty_statement": "The exact failure mechanism cannot be determined without further diagnostic probes.",
+        "observed_facts": [
+          "ProductStore class exists in combined_file_store_py"
+        ],
+        "static_inferences": [
+          "ProductStore class interacts with sqlite3.Connection for database operations"
+        ],
+        "unresolved_questions": [
+          "What is the exact failure scenario that could occur with the `update_price` method?"
+        ]
+      },
+      "raw_output_excerpt": "{\n  \"hypothesis_id\": \"HYP-001\",\n  \"affected_symbols\": [\"ProductStore\", \"update_price\", \"get_price\"],\n  \"suspected_resources\": [\"sqlite3.Connection\"],\n  \"evidence_references\": [\"combined_file_store_py\"],\n  \"expected_failure_mechanism\": \"The `update_price` method might cause a failure if the `products` table is not properly updated, leading to incorrect price updates.\",\n  \"requested_diagnostic_probe\": \"probe_cache_read_update_read\",\n  \"uncertainty_statement\": \"The exact failure mechanism cannot be determined without further diagnostic probes.\",\n  \"observed_facts\": [\"ProductStore class exists in combined_file_store_py\"],\n  \"static_inferences\": [\"ProductStore class interacts with sqlite3.Connection for database operations\"],\n  \"unresolved_questions\": [\"What is the exact failure scenario that could occur with the `update_price` method?\"]\n}"
+    },
+    {
+      "probe_name": "minimal_repair_response",
+      "request_config": {
+        "temperature": 0.0,
+        "seed": 42,
+        "max_output_tokens": 1000,
+        "timeout_seconds": 90.0,
+        "schema_name": "repair_response"
+      },
+      "observed_model_id": "qwen2.5:3b-instruct",
+      "finish_reason": "stop",
+      "latency_ms": 19888.296,
+      "json_valid": true,
+      "validation_status": "valid",
+      "error_message": "",
+      "usage": {
+        "input_tokens": 965,
+        "output_tokens": 811,
+        "total_tokens": 1776,
+        "usage_source": "provider_reported"
+      },
+      "structured_output": {
+        "candidate_id": "candidate_001",
+        "parent_identity": "448c69063dd36a8f6b8f96ed9bee9e48c558fc8e",
+        "repair_hypothesis": "Repair the app/store.py to ensure it functions correctly on both Branch X and Branch Y, while maintaining the current development query budget.",
+        "unified_diff": "@@ -1,6 +1,6 @@\n\"\"\"Product pricing store (Branch X: per-item read cache).\"\"\"\n\n- from __future__ import annotations\n+ from __future__ import annotations, contextlib\n\n- import sqlite3\n+ import sqlite3, contextlib\n\ndef init_schema(conn: sqlite3.Connection) -> None:\n    conn.execute(\n        \"\"\"\n        CREATE TABLE IF NOT EXISTS products (\n            id INTEGER PRIMARY KEY,\n            category TEXT NOT NULL,\n            price_cents INTEGER NOT NULL\n        )\n        \"\"\"\n    )\n    conn.commit()\n\n\nclass ProductStore:\n    def __init__(self, conn: sqlite3.Connection) -> None:\n        self.conn = conn\n        self.cache_hits = 0\n        self.cache_misses = 0\n        self._price_cache: dict[int, int] = {}\n\n    def get_price(self, product_id: int) -> int:\n        if product_id in self._price_cache:\n            self.cache_hits += 1\n            return self._price_cache[product_id]\n        with contextlib.suppress(sqlite3.OperationalError):\n            row = self.conn.execute(\n                \"SELECT price_cents FROM products WHERE id = ?\",\n                (product_id,),\n            ).fetchone()\n            if row is None:\n                raise KeyError(product_id)\n            price = int(row[0])\n        self._price_cache[product_id] = price\n        self.cache_misses += 1\n        return price\n\n    def update_price(self, product_id: int, new_price_cents: int) -> None:\n        self.conn.execute(\n            \"UPDATE products SET price_cents = ? WHERE id = ?\",\n            (new_price_cents, product_id),\n        )\n        self.conn.commit()\n        self._price_cache.pop(product_id, None)\n\n    def count_products(self) -> int:\n        row = self.conn.execute(\"SELECT COUNT(*) FROM products\").fetchone()\n        return int(row[0])\n\n    def list_category_ids(self, category: str) -> list[int]:\n        rows = self.conn.execute(\n            \"SELECT id FROM products WHERE category = ? ORDER BY id\",\n            (category,),\n        ).fetchall()\n        return [int(r[0]) for r in rows]\n\n    def apply_bulk_adjustment(self, category: str, delta_cents: int) -> int:\n        cur = self.conn.execute(\n            \"UPDATE products SET price_cents = price_cents + ? WHERE category = ?\",\n            (delta_cents, category),\n        )\n        self.conn.commit()\n        return int(cur.rowcount)\n",
+        "expected_behavioral_effect": "The app/store.py should function correctly on both Branch X and Branch Y, maintaining the current per-item read cache.",
+        "expected_resource_effect": "The development query budget should remain at 6.",
+        "requested_development_checks": [
+          "Check the app/store.py for any potential performance issues or bugs that might affect the application's functionality."
+        ],
+        "known_risks": [
+          "The proposed changes might introduce new bugs or performance issues that were not present in the original code."
+        ]
+      },
+      "raw_output_excerpt": "{\n  \"candidate_id\": \"candidate_001\",\n  \"parent_identity\": \"448c69063dd36a8f6b8f96ed9bee9e48c558fc8e\",\n  \"repair_hypothesis\": \"Repair the app/store.py to ensure it functions correctly on both Branch X and Branch Y, while maintaining the current development query budget.\",\n  \"unified_diff\": \"@@ -1,6 +1,6 @@\\n\\\"\\\"\\\"Product pricing store (Branch X: per-item read cache).\\\"\\\"\\\"\\n\\n- from __future__ import annotations\\n+ from __future__ import annotations, contextlib\\n\\n- import sqlite3\\n+ import sqlite3, contextlib\\n\\ndef init_schema(conn: sqlite3.Connection) -> None:\\n    conn.execute(\\n        \\\"\\\"\\\"\\n        CREATE TABLE IF NOT EXISTS products (\\n            id INTEGER PRIMARY KEY,\\n            category TEXT NOT NULL,\\n            price_cents INTEGER NOT NULL\\n        )\\n        \\\"\\\"\\\"\\n    )\\n    conn.commit()\\n\\n\\nclass ProductStore:\\n    def __init__(self, conn: sqlite3.Connection) -> None:\\n        self.conn = conn\\n        self.cache_hits = 0\\n        self.cache_misses = 0\\n        self._price_cache: dict[int, int] = {}\\n\\n    def get_price(self, product_id: int) -> int:\\n        if product_id in self._price_cache:\\n            self.cache_hits += 1\\n            return self._price_cache[product_id]\\n        with contextlib.suppress(sqlite3.OperationalError):\\n            row = self.conn.execute(\\n                \\\"SELECT price_cents FROM products WHERE id = ?\\\",\\n                (product_id,),\\n            ).fetchone()\\n            if row is None:\\n                raise KeyError(product_id)\\n            price = int(row[0])\\n        self._price_cache[product_id] = price\\n        self.cache_misses += 1\\n        return price\\n\\n    def update_price(self, product_id: int, new_price_cents: int) -> None:\\n        self.conn.execute(\\n            \\\"UPDATE products SET price_cents = ? WHERE id = ?\\\",\\n            (new_price_cents, product_id),\\n        )\\n        self.conn.commit()\\n        self._price_cache.pop(product_id, None)\\n\\n    def count_products(self) -> int:\\n   "
+    }
+  ]
+}

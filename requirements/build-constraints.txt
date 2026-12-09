@@ -1,0 +1,2 @@
+# Build-system pins for PEP 517 isolation/reproducibility (macOS arm64, Python 3.11.15)
+

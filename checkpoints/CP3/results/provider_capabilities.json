@@ -1,0 +1,34 @@
+{
+  "mock_provider": {
+    "provider_name": "mock",
+    "is_mock": true,
+    "available": true
+  },
+  "ollama": {
+    "provider_name": "ollama",
+    "is_mock": false,
+    "available": false,
+    "endpoint": "http://127.0.0.1:11434",
+    "executable_found": true,
+    "version": "Warning: could not connect to a running Ollama instance\nWarning: client version is 0.40.13",
+    "installed_models": [],
+    "disk_manifest_models": [
+      "qwen2.5:3b-instruct"
+    ],
+    "recommended_model": "qwen2.5:3b-instruct",
+    "blocker_reason": "Local Ollama API endpoint http://127.0.0.1:11434 is not running or unreachable (<urlopen error [Errno 61] Connection refused>).",
+    "manual_setup_commands": [
+      "ollama serve  # or open -a Ollama"
+    ],
+    "metadata": [
+      [
+        "manifest_dir_scanned",
+        "~/.ollama/models/manifests"
+      ],
+      [
+        "executable_detected",
+        "yes"
+      ]
+    ]
+  }
+}

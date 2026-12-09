@@ -1,0 +1,13 @@
+{
+  "schema_version": "cp7-license-review-v1",
+  "project_license_status": "PENDING_DEVELOPER_DECISION",
+  "license_file_present": false,
+  "core_runtime_dependencies_count": 0,
+  "python_packages_inspected": 31,
+  "npm_direct_packages_inspected": 25,
+  "bundled_font_licenses": [
+    "OFL-1.1 / MIT (@fontsource/inter, @fontsource/jetbrains-mono)"
+  ],
+  "model_weights_distributed": false,
+  "reference_file": "docs/LICENSE_OPTIONS.md"
+}

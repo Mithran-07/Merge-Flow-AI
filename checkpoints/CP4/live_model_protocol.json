@@ -1,0 +1,49 @@
+{
+  "checkpoint": "CP4",
+  "experiment_protocol_version": "cp4-v1.0.0",
+  "provider": "ollama",
+  "model_id": "qwen2.5-coder:7b",
+  "repair_representation": "structured_edits",
+  "execution_backend": "hardened_trusted_evaluator",
+  "generation_params": {
+    "temperature": 0.0,
+    "seed": 42,
+    "num_ctx": 12288,
+    "keep_alive": "10m",
+    "max_output_tokens": 1200
+  },
+  "calibrated_timeouts": {
+    "request_timeout_seconds": 150.0,
+    "wall_clock_seconds": 675.0
+  },
+  "matched_budget": {
+    "name": "cp4_calibrated_matched",
+    "max_candidates": 4,
+    "max_model_calls": 12,
+    "max_validation_retries": 4,
+    "max_correctness_runs": 4,
+    "max_workload_runs": 4,
+    "max_total_units": 8,
+    "max_diagnostic_runs": 2,
+    "max_tool_calls": 24,
+    "max_duplicate_proposals": 2,
+    "max_wall_clock_seconds": 675.0,
+    "correctness_unit_cost": 1,
+    "workload_unit_cost": 1
+  },
+  "planned_runs": [
+    {
+      "scenario_id": "MF-001",
+      "strategy": "graph-joint"
+    },
+    {
+      "scenario_id": "MF-003",
+      "strategy": "graph-joint"
+    },
+    {
+      "scenario_id": "MF-001",
+      "strategy": "graph-sequential"
+    }
+  ],
+  "protocol_sha256": "9f38b905539478765bf6fa89f671327830af04a9104c87d1c2ef6ef8f07b4701"
+}

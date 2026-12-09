@@ -1,0 +1,19 @@
+{
+  "schema_version": "cp6-frontend-tests-v1",
+  "lint_command": "cd apps/studio-web && npm run lint",
+  "typecheck_command": "cd apps/studio-web && npm run typecheck",
+  "test_command": "cd apps/studio-web && npm run test",
+  "build_command": "cd apps/studio-web && npm run build",
+  "passed": 6,
+  "failed": 0,
+  "skipped": 0,
+  "all_commands_exit_0": true,
+  "test_cases": [
+    "attaches X-MergeFlow-Token CSRF header on mutating API calls",
+    "renders strict provenance badges, status badges, diff lines, and budget meters",
+    "displays Overview 0/24 held-out scientific framing and dev repairs accurately",
+    "blocks live Ollama launch when runtime readiness is unavailable on AgentsPage",
+    "runs dry-run campaign planner on BenchmarksPage without executing live runs",
+    "verifies cryptographic receipt on EvidencePage and updates theme on SettingsPage"
+  ]
+}

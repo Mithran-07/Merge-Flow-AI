@@ -1,0 +1,9 @@
+{
+  "schema_version": "cp7-ux-rendering-metrics-v1",
+  "environment": "Headless Chromium (macOS arm64)",
+  "canvas_count": 1,
+  "webgl_active_on_overview": true,
+  "sample_frames": 54,
+  "avg_frame_ms": 16.67,
+  "estimated_fps": 60
+}

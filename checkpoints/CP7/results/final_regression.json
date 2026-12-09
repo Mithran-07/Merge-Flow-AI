@@ -1,0 +1,64 @@
+{
+  "checkpoint": "CP7",
+  "version": "0.1.0-rc.1",
+  "python_version": "3.11.15",
+  "all_passed": true,
+  "steps": {
+    "ruff_format": {
+      "command": ".venv/bin/ruff format --check .",
+      "cwd": ".",
+      "returncode": 0,
+      "duration_s": 0.042,
+      "stdout": "234 files already formatted",
+      "stderr": ""
+    },
+    "ruff_check": {
+      "command": ".venv/bin/ruff check .",
+      "cwd": ".",
+      "returncode": 0,
+      "duration_s": 0.012,
+      "stdout": "All checks passed!",
+      "stderr": ""
+    },
+    "pytest": {
+      "command": ".venv/bin/python -m pytest -q",
+      "cwd": ".",
+      "returncode": 0,
+      "duration_s": 381.124,
+      "stdout": "........................................................................ [ 39%]\n........................................................................ [ 78%]\n.......................................                                  [100%]\n=============================== warnings summary ===============================\n.venv/lib/python3.11/site-packages/fastapi/testclient.py:1\n  <REPO_ROOT>/.venv/lib/python3.11/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.\n    from starlette.testclient import TestClient as TestClient  # noqa\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n183 passed, 1 warning in 380.83s (0:06:20)",
+      "stderr": ""
+    },
+    "npm_lint": {
+      "command": "npm run lint",
+      "cwd": "apps/studio-web",
+      "returncode": 0,
+      "duration_s": 0.905,
+      "stdout": "> mergeflow-studio-web@0.1.0-rc.1 lint\n> eslint .",
+      "stderr": ""
+    },
+    "npm_typecheck": {
+      "command": "npm run typecheck",
+      "cwd": "apps/studio-web",
+      "returncode": 0,
+      "duration_s": 1.169,
+      "stdout": "> mergeflow-studio-web@0.1.0-rc.1 typecheck\n> tsc --noEmit",
+      "stderr": ""
+    },
+    "npm_test": {
+      "command": "npm run test",
+      "cwd": "apps/studio-web",
+      "returncode": 0,
+      "duration_s": 1.264,
+      "stdout": "> mergeflow-studio-web@0.1.0-rc.1 test\n> vitest run\n\n\n RUN  v2.1.9 <REPO_ROOT>/apps/studio-web\n\n \u2713 src/test/studio.test.tsx (6 tests) 158ms\n\n Test Files  1 passed (1)\n      Tests  6 passed (6)\n   Start at  17:56:44\n   Duration  938ms (transform 76ms, setup 102ms, collect 272ms, tests 158ms, environment 245ms, prepare 40ms)",
+      "stderr": "stderr | src/test/studio.test.tsx > MergeFlow Studio Frontend Components & Workflows > displays Overview 0/24 held-out scientific framing and dev repairs accurately\n\u26a0\ufe0f React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.\n\u26a0\ufe0f React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath."
+    },
+    "npm_build": {
+      "command": "npm run build",
+      "cwd": "apps/studio-web",
+      "returncode": 0,
+      "duration_s": 2.578,
+      "stdout": "> mergeflow-studio-web@0.1.0-rc.1 build\n> tsc --noEmit && vite build\n\nvite v5.4.21 building for production...\ntransforming...\n\u2713 2268 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                                                   0.46 kB \u2502 gzip:   0.31 kB\ndist/assets/jetbrains-mono-greek-400-normal-C190GLew.woff2        4.23 kB\ndist/assets/jetbrains-mono-greek-500-normal-JpySY46c.woff2        4.28 kB\ndist/assets/jetbrains-mono-greek-600-normal-H7WoG9Et.woff2        4.31 kB\ndist/assets/inter-vietnamese-400-normal-DMkecbls.woff2            4.97 kB\ndist/assets/inter-vietnamese-600-normal-Cc8MFFhd.woff2            5.10 kB\ndist/assets/inter-vietnamese-700-normal-DlLaEgI2.woff2            5.10 kB\ndist/assets/inter-vietnamese-500-normal-DOriooB6.woff2            5.11 kB\ndist/assets/inter-greek-ext-400-normal-DGGRlc-M.woff2             5.26 kB\ndist/assets/jetbrains-mono-cyrillic-400-normal-BEIGL1Tu.woff2     5.33 kB\ndist/assets/jetbrains-mono-cyrillic-500-normal-DmUKJPL_.woff2     5.36 kB\ndist/assets/jetbrains-mono-vietnamese-400-normal-CqNFfHCs.woff    5.37 kB\ndist/assets/jetbrains-mono-cyrillic-600-normal-EVf6-Yzo.woff2     5.38 kB\ndist/assets/inter-greek-ext-500-normal-C4iEst2y.woff2             5.43 kB\ndist/assets/inter-greek-ext-600-normal-DRtmH8MT.woff2             5.43 kB\ndist/assets/inter-greek-ext-700-normal-qfdV9bQt.woff2             5.44 kB\ndist/assets/jetbrains-mono-vietnamese-500-normal-DNRqzVM1.woff    5.48 kB\ndist/assets/jetbrains-mono-vietnamese-600-normal-OWROknRo.woff    5.48 kB\ndist/assets/jetbrains-mono-greek-400-normal-B9oWc5Lo.woff         5.66 kB\ndist/assets/jetbrains-mono-greek-600-normal-mc2nkWzM.woff         5.70 kB\ndist/assets/jetbrains-mono-greek-500-normal-D7SFKleX.woff         5.72 kB\ndist/assets/inter-vietnamese-400-normal-Bbgyi5SW.woff             6.50 kB\ndist/assets/inter-vietnamese-500-normal-mJboJaSs.woff             6.60 kB\ndist/assets/inter-vietnamese-700-normal-BZaoP0fm.woff             6.63 kB\ndist/assets/inter-vietnamese-600-normal-BuLX-rYi.woff             6.64 kB\ndist/assets/jetbrains-mono-cyrillic-400-normal-ugxPyKxw.woff      6.98 kB\ndist/assets/jetbrains-mono-cyrillic-600-normal-8K4wrrwR.woff      7.02 kB\ndist/assets/jetbrains-mono-cyrillic-500-normal-DJqRU3vO.woff      7.02 kB\ndist/assets/inter-greek-ext-400-normal-KugGGMne.woff              7.06 kB\ndist/assets/inter-greek-ext-500-normal-2j5mBUwD.woff              7.19 kB\ndist/assets/inter-greek-ext-600-normal-B8X0CLgF.woff              7.21 kB\ndist/assets/inter-greek-ext-700-normal-BoQ6DsYi.woff              7.22 kB\ndist/assets/jetbrains-mono-latin-ext-400-normal-Bc8Ftmh3.woff2    7.34 kB\ndist/assets/jetbrains-mono-latin-ext-600-normal-BfB_LPfz.woff2    7.51 kB\ndist/assets/jetbrains-mono-latin-ext-500-normal-Cut-4mMH.woff2    7.53 kB\ndist/assets/inter-cyrillic-400-normal-obahsSVq.woff2              7.71 kB\ndist/assets/inter-greek-400-normal-B4URO6DV.woff2                 7.78 kB\ndist/assets/inter-cyrillic-500-normal-BasfLYem.woff2              7.90 kB\ndist/assets/inter-cyrillic-700-normal-CjBOestx.woff2              7.90 kB\ndist/assets/inter-greek-500-normal-BIZE56-Y.woff2                 7.92 kB\ndist/assets/inter-greek-700-normal-C3JjAnD8.woff2                 7.92 kB\ndist/assets/inter-greek-600-normal-plRanbMR.woff2                 7.94 kB\ndist/assets/inter-cyrillic-600-normal-CWCymEST.woff2              7.97 kB\ndist/assets/inter-cyrillic-400-normal-HOLc17fK.woff               9.78 kB\ndist/assets/inter-cyrillic-700-normal-DrXBdSj3.woff               9.91 kB\ndist/assets/inter-greek-400-normal-q2sYcFCs.woff                  9.92 kB\ndist/assets/inter-cyrillic-600-normal-4D_pXhcN.woff               9.94 kB\ndist/assets/inter-cyrillic-500-normal-CxZf_p3X.woff               9.94 kB\ndist/assets/inter-greek-500-normal-Xzm54t5V.woff                  9.98 kB\ndist/assets/inter-greek-700-normal-BUv2fZ6O.woff                  9.98 kB\ndist/assets/inter-greek-600-normal-BZpKdvQh.woff                 10.03 kB\ndist/assets/jetbrains-mono-latin-ext-400-normal-fXTG6kC5.woff    10.13 kB\ndist/assets/inter-cyrillic-ext-400-normal-BQZuk6qB.woff2         10.23 kB\ndist/assets/jetbrains-mono-latin-ext-600-normal-DObL3zCW.woff    10.32 kB\ndist/assets/jetbrains-mono-latin-ext-500-normal-ckzbgY84.woff    10.34 kB\ndist/assets/inter-cyrillic-ext-500-normal-B0yAr1jD.woff2         10.43 kB\ndist/assets/inter-cyrillic-ext-600-normal-Dfes3d0z.woff2         10.48 kB\ndist/assets/inter-cyrillic-ext-700-normal-BjwYoWNd.woff2         10.50 kB\ndist/assets/inter-cyrillic-ext-400-normal-DQukG94-.woff          13.34 kB\ndist/assets/inter-cyrillic-ext-700-normal-LO58E6JB.woff          13.41 kB\ndist/assets/inter-cyrillic-ext-500-normal-BmqWE9Dz.woff          13.45 kB\ndist/assets/inter-cyrillic-ext-600-normal-Bcila6Z-.woff          13.46 kB\ndist/assets/jetbrains-mono-latin-400-normal-V6pRDFza.woff2       21.17 kB\ndist/assets/jetbrains-mono-latin-500-normal-BWZEU5yA.woff2       21.83 kB\ndist/assets/jetbrains-mono-latin-600-normal-C8RAYTDA.woff2       21.86 kB\ndist/assets/inter-latin-400-normal-C38fXH4l.woff2                23.66 kB\ndist/assets/inter-latin-500-normal-Cerq10X2.woff2                24.27 kB\ndist/assets/inter-latin-700-normal-Yt3aPRUw.woff2                24.36 kB\ndist/assets/inter-latin-600-normal-LgqL8muc.woff2                24.45 kB\ndist/assets/jetbrains-mono-latin-400-normal-6-qcROiO.woff        27.50 kB\ndist/assets/jetbrains-mono-latin-600-normal-BfsvjouI.woff        28.18 kB\ndist/assets/jetbrains-mono-latin-500-normal-CJOVTJB7.woff        28.21 kB\ndist/assets/inter-latin-400-normal-CyCys3Eg.woff                 30.70 kB\ndist/assets/inter-latin-600-normal-CiBQ2DWP.woff                 31.26 kB\ndist/assets/inter-latin-500-normal-BL9OpVg8.woff                 31.28 kB\ndist/assets/inter-latin-700-normal-BLAVimhd.woff                 31.32 kB\ndist/assets/inter-latin-ext-400-normal-C1nco2VV.woff2            35.00 kB\ndist/assets/inter-latin-ext-500-normal-CV4jyFjo.woff2            36.02 kB\ndist/assets/inter-latin-ext-700-normal-Ca8adRJv.woff2            36.24 kB\ndist/assets/inter-latin-ext-600-normal-D2bJ5OIk.woff2            36.26 kB\ndist/assets/inter-latin-ext-400-normal-77YHD8bZ.woff             47.56 kB\ndist/assets/inter-latin-ext-500-normal-BxGbmqWO.woff             48.49 kB\ndist/assets/inter-latin-ext-700-normal-TidjK2hL.woff             48.63 kB\ndist/assets/inter-latin-ext-600-normal-CIVaiw4L.woff             48.67 kB\ndist/assets/index-QrpcNaGv.css                                   82.98 kB \u2502 gzip:  30.84 kB\ndist/assets/play-CIy75uYZ.js                                      0.30 kB \u2502 gzip:   0.25 kB\ndist/assets/ban-efA6T_Ww.js                                       0.34 kB \u2502 gzip:   0.27 kB\ndist/assets/shield-alert-CpUQnp2F.js                              0.52 kB \u2502 gzip:   0.36 kB\ndist/assets/DataTable-Ctnm95DP.js                                 2.48 kB \u2502 gzip:   1.20 kB\ndist/assets/Utilities-It5i_xwj.js                                 2.60 kB \u2502 gzip:   0.96 kB\ndist/assets/useMutation-CwThniQI.js                               3.16 kB \u2502 gzip:   1.28 kB\ndist/assets/PerformancePage-DTa3DskU.js                           5.87 kB \u2502 gzip:   2.18 kB\ndist/assets/EvidencePage-DimtIQiq.js                              6.16 kB \u2502 gzip:   2.20 kB\ndist/assets/VerificationPage-Cd6G2xOO.js                          6.29 kB \u2502 gzip:   2.28 kB\ndist/assets/SettingsPage-PpNpcd-Z.js                              7.20 kB \u2502 gzip:   2.21 kB\ndist/assets/RepositoriesPage-DzXBkK3k.js                          7.35 kB \u2502 gzip:   2.76 kB\ndist/assets/RepairsPage-CQyN39Hr.js                               7.97 kB \u2502 gzip:   2.89 kB\ndist/assets/BenchmarksPage-CAaVyhX4.js                            8.65 kB \u2502 gzip:   3.40 kB\ndist/assets/IntelligencePage-BkQZb3LA.js                         11.30 kB \u2502 gzip:   3.84 kB\ndist/assets/AgentsPage-egkSog8I.js                               20.49 kB \u2502 gzip:   6.31 kB\ndist/assets/index-DKqrOi_7.js                                   174.77 kB \u2502 gzip:  55.47 kB\ndist/assets/index-CV9ywz9U.js                                   629.23 kB \u2502 gzip: 183.73 kB\n\u2713 built in 1.34s",
+      "stderr": ""
+    }
+  }
+}

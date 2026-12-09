@@ -1,0 +1,23 @@
+{
+  "schema_version": "cp6-backend-tests-v1",
+  "command": ".venv/bin/python -m pytest -q",
+  "result": "183 passed, 1 warning in 332.45s (0:05:32)",
+  "passed": 183,
+  "failed": 0,
+  "skipped": 0,
+  "lint": {
+    "ruff_format": "219 files already formatted",
+    "ruff_check": "All checks passed!"
+  },
+  "suites_covered": [
+    "all CP0-CP5 core suites",
+    "test_studio_api",
+    "test_studio_services",
+    "test_studio_jobs",
+    "test_studio_events",
+    "test_studio_persistence",
+    "test_studio_artifacts",
+    "test_studio_security"
+  ],
+  "warning": "StarletteDeprecationWarning: Using httpx with starlette.testclient is deprecated"
+}

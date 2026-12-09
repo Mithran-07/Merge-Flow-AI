@@ -1,0 +1,261 @@
+{
+  "checkpoint_phase": "CP3_live_activation",
+  "docker": {
+    "version_json": {
+      "Client": {
+        "Version": "29.6.1",
+        "ApiVersion": "1.55",
+        "DefaultAPIVersion": "1.55",
+        "GitCommit": "8900f1d",
+        "GoVersion": "go1.26.4",
+        "Os": "darwin",
+        "Arch": "arm64",
+        "BuildTime": "Fri Jun 26 11:39:35 2026",
+        "Context": "desktop-linux"
+      },
+      "Server": {
+        "Platform": {
+          "Name": "Docker Desktop 4.82.0 (233772)"
+        },
+        "Version": "29.6.1",
+        "ApiVersion": "1.55",
+        "MinAPIVersion": "1.40",
+        "Os": "linux",
+        "Arch": "arm64",
+        "Components": [
+          {
+            "Name": "Engine",
+            "Version": "29.6.1",
+            "Details": {
+              "ApiVersion": "1.55",
+              "Arch": "arm64",
+              "BuildTime": "Fri Jun 26 11:39:58 2026",
+              "Experimental": "false",
+              "GitCommit": "8ec5ab3",
+              "GoVersion": "go1.26.4",
+              "KernelVersion": "6.12.76-linuxkit",
+              "MinAPIVersion": "1.40",
+              "Module": "github.com/moby/moby/v2",
+              "ModuleVersion": "v2.0.0+unknown",
+              "Os": "linux"
+            }
+          },
+          {
+            "Name": "containerd",
+            "Version": "v2.2.5",
+            "Details": {
+              "GitCommit": "e53c7c1516c3b2bff98eb76f1f4117477e6f4e66"
+            }
+          },
+          {
+            "Name": "runc",
+            "Version": "1.3.6",
+            "Details": {
+              "GitCommit": "v1.3.6-0-g491b69ba"
+            }
+          },
+          {
+            "Name": "docker-init",
+            "Version": "0.19.0",
+            "Details": {
+              "GitCommit": "de40ad0"
+            }
+          }
+        ],
+        "GitCommit": "8ec5ab3",
+        "GoVersion": "go1.26.4",
+        "KernelVersion": "6.12.76-linuxkit",
+        "BuildTime": "2026-06-26T11:39:58.000000000+00:00"
+      }
+    },
+    "image_inspect_python_3_11_slim": {
+      "Id": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34",
+      "RepoTags": [
+        "python:3.11-slim"
+      ],
+      "RepoDigests": [
+        "python@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+      ],
+      "Architecture": "arm64",
+      "Os": "linux",
+      "Created": "2026-11-24T05:10:55.39500744Z",
+      "Size": 45904911
+    },
+    "resolved_immutable_image": "python@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34",
+    "immutable_inspect_returncode": 0,
+    "immutable_inspect_id": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+  },
+  "ollama": {
+    "cli_binary_note": "Resolved via /Applications/Ollama.app bundle fallback (not on default shell PATH)",
+    "cli_version": "ollama version is 0.40.13",
+    "cli_list": "NAME                   ID              SIZE      MODIFIED    \nqwen2.5:3b-instruct    357c53fb659c    1.9 GB    4 weeks ago",
+    "api_version": {
+      "version": "0.40.13"
+    },
+    "api_tags": {
+      "models": [
+        {
+          "name": "qwen2.5:3b-instruct",
+          "model": "qwen2.5:3b-instruct",
+          "modified_at": "2026-11-02T05:40:10.74090229+05:30",
+          "size": 1929912432,
+          "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+          "details": {
+            "parent_model": "",
+            "format": "gguf",
+            "family": "qwen2",
+            "families": [
+              "qwen2"
+            ],
+            "parameter_size": "3.1B",
+            "quantization_level": "Q4_K_M",
+            "context_length": 32768,
+            "embedding_length": 2048,
+            "runner": "ggml"
+          },
+          "capabilities": [
+            "completion",
+            "tools"
+          ]
+        }
+      ]
+    }
+  },
+  "mergeflow_agent_doctor": {
+    "project_name": "MergeFlow AI",
+    "current_checkpoint": "CP3",
+    "live_execution_ready": true,
+    "providers": {
+      "mock": {
+        "available": true,
+        "is_mock": true
+      },
+      "ollama": {
+        "provider_name": "ollama",
+        "is_mock": false,
+        "available": true,
+        "endpoint": "http://127.0.0.1:11434",
+        "executable_found": true,
+        "version": "0.40.13",
+        "installed_models": [
+          "qwen2.5:3b-instruct"
+        ],
+        "disk_manifest_models": [
+          "qwen2.5:3b-instruct"
+        ],
+        "recommended_model": "qwen2.5:3b-instruct",
+        "blocker_reason": null,
+        "manual_setup_commands": [],
+        "metadata": [
+          [
+            "manifest_dir_scanned",
+            "~/.ollama/models/manifests"
+          ],
+          [
+            "executable_detected",
+            "yes"
+          ],
+          [
+            "api_version",
+            "0.40.13"
+          ]
+        ]
+      }
+    },
+    "selected_model": {
+      "model_id": "qwen2.5:3b-instruct",
+      "live_api_available": true,
+      "local_disk_manifest_present": true
+    },
+    "execution_backend": {
+      "backend_kind": "restricted_container",
+      "executable_path": "/usr/local/bin/docker",
+      "docker_version": "Docker version 29.6.1, build 8900f1d",
+      "daemon_running": true,
+      "server_version": "29.6.1",
+      "configured_image": "python:3.11-slim",
+      "image_available": true,
+      "image_id": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34",
+      "app_bundle_present": true,
+      "policy_valid": true,
+      "ready_for_live_execution": true,
+      "blocker_reason": null,
+      "manual_setup_commands": [],
+      "residual_limitations": [
+        "Evaluates candidate modules inside a restricted container with guarded SQLite connection proxy + trace canary; valid only within constrained pilot threat model.",
+        "Host kernel and Docker VM remain shared container runtime boundaries."
+      ]
+    },
+    "isolation_policy": {
+      "container_image": "python:3.11-slim",
+      "network_disabled": true,
+      "read_only_root_fs": true,
+      "drop_all_capabilities": true,
+      "no_new_privileges": true,
+      "non_root_user": "65534:65534",
+      "cpu_limit": "1.0",
+      "memory_limit": "256m",
+      "pids_limit": 64,
+      "tmpfs_size": "64m",
+      "timeout_seconds": 15.0,
+      "max_output_bytes": 65536,
+      "max_patch_bytes": 32768,
+      "max_changed_files": 4,
+      "max_changed_lines": 200,
+      "allow_host_fallback": false,
+      "allowed_env_vars": [
+        "PYTHONUNBUFFERED",
+        "PYTHONDONTWRITEBYTECODE",
+        "PYTHONHASHSEED"
+      ]
+    },
+    "evaluators": {
+      "development_evaluator_ready": true,
+      "final_evaluator_ready": true,
+      "registered_scenarios": 6
+    }
+  },
+  "mergeflow_agent_providers": {
+    "providers": [
+      {
+        "name": "mock",
+        "is_mock": true,
+        "available": true,
+        "models": [
+          "mock-deterministic-v1"
+        ]
+      },
+      {
+        "provider_name": "ollama",
+        "is_mock": false,
+        "available": true,
+        "endpoint": "http://127.0.0.1:11434",
+        "executable_found": true,
+        "version": "0.40.13",
+        "installed_models": [
+          "qwen2.5:3b-instruct"
+        ],
+        "disk_manifest_models": [
+          "qwen2.5:3b-instruct"
+        ],
+        "recommended_model": "qwen2.5:3b-instruct",
+        "blocker_reason": null,
+        "manual_setup_commands": [],
+        "metadata": [
+          [
+            "manifest_dir_scanned",
+            "~/.ollama/models/manifests"
+          ],
+          [
+            "executable_detected",
+            "yes"
+          ],
+          [
+            "api_version",
+            "0.40.13"
+          ]
+        ]
+      }
+    ]
+  }
+}

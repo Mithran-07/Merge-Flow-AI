@@ -1,0 +1,10 @@
+{
+  "schema_version": "cp6-frontend-bundle-metrics-v1",
+  "dist_dir": "apps/studio-web/dist",
+  "asset_count": 85,
+  "js_bytes": 889979,
+  "css_bytes": 82960,
+  "font_bytes": 1178144,
+  "total_dist_bytes": 2151544,
+  "offline_local_fonts_only": true
+}

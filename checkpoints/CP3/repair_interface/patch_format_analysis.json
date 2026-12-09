@@ -1,0 +1,157 @@
+{
+  "total_proposals_inspected": 12,
+  "applicable_proposals": 0,
+  "breakdown": {
+    "missing_file_headers_only_or_with_reasoning_flaw": 7,
+    "corrupt_hunk_line_counts": 1,
+    "context_line_or_offset_mismatch": 1,
+    "duplicate_patch_submissions": 3
+  },
+  "key_finding": "Every single one of the 12 proposals failed mechanically before container execution (7 omitted ---/+++ headers, 1 miscounted hunk line totals @@ -55,10 +55,12 @@ for a 6/8 hunk, 1 failed context matching at app/catalog.py:40, and 3 repeated duplicate patches). Reasoning inspection also shows qwen2.5:3b-instruct frequently replayed B->X changes or targeted only part of the cross-branch fault (e.g., pop(category) by string key in MF-001 attempt 4).",
+  "proposals": [
+    {
+      "run_id": "MF-001_graph-joint_fe797786",
+      "scenario_id": "MF-001",
+      "strategy_name": "graph-joint",
+      "attempt_index": 1,
+      "candidate_id": "repair-INT-001",
+      "patch_hash": "f8f711c8988903b54ab0acd35f25bcb7590a6e80f0e396ccb0f675b25b49de8d",
+      "has_file_headers": false,
+      "mechanical_error_category": "missing_unified_diff_file_headers",
+      "repair_reasoning_assessment": "incomplete_or_reverted_branch_merge_logic",
+      "rejected_reason": "missing_unified_diff_file_headers; invalid_patch_paths: No target file paths found inside candidate patch diff."
+    },
+    {
+      "run_id": "MF-001_graph-joint_fe797786",
+      "scenario_id": "MF-001",
+      "strategy_name": "graph-joint",
+      "attempt_index": 2,
+      "candidate_id": "repair-INT-001",
+      "patch_hash": "ac824062acc7d0a9d310d8fca2922c4ec257e79ff5f4ac0034a045f3f882c14d",
+      "has_file_headers": false,
+      "mechanical_error_category": "missing_unified_diff_file_headers",
+      "repair_reasoning_assessment": "incomplete_or_reverted_branch_merge_logic",
+      "rejected_reason": "missing_unified_diff_file_headers; invalid_patch_paths: No target file paths found inside candidate patch diff."
+    },
+    {
+      "run_id": "MF-001_graph-joint_fe797786",
+      "scenario_id": "MF-001",
+      "strategy_name": "graph-joint",
+      "attempt_index": 3,
+      "candidate_id": "repair-INT-001",
+      "patch_hash": "ac824062acc7d0a9d310d8fca2922c4ec257e79ff5f4ac0034a045f3f882c14d",
+      "has_file_headers": false,
+      "mechanical_error_category": "duplicate_submission",
+      "repair_reasoning_assessment": "unchanged_branch_x_diff_repeat",
+      "rejected_reason": "duplicate_patch_hash"
+    },
+    {
+      "run_id": "MF-001_graph-joint_fe797786",
+      "scenario_id": "MF-001",
+      "strategy_name": "graph-joint",
+      "attempt_index": 4,
+      "candidate_id": "repair-INT-002",
+      "patch_hash": "e5dcf97626b0589cb67eceea653e1de848846a92a91de2a634ac483590aaecc4",
+      "has_file_headers": true,
+      "mechanical_error_category": "corrupt_hunk_line_counts",
+      "repair_reasoning_assessment": "incorrect_cache_key_type_popped_category_str_instead_of_product_ids",
+      "rejected_reason": "Failed to apply candidate patch: Git command failed (rc=128): apply --check - \u2014 error: corrupt patch at <stdin>:12"
+    },
+    {
+      "run_id": "MF-003_graph-joint_38de5614",
+      "scenario_id": "MF-003",
+      "strategy_name": "graph-joint",
+      "attempt_index": 1,
+      "candidate_id": "repair-INT-001",
+      "patch_hash": "6b3cd8dc44704eecbb2e3eafac875f4c22acd73b65a2f0be91935a20baadc90f",
+      "has_file_headers": true,
+      "mechanical_error_category": "context_line_or_offset_mismatch",
+      "repair_reasoning_assessment": "offset_or_context_mismatch",
+      "rejected_reason": "Failed to apply candidate patch: Git command failed (rc=1): apply --check - \u2014 error: patch failed: app/catalog.py:40\nerror: app/catalog.py: patch does not apply"
+    },
+    {
+      "run_id": "MF-003_graph-joint_38de5614",
+      "scenario_id": "MF-003",
+      "strategy_name": "graph-joint",
+      "attempt_index": 2,
+      "candidate_id": "repair-INT-002",
+      "patch_hash": "6b3cd8dc44704eecbb2e3eafac875f4c22acd73b65a2f0be91935a20baadc90f",
+      "has_file_headers": true,
+      "mechanical_error_category": "duplicate_submission",
+      "repair_reasoning_assessment": "unchanged_non_applicable_repair_repeat",
+      "rejected_reason": "duplicate_patch_hash"
+    },
+    {
+      "run_id": "MF-003_graph-joint_38de5614",
+      "scenario_id": "MF-003",
+      "strategy_name": "graph-joint",
+      "attempt_index": 3,
+      "candidate_id": "repair-INT-002",
+      "patch_hash": "04688e42a59622dc220a46d72a1b9898e9b715b17afc173a9d6bb29abbbb04a1",
+      "has_file_headers": false,
+      "mechanical_error_category": "missing_unified_diff_file_headers",
+      "repair_reasoning_assessment": "mixed",
+      "rejected_reason": "missing_unified_diff_file_headers; invalid_patch_paths: No target file paths found inside candidate patch diff."
+    },
+    {
+      "run_id": "MF-003_graph-joint_38de5614",
+      "scenario_id": "MF-003",
+      "strategy_name": "graph-joint",
+      "attempt_index": 4,
+      "candidate_id": "repair-INT-003",
+      "patch_hash": "b9f5e4d45d8fb6f3294368be4a7ff80e46a9f6438c393c22d444c85a971e792a",
+      "has_file_headers": false,
+      "mechanical_error_category": "missing_unified_diff_file_headers",
+      "repair_reasoning_assessment": "mixed",
+      "rejected_reason": "missing_unified_diff_file_headers; invalid_patch_paths: No target file paths found inside candidate patch diff."
+    },
+    {
+      "run_id": "MF-001_graph-sequential_069e5f0f",
+      "scenario_id": "MF-001",
+      "strategy_name": "graph-sequential",
+      "attempt_index": 1,
+      "candidate_id": "INT-001",
+      "patch_hash": "d2c09f74f84ddeabfed8b7a866e0c7b4bd0fc09cbdf599fb6620f3de57bc4d22",
+      "has_file_headers": false,
+      "mechanical_error_category": "missing_unified_diff_file_headers",
+      "repair_reasoning_assessment": "incomplete_or_reverted_branch_merge_logic",
+      "rejected_reason": "missing_unified_diff_file_headers; invalid_patch_paths: No target file paths found inside candidate patch diff."
+    },
+    {
+      "run_id": "MF-001_graph-sequential_069e5f0f",
+      "scenario_id": "MF-001",
+      "strategy_name": "graph-sequential",
+      "attempt_index": 2,
+      "candidate_id": "INT-001",
+      "patch_hash": "ac824062acc7d0a9d310d8fca2922c4ec257e79ff5f4ac0034a045f3f882c14d",
+      "has_file_headers": false,
+      "mechanical_error_category": "missing_unified_diff_file_headers",
+      "repair_reasoning_assessment": "incomplete_or_reverted_branch_merge_logic",
+      "rejected_reason": "missing_unified_diff_file_headers; invalid_patch_paths: No target file paths found inside candidate patch diff."
+    },
+    {
+      "run_id": "MF-001_graph-sequential_069e5f0f",
+      "scenario_id": "MF-001",
+      "strategy_name": "graph-sequential",
+      "attempt_index": 3,
+      "candidate_id": "INT-001",
+      "patch_hash": "f8f711c8988903b54ab0acd35f25bcb7590a6e80f0e396ccb0f675b25b49de8d",
+      "has_file_headers": false,
+      "mechanical_error_category": "missing_unified_diff_file_headers",
+      "repair_reasoning_assessment": "incomplete_or_reverted_branch_merge_logic",
+      "rejected_reason": "missing_unified_diff_file_headers; invalid_patch_paths: No target file paths found inside candidate patch diff."
+    },
+    {
+      "run_id": "MF-001_graph-sequential_069e5f0f",
+      "scenario_id": "MF-001",
+      "strategy_name": "graph-sequential",
+      "attempt_index": 4,
+      "candidate_id": "INT-001",
+      "patch_hash": "ac824062acc7d0a9d310d8fca2922c4ec257e79ff5f4ac0034a045f3f882c14d",
+      "has_file_headers": false,
+      "mechanical_error_category": "duplicate_submission",
+      "repair_reasoning_assessment": "unchanged_branch_x_diff_repeat",
+      "rejected_reason": "duplicate_patch_hash"
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+name: MergeFlow AI Local Release CI
+
+# Note: Main repository remains local/unpublished (`REMOTE_CI_NOT_RUN`).
+# Actions use explicit pinned major versions; review supply-chain SHA pinning prior to public activation.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  python-core-and-studio:
+    name: Python Format, Lint, Deterministic Suite & Packaging
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install locked development dependencies and editable package
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements/dev.lock.txt
+          python -m pip install --no-deps --no-build-isolation -e .
+      - name: Ruff format & lint
+        run: |
+          python -m ruff format --check .
+          python -m ruff check .
+      - name: Run full deterministic Python suite (excluding live Ollama/Docker-only checks)
+        run: python -m pytest -q
+      - name: Verify CLI core metadata & wheel build
+        run: |
+          mergeflow --version
+          mergeflow doctor --json
+          python -m pip wheel --no-deps --no-build-isolation --wheel-dir dist .
+
+  frontend-web:
+    name: MergeFlow Studio Frontend Lint, Typecheck, Vitest & Build
+    runs-on: macos-15
+    defaults:
+      run:
+        working-directory: apps/studio-web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: apps/studio-web/package-lock.json
+      - name: Clean install dependencies
+        run: npm ci
+      - name: ESLint & TypeScript check
+        run: |
+          npm run lint
+          npm run typecheck
+      - name: Vitest component tests & Vite production bundle
+        run: |
+          npm run test
+          npm run build
+
+  optional-local-integration:
+    name: Optional Docker / Browser Integration (Manual Trigger Only)
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Notice on Docker and Ollama integration tests
+        run: |
+          echo "Docker-isolated evaluator and local Ollama inference checks run strictly when manually authorized on a local host with Docker Desktop and pulled local models."

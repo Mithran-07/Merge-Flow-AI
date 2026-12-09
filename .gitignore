@@ -1,0 +1,78 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# Test, lint, and type-check caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Packaging and build artifacts
+build/
+dist/
+*.egg-info/
+*.egg
+.eggs/
+wheels/
+
+# Coverage reports
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# Local environment and secret files
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Operating-system and editor temporary files
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# Future generated experiment workspaces and large benchmark outputs
+artifacts/
+runs/
+tmp/
+experiments/outputs/
+benchmarks/outputs/
+benchmarks/workspaces/
+*.db
+*.sqlite3
+*.db-wal
+*.db-shm
+*.sqlite3-journal
+
+# Private local evidence, notes, and non-public research drafts
+*.local.json
+*.local.md
+checkpoints/**/local/
+docs/research/private/
+
+# MergeFlow Studio local database, runtime artifacts, and frontend builds
+.mergeflow_studio/
+**/node_modules/
+apps/studio-web/dist/
+apps/studio-web/playwright-report/
+apps/studio-web/test-results/
+
+# Private independent audit and remediation reports
+audit/
+
+# Media showcase workspace & rendered video/audio masters (kept strictly local)
+media/mergeflow-showcase/

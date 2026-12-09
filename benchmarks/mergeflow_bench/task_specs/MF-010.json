@@ -1,0 +1,46 @@
+{
+  "author_exposure_note": "Runtime-agent-held-out unseen task family constructed in Phase C.",
+  "authorized_production_paths": [
+    "app/subscribers.py"
+  ],
+  "dataset_split": "held_out",
+  "development_check_identity": [
+    "mf010_exact_dup",
+    "mf010_canon_single",
+    "mf010_batch_dedupe"
+  ],
+  "development_resource_budget": 3,
+  "development_workload_identity": "mf010_dev_wl_v1",
+  "development_workload_metric": "read_queries",
+  "difficulty_label": "medium",
+  "execution_adapter": "adapter_mf010_subscribers",
+  "is_negative_control": false,
+  "is_repair_eligible": true,
+  "known_limitations": [
+    "Assumes ASCII/Unicode lowercase email equivalence."
+  ],
+  "measurement_convention": "cp4-broker-query-count-v1",
+  "mechanism_summary": "Branch X canonicalizes emails on single inserts; Branch Y batch-imports using raw case-sensitive equality and executes per-segment DISTINCT counts.",
+  "protected_final_resource_budget_identity": "protected-final-budget:2883d0dba1922539",
+  "protected_final_spec_identity": "protected-final-spec:6fe0c2a81217089b",
+  "protected_final_workload_identity": "mf010_final_wl_v1",
+  "revisions": {
+    "base": "65b53b486e23290bf74b2d92e916ccad83f1ac1f",
+    "branch_x": "db4e622b00d953d70ccd69cd6f4e7d6e40d0b61a",
+    "branch_y": "10eca14e0b546dbf4c158777b573443694232dbd",
+    "merged": "a3a735b60bf9fb11da5989f8ec5146ea4aec15cf"
+  },
+  "scenario_classification": "COMBINED_SEMANTIC_AND_PERFORMANCE_INTERFERENCE",
+  "supported_execution_backends": [
+    "hardened-docker"
+  ],
+  "task_family": "deduplication_uniqueness_constraint",
+  "task_id": "MF-010",
+  "task_version": "1.0.0",
+  "title": "Canonical Subscriber Email Deduplication and Segment Rollup",
+  "visible_feature_requirements": [
+    "mf010_exact_dup: Exact duplicate email skipped",
+    "mf010_canon_single: Canonical email deduplicated",
+    "mf010_batch_dedupe: import_batch and count_unique_by_segment prevent canonical duplicates"
+  ]
+}

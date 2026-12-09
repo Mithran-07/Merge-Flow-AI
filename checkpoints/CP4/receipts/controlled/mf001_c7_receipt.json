@@ -1,0 +1,147 @@
+{
+  "acceptance_conditions": {
+    "all_required_secondary_policies_satisfied": true,
+    "authoritative_measurements_valid": true,
+    "candidate_identity_valid": true,
+    "evaluator_integrity_valid": true,
+    "execution_policy_valid": true,
+    "primary_resource_budget_satisfied": true,
+    "protected_requirements_preserved": false,
+    "required_correctness_checks_pass": false,
+    "required_workload_completed": true
+  },
+  "acceptance_policy": "query_budget_only",
+  "artifact_hashes": {},
+  "candidate_content_hash": "3c20982e3eaac9d829ebc629acd985672fa747a9505e29dd9ba641f4e857f4a9",
+  "correctness_observations": {
+    "correctness": {
+      "all_required_passed": false,
+      "applicable_tests": [
+        "mf001_final_base_rw",
+        "mf001_final_multi_category"
+      ],
+      "error_diagnostic": "Assertion failed",
+      "execution_valid": true,
+      "failed_tests": [
+        "mf001_final_multi_category"
+      ],
+      "inapplicable_tests": [],
+      "missing_tests": [],
+      "passed_tests": [
+        "mf001_final_base_rw"
+      ],
+      "protected_preserved": false,
+      "results": [
+        {
+          "applicability": "applicable",
+          "detail": "Passed",
+          "protected": false,
+          "status": "passed",
+          "test_id": "mf001_final_base_rw"
+        },
+        {
+          "applicability": "applicable",
+          "detail": "Assertion failed",
+          "protected": true,
+          "status": "failed",
+          "test_id": "mf001_final_multi_category"
+        }
+      ],
+      "target_id": "MF-001-C7:final"
+    }
+  },
+  "dev_spec_identity": "",
+  "execution_environment_identity": {
+    "backend": "hardened_trusted_evaluator",
+    "container_image": "python@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34",
+    "docker_server_version": "29.6.1",
+    "image_id": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34",
+    "subprocess_test_mode": false
+  },
+  "experiment_protocol_hash": "",
+  "final_spec_identity": "bbefc37501f2ba607bc625e4fe545a0b9808e945277047c0b555082dbd1c76b1",
+  "final_verdict": "REJECTED",
+  "generated_utc": "2026-12-02T16:11:09Z",
+  "human_review_required": true,
+  "immutable_revision_identities": {
+    "B": "0a9136cf664318c38c4a39a9e5c865597403c0cc",
+    "X": "818b5d057dc148a2188d1698540a1d3659a1d27e",
+    "XY": "448c69063dd36a8f6b8f96ed9bee9e48c558fc8e",
+    "Y": "43ee9d51c5ad5b7258b8924ffec76fa1e54a3006"
+  },
+  "model_artifact_identity": {
+    "case_id": "MF-001-C7",
+    "source": "scenarios.py"
+  },
+  "model_id": "human-authored-fixture",
+  "provider_name": "controlled",
+  "receipt_digest": "a5dfe00164996fed854aab58fcb3e49556049f4d89e79fa0868a52f62b2711f2",
+  "receipt_id": "rcpt-controlled-mf-001-c7-MF-001-C7",
+  "receipt_schema_version": "cp4-verification-receipt-v1",
+  "rejection_reasons": [
+    "PROTECTED_REQUIREMENT_FAILED",
+    "CORRECTNESS_FAILED"
+  ],
+  "resource_measurement_convention": "cp4-broker-query-count-v1",
+  "resource_measurements": {
+    "canary_verified": true,
+    "candidate_identity_valid": true,
+    "execution_policy_valid": true,
+    "execution_status": "completed",
+    "frozen_query_budget": 10,
+    "measured_query_cost": 0,
+    "workload": {
+      "error_diagnostic": "",
+      "measurement": {
+        "convention_id": "cp4-broker-query-count-v1",
+        "ddl_or_pragma": 0,
+        "deletes": 0,
+        "inserts": 0,
+        "metric_type": "read_queries",
+        "other": 0,
+        "phase_breakdown": [
+          [
+            "measured",
+            6
+          ],
+          [
+            "setup",
+            15
+          ],
+          [
+            "warmup",
+            12
+          ]
+        ],
+        "primary_cost": 0,
+        "reads": 0,
+        "setup_statements": 15,
+        "total_measured_statements": 6,
+        "transactions": 4,
+        "updates": 2,
+        "warmup_statements": 12,
+        "writes": 2
+      },
+      "target_id": "MF-001-C7:final",
+      "valid": true,
+      "workload_id": "mf001_final_wl_v1"
+    }
+  },
+  "run_id": "controlled-mf-001-c7",
+  "scenario_id": "MF-001",
+  "selected_candidate_id": "MF-001-C7",
+  "selected_patch_hash": "9486d559fbd458ff7a0ab67b9234b60eb788d3413ed4192b99785efecb03fcc5",
+  "signature_disclaimer": "Unkeyed SHA-256 digest verifies internal and artifact consistency against a trusted digest; it does not prove creator authenticity against full filesystem write access.",
+  "source_manifest_identity": "",
+  "statistical_performance_evidence": null,
+  "strategy_name": "controlled",
+  "verification_limitations": [
+    "Bounded synthetic integration scenario contract only; not proof of universal safety.",
+    "Unkeyed SHA-256 digest detects modification against a known digest without signing keys."
+  ],
+  "verified_for_scope": false,
+  "workload_identities": {
+    "dev_workload_id": "",
+    "final_workload_id": "mf001_final_wl_v1"
+  }
+}

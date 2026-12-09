@@ -1,0 +1,254 @@
+{
+  "aggregation_soft_delete_rollups": {
+    "classifications": [
+      "COMBINATION_REQUIREMENT_FAILURE_UNATTRIBUTED"
+    ],
+    "control_count": 0,
+    "repair_eligible_count": 1,
+    "splits": [
+      "held_out"
+    ],
+    "task_family": "aggregation_soft_delete_rollups",
+    "task_ids": [
+      "MF-012"
+    ]
+  },
+  "bulk_upsert_staging_pipeline": {
+    "classifications": [
+      "COMBINATION_REQUIREMENT_FAILURE_UNATTRIBUTED"
+    ],
+    "control_count": 0,
+    "repair_eligible_count": 1,
+    "splits": [
+      "held_out"
+    ],
+    "task_family": "bulk_upsert_staging_pipeline",
+    "task_ids": [
+      "MF-013"
+    ]
+  },
+  "cache_consistency_invalidation": {
+    "classifications": [
+      "COMBINED_SEMANTIC_AND_PERFORMANCE_INTERFERENCE"
+    ],
+    "control_count": 0,
+    "repair_eligible_count": 1,
+    "splits": [
+      "development"
+    ],
+    "task_family": "cache_consistency_invalidation",
+    "task_ids": [
+      "MF-001"
+    ]
+  },
+  "clean_integration_control": {
+    "classifications": [
+      "CLEAN_INTEGRATION"
+    ],
+    "control_count": 1,
+    "repair_eligible_count": 0,
+    "splits": [
+      "development"
+    ],
+    "task_family": "clean_integration_control",
+    "task_ids": [
+      "MF-004"
+    ]
+  },
+  "data_transformation_priority_ordering": {
+    "classifications": [
+      "COMBINATION_REQUIREMENT_FAILURE_UNATTRIBUTED"
+    ],
+    "control_count": 0,
+    "repair_eligible_count": 1,
+    "splits": [
+      "held_out"
+    ],
+    "task_family": "data_transformation_priority_ordering",
+    "task_ids": [
+      "MF-014"
+    ]
+  },
+  "deduplication_uniqueness_constraint": {
+    "classifications": [
+      "COMBINED_SEMANTIC_AND_PERFORMANCE_INTERFERENCE"
+    ],
+    "control_count": 0,
+    "repair_eligible_count": 1,
+    "splits": [
+      "held_out"
+    ],
+    "task_family": "deduplication_uniqueness_constraint",
+    "task_ids": [
+      "MF-010"
+    ]
+  },
+  "dependency_contract_normalization": {
+    "classifications": [
+      "COMBINED_SEMANTIC_AND_PERFORMANCE_INTERFERENCE"
+    ],
+    "control_count": 0,
+    "repair_eligible_count": 1,
+    "splits": [
+      "calibration"
+    ],
+    "task_family": "dependency_contract_normalization",
+    "task_ids": [
+      "MF-009"
+    ]
+  },
+  "equal_cost_sequential_composition": {
+    "classifications": [
+      "COMBINATION_REQUIREMENT_FAILURE_UNATTRIBUTED"
+    ],
+    "control_count": 0,
+    "repair_eligible_count": 1,
+    "splits": [
+      "development"
+    ],
+    "task_family": "equal_cost_sequential_composition",
+    "task_ids": [
+      "MF-006"
+    ]
+  },
+  "filtering_recommendation_amplification": {
+    "classifications": [
+      "COMBINED_SEMANTIC_AND_PERFORMANCE_INTERFERENCE"
+    ],
+    "control_count": 0,
+    "repair_eligible_count": 1,
+    "splits": [
+      "development"
+    ],
+    "task_family": "filtering_recommendation_amplification",
+    "task_ids": [
+      "MF-003"
+    ]
+  },
+  "inventory_reservation_aggregate": {
+    "classifications": [
+      "COMBINED_SEMANTIC_AND_PERFORMANCE_INTERFERENCE"
+    ],
+    "control_count": 0,
+    "repair_eligible_count": 1,
+    "splits": [
+      "calibration"
+    ],
+    "task_family": "inventory_reservation_aggregate",
+    "task_ids": [
+      "MF-008"
+    ]
+  },
+  "pagination_batched_retrieval": {
+    "classifications": [
+      "COMBINED_ONLY_SEMANTIC_INTERFERENCE"
+    ],
+    "control_count": 0,
+    "repair_eligible_count": 1,
+    "splits": [
+      "development"
+    ],
+    "task_family": "pagination_batched_retrieval",
+    "task_ids": [
+      "MF-002"
+    ]
+  },
+  "preexisting_base_regression_control": {
+    "classifications": [
+      "PREEXISTING_FAILURE"
+    ],
+    "control_count": 1,
+    "repair_eligible_count": 0,
+    "splits": [
+      "held_out"
+    ],
+    "task_family": "preexisting_base_regression_control",
+    "task_ids": [
+      "MF-017"
+    ]
+  },
+  "read_modify_write_counter": {
+    "classifications": [
+      "COMBINATION_REQUIREMENT_FAILURE_UNATTRIBUTED"
+    ],
+    "control_count": 0,
+    "repair_eligible_count": 1,
+    "splits": [
+      "held_out"
+    ],
+    "task_family": "read_modify_write_counter",
+    "task_ids": [
+      "MF-011"
+    ]
+  },
+  "single_branch_regression_control": {
+    "classifications": [
+      "SINGLE_BRANCH_FAILURE"
+    ],
+    "control_count": 1,
+    "repair_eligible_count": 0,
+    "splits": [
+      "development"
+    ],
+    "task_family": "single_branch_regression_control",
+    "task_ids": [
+      "MF-005"
+    ]
+  },
+  "status_transition_audit_guard": {
+    "classifications": [
+      "COMBINATION_REQUIREMENT_FAILURE_UNATTRIBUTED"
+    ],
+    "control_count": 0,
+    "repair_eligible_count": 1,
+    "splits": [
+      "held_out"
+    ],
+    "task_family": "status_transition_audit_guard",
+    "task_ids": [
+      "MF-015"
+    ]
+  },
+  "textual_merge_conflict_control": {
+    "classifications": [
+      "UNSUPPORTED_TEXTUAL_CONFLICT"
+    ],
+    "control_count": 1,
+    "repair_eligible_count": 0,
+    "splits": [
+      "held_out"
+    ],
+    "task_family": "textual_merge_conflict_control",
+    "task_ids": [
+      "MF-018"
+    ]
+  },
+  "transaction_atomic_transfer": {
+    "classifications": [
+      "COMBINED_SEMANTIC_AND_PERFORMANCE_INTERFERENCE"
+    ],
+    "control_count": 0,
+    "repair_eligible_count": 1,
+    "splits": [
+      "calibration"
+    ],
+    "task_family": "transaction_atomic_transfer",
+    "task_ids": [
+      "MF-007"
+    ]
+  },
+  "unrelated_resource_name_control": {
+    "classifications": [
+      "CLEAN_INTEGRATION"
+    ],
+    "control_count": 1,
+    "repair_eligible_count": 0,
+    "splits": [
+      "held_out"
+    ],
+    "task_family": "unrelated_resource_name_control",
+    "task_ids": [
+      "MF-016"
+    ]
+  }
+}

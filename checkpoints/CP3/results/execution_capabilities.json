@@ -1,0 +1,47 @@
+{
+  "execution_policy": {
+    "container_image": "python:3.11-slim",
+    "network_disabled": true,
+    "read_only_root_fs": true,
+    "drop_all_capabilities": true,
+    "no_new_privileges": true,
+    "non_root_user": "65534:65534",
+    "cpu_limit": "1.0",
+    "memory_limit": "256m",
+    "pids_limit": 64,
+    "tmpfs_size": "64m",
+    "timeout_seconds": 15.0,
+    "max_output_bytes": 65536,
+    "max_patch_bytes": 32768,
+    "max_changed_files": 4,
+    "max_changed_lines": 200,
+    "allow_host_fallback": false,
+    "allowed_env_vars": [
+      "PYTHONUNBUFFERED",
+      "PYTHONDONTWRITEBYTECODE",
+      "PYTHONHASHSEED"
+    ]
+  },
+  "capabilities": {
+    "backend_kind": "restricted_container",
+    "executable_path": "/usr/local/bin/docker",
+    "docker_version": "Docker version 29.6.1, build 8900f1d",
+    "daemon_running": false,
+    "server_version": null,
+    "configured_image": "python:3.11-slim",
+    "image_available": false,
+    "image_id": null,
+    "app_bundle_present": true,
+    "policy_valid": true,
+    "ready_for_live_execution": false,
+    "blocker_reason": "Docker daemon is not running (failed to connect to the docker API at unix://~/.docker/run/docker.sock; check if the path is correct and if the daemon is running: dial unix ~/.docker/run/docker.sock: connect: no such file or directory); unrestricted host execution fallback is prohibited.",
+    "manual_setup_commands": [
+      "open -a Docker  # Wait until Docker Desktop daemon is healthy",
+      "docker pull python:3.11-slim"
+    ],
+    "residual_limitations": [
+      "Evaluates candidate modules inside a restricted container with guarded SQLite connection proxy + trace canary; valid only within constrained pilot threat model.",
+      "Host kernel and Docker VM remain shared container runtime boundaries."
+    ]
+  }
+}

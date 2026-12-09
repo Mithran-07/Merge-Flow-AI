@@ -1,0 +1,163 @@
+{
+  "checkpoint": "CP4",
+  "convention_id": "cp4-broker-query-count-v1",
+  "cp4_convention_id": "cp4-broker-query-count-v1",
+  "all_compatible": true,
+  "broker_cases": [
+    {
+      "case": "zero_query",
+      "passed": true,
+      "snapshot": {
+        "reads": 0,
+        "writes": 0,
+        "inserts": 0,
+        "updates": 0,
+        "deletes": 0,
+        "transactions": 0,
+        "rejected": 0,
+        "failed": 0,
+        "setup": 1,
+        "warmup": 0,
+        "measured": 0,
+        "resource_requests": 1
+      }
+    },
+    {
+      "case": "one_select",
+      "passed": true,
+      "snapshot": {
+        "reads": 1,
+        "writes": 0,
+        "inserts": 0,
+        "updates": 0,
+        "deletes": 0,
+        "transactions": 0,
+        "rejected": 0,
+        "failed": 0,
+        "setup": 1,
+        "warmup": 0,
+        "measured": 1,
+        "resource_requests": 2
+      }
+    },
+    {
+      "case": "multi_select",
+      "passed": true,
+      "snapshot": {
+        "reads": 3,
+        "writes": 0,
+        "inserts": 0,
+        "updates": 0,
+        "deletes": 0,
+        "transactions": 0,
+        "rejected": 0,
+        "failed": 0,
+        "setup": 1,
+        "warmup": 0,
+        "measured": 3,
+        "resource_requests": 4
+      }
+    },
+    {
+      "case": "insert_update_delete_executemany_tx",
+      "passed": true,
+      "snapshot": {
+        "reads": 0,
+        "writes": 5,
+        "inserts": 3,
+        "updates": 1,
+        "deletes": 1,
+        "transactions": 2,
+        "rejected": 0,
+        "failed": 0,
+        "setup": 1,
+        "warmup": 0,
+        "measured": 7,
+        "resource_requests": 6
+      }
+    }
+  ],
+  "scenario_comparisons": [
+    {
+      "scenario_id": "MF-001",
+      "metric_type": "read_queries",
+      "cp1_convention_id": "sqlite3-trace-stmt-v1",
+      "cp4_convention_id": "cp4-broker-query-count-v1",
+      "xy_cp1_primary_cost": 0,
+      "xy_cp4_primary_cost": 0,
+      "xy_exact_match": true,
+      "repaired_reference": {
+        "candidate_id": "MF-001-C5",
+        "cp1_primary_cost": 5,
+        "cp4_primary_cost": 5,
+        "exact_match": true
+      }
+    },
+    {
+      "scenario_id": "MF-002",
+      "metric_type": "read_queries",
+      "cp1_convention_id": "sqlite3-trace-stmt-v1",
+      "cp4_convention_id": "cp4-broker-query-count-v1",
+      "xy_cp1_primary_cost": 4,
+      "xy_cp4_primary_cost": 4,
+      "xy_exact_match": true,
+      "repaired_reference": {
+        "candidate_id": "MF-002-C3",
+        "cp1_primary_cost": 2,
+        "cp4_primary_cost": 2,
+        "exact_match": true
+      }
+    },
+    {
+      "scenario_id": "MF-003",
+      "metric_type": "read_queries",
+      "cp1_convention_id": "sqlite3-trace-stmt-v1",
+      "cp4_convention_id": "cp4-broker-query-count-v1",
+      "xy_cp1_primary_cost": 21,
+      "xy_cp4_primary_cost": 21,
+      "xy_exact_match": true,
+      "repaired_reference": {
+        "candidate_id": "MF-003-C3",
+        "cp1_primary_cost": 1,
+        "cp4_primary_cost": 1,
+        "exact_match": true
+      }
+    },
+    {
+      "scenario_id": "MF-004",
+      "metric_type": "dml_queries",
+      "cp1_convention_id": "sqlite3-trace-stmt-v1",
+      "cp4_convention_id": "cp4-broker-query-count-v1",
+      "xy_cp1_primary_cost": 4,
+      "xy_cp4_primary_cost": 4,
+      "xy_exact_match": true,
+      "repaired_reference": null
+    },
+    {
+      "scenario_id": "MF-005",
+      "metric_type": "read_queries",
+      "cp1_convention_id": "sqlite3-trace-stmt-v1",
+      "cp4_convention_id": "cp4-broker-query-count-v1",
+      "xy_cp1_primary_cost": 2,
+      "xy_cp4_primary_cost": 2,
+      "xy_exact_match": true,
+      "repaired_reference": null
+    },
+    {
+      "scenario_id": "MF-006",
+      "metric_type": "read_queries",
+      "cp1_convention_id": "sqlite3-trace-stmt-v1",
+      "cp4_convention_id": "cp4-broker-query-count-v1",
+      "xy_cp1_primary_cost": 2,
+      "xy_cp4_primary_cost": 2,
+      "xy_exact_match": true,
+      "repaired_reference": {
+        "candidate_id": "MF-006-C3",
+        "cp1_primary_cost": 2,
+        "cp4_primary_cost": 2,
+        "exact_match": true
+      }
+    }
+  ],
+  "notes": "CP4 broker counts executed SQL statements on host SQLite connection via set_trace_callback, separates phases, and tracks broker resource requests."
+}

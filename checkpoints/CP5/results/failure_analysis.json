@@ -1,0 +1,547 @@
+{
+  "campaign_id": "cp5-held-out-v1",
+  "unsuccessful_or_incomplete_runs": 24,
+  "earliest_failure_distribution": {
+    "FUNCTIONAL_REPAIR_FAILURE": 14,
+    "INVALID_SOURCE_EDIT": 4,
+    "PATCH_VALIDATION_FAILURE": 1,
+    "PERFORMANCE_BUDGET_EXCEEDED": 3,
+    "PROVIDER_FAILURE": 2
+  },
+  "all_contributing_factor_counts": {
+    "BUDGET_EXHAUSTED": 14,
+    "DUPLICATE_PROPOSAL_EXHAUSTION": 8,
+    "FUNCTIONAL_REPAIR_FAILURE": 18,
+    "INVALID_SOURCE_EDIT": 10,
+    "PATCH_VALIDATION_FAILURE": 13,
+    "PERFORMANCE_BUDGET_EXCEEDED": 5,
+    "PROVIDER_FAILURE": 2
+  },
+  "representative_trajectories": [
+    {
+      "category": "correct_but_expensive",
+      "run_id": "MF-013_diff-sequential_c9f1de52",
+      "task_id": "MF-013",
+      "task_family": "bulk_upsert_staging_pipeline",
+      "strategy_name": "diff-sequential",
+      "is_control": false,
+      "status": "FAILED_AGENT",
+      "verified_for_scope": false,
+      "termination_reason": "wall_clock_deadline",
+      "run_outcome": "BUDGET_EXHAUSTED",
+      "failure_categories": [
+        "FUNCTIONAL_REPAIR_FAILURE",
+        "PERFORMANCE_BUDGET_EXCEEDED",
+        "INVALID_SOURCE_EDIT",
+        "BUDGET_EXHAUSTED"
+      ],
+      "dev_correctness_passed": true,
+      "dev_joint_eligible": false,
+      "applicable_proposals": 2,
+      "total_proposals": 4,
+      "charged_units": 3,
+      "wall_clock_seconds": 459.325,
+      "artifact_location": "runs/MF-013_diff-sequential_c9f1de52"
+    },
+    {
+      "category": "invalid_edit_or_anchor_issue",
+      "run_id": "MF-015_graph-sequential_c9f1de52",
+      "task_id": "MF-015",
+      "task_family": "status_transition_audit_guard",
+      "strategy_name": "graph-sequential",
+      "is_control": false,
+      "status": "FAILED_AGENT",
+      "verified_for_scope": false,
+      "termination_reason": "candidate_attempt_budget_exhausted",
+      "run_outcome": "BUDGET_EXHAUSTED",
+      "failure_categories": [
+        "FUNCTIONAL_REPAIR_FAILURE",
+        "INVALID_SOURCE_EDIT",
+        "BUDGET_EXHAUSTED"
+      ],
+      "dev_correctness_passed": false,
+      "dev_joint_eligible": false,
+      "applicable_proposals": 3,
+      "total_proposals": 4,
+      "charged_units": 3,
+      "wall_clock_seconds": 437.935,
+      "artifact_location": "runs/MF-015_graph-sequential_c9f1de52"
+    },
+    {
+      "category": "repeated_mechanism_or_duplicate",
+      "run_id": "MF-015_diff-joint_c9f1de52",
+      "task_id": "MF-015",
+      "task_family": "status_transition_audit_guard",
+      "strategy_name": "diff-joint",
+      "is_control": false,
+      "status": "FAILED_AGENT",
+      "verified_for_scope": false,
+      "termination_reason": "repeated_duplicate_proposals",
+      "run_outcome": "NO_FEASIBLE_CANDIDATE_FOUND",
+      "failure_categories": [
+        "FUNCTIONAL_REPAIR_FAILURE",
+        "PATCH_VALIDATION_FAILURE",
+        "DUPLICATE_PROPOSAL_EXHAUSTION"
+      ],
+      "dev_correctness_passed": false,
+      "dev_joint_eligible": false,
+      "applicable_proposals": 2,
+      "total_proposals": 4,
+      "charged_units": 4,
+      "wall_clock_seconds": 182.153,
+      "artifact_location": "runs/MF-015_diff-joint_c9f1de52"
+    },
+    {
+      "category": "clean_or_control",
+      "run_id": "MF-016_graph-joint_c9f1de52",
+      "task_id": "MF-016",
+      "task_family": "unrelated_resource_name_control",
+      "strategy_name": "graph-joint",
+      "is_control": true,
+      "status": "COMPLETED",
+      "verified_for_scope": false,
+      "termination_reason": "no_repair_required",
+      "run_outcome": "NO_REPAIR_REQUIRED",
+      "failure_categories": [],
+      "dev_correctness_passed": false,
+      "dev_joint_eligible": false,
+      "applicable_proposals": 0,
+      "total_proposals": 0,
+      "charged_units": 0,
+      "wall_clock_seconds": 0.544,
+      "artifact_location": "runs/MF-016_graph-joint_c9f1de52__retry1"
+    },
+    {
+      "category": "graph_assisted_sample",
+      "run_id": "MF-015_graph-joint_c9f1de52",
+      "task_id": "MF-015",
+      "task_family": "status_transition_audit_guard",
+      "strategy_name": "graph-joint",
+      "is_control": false,
+      "status": "FAILED_AGENT",
+      "verified_for_scope": false,
+      "termination_reason": "repeated_duplicate_proposals",
+      "run_outcome": "NO_FEASIBLE_CANDIDATE_FOUND",
+      "failure_categories": [
+        "FUNCTIONAL_REPAIR_FAILURE",
+        "PATCH_VALIDATION_FAILURE",
+        "DUPLICATE_PROPOSAL_EXHAUSTION"
+      ],
+      "dev_correctness_passed": false,
+      "dev_joint_eligible": false,
+      "applicable_proposals": 2,
+      "total_proposals": 4,
+      "charged_units": 4,
+      "wall_clock_seconds": 257.28,
+      "artifact_location": "runs/MF-015_graph-joint_c9f1de52"
+    },
+    {
+      "category": "diff_only_sample",
+      "run_id": "MF-015_diff-sequential_c9f1de52",
+      "task_id": "MF-015",
+      "task_family": "status_transition_audit_guard",
+      "strategy_name": "diff-sequential",
+      "is_control": false,
+      "status": "FAILED_AGENT",
+      "verified_for_scope": false,
+      "termination_reason": "candidate_attempt_budget_exhausted",
+      "run_outcome": "BUDGET_EXHAUSTED",
+      "failure_categories": [
+        "FUNCTIONAL_REPAIR_FAILURE",
+        "PATCH_VALIDATION_FAILURE",
+        "BUDGET_EXHAUSTED"
+      ],
+      "dev_correctness_passed": false,
+      "dev_joint_eligible": false,
+      "applicable_proposals": 3,
+      "total_proposals": 4,
+      "charged_units": 3,
+      "wall_clock_seconds": 395.582,
+      "artifact_location": "runs/MF-015_diff-sequential_c9f1de52"
+    }
+  ],
+  "per_run_classification": [
+    {
+      "run_id": "MF-015_diff-joint_c9f1de52",
+      "task_id": "MF-015",
+      "strategy_name": "diff-joint",
+      "is_control": false,
+      "status": "FAILED_AGENT",
+      "termination_reason": "repeated_duplicate_proposals",
+      "run_outcome": "NO_FEASIBLE_CANDIDATE_FOUND",
+      "earliest_failure": "FUNCTIONAL_REPAIR_FAILURE",
+      "all_failure_factors": [
+        "FUNCTIONAL_REPAIR_FAILURE",
+        "PATCH_VALIDATION_FAILURE",
+        "DUPLICATE_PROPOSAL_EXHAUSTION"
+      ],
+      "error_detail": ""
+    },
+    {
+      "run_id": "MF-015_graph-joint_c9f1de52",
+      "task_id": "MF-015",
+      "strategy_name": "graph-joint",
+      "is_control": false,
+      "status": "FAILED_AGENT",
+      "termination_reason": "repeated_duplicate_proposals",
+      "run_outcome": "NO_FEASIBLE_CANDIDATE_FOUND",
+      "earliest_failure": "FUNCTIONAL_REPAIR_FAILURE",
+      "all_failure_factors": [
+        "FUNCTIONAL_REPAIR_FAILURE",
+        "PATCH_VALIDATION_FAILURE",
+        "DUPLICATE_PROPOSAL_EXHAUSTION"
+      ],
+      "error_detail": ""
+    },
+    {
+      "run_id": "MF-015_graph-sequential_c9f1de52",
+      "task_id": "MF-015",
+      "strategy_name": "graph-sequential",
+      "is_control": false,
+      "status": "FAILED_AGENT",
+      "termination_reason": "candidate_attempt_budget_exhausted",
+      "run_outcome": "BUDGET_EXHAUSTED",
+      "earliest_failure": "FUNCTIONAL_REPAIR_FAILURE",
+      "all_failure_factors": [
+        "FUNCTIONAL_REPAIR_FAILURE",
+        "INVALID_SOURCE_EDIT",
+        "BUDGET_EXHAUSTED"
+      ],
+      "error_detail": ""
+    },
+    {
+      "run_id": "MF-015_diff-sequential_c9f1de52",
+      "task_id": "MF-015",
+      "strategy_name": "diff-sequential",
+      "is_control": false,
+      "status": "FAILED_AGENT",
+      "termination_reason": "candidate_attempt_budget_exhausted",
+      "run_outcome": "BUDGET_EXHAUSTED",
+      "earliest_failure": "FUNCTIONAL_REPAIR_FAILURE",
+      "all_failure_factors": [
+        "FUNCTIONAL_REPAIR_FAILURE",
+        "PATCH_VALIDATION_FAILURE",
+        "BUDGET_EXHAUSTED"
+      ],
+      "error_detail": ""
+    },
+    {
+      "run_id": "MF-013_graph-joint_c9f1de52",
+      "task_id": "MF-013",
+      "strategy_name": "graph-joint",
+      "is_control": false,
+      "status": "FAILED_AGENT",
+      "termination_reason": "wall_clock_deadline",
+      "run_outcome": "BUDGET_EXHAUSTED",
+      "earliest_failure": "FUNCTIONAL_REPAIR_FAILURE",
+      "all_failure_factors": [
+        "FUNCTIONAL_REPAIR_FAILURE",
+        "PATCH_VALIDATION_FAILURE",
+        "BUDGET_EXHAUSTED"
+      ],
+      "error_detail": ""
+    },
+    {
+      "run_id": "MF-013_graph-sequential_c9f1de52",
+      "task_id": "MF-013",
+      "strategy_name": "graph-sequential",
+      "is_control": false,
+      "status": "FAILED_AGENT",
+      "termination_reason": "wall_clock_deadline",
+      "run_outcome": "BUDGET_EXHAUSTED",
+      "earliest_failure": "FUNCTIONAL_REPAIR_FAILURE",
+      "all_failure_factors": [
+        "FUNCTIONAL_REPAIR_FAILURE",
+        "PATCH_VALIDATION_FAILURE",
+        "BUDGET_EXHAUSTED"
+      ],
+      "error_detail": ""
+    },
+    {
+      "run_id": "MF-013_diff-sequential_c9f1de52",
+      "task_id": "MF-013",
+      "strategy_name": "diff-sequential",
+      "is_control": false,
+      "status": "FAILED_AGENT",
+      "termination_reason": "wall_clock_deadline",
+      "run_outcome": "BUDGET_EXHAUSTED",
+      "earliest_failure": "FUNCTIONAL_REPAIR_FAILURE",
+      "all_failure_factors": [
+        "FUNCTIONAL_REPAIR_FAILURE",
+        "PERFORMANCE_BUDGET_EXCEEDED",
+        "INVALID_SOURCE_EDIT",
+        "BUDGET_EXHAUSTED"
+      ],
+      "error_detail": ""
+    },
+    {
+      "run_id": "MF-013_diff-joint_c9f1de52",
+      "task_id": "MF-013",
+      "strategy_name": "diff-joint",
+      "is_control": false,
+      "status": "FAILED_AGENT",
+      "termination_reason": "wall_clock_deadline",
+      "run_outcome": "BUDGET_EXHAUSTED",
+      "earliest_failure": "FUNCTIONAL_REPAIR_FAILURE",
+      "all_failure_factors": [
+        "FUNCTIONAL_REPAIR_FAILURE",
+        "PERFORMANCE_BUDGET_EXCEEDED",
+        "INVALID_SOURCE_EDIT",
+        "BUDGET_EXHAUSTED"
+      ],
+      "error_detail": ""
+    },
+    {
+      "run_id": "MF-011_graph-sequential_c9f1de52",
+      "task_id": "MF-011",
+      "strategy_name": "graph-sequential",
+      "is_control": false,
+      "status": "FAILED_AGENT",
+      "termination_reason": "wall_clock_deadline",
+      "run_outcome": "BUDGET_EXHAUSTED",
+      "earliest_failure": "INVALID_SOURCE_EDIT",
+      "all_failure_factors": [
+        "INVALID_SOURCE_EDIT",
+        "BUDGET_EXHAUSTED"
+      ],
+      "error_detail": ""
+    },
+    {
+      "run_id": "MF-011_diff-sequential_c9f1de52",
+      "task_id": "MF-011",
+      "strategy_name": "diff-sequential",
+      "is_control": false,
+      "status": "FAILED_AGENT",
+      "termination_reason": "wall_clock_deadline",
+      "run_outcome": "BUDGET_EXHAUSTED",
+      "earliest_failure": "INVALID_SOURCE_EDIT",
+      "all_failure_factors": [
+        "INVALID_SOURCE_EDIT",
+        "BUDGET_EXHAUSTED"
+      ],
+      "error_detail": ""
+    },
+    {
+      "run_id": "MF-011_diff-joint_c9f1de52",
+      "task_id": "MF-011",
+      "strategy_name": "diff-joint",
+      "is_control": false,
+      "status": "FAILED_AGENT",
+      "termination_reason": "wall_clock_deadline",
+      "run_outcome": "BUDGET_EXHAUSTED",
+      "earliest_failure": "INVALID_SOURCE_EDIT",
+      "all_failure_factors": [
+        "INVALID_SOURCE_EDIT",
+        "BUDGET_EXHAUSTED"
+      ],
+      "error_detail": ""
+    },
+    {
+      "run_id": "MF-011_graph-joint_c9f1de52",
+      "task_id": "MF-011",
+      "strategy_name": "graph-joint",
+      "is_control": false,
+      "status": "FAILED_AGENT",
+      "termination_reason": "provider_unavailable",
+      "run_outcome": "INFRASTRUCTURE_ERROR",
+      "earliest_failure": "PROVIDER_FAILURE",
+      "all_failure_factors": [
+        "PROVIDER_FAILURE"
+      ],
+      "error_detail": ""
+    },
+    {
+      "run_id": "MF-014_diff-sequential_c9f1de52",
+      "task_id": "MF-014",
+      "strategy_name": "diff-sequential",
+      "is_control": false,
+      "status": "FAILED_AGENT",
+      "termination_reason": "repeated_duplicate_proposals",
+      "run_outcome": "NO_FEASIBLE_CANDIDATE_FOUND",
+      "earliest_failure": "FUNCTIONAL_REPAIR_FAILURE",
+      "all_failure_factors": [
+        "FUNCTIONAL_REPAIR_FAILURE",
+        "PATCH_VALIDATION_FAILURE",
+        "DUPLICATE_PROPOSAL_EXHAUSTION"
+      ],
+      "error_detail": ""
+    },
+    {
+      "run_id": "MF-014_diff-joint_c9f1de52",
+      "task_id": "MF-014",
+      "strategy_name": "diff-joint",
+      "is_control": false,
+      "status": "FAILED_AGENT",
+      "termination_reason": "repeated_duplicate_proposals",
+      "run_outcome": "NO_FEASIBLE_CANDIDATE_FOUND",
+      "earliest_failure": "FUNCTIONAL_REPAIR_FAILURE",
+      "all_failure_factors": [
+        "FUNCTIONAL_REPAIR_FAILURE",
+        "PATCH_VALIDATION_FAILURE",
+        "DUPLICATE_PROPOSAL_EXHAUSTION"
+      ],
+      "error_detail": ""
+    },
+    {
+      "run_id": "MF-014_graph-joint_c9f1de52",
+      "task_id": "MF-014",
+      "strategy_name": "graph-joint",
+      "is_control": false,
+      "status": "FAILED_AGENT",
+      "termination_reason": "provider_unavailable",
+      "run_outcome": "INFRASTRUCTURE_ERROR",
+      "earliest_failure": "PROVIDER_FAILURE",
+      "all_failure_factors": [
+        "PROVIDER_FAILURE"
+      ],
+      "error_detail": ""
+    },
+    {
+      "run_id": "MF-014_graph-sequential_c9f1de52",
+      "task_id": "MF-014",
+      "strategy_name": "graph-sequential",
+      "is_control": false,
+      "status": "FAILED_AGENT",
+      "termination_reason": "candidate_attempt_budget_exhausted",
+      "run_outcome": "BUDGET_EXHAUSTED",
+      "earliest_failure": "INVALID_SOURCE_EDIT",
+      "all_failure_factors": [
+        "INVALID_SOURCE_EDIT",
+        "FUNCTIONAL_REPAIR_FAILURE",
+        "BUDGET_EXHAUSTED"
+      ],
+      "error_detail": ""
+    },
+    {
+      "run_id": "MF-010_diff-joint_c9f1de52",
+      "task_id": "MF-010",
+      "strategy_name": "diff-joint",
+      "is_control": false,
+      "status": "FAILED_AGENT",
+      "termination_reason": "candidate_attempt_budget_exhausted",
+      "run_outcome": "BUDGET_EXHAUSTED",
+      "earliest_failure": "PERFORMANCE_BUDGET_EXCEEDED",
+      "all_failure_factors": [
+        "PERFORMANCE_BUDGET_EXCEEDED",
+        "INVALID_SOURCE_EDIT",
+        "BUDGET_EXHAUSTED"
+      ],
+      "error_detail": ""
+    },
+    {
+      "run_id": "MF-010_graph-joint_c9f1de52",
+      "task_id": "MF-010",
+      "strategy_name": "graph-joint",
+      "is_control": false,
+      "status": "FAILED_AGENT",
+      "termination_reason": "repeated_duplicate_proposals",
+      "run_outcome": "NO_FEASIBLE_CANDIDATE_FOUND",
+      "earliest_failure": "PATCH_VALIDATION_FAILURE",
+      "all_failure_factors": [
+        "PATCH_VALIDATION_FAILURE",
+        "FUNCTIONAL_REPAIR_FAILURE",
+        "DUPLICATE_PROPOSAL_EXHAUSTION"
+      ],
+      "error_detail": ""
+    },
+    {
+      "run_id": "MF-010_graph-sequential_c9f1de52",
+      "task_id": "MF-010",
+      "strategy_name": "graph-sequential",
+      "is_control": false,
+      "status": "FAILED_AGENT",
+      "termination_reason": "candidate_attempt_budget_exhausted",
+      "run_outcome": "BUDGET_EXHAUSTED",
+      "earliest_failure": "FUNCTIONAL_REPAIR_FAILURE",
+      "all_failure_factors": [
+        "FUNCTIONAL_REPAIR_FAILURE",
+        "PATCH_VALIDATION_FAILURE",
+        "BUDGET_EXHAUSTED"
+      ],
+      "error_detail": ""
+    },
+    {
+      "run_id": "MF-010_diff-sequential_c9f1de52",
+      "task_id": "MF-010",
+      "strategy_name": "diff-sequential",
+      "is_control": false,
+      "status": "FAILED_AGENT",
+      "termination_reason": "wall_clock_deadline",
+      "run_outcome": "BUDGET_EXHAUSTED",
+      "earliest_failure": "PERFORMANCE_BUDGET_EXCEEDED",
+      "all_failure_factors": [
+        "PERFORMANCE_BUDGET_EXCEEDED",
+        "INVALID_SOURCE_EDIT",
+        "FUNCTIONAL_REPAIR_FAILURE",
+        "BUDGET_EXHAUSTED"
+      ],
+      "error_detail": ""
+    },
+    {
+      "run_id": "MF-012_graph-joint_c9f1de52",
+      "task_id": "MF-012",
+      "strategy_name": "graph-joint",
+      "is_control": false,
+      "status": "FAILED_AGENT",
+      "termination_reason": "repeated_duplicate_proposals",
+      "run_outcome": "NO_FEASIBLE_CANDIDATE_FOUND",
+      "earliest_failure": "FUNCTIONAL_REPAIR_FAILURE",
+      "all_failure_factors": [
+        "FUNCTIONAL_REPAIR_FAILURE",
+        "PATCH_VALIDATION_FAILURE",
+        "DUPLICATE_PROPOSAL_EXHAUSTION"
+      ],
+      "error_detail": ""
+    },
+    {
+      "run_id": "MF-012_graph-sequential_c9f1de52",
+      "task_id": "MF-012",
+      "strategy_name": "graph-sequential",
+      "is_control": false,
+      "status": "FAILED_AGENT",
+      "termination_reason": "candidate_attempt_budget_exhausted",
+      "run_outcome": "BUDGET_EXHAUSTED",
+      "earliest_failure": "PERFORMANCE_BUDGET_EXCEEDED",
+      "all_failure_factors": [
+        "PERFORMANCE_BUDGET_EXCEEDED",
+        "FUNCTIONAL_REPAIR_FAILURE",
+        "PATCH_VALIDATION_FAILURE",
+        "BUDGET_EXHAUSTED"
+      ],
+      "error_detail": ""
+    },
+    {
+      "run_id": "MF-012_diff-sequential_c9f1de52",
+      "task_id": "MF-012",
+      "strategy_name": "diff-sequential",
+      "is_control": false,
+      "status": "FAILED_AGENT",
+      "termination_reason": "repeated_duplicate_proposals",
+      "run_outcome": "NO_FEASIBLE_CANDIDATE_FOUND",
+      "earliest_failure": "FUNCTIONAL_REPAIR_FAILURE",
+      "all_failure_factors": [
+        "FUNCTIONAL_REPAIR_FAILURE",
+        "PATCH_VALIDATION_FAILURE",
+        "INVALID_SOURCE_EDIT",
+        "DUPLICATE_PROPOSAL_EXHAUSTION"
+      ],
+      "error_detail": ""
+    },
+    {
+      "run_id": "MF-012_diff-joint_c9f1de52",
+      "task_id": "MF-012",
+      "strategy_name": "diff-joint",
+      "is_control": false,
+      "status": "FAILED_AGENT",
+      "termination_reason": "repeated_duplicate_proposals",
+      "run_outcome": "NO_FEASIBLE_CANDIDATE_FOUND",
+      "earliest_failure": "FUNCTIONAL_REPAIR_FAILURE",
+      "all_failure_factors": [
+        "FUNCTIONAL_REPAIR_FAILURE",
+        "PATCH_VALIDATION_FAILURE",
+        "DUPLICATE_PROPOSAL_EXHAUSTION"
+      ],
+      "error_detail": ""
+    }
+  ]
+}

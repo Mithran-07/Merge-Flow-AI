@@ -1,0 +1,12 @@
+{
+  "schema_version": "cp7-historical-integrity-v1",
+  "baseline_manifest": "checkpoints/CP7/pre_cp7_source_manifest.json",
+  "checked_files_count": 673,
+  "matching_files_count": 673,
+  "drifts_count": 0,
+  "missing_count": 0,
+  "zero_drift_verified": true,
+  "drifts": [],
+  "missing": [],
+  "added_cp7_artifact_dir": "checkpoints/CP7"
+}

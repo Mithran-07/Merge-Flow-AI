@@ -1,0 +1,18 @@
+{
+  "status": "NOT RUN",
+  "ollama_available": false,
+  "ollama_blocker": "Local Ollama API endpoint http://127.0.0.1:11434 is not running or unreachable (<urlopen error [Errno 61] Connection refused>).",
+  "ollama_disk_manifest_models": [
+    "qwen2.5:3b-instruct"
+  ],
+  "execution_ready": false,
+  "execution_blocker": "Docker daemon is not running (failed to connect to the docker API at unix://~/.docker/run/docker.sock; check if the path is correct and if the daemon is running: dial unix ~/.docker/run/docker.sock: connect: no such file or directory); unrestricted host execution fallback is prohibited.",
+  "refusal_check_run_id": "MF-001_graph-joint_ollama_blocked",
+  "refusal_final_state": "EXECUTION_UNAVAILABLE",
+  "refusal_termination_reason": "execution_unavailable",
+  "manual_setup_commands": [
+    "open -a Docker  # Wait until Docker Desktop daemon is healthy",
+    "docker pull python:3.11-slim",
+    "ollama serve  # or open -a Ollama"
+  ]
+}

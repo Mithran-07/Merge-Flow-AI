@@ -1,0 +1,72 @@
+{
+  "schema_version": "cp7-dependency-audit-v1",
+  "scan_date_utc": "2026-12-03",
+  "python_audit": {
+    "tool": "pip-audit",
+    "status": "NOT_RUN",
+    "reason": "pip-audit package not installed in .venv; zero core runtime dependencies ([dependencies=[]])"
+  },
+  "npm_audit": {
+    "tool": "npm audit --json",
+    "status": "EXECUTED",
+    "advisory_counts": {
+      "info": 0,
+      "low": 0,
+      "moderate": 4,
+      "high": 2,
+      "critical": 2,
+      "total": 8
+    },
+    "affected_packages": [
+      {
+        "name": "@vitest/mocker",
+        "severity": "moderate",
+        "is_direct": false,
+        "range": "<=4.1.11"
+      },
+      {
+        "name": "esbuild",
+        "severity": "moderate",
+        "is_direct": false,
+        "range": "<=0.24.2"
+      },
+      {
+        "name": "react-router",
+        "severity": "high",
+        "is_direct": false,
+        "range": "6.0.0 - 7.18.2"
+      },
+      {
+        "name": "react-router-dom",
+        "severity": "moderate",
+        "is_direct": true,
+        "range": "6.0.0-alpha.0 - 7.17.0"
+      },
+      {
+        "name": "tinypool",
+        "severity": "critical",
+        "is_direct": false,
+        "range": "<=2.1.1"
+      },
+      {
+        "name": "vite",
+        "severity": "high",
+        "is_direct": false,
+        "range": "<=6.4.3"
+      },
+      {
+        "name": "vite-node",
+        "severity": "moderate",
+        "is_direct": false,
+        "range": "<=2.2.0-beta.2"
+      },
+      {
+        "name": "vitest",
+        "severity": "critical",
+        "is_direct": true,
+        "range": "<=4.1.10"
+      }
+    ],
+    "applicability_and_mitigation": "vitest/vite/tinypool/esbuild advisories affect dev/test tooling only, never served in production SPA dist/; react-router stays loopback-only without public SSR routing. Forced major breaking upgrades avoided per \u00a761."
+  }
+}

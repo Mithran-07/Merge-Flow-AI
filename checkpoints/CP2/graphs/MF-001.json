@@ -1,0 +1,2436 @@
+{
+  "schema_version": "cp2-graph-v1",
+  "representation": "unified_revision_aware_directed_graph",
+  "summary": {
+    "node_count": 24,
+    "edge_count": 35,
+    "removed_in_branch_edge_count": 3,
+    "nodes_by_type": {
+      "BRANCH_CHANGE": 2,
+      "CACHE_RESOURCE": 1,
+      "FILE": 1,
+      "MODULE": 3,
+      "REVISION": 4,
+      "SHARED_STATE": 3,
+      "SQL_RESOURCE": 1,
+      "SYMBOL": 9
+    },
+    "edges_by_type": {
+      "CACHE_INVALIDATE": 1,
+      "CACHE_LOOKUP": 1,
+      "CACHE_POPULATE": 1,
+      "CALLS": 3,
+      "CHANGES": 7,
+      "CONTAINS": 8,
+      "DEFINES": 1,
+      "IMPORTS": 2,
+      "MUTATES": 2,
+      "POSSIBLE_DATA_DEPENDENCY": 1,
+      "READS": 3,
+      "WRITES": 5
+    },
+    "edges_by_provenance": {
+      "direct_ast_or_git": 19,
+      "heuristically_inferred": 1,
+      "statically_resolved": 15
+    }
+  },
+  "nodes": [
+    {
+      "node_id": "branch_change:X",
+      "node_type": "BRANCH_CHANGE",
+      "label": "Branch X Changes",
+      "revisions": [
+        "3c0cbf660c7a294e1c135924c36cc4159470f516"
+      ],
+      "branches": [
+        "X"
+      ],
+      "path": null,
+      "location": null,
+      "resolution_status": "resolved",
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "node_id": "branch_change:Y",
+      "node_type": "BRANCH_CHANGE",
+      "label": "Branch Y Changes",
+      "revisions": [
+        "1f1753025f35893df6b0a643ddf96b8d8291db8f"
+      ],
+      "branches": [
+        "Y"
+      ],
+      "path": null,
+      "location": null,
+      "resolution_status": "resolved",
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "node_id": "cache:state:app.store.ProductStore._price_cache",
+      "node_type": "CACHE_RESOURCE",
+      "label": "state:app.store.ProductStore._price_cache",
+      "revisions": [
+        "3c0cbf660c7a294e1c135924c36cc4159470f516",
+        "b3c74a7f27417b3d893dea27516206f4f3342a5d"
+      ],
+      "branches": [
+        "X",
+        "XY"
+      ],
+      "path": null,
+      "location": null,
+      "resolution_status": "resolved",
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "node_id": "file:app/store.py",
+      "node_type": "FILE",
+      "label": "app/store.py",
+      "revisions": [
+        "0107e8065e11928f90616fbbc822f4ac6fa2c893",
+        "1f1753025f35893df6b0a643ddf96b8d8291db8f",
+        "3c0cbf660c7a294e1c135924c36cc4159470f516",
+        "b3c74a7f27417b3d893dea27516206f4f3342a5d"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "path": "app/store.py",
+      "location": null,
+      "resolution_status": "resolved",
+      "uncertainty": "",
+      "metadata": {
+        "change_type": "modified",
+        "is_binary": false
+      }
+    },
+    {
+      "node_id": "mod:__future__.annotations",
+      "node_type": "MODULE",
+      "label": "__future__.annotations",
+      "revisions": [
+        "0107e8065e11928f90616fbbc822f4ac6fa2c893",
+        "1f1753025f35893df6b0a643ddf96b8d8291db8f",
+        "3c0cbf660c7a294e1c135924c36cc4159470f516",
+        "b3c74a7f27417b3d893dea27516206f4f3342a5d"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "path": null,
+      "location": null,
+      "resolution_status": "external",
+      "uncertainty": "External library import boundary (not parsed statically).",
+      "metadata": {}
+    },
+    {
+      "node_id": "mod:app.store",
+      "node_type": "MODULE",
+      "label": "app.store",
+      "revisions": [
+        "0107e8065e11928f90616fbbc822f4ac6fa2c893",
+        "1f1753025f35893df6b0a643ddf96b8d8291db8f",
+        "3c0cbf660c7a294e1c135924c36cc4159470f516",
+        "b3c74a7f27417b3d893dea27516206f4f3342a5d"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "path": "app/store.py",
+      "location": null,
+      "resolution_status": "resolved",
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "node_id": "mod:sqlite3",
+      "node_type": "MODULE",
+      "label": "sqlite3",
+      "revisions": [
+        "0107e8065e11928f90616fbbc822f4ac6fa2c893",
+        "1f1753025f35893df6b0a643ddf96b8d8291db8f",
+        "3c0cbf660c7a294e1c135924c36cc4159470f516",
+        "b3c74a7f27417b3d893dea27516206f4f3342a5d"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "path": null,
+      "location": null,
+      "resolution_status": "external",
+      "uncertainty": "External library import boundary (not parsed statically).",
+      "metadata": {}
+    },
+    {
+      "node_id": "rev:B:0107e8065e11",
+      "node_type": "REVISION",
+      "label": "B@0107e8065e11",
+      "revisions": [
+        "0107e8065e11928f90616fbbc822f4ac6fa2c893"
+      ],
+      "branches": [
+        "B"
+      ],
+      "path": null,
+      "location": null,
+      "resolution_status": "resolved",
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "node_id": "rev:X:3c0cbf660c7a",
+      "node_type": "REVISION",
+      "label": "X@3c0cbf660c7a",
+      "revisions": [
+        "3c0cbf660c7a294e1c135924c36cc4159470f516"
+      ],
+      "branches": [
+        "X"
+      ],
+      "path": null,
+      "location": null,
+      "resolution_status": "resolved",
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "node_id": "rev:XY:b3c74a7f2741",
+      "node_type": "REVISION",
+      "label": "XY@b3c74a7f2741",
+      "revisions": [
+        "b3c74a7f27417b3d893dea27516206f4f3342a5d"
+      ],
+      "branches": [
+        "XY"
+      ],
+      "path": null,
+      "location": null,
+      "resolution_status": "resolved",
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "node_id": "rev:Y:1f1753025f35",
+      "node_type": "REVISION",
+      "label": "Y@1f1753025f35",
+      "revisions": [
+        "1f1753025f35893df6b0a643ddf96b8d8291db8f"
+      ],
+      "branches": [
+        "Y"
+      ],
+      "path": null,
+      "location": null,
+      "resolution_status": "resolved",
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "node_id": "sql:sql_table:products",
+      "node_type": "SQL_RESOURCE",
+      "label": "sql_table:products",
+      "revisions": [
+        "0107e8065e11928f90616fbbc822f4ac6fa2c893",
+        "1f1753025f35893df6b0a643ddf96b8d8291db8f",
+        "3c0cbf660c7a294e1c135924c36cc4159470f516",
+        "b3c74a7f27417b3d893dea27516206f4f3342a5d"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "path": null,
+      "location": null,
+      "resolution_status": "resolved",
+      "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped.",
+      "metadata": {
+        "database_context": "unresolved_connection:self.conn"
+      }
+    },
+    {
+      "node_id": "state_node:state:app.store.ProductStore._price_cache",
+      "node_type": "SHARED_STATE",
+      "label": "state:app.store.ProductStore._price_cache",
+      "revisions": [
+        "3c0cbf660c7a294e1c135924c36cc4159470f516",
+        "b3c74a7f27417b3d893dea27516206f4f3342a5d"
+      ],
+      "branches": [
+        "X",
+        "XY"
+      ],
+      "path": null,
+      "location": null,
+      "resolution_status": "resolved",
+      "uncertainty": "Scoped to static class/module identity; external aliasing untracked.",
+      "metadata": {}
+    },
+    {
+      "node_id": "state_node:state:app.store.ProductStore.cache_hits",
+      "node_type": "SHARED_STATE",
+      "label": "state:app.store.ProductStore.cache_hits",
+      "revisions": [
+        "0107e8065e11928f90616fbbc822f4ac6fa2c893",
+        "1f1753025f35893df6b0a643ddf96b8d8291db8f",
+        "3c0cbf660c7a294e1c135924c36cc4159470f516",
+        "b3c74a7f27417b3d893dea27516206f4f3342a5d"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "path": null,
+      "location": null,
+      "resolution_status": "resolved",
+      "uncertainty": "Scoped to static class/module identity; external aliasing untracked.",
+      "metadata": {}
+    },
+    {
+      "node_id": "state_node:state:app.store.ProductStore.cache_misses",
+      "node_type": "SHARED_STATE",
+      "label": "state:app.store.ProductStore.cache_misses",
+      "revisions": [
+        "0107e8065e11928f90616fbbc822f4ac6fa2c893",
+        "1f1753025f35893df6b0a643ddf96b8d8291db8f",
+        "3c0cbf660c7a294e1c135924c36cc4159470f516",
+        "b3c74a7f27417b3d893dea27516206f4f3342a5d"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "path": null,
+      "location": null,
+      "resolution_status": "resolved",
+      "uncertainty": "Scoped to static class/module identity; external aliasing untracked.",
+      "metadata": {}
+    },
+    {
+      "node_id": "sym:app.store",
+      "node_type": "SYMBOL",
+      "label": "app.store",
+      "revisions": [
+        "3c0cbf660c7a294e1c135924c36cc4159470f516"
+      ],
+      "branches": [
+        "X"
+      ],
+      "path": "app/store.py",
+      "location": {
+        "path": "app/store.py",
+        "start_line": 1,
+        "end_line": 68,
+        "start_col": null,
+        "end_col": null
+      },
+      "resolution_status": "resolved",
+      "uncertainty": "",
+      "metadata": {
+        "change_kind": "modified",
+        "kind": "module"
+      }
+    },
+    {
+      "node_id": "sym:app.store.ProductStore",
+      "node_type": "SYMBOL",
+      "label": "app.store.ProductStore",
+      "revisions": [
+        "0107e8065e11928f90616fbbc822f4ac6fa2c893",
+        "1f1753025f35893df6b0a643ddf96b8d8291db8f",
+        "3c0cbf660c7a294e1c135924c36cc4159470f516",
+        "b3c74a7f27417b3d893dea27516206f4f3342a5d"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "path": "app/store.py",
+      "location": {
+        "path": "app/store.py",
+        "start_line": 21,
+        "end_line": 61,
+        "start_col": 1,
+        "end_col": 23
+      },
+      "resolution_status": "resolved",
+      "uncertainty": "",
+      "metadata": {
+        "kind": "class"
+      }
+    },
+    {
+      "node_id": "sym:app.store.ProductStore.__init__",
+      "node_type": "SYMBOL",
+      "label": "app.store.ProductStore.__init__",
+      "revisions": [
+        "0107e8065e11928f90616fbbc822f4ac6fa2c893",
+        "1f1753025f35893df6b0a643ddf96b8d8291db8f",
+        "3c0cbf660c7a294e1c135924c36cc4159470f516",
+        "b3c74a7f27417b3d893dea27516206f4f3342a5d"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "path": "app/store.py",
+      "location": {
+        "path": "app/store.py",
+        "start_line": 22,
+        "end_line": 25,
+        "start_col": 5,
+        "end_col": 30
+      },
+      "resolution_status": "resolved",
+      "uncertainty": "",
+      "metadata": {
+        "change_kind": "modified",
+        "kind": "method"
+      }
+    },
+    {
+      "node_id": "sym:app.store.ProductStore.apply_bulk_adjustment",
+      "node_type": "SYMBOL",
+      "label": "app.store.ProductStore.apply_bulk_adjustment",
+      "revisions": [
+        "0107e8065e11928f90616fbbc822f4ac6fa2c893",
+        "1f1753025f35893df6b0a643ddf96b8d8291db8f",
+        "3c0cbf660c7a294e1c135924c36cc4159470f516",
+        "b3c74a7f27417b3d893dea27516206f4f3342a5d"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "path": "app/store.py",
+      "location": {
+        "path": "app/store.py",
+        "start_line": 55,
+        "end_line": 61,
+        "start_col": 5,
+        "end_col": 23
+      },
+      "resolution_status": "resolved",
+      "uncertainty": "",
+      "metadata": {
+        "change_kind": "modified",
+        "kind": "method"
+      }
+    },
+    {
+      "node_id": "sym:app.store.ProductStore.count_products",
+      "node_type": "SYMBOL",
+      "label": "app.store.ProductStore.count_products",
+      "revisions": [
+        "0107e8065e11928f90616fbbc822f4ac6fa2c893",
+        "1f1753025f35893df6b0a643ddf96b8d8291db8f",
+        "3c0cbf660c7a294e1c135924c36cc4159470f516",
+        "b3c74a7f27417b3d893dea27516206f4f3342a5d"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "path": "app/store.py",
+      "location": {
+        "path": "app/store.py",
+        "start_line": 44,
+        "end_line": 46,
+        "start_col": 5,
+        "end_col": 27
+      },
+      "resolution_status": "resolved",
+      "uncertainty": "",
+      "metadata": {
+        "kind": "method"
+      }
+    },
+    {
+      "node_id": "sym:app.store.ProductStore.get_price",
+      "node_type": "SYMBOL",
+      "label": "app.store.ProductStore.get_price",
+      "revisions": [
+        "0107e8065e11928f90616fbbc822f4ac6fa2c893",
+        "1f1753025f35893df6b0a643ddf96b8d8291db8f",
+        "3c0cbf660c7a294e1c135924c36cc4159470f516",
+        "b3c74a7f27417b3d893dea27516206f4f3342a5d"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "path": "app/store.py",
+      "location": {
+        "path": "app/store.py",
+        "start_line": 27,
+        "end_line": 35,
+        "start_col": 5,
+        "end_col": 27
+      },
+      "resolution_status": "resolved",
+      "uncertainty": "",
+      "metadata": {
+        "change_kind": "modified",
+        "kind": "method"
+      }
+    },
+    {
+      "node_id": "sym:app.store.ProductStore.list_category_ids",
+      "node_type": "SYMBOL",
+      "label": "app.store.ProductStore.list_category_ids",
+      "revisions": [
+        "0107e8065e11928f90616fbbc822f4ac6fa2c893",
+        "1f1753025f35893df6b0a643ddf96b8d8291db8f",
+        "3c0cbf660c7a294e1c135924c36cc4159470f516",
+        "b3c74a7f27417b3d893dea27516206f4f3342a5d"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "path": "app/store.py",
+      "location": {
+        "path": "app/store.py",
+        "start_line": 48,
+        "end_line": 53,
+        "start_col": 5,
+        "end_col": 41
+      },
+      "resolution_status": "resolved",
+      "uncertainty": "",
+      "metadata": {
+        "kind": "method"
+      }
+    },
+    {
+      "node_id": "sym:app.store.ProductStore.update_price",
+      "node_type": "SYMBOL",
+      "label": "app.store.ProductStore.update_price",
+      "revisions": [
+        "0107e8065e11928f90616fbbc822f4ac6fa2c893",
+        "1f1753025f35893df6b0a643ddf96b8d8291db8f",
+        "3c0cbf660c7a294e1c135924c36cc4159470f516",
+        "b3c74a7f27417b3d893dea27516206f4f3342a5d"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "path": "app/store.py",
+      "location": {
+        "path": "app/store.py",
+        "start_line": 37,
+        "end_line": 42,
+        "start_col": 5,
+        "end_col": 27
+      },
+      "resolution_status": "resolved",
+      "uncertainty": "",
+      "metadata": {
+        "change_kind": "modified",
+        "kind": "method"
+      }
+    },
+    {
+      "node_id": "sym:app.store.init_schema",
+      "node_type": "SYMBOL",
+      "label": "app.store.init_schema",
+      "revisions": [
+        "0107e8065e11928f90616fbbc822f4ac6fa2c893",
+        "1f1753025f35893df6b0a643ddf96b8d8291db8f",
+        "3c0cbf660c7a294e1c135924c36cc4159470f516",
+        "b3c74a7f27417b3d893dea27516206f4f3342a5d"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "path": "app/store.py",
+      "location": {
+        "path": "app/store.py",
+        "start_line": 8,
+        "end_line": 18,
+        "start_col": 1,
+        "end_col": 18
+      },
+      "resolution_status": "resolved",
+      "uncertainty": "",
+      "metadata": {
+        "kind": "function"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "edge_id": "CACHE_INVALIDATE:sym:app.store.ProductStore.update_price->cache:state:app.store.ProductStore._price_cache",
+      "source_id": "sym:app.store.ProductStore.update_price",
+      "target_id": "cache:state:app.store.ProductStore._price_cache",
+      "edge_type": "CACHE_INVALIDATE",
+      "provenance": "direct_ast_or_git",
+      "resolution_status": "resolved",
+      "revisions": [
+        "3c0cbf660c7a294e1c135924c36cc4159470f516",
+        "b3c74a7f27417b3d893dea27516206f4f3342a5d"
+      ],
+      "branches": [
+        "X",
+        "XY"
+      ],
+      "removed_in_branches": [],
+      "evidence": [
+        {
+          "revision_sha": "3c0cbf660c7a294e1c135924c36cc4159470f516",
+          "branch": "X",
+          "path": "app/store.py",
+          "location": {
+            "path": "app/store.py",
+            "start_line": 49,
+            "end_line": 49,
+            "start_col": 9,
+            "end_col": 48
+          },
+          "extraction_method": "python_ast_cache",
+          "summary": "app.store.ProductStore.update_price cache invalidate on state:app.store.ProductStore._price_cache",
+          "resolution_status": "resolved",
+          "uncertainty": ""
+        },
+        {
+          "revision_sha": "b3c74a7f27417b3d893dea27516206f4f3342a5d",
+          "branch": "XY",
+          "path": "app/store.py",
+          "location": {
+            "path": "app/store.py",
+            "start_line": 49,
+            "end_line": 49,
+            "start_col": 9,
+            "end_col": 48
+          },
+          "extraction_method": "python_ast_cache",
+          "summary": "app.store.ProductStore.update_price cache invalidate on state:app.store.ProductStore._price_cache",
+          "resolution_status": "resolved",
+          "uncertainty": ""
+        }
+      ],
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "edge_id": "CACHE_LOOKUP:sym:app.store.ProductStore.get_price->cache:state:app.store.ProductStore._price_cache",
+      "source_id": "sym:app.store.ProductStore.get_price",
+      "target_id": "cache:state:app.store.ProductStore._price_cache",
+      "edge_type": "CACHE_LOOKUP",
+      "provenance": "direct_ast_or_git",
+      "resolution_status": "resolved",
+      "revisions": [
+        "3c0cbf660c7a294e1c135924c36cc4159470f516",
+        "b3c74a7f27417b3d893dea27516206f4f3342a5d"
+      ],
+      "branches": [
+        "X",
+        "XY"
+      ],
+      "removed_in_branches": [],
+      "evidence": [
+        {
+          "revision_sha": "3c0cbf660c7a294e1c135924c36cc4159470f516",
+          "branch": "X",
+          "path": "app/store.py",
+          "location": {
+            "path": "app/store.py",
+            "start_line": 29,
+            "end_line": 29,
+            "start_col": null,
+            "end_col": null
+          },
+          "extraction_method": "python_ast_cache",
+          "summary": "app.store.ProductStore.get_price cache lookup on state:app.store.ProductStore._price_cache",
+          "resolution_status": "resolved",
+          "uncertainty": ""
+        },
+        {
+          "revision_sha": "3c0cbf660c7a294e1c135924c36cc4159470f516",
+          "branch": "X",
+          "path": "app/store.py",
+          "location": {
+            "path": "app/store.py",
+            "start_line": 31,
+            "end_line": 31,
+            "start_col": null,
+            "end_col": null
+          },
+          "extraction_method": "python_ast_cache",
+          "summary": "app.store.ProductStore.get_price cache lookup on state:app.store.ProductStore._price_cache",
+          "resolution_status": "resolved",
+          "uncertainty": ""
+        },
+        {
+          "revision_sha": "b3c74a7f27417b3d893dea27516206f4f3342a5d",
+          "branch": "XY",
+          "path": "app/store.py",
+          "location": {
+            "path": "app/store.py",
+            "start_line": 29,
+            "end_line": 29,
+            "start_col": null,
+            "end_col": null
+          },
+          "extraction_method": "python_ast_cache",
+          "summary": "app.store.ProductStore.get_price cache lookup on state:app.store.ProductStore._price_cache",
+          "resolution_status": "resolved",
+          "uncertainty": ""
+        },
+        {
+          "revision_sha": "b3c74a7f27417b3d893dea27516206f4f3342a5d",
+          "branch": "XY",
+          "path": "app/store.py",
+          "location": {
+            "path": "app/store.py",
+            "start_line": 31,
+            "end_line": 31,
+            "start_col": null,
+            "end_col": null
+          },
+          "extraction_method": "python_ast_cache",
+          "summary": "app.store.ProductStore.get_price cache lookup on state:app.store.ProductStore._price_cache",
+          "resolution_status": "resolved",
+          "uncertainty": ""
+        }
+      ],
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "edge_id": "CACHE_POPULATE:sym:app.store.ProductStore.get_price->cache:state:app.store.ProductStore._price_cache",
+      "source_id": "sym:app.store.ProductStore.get_price",
+      "target_id": "cache:state:app.store.ProductStore._price_cache",
+      "edge_type": "CACHE_POPULATE",
+      "provenance": "direct_ast_or_git",
+      "resolution_status": "resolved",
+      "revisions": [
+        "3c0cbf660c7a294e1c135924c36cc4159470f516",
+        "b3c74a7f27417b3d893dea27516206f4f3342a5d"
+      ],
+      "branches": [
+        "X",
+        "XY"
+      ],
+      "removed_in_branches": [],
+      "evidence": [
+        {
+          "revision_sha": "3c0cbf660c7a294e1c135924c36cc4159470f516",
+          "branch": "X",
+          "path": "app/store.py",
+          "location": {
+            "path": "app/store.py",
+            "start_line": 39,
+            "end_line": 39,
+            "start_col": 9,
+            "end_col": 38
+          },
+          "extraction_method": "python_ast_cache",
+          "summary": "app.store.ProductStore.get_price cache populate on state:app.store.ProductStore._price_cache",
+          "resolution_status": "resolved",
+          "uncertainty": ""
+        },
+        {
+          "revision_sha": "b3c74a7f27417b3d893dea27516206f4f3342a5d",
+          "branch": "XY",
+          "path": "app/store.py",
+          "location": {
+            "path": "app/store.py",
+            "start_line": 39,
+            "end_line": 39,
+            "start_col": 9,
+            "end_col": 38
+          },
+          "extraction_method": "python_ast_cache",
+          "summary": "app.store.ProductStore.get_price cache populate on state:app.store.ProductStore._price_cache",
+          "resolution_status": "resolved",
+          "uncertainty": ""
+        }
+      ],
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "edge_id": "CALLS:sym:app.store.ProductStore.apply_bulk_adjustment->sym:app.store.ProductStore.get_price",
+      "source_id": "sym:app.store.ProductStore.apply_bulk_adjustment",
+      "target_id": "sym:app.store.ProductStore.get_price",
+      "edge_type": "CALLS",
+      "provenance": "statically_resolved",
+      "resolution_status": "resolved",
+      "revisions": [
+        "0107e8065e11928f90616fbbc822f4ac6fa2c893",
+        "3c0cbf660c7a294e1c135924c36cc4159470f516"
+      ],
+      "branches": [
+        "B",
+        "X"
+      ],
+      "removed_in_branches": [
+        "Y"
+      ],
+      "evidence": [
+        {
+          "revision_sha": "0107e8065e11928f90616fbbc822f4ac6fa2c893",
+          "branch": "B",
+          "path": "app/store.py",
+          "location": {
+            "path": "app/store.py",
+            "start_line": 58,
+            "end_line": 58,
+            "start_col": 23,
+            "end_col": 42
+          },
+          "extraction_method": "python_ast_call",
+          "summary": "app.store.ProductStore.apply_bulk_adjustment calls app.store.ProductStore.get_price",
+          "resolution_status": "resolved",
+          "uncertainty": ""
+        },
+        {
+          "revision_sha": "3c0cbf660c7a294e1c135924c36cc4159470f516",
+          "branch": "X",
+          "path": "app/store.py",
+          "location": {
+            "path": "app/store.py",
+            "start_line": 65,
+            "end_line": 65,
+            "start_col": 23,
+            "end_col": 42
+          },
+          "extraction_method": "python_ast_call",
+          "summary": "app.store.ProductStore.apply_bulk_adjustment calls app.store.ProductStore.get_price",
+          "resolution_status": "resolved",
+          "uncertainty": ""
+        }
+      ],
+      "uncertainty": "",
+      "metadata": {
+        "in_loop": true
+      }
+    },
+    {
+      "edge_id": "CALLS:sym:app.store.ProductStore.apply_bulk_adjustment->sym:app.store.ProductStore.list_category_ids",
+      "source_id": "sym:app.store.ProductStore.apply_bulk_adjustment",
+      "target_id": "sym:app.store.ProductStore.list_category_ids",
+      "edge_type": "CALLS",
+      "provenance": "statically_resolved",
+      "resolution_status": "resolved",
+      "revisions": [
+        "0107e8065e11928f90616fbbc822f4ac6fa2c893",
+        "3c0cbf660c7a294e1c135924c36cc4159470f516"
+      ],
+      "branches": [
+        "B",
+        "X"
+      ],
+      "removed_in_branches": [
+        "Y"
+      ],
+      "evidence": [
+        {
+          "revision_sha": "0107e8065e11928f90616fbbc822f4ac6fa2c893",
+          "branch": "B",
+          "path": "app/store.py",
+          "location": {
+            "path": "app/store.py",
+            "start_line": 57,
+            "end_line": 57,
+            "start_col": 20,
+            "end_col": 52
+          },
+          "extraction_method": "python_ast_call",
+          "summary": "app.store.ProductStore.apply_bulk_adjustment calls app.store.ProductStore.list_category_ids",
+          "resolution_status": "resolved",
+          "uncertainty": ""
+        },
+        {
+          "revision_sha": "3c0cbf660c7a294e1c135924c36cc4159470f516",
+          "branch": "X",
+          "path": "app/store.py",
+          "location": {
+            "path": "app/store.py",
+            "start_line": 64,
+            "end_line": 64,
+            "start_col": 20,
+            "end_col": 52
+          },
+          "extraction_method": "python_ast_call",
+          "summary": "app.store.ProductStore.apply_bulk_adjustment calls app.store.ProductStore.list_category_ids",
+          "resolution_status": "resolved",
+          "uncertainty": ""
+        }
+      ],
+      "uncertainty": "",
+      "metadata": {
+        "in_loop": false
+      }
+    },
+    {
+      "edge_id": "CALLS:sym:app.store.ProductStore.apply_bulk_adjustment->sym:app.store.ProductStore.update_price",
+      "source_id": "sym:app.store.ProductStore.apply_bulk_adjustment",
+      "target_id": "sym:app.store.ProductStore.update_price",
+      "edge_type": "CALLS",
+      "provenance": "statically_resolved",
+      "resolution_status": "resolved",
+      "revisions": [
+        "0107e8065e11928f90616fbbc822f4ac6fa2c893",
+        "3c0cbf660c7a294e1c135924c36cc4159470f516"
+      ],
+      "branches": [
+        "B",
+        "X"
+      ],
+      "removed_in_branches": [
+        "Y"
+      ],
+      "evidence": [
+        {
+          "revision_sha": "0107e8065e11928f90616fbbc822f4ac6fa2c893",
+          "branch": "B",
+          "path": "app/store.py",
+          "location": {
+            "path": "app/store.py",
+            "start_line": 59,
+            "end_line": 59,
+            "start_col": 13,
+            "end_col": 58
+          },
+          "extraction_method": "python_ast_call",
+          "summary": "app.store.ProductStore.apply_bulk_adjustment calls app.store.ProductStore.update_price",
+          "resolution_status": "resolved",
+          "uncertainty": ""
+        },
+        {
+          "revision_sha": "3c0cbf660c7a294e1c135924c36cc4159470f516",
+          "branch": "X",
+          "path": "app/store.py",
+          "location": {
+            "path": "app/store.py",
+            "start_line": 66,
+            "end_line": 66,
+            "start_col": 13,
+            "end_col": 58
+          },
+          "extraction_method": "python_ast_call",
+          "summary": "app.store.ProductStore.apply_bulk_adjustment calls app.store.ProductStore.update_price",
+          "resolution_status": "resolved",
+          "uncertainty": ""
+        }
+      ],
+      "uncertainty": "",
+      "metadata": {
+        "in_loop": true
+      }
+    },
+    {
+      "edge_id": "CHANGES:branch_change:X->file:app/store.py",
+      "source_id": "branch_change:X",
+      "target_id": "file:app/store.py",
+      "edge_type": "CHANGES",
+      "provenance": "direct_ast_or_git",
+      "resolution_status": "resolved",
+      "revisions": [
+        "3c0cbf660c7a294e1c135924c36cc4159470f516"
+      ],
+      "branches": [
+        "X",
+        "XY"
+      ],
+      "removed_in_branches": [],
+      "evidence": [],
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "edge_id": "CHANGES:branch_change:X->sym:app.store",
+      "source_id": "branch_change:X",
+      "target_id": "sym:app.store",
+      "edge_type": "CHANGES",
+      "provenance": "direct_ast_or_git",
+      "resolution_status": "resolved",
+      "revisions": [
+        "3c0cbf660c7a294e1c135924c36cc4159470f516"
+      ],
+      "branches": [
+        "X",
+        "XY"
+      ],
+      "removed_in_branches": [],
+      "evidence": [
+        {
+          "revision_sha": "3c0cbf660c7a294e1c135924c36cc4159470f516",
+          "branch": "X",
+          "path": "app/store.py",
+          "location": {
+            "path": "app/store.py",
+            "start_line": 1,
+            "end_line": 68,
+            "start_col": null,
+            "end_col": null
+          },
+          "extraction_method": "module_top_level_hunk",
+          "summary": "Top-level module change in app/store.py",
+          "resolution_status": "resolved",
+          "uncertainty": ""
+        }
+      ],
+      "uncertainty": "",
+      "metadata": {
+        "structural_changed": true
+      }
+    },
+    {
+      "edge_id": "CHANGES:branch_change:X->sym:app.store.ProductStore.__init__",
+      "source_id": "branch_change:X",
+      "target_id": "sym:app.store.ProductStore.__init__",
+      "edge_type": "CHANGES",
+      "provenance": "direct_ast_or_git",
+      "resolution_status": "resolved",
+      "revisions": [
+        "3c0cbf660c7a294e1c135924c36cc4159470f516"
+      ],
+      "branches": [
+        "X",
+        "XY"
+      ],
+      "removed_in_branches": [],
+      "evidence": [
+        {
+          "revision_sha": "3c0cbf660c7a294e1c135924c36cc4159470f516",
+          "branch": "X",
+          "path": "app/store.py",
+          "location": {
+            "path": "app/store.py",
+            "start_line": 22,
+            "end_line": 26,
+            "start_col": 5,
+            "end_col": 47
+          },
+          "extraction_method": "git_hunk_ast_fingerprint",
+          "summary": "modified: app.store.ProductStore.__init__",
+          "resolution_status": "resolved",
+          "uncertainty": ""
+        }
+      ],
+      "uncertainty": "",
+      "metadata": {
+        "structural_changed": true
+      }
+    },
+    {
+      "edge_id": "CHANGES:branch_change:X->sym:app.store.ProductStore.get_price",
+      "source_id": "branch_change:X",
+      "target_id": "sym:app.store.ProductStore.get_price",
+      "edge_type": "CHANGES",
+      "provenance": "direct_ast_or_git",
+      "resolution_status": "resolved",
+      "revisions": [
+        "3c0cbf660c7a294e1c135924c36cc4159470f516"
+      ],
+      "branches": [
+        "X",
+        "XY"
+      ],
+      "removed_in_branches": [],
+      "evidence": [
+        {
+          "revision_sha": "3c0cbf660c7a294e1c135924c36cc4159470f516",
+          "branch": "X",
+          "path": "app/store.py",
+          "location": {
+            "path": "app/store.py",
+            "start_line": 28,
+            "end_line": 41,
+            "start_col": 5,
+            "end_col": 21
+          },
+          "extraction_method": "git_hunk_ast_fingerprint",
+          "summary": "modified: app.store.ProductStore.get_price",
+          "resolution_status": "resolved",
+          "uncertainty": ""
+        }
+      ],
+      "uncertainty": "",
+      "metadata": {
+        "structural_changed": true
+      }
+    },
+    {
+      "edge_id": "CHANGES:branch_change:X->sym:app.store.ProductStore.update_price",
+      "source_id": "branch_change:X",
+      "target_id": "sym:app.store.ProductStore.update_price",
+      "edge_type": "CHANGES",
+      "provenance": "direct_ast_or_git",
+      "resolution_status": "resolved",
+      "revisions": [
+        "3c0cbf660c7a294e1c135924c36cc4159470f516"
+      ],
+      "branches": [
+        "X",
+        "XY"
+      ],
+      "removed_in_branches": [],
+      "evidence": [
+        {
+          "revision_sha": "3c0cbf660c7a294e1c135924c36cc4159470f516",
+          "branch": "X",
+          "path": "app/store.py",
+          "location": {
+            "path": "app/store.py",
+            "start_line": 43,
+            "end_line": 49,
+            "start_col": 5,
+            "end_col": 48
+          },
+          "extraction_method": "git_hunk_ast_fingerprint",
+          "summary": "modified: app.store.ProductStore.update_price",
+          "resolution_status": "resolved",
+          "uncertainty": ""
+        }
+      ],
+      "uncertainty": "",
+      "metadata": {
+        "structural_changed": true
+      }
+    },
+    {
+      "edge_id": "CHANGES:branch_change:Y->file:app/store.py",
+      "source_id": "branch_change:Y",
+      "target_id": "file:app/store.py",
+      "edge_type": "CHANGES",
+      "provenance": "direct_ast_or_git",
+      "resolution_status": "resolved",
+      "revisions": [
+        "1f1753025f35893df6b0a643ddf96b8d8291db8f"
+      ],
+      "branches": [
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [],
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "edge_id": "CHANGES:branch_change:Y->sym:app.store.ProductStore.apply_bulk_adjustment",
+      "source_id": "branch_change:Y",
+      "target_id": "sym:app.store.ProductStore.apply_bulk_adjustment",
+      "edge_type": "CHANGES",
+      "provenance": "direct_ast_or_git",
+      "resolution_status": "resolved",
+      "revisions": [
+        "1f1753025f35893df6b0a643ddf96b8d8291db8f"
+      ],
+      "branches": [
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [
+        {
+          "revision_sha": "1f1753025f35893df6b0a643ddf96b8d8291db8f",
+          "branch": "Y",
+          "path": "app/store.py",
+          "location": {
+            "path": "app/store.py",
+            "start_line": 55,
+            "end_line": 61,
+            "start_col": 5,
+            "end_col": 33
+          },
+          "extraction_method": "git_hunk_ast_fingerprint",
+          "summary": "modified: app.store.ProductStore.apply_bulk_adjustment",
+          "resolution_status": "resolved",
+          "uncertainty": ""
+        }
+      ],
+      "uncertainty": "",
+      "metadata": {
+        "structural_changed": true
+      }
+    },
+    {
+      "edge_id": "CONTAINS:mod:app.store->sym:app.store.ProductStore",
+      "source_id": "mod:app.store",
+      "target_id": "sym:app.store.ProductStore",
+      "edge_type": "CONTAINS",
+      "provenance": "direct_ast_or_git",
+      "resolution_status": "resolved",
+      "revisions": [
+        "0107e8065e11928f90616fbbc822f4ac6fa2c893",
+        "1f1753025f35893df6b0a643ddf96b8d8291db8f",
+        "3c0cbf660c7a294e1c135924c36cc4159470f516",
+        "b3c74a7f27417b3d893dea27516206f4f3342a5d"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [],
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "edge_id": "CONTAINS:mod:app.store->sym:app.store.init_schema",
+      "source_id": "mod:app.store",
+      "target_id": "sym:app.store.init_schema",
+      "edge_type": "CONTAINS",
+      "provenance": "direct_ast_or_git",
+      "resolution_status": "resolved",
+      "revisions": [
+        "0107e8065e11928f90616fbbc822f4ac6fa2c893",
+        "1f1753025f35893df6b0a643ddf96b8d8291db8f",
+        "3c0cbf660c7a294e1c135924c36cc4159470f516",
+        "b3c74a7f27417b3d893dea27516206f4f3342a5d"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [],
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "edge_id": "CONTAINS:sym:app.store.ProductStore->sym:app.store.ProductStore.__init__",
+      "source_id": "sym:app.store.ProductStore",
+      "target_id": "sym:app.store.ProductStore.__init__",
+      "edge_type": "CONTAINS",
+      "provenance": "direct_ast_or_git",
+      "resolution_status": "resolved",
+      "revisions": [
+        "0107e8065e11928f90616fbbc822f4ac6fa2c893",
+        "1f1753025f35893df6b0a643ddf96b8d8291db8f",
+        "3c0cbf660c7a294e1c135924c36cc4159470f516",
+        "b3c74a7f27417b3d893dea27516206f4f3342a5d"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [],
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "edge_id": "CONTAINS:sym:app.store.ProductStore->sym:app.store.ProductStore.apply_bulk_adjustment",
+      "source_id": "sym:app.store.ProductStore",
+      "target_id": "sym:app.store.ProductStore.apply_bulk_adjustment",
+      "edge_type": "CONTAINS",
+      "provenance": "direct_ast_or_git",
+      "resolution_status": "resolved",
+      "revisions": [
+        "0107e8065e11928f90616fbbc822f4ac6fa2c893",
+        "1f1753025f35893df6b0a643ddf96b8d8291db8f",
+        "3c0cbf660c7a294e1c135924c36cc4159470f516",
+        "b3c74a7f27417b3d893dea27516206f4f3342a5d"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [],
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "edge_id": "CONTAINS:sym:app.store.ProductStore->sym:app.store.ProductStore.count_products",
+      "source_id": "sym:app.store.ProductStore",
+      "target_id": "sym:app.store.ProductStore.count_products",
+      "edge_type": "CONTAINS",
+      "provenance": "direct_ast_or_git",
+      "resolution_status": "resolved",
+      "revisions": [
+        "0107e8065e11928f90616fbbc822f4ac6fa2c893",
+        "1f1753025f35893df6b0a643ddf96b8d8291db8f",
+        "3c0cbf660c7a294e1c135924c36cc4159470f516",
+        "b3c74a7f27417b3d893dea27516206f4f3342a5d"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [],
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "edge_id": "CONTAINS:sym:app.store.ProductStore->sym:app.store.ProductStore.get_price",
+      "source_id": "sym:app.store.ProductStore",
+      "target_id": "sym:app.store.ProductStore.get_price",
+      "edge_type": "CONTAINS",
+      "provenance": "direct_ast_or_git",
+      "resolution_status": "resolved",
+      "revisions": [
+        "0107e8065e11928f90616fbbc822f4ac6fa2c893",
+        "1f1753025f35893df6b0a643ddf96b8d8291db8f",
+        "3c0cbf660c7a294e1c135924c36cc4159470f516",
+        "b3c74a7f27417b3d893dea27516206f4f3342a5d"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [],
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "edge_id": "CONTAINS:sym:app.store.ProductStore->sym:app.store.ProductStore.list_category_ids",
+      "source_id": "sym:app.store.ProductStore",
+      "target_id": "sym:app.store.ProductStore.list_category_ids",
+      "edge_type": "CONTAINS",
+      "provenance": "direct_ast_or_git",
+      "resolution_status": "resolved",
+      "revisions": [
+        "0107e8065e11928f90616fbbc822f4ac6fa2c893",
+        "1f1753025f35893df6b0a643ddf96b8d8291db8f",
+        "3c0cbf660c7a294e1c135924c36cc4159470f516",
+        "b3c74a7f27417b3d893dea27516206f4f3342a5d"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [],
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "edge_id": "CONTAINS:sym:app.store.ProductStore->sym:app.store.ProductStore.update_price",
+      "source_id": "sym:app.store.ProductStore",
+      "target_id": "sym:app.store.ProductStore.update_price",
+      "edge_type": "CONTAINS",
+      "provenance": "direct_ast_or_git",
+      "resolution_status": "resolved",
+      "revisions": [
+        "0107e8065e11928f90616fbbc822f4ac6fa2c893",
+        "1f1753025f35893df6b0a643ddf96b8d8291db8f",
+        "3c0cbf660c7a294e1c135924c36cc4159470f516",
+        "b3c74a7f27417b3d893dea27516206f4f3342a5d"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [],
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "edge_id": "DEFINES:file:app/store.py->mod:app.store",
+      "source_id": "file:app/store.py",
+      "target_id": "mod:app.store",
+      "edge_type": "DEFINES",
+      "provenance": "direct_ast_or_git",
+      "resolution_status": "resolved",
+      "revisions": [
+        "0107e8065e11928f90616fbbc822f4ac6fa2c893",
+        "1f1753025f35893df6b0a643ddf96b8d8291db8f",
+        "3c0cbf660c7a294e1c135924c36cc4159470f516",
+        "b3c74a7f27417b3d893dea27516206f4f3342a5d"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [],
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "edge_id": "IMPORTS:mod:app.store->mod:__future__.annotations",
+      "source_id": "mod:app.store",
+      "target_id": "mod:__future__.annotations",
+      "edge_type": "IMPORTS",
+      "provenance": "statically_resolved",
+      "resolution_status": "external",
+      "revisions": [
+        "0107e8065e11928f90616fbbc822f4ac6fa2c893",
+        "1f1753025f35893df6b0a643ddf96b8d8291db8f",
+        "3c0cbf660c7a294e1c135924c36cc4159470f516",
+        "b3c74a7f27417b3d893dea27516206f4f3342a5d"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [
+        {
+          "revision_sha": "0107e8065e11928f90616fbbc822f4ac6fa2c893",
+          "branch": "B",
+          "path": "app/store.py",
+          "location": {
+            "path": "app/store.py",
+            "start_line": 3,
+            "end_line": 3,
+            "start_col": 1,
+            "end_col": 35
+          },
+          "extraction_method": "python_ast_import",
+          "summary": "Import binding annotations -> __future__.annotations",
+          "resolution_status": "external",
+          "uncertainty": "External library import boundary (not parsed statically)."
+        },
+        {
+          "revision_sha": "3c0cbf660c7a294e1c135924c36cc4159470f516",
+          "branch": "X",
+          "path": "app/store.py",
+          "location": {
+            "path": "app/store.py",
+            "start_line": 3,
+            "end_line": 3,
+            "start_col": 1,
+            "end_col": 35
+          },
+          "extraction_method": "python_ast_import",
+          "summary": "Import binding annotations -> __future__.annotations",
+          "resolution_status": "external",
+          "uncertainty": "External library import boundary (not parsed statically)."
+        },
+        {
+          "revision_sha": "b3c74a7f27417b3d893dea27516206f4f3342a5d",
+          "branch": "XY",
+          "path": "app/store.py",
+          "location": {
+            "path": "app/store.py",
+            "start_line": 3,
+            "end_line": 3,
+            "start_col": 1,
+            "end_col": 35
+          },
+          "extraction_method": "python_ast_import",
+          "summary": "Import binding annotations -> __future__.annotations",
+          "resolution_status": "external",
+          "uncertainty": "External library import boundary (not parsed statically)."
+        },
+        {
+          "revision_sha": "1f1753025f35893df6b0a643ddf96b8d8291db8f",
+          "branch": "Y",
+          "path": "app/store.py",
+          "location": {
+            "path": "app/store.py",
+            "start_line": 3,
+            "end_line": 3,
+            "start_col": 1,
+            "end_col": 35
+          },
+          "extraction_method": "python_ast_import",
+          "summary": "Import binding annotations -> __future__.annotations",
+          "resolution_status": "external",
+          "uncertainty": "External library import boundary (not parsed statically)."
+        }
+      ],
+      "uncertainty": "External library import boundary (not parsed statically).",
+      "metadata": {}
+    },
+    {
+      "edge_id": "IMPORTS:mod:app.store->mod:sqlite3",
+      "source_id": "mod:app.store",
+      "target_id": "mod:sqlite3",
+      "edge_type": "IMPORTS",
+      "provenance": "statically_resolved",
+      "resolution_status": "external",
+      "revisions": [
+        "0107e8065e11928f90616fbbc822f4ac6fa2c893",
+        "1f1753025f35893df6b0a643ddf96b8d8291db8f",
+        "3c0cbf660c7a294e1c135924c36cc4159470f516",
+        "b3c74a7f27417b3d893dea27516206f4f3342a5d"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [
+        {
+          "revision_sha": "0107e8065e11928f90616fbbc822f4ac6fa2c893",
+          "branch": "B",
+          "path": "app/store.py",
+          "location": {
+            "path": "app/store.py",
+            "start_line": 5,
+            "end_line": 5,
+            "start_col": 1,
+            "end_col": 15
+          },
+          "extraction_method": "python_ast_import",
+          "summary": "Import binding sqlite3 -> sqlite3",
+          "resolution_status": "external",
+          "uncertainty": "External library import boundary (not parsed statically)."
+        },
+        {
+          "revision_sha": "3c0cbf660c7a294e1c135924c36cc4159470f516",
+          "branch": "X",
+          "path": "app/store.py",
+          "location": {
+            "path": "app/store.py",
+            "start_line": 5,
+            "end_line": 5,
+            "start_col": 1,
+            "end_col": 15
+          },
+          "extraction_method": "python_ast_import",
+          "summary": "Import binding sqlite3 -> sqlite3",
+          "resolution_status": "external",
+          "uncertainty": "External library import boundary (not parsed statically)."
+        },
+        {
+          "revision_sha": "b3c74a7f27417b3d893dea27516206f4f3342a5d",
+          "branch": "XY",
+          "path": "app/store.py",
+          "location": {
+            "path": "app/store.py",
+            "start_line": 5,
+            "end_line": 5,
+            "start_col": 1,
+            "end_col": 15
+          },
+          "extraction_method": "python_ast_import",
+          "summary": "Import binding sqlite3 -> sqlite3",
+          "resolution_status": "external",
+          "uncertainty": "External library import boundary (not parsed statically)."
+        },
+        {
+          "revision_sha": "1f1753025f35893df6b0a643ddf96b8d8291db8f",
+          "branch": "Y",
+          "path": "app/store.py",
+          "location": {
+            "path": "app/store.py",
+            "start_line": 5,
+            "end_line": 5,
+            "start_col": 1,
+            "end_col": 15
+          },
+          "extraction_method": "python_ast_import",
+          "summary": "Import binding sqlite3 -> sqlite3",
+          "resolution_status": "external",
+          "uncertainty": "External library import boundary (not parsed statically)."
+        }
+      ],
+      "uncertainty": "External library import boundary (not parsed statically).",
+      "metadata": {}
+    },
+    {
+      "edge_id": "MUTATES:sym:app.store.ProductStore.get_price->state_node:state:app.store.ProductStore.cache_hits",
+      "source_id": "sym:app.store.ProductStore.get_price",
+      "target_id": "state_node:state:app.store.ProductStore.cache_hits",
+      "edge_type": "MUTATES",
+      "provenance": "statically_resolved",
+      "resolution_status": "resolved",
+      "revisions": [
+        "3c0cbf660c7a294e1c135924c36cc4159470f516",
+        "b3c74a7f27417b3d893dea27516206f4f3342a5d"
+      ],
+      "branches": [
+        "X",
+        "XY"
+      ],
+      "removed_in_branches": [],
+      "evidence": [
+        {
+          "revision_sha": "3c0cbf660c7a294e1c135924c36cc4159470f516",
+          "branch": "X",
+          "path": "app/store.py",
+          "location": {
+            "path": "app/store.py",
+            "start_line": 30,
+            "end_line": 30,
+            "start_col": 13,
+            "end_col": 28
+          },
+          "extraction_method": "python_ast_state",
+          "summary": "app.store.ProductStore.get_price mutate state:app.store.ProductStore.cache_hits",
+          "resolution_status": "resolved",
+          "uncertainty": "Python reference aliasing is not tracked across arbitrary callers."
+        },
+        {
+          "revision_sha": "b3c74a7f27417b3d893dea27516206f4f3342a5d",
+          "branch": "XY",
+          "path": "app/store.py",
+          "location": {
+            "path": "app/store.py",
+            "start_line": 30,
+            "end_line": 30,
+            "start_col": 13,
+            "end_col": 28
+          },
+          "extraction_method": "python_ast_state",
+          "summary": "app.store.ProductStore.get_price mutate state:app.store.ProductStore.cache_hits",
+          "resolution_status": "resolved",
+          "uncertainty": "Python reference aliasing is not tracked across arbitrary callers."
+        }
+      ],
+      "uncertainty": "Scoped to static class/module identity; external aliasing untracked.",
+      "metadata": {}
+    },
+    {
+      "edge_id": "MUTATES:sym:app.store.ProductStore.get_price->state_node:state:app.store.ProductStore.cache_misses",
+      "source_id": "sym:app.store.ProductStore.get_price",
+      "target_id": "state_node:state:app.store.ProductStore.cache_misses",
+      "edge_type": "MUTATES",
+      "provenance": "statically_resolved",
+      "resolution_status": "resolved",
+      "revisions": [
+        "0107e8065e11928f90616fbbc822f4ac6fa2c893",
+        "1f1753025f35893df6b0a643ddf96b8d8291db8f",
+        "3c0cbf660c7a294e1c135924c36cc4159470f516",
+        "b3c74a7f27417b3d893dea27516206f4f3342a5d"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [
+        {
+          "revision_sha": "0107e8065e11928f90616fbbc822f4ac6fa2c893",
+          "branch": "B",
+          "path": "app/store.py",
+          "location": {
+            "path": "app/store.py",
+            "start_line": 34,
+            "end_line": 34,
+            "start_col": 9,
+            "end_col": 26
+          },
+          "extraction_method": "python_ast_state",
+          "summary": "app.store.ProductStore.get_price mutate state:app.store.ProductStore.cache_misses",
+          "resolution_status": "resolved",
+          "uncertainty": "Python reference aliasing is not tracked across arbitrary callers."
+        },
+        {
+          "revision_sha": "3c0cbf660c7a294e1c135924c36cc4159470f516",
+          "branch": "X",
+          "path": "app/store.py",
+          "location": {
+            "path": "app/store.py",
+            "start_line": 40,
+            "end_line": 40,
+            "start_col": 9,
+            "end_col": 26
+          },
+          "extraction_method": "python_ast_state",
+          "summary": "app.store.ProductStore.get_price mutate state:app.store.ProductStore.cache_misses",
+          "resolution_status": "resolved",
+          "uncertainty": "Python reference aliasing is not tracked across arbitrary callers."
+        },
+        {
+          "revision_sha": "b3c74a7f27417b3d893dea27516206f4f3342a5d",
+          "branch": "XY",
+          "path": "app/store.py",
+          "location": {
+            "path": "app/store.py",
+            "start_line": 40,
+            "end_line": 40,
+            "start_col": 9,
+            "end_col": 26
+          },
+          "extraction_method": "python_ast_state",
+          "summary": "app.store.ProductStore.get_price mutate state:app.store.ProductStore.cache_misses",
+          "resolution_status": "resolved",
+          "uncertainty": "Python reference aliasing is not tracked across arbitrary callers."
+        },
+        {
+          "revision_sha": "1f1753025f35893df6b0a643ddf96b8d8291db8f",
+          "branch": "Y",
+          "path": "app/store.py",
+          "location": {
+            "path": "app/store.py",
+            "start_line": 34,
+            "end_line": 34,
+            "start_col": 9,
+            "end_col": 26
+          },
+          "extraction_method": "python_ast_state",
+          "summary": "app.store.ProductStore.get_price mutate state:app.store.ProductStore.cache_misses",
+          "resolution_status": "resolved",
+          "uncertainty": "Python reference aliasing is not tracked across arbitrary callers."
+        }
+      ],
+      "uncertainty": "Scoped to static class/module identity; external aliasing untracked.",
+      "metadata": {}
+    },
+    {
+      "edge_id": "POSSIBLE_DATA_DEPENDENCY:sql:sql_table:products->cache:state:app.store.ProductStore._price_cache",
+      "source_id": "sql:sql_table:products",
+      "target_id": "cache:state:app.store.ProductStore._price_cache",
+      "edge_type": "POSSIBLE_DATA_DEPENDENCY",
+      "provenance": "heuristically_inferred",
+      "resolution_status": "partial",
+      "revisions": [
+        "3c0cbf660c7a294e1c135924c36cc4159470f516",
+        "b3c74a7f27417b3d893dea27516206f4f3342a5d"
+      ],
+      "branches": [
+        "X",
+        "XY"
+      ],
+      "removed_in_branches": [],
+      "evidence": [
+        {
+          "revision_sha": "3c0cbf660c7a294e1c135924c36cc4159470f516",
+          "branch": "X",
+          "path": "app/store.py",
+          "location": {
+            "path": "app/store.py",
+            "start_line": 39,
+            "end_line": 39,
+            "start_col": 9,
+            "end_col": 38
+          },
+          "extraction_method": "python_ast_cache",
+          "summary": "app.store.ProductStore.get_price cache populate on state:app.store.ProductStore._price_cache",
+          "resolution_status": "resolved",
+          "uncertainty": ""
+        },
+        {
+          "revision_sha": "b3c74a7f27417b3d893dea27516206f4f3342a5d",
+          "branch": "XY",
+          "path": "app/store.py",
+          "location": {
+            "path": "app/store.py",
+            "start_line": 39,
+            "end_line": 39,
+            "start_col": 9,
+            "end_col": 38
+          },
+          "extraction_method": "python_ast_cache",
+          "summary": "app.store.ProductStore.get_price cache populate on state:app.store.ProductStore._price_cache",
+          "resolution_status": "resolved",
+          "uncertainty": ""
+        }
+      ],
+      "uncertainty": "Heuristic: app.store.ProductStore.get_price reads sql_table:products and populates state:app.store.ProductStore._price_cache; runtime invalidation paths may exist elsewhere.",
+      "metadata": {}
+    },
+    {
+      "edge_id": "READS:sym:app.store.ProductStore.count_products->sql:sql_table:products",
+      "source_id": "sym:app.store.ProductStore.count_products",
+      "target_id": "sql:sql_table:products",
+      "edge_type": "READS",
+      "provenance": "statically_resolved",
+      "resolution_status": "resolved",
+      "revisions": [
+        "0107e8065e11928f90616fbbc822f4ac6fa2c893",
+        "1f1753025f35893df6b0a643ddf96b8d8291db8f",
+        "3c0cbf660c7a294e1c135924c36cc4159470f516",
+        "b3c74a7f27417b3d893dea27516206f4f3342a5d"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [
+        {
+          "revision_sha": "0107e8065e11928f90616fbbc822f4ac6fa2c893",
+          "branch": "B",
+          "path": "app/store.py",
+          "location": {
+            "path": "app/store.py",
+            "start_line": 45,
+            "end_line": 45,
+            "start_col": 15,
+            "end_col": 65
+          },
+          "extraction_method": "conservative_static_sql",
+          "summary": "SELECT on sql_table:products (in_loop=False)",
+          "resolution_status": "resolved",
+          "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+        },
+        {
+          "revision_sha": "3c0cbf660c7a294e1c135924c36cc4159470f516",
+          "branch": "X",
+          "path": "app/store.py",
+          "location": {
+            "path": "app/store.py",
+            "start_line": 52,
+            "end_line": 52,
+            "start_col": 15,
+            "end_col": 65
+          },
+          "extraction_method": "conservative_static_sql",
+          "summary": "SELECT on sql_table:products (in_loop=False)",
+          "resolution_status": "resolved",
+          "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+        },
+        {
+          "revision_sha": "b3c74a7f27417b3d893dea27516206f4f3342a5d",
+          "branch": "XY",
+          "path": "app/store.py",
+          "location": {
+            "path": "app/store.py",
+            "start_line": 52,
+            "end_line": 52,
+            "start_col": 15,
+            "end_col": 65
+          },
+          "extraction_method": "conservative_static_sql",
+          "summary": "SELECT on sql_table:products (in_loop=False)",
+          "resolution_status": "resolved",
+          "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+        },
+        {
+          "revision_sha": "1f1753025f35893df6b0a643ddf96b8d8291db8f",
+          "branch": "Y",
+          "path": "app/store.py",
+          "location": {
+            "path": "app/store.py",
+            "start_line": 45,
+            "end_line": 45,
+            "start_col": 15,
+            "end_col": 65
+          },
+          "extraction_method": "conservative_static_sql",
+          "summary": "SELECT on sql_table:products (in_loop=False)",
+          "resolution_status": "resolved",
+          "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+        }
+      ],
+      "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped.",
+      "metadata": {
+        "in_loop": false,
+        "operation": "SELECT"
+      }
+    },
+    {
+      "edge_id": "READS:sym:app.store.ProductStore.get_price->sql:sql_table:products",
+      "source_id": "sym:app.store.ProductStore.get_price",
+      "target_id": "sql:sql_table:products",
+      "edge_type": "READS",
+      "provenance": "statically_resolved",
+      "resolution_status": "resolved",
+      "revisions": [
+        "0107e8065e11928f90616fbbc822f4ac6fa2c893",
+        "1f1753025f35893df6b0a643ddf96b8d8291db8f",
+        "3c0cbf660c7a294e1c135924c36cc4159470f516",
+        "b3c74a7f27417b3d893dea27516206f4f3342a5d"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [
+        {
+          "revision_sha": "0107e8065e11928f90616fbbc822f4ac6fa2c893",
+          "branch": "B",
+          "path": "app/store.py",
+          "location": {
+            "path": "app/store.py",
+            "start_line": 28,
+            "end_line": 31,
+            "start_col": 15,
+            "end_col": 10
+          },
+          "extraction_method": "conservative_static_sql",
+          "summary": "SELECT on sql_table:products (in_loop=False)",
+          "resolution_status": "resolved",
+          "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+        },
+        {
+          "revision_sha": "3c0cbf660c7a294e1c135924c36cc4159470f516",
+          "branch": "X",
+          "path": "app/store.py",
+          "location": {
+            "path": "app/store.py",
+            "start_line": 32,
+            "end_line": 35,
+            "start_col": 15,
+            "end_col": 10
+          },
+          "extraction_method": "conservative_static_sql",
+          "summary": "SELECT on sql_table:products (in_loop=False)",
+          "resolution_status": "resolved",
+          "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+        },
+        {
+          "revision_sha": "b3c74a7f27417b3d893dea27516206f4f3342a5d",
+          "branch": "XY",
+          "path": "app/store.py",
+          "location": {
+            "path": "app/store.py",
+            "start_line": 32,
+            "end_line": 35,
+            "start_col": 15,
+            "end_col": 10
+          },
+          "extraction_method": "conservative_static_sql",
+          "summary": "SELECT on sql_table:products (in_loop=False)",
+          "resolution_status": "resolved",
+          "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+        },
+        {
+          "revision_sha": "1f1753025f35893df6b0a643ddf96b8d8291db8f",
+          "branch": "Y",
+          "path": "app/store.py",
+          "location": {
+            "path": "app/store.py",
+            "start_line": 28,
+            "end_line": 31,
+            "start_col": 15,
+            "end_col": 10
+          },
+          "extraction_method": "conservative_static_sql",
+          "summary": "SELECT on sql_table:products (in_loop=False)",
+          "resolution_status": "resolved",
+          "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+        }
+      ],
+      "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped.",
+      "metadata": {
+        "in_loop": false,
+        "operation": "SELECT"
+      }
+    },
+    {
+      "edge_id": "READS:sym:app.store.ProductStore.list_category_ids->sql:sql_table:products",
+      "source_id": "sym:app.store.ProductStore.list_category_ids",
+      "target_id": "sql:sql_table:products",
+      "edge_type": "READS",
+      "provenance": "statically_resolved",
+      "resolution_status": "resolved",
+      "revisions": [
+        "0107e8065e11928f90616fbbc822f4ac6fa2c893",
+        "1f1753025f35893df6b0a643ddf96b8d8291db8f",
+        "3c0cbf660c7a294e1c135924c36cc4159470f516",
+        "b3c74a7f27417b3d893dea27516206f4f3342a5d"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [
+        {
+          "revision_sha": "0107e8065e11928f90616fbbc822f4ac6fa2c893",
+          "branch": "B",
+          "path": "app/store.py",
+          "location": {
+            "path": "app/store.py",
+            "start_line": 49,
+            "end_line": 52,
+            "start_col": 16,
+            "end_col": 10
+          },
+          "extraction_method": "conservative_static_sql",
+          "summary": "SELECT on sql_table:products (in_loop=False)",
+          "resolution_status": "resolved",
+          "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+        },
+        {
+          "revision_sha": "3c0cbf660c7a294e1c135924c36cc4159470f516",
+          "branch": "X",
+          "path": "app/store.py",
+          "location": {
+            "path": "app/store.py",
+            "start_line": 56,
+            "end_line": 59,
+            "start_col": 16,
+            "end_col": 10
+          },
+          "extraction_method": "conservative_static_sql",
+          "summary": "SELECT on sql_table:products (in_loop=False)",
+          "resolution_status": "resolved",
+          "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+        },
+        {
+          "revision_sha": "b3c74a7f27417b3d893dea27516206f4f3342a5d",
+          "branch": "XY",
+          "path": "app/store.py",
+          "location": {
+            "path": "app/store.py",
+            "start_line": 56,
+            "end_line": 59,
+            "start_col": 16,
+            "end_col": 10
+          },
+          "extraction_method": "conservative_static_sql",
+          "summary": "SELECT on sql_table:products (in_loop=False)",
+          "resolution_status": "resolved",
+          "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+        },
+        {
+          "revision_sha": "1f1753025f35893df6b0a643ddf96b8d8291db8f",
+          "branch": "Y",
+          "path": "app/store.py",
+          "location": {
+            "path": "app/store.py",
+            "start_line": 49,
+            "end_line": 52,
+            "start_col": 16,
+            "end_col": 10
+          },
+          "extraction_method": "conservative_static_sql",
+          "summary": "SELECT on sql_table:products (in_loop=False)",
+          "resolution_status": "resolved",
+          "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+        }
+      ],
+      "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped.",
+      "metadata": {
+        "in_loop": false,
+        "operation": "SELECT"
+      }
+    },
+    {
+      "edge_id": "WRITES:sym:app.store.ProductStore.__init__->state_node:state:app.store.ProductStore._price_cache",
+      "source_id": "sym:app.store.ProductStore.__init__",
+      "target_id": "state_node:state:app.store.ProductStore._price_cache",
+      "edge_type": "WRITES",
+      "provenance": "statically_resolved",
+      "resolution_status": "resolved",
+      "revisions": [
+        "3c0cbf660c7a294e1c135924c36cc4159470f516",
+        "b3c74a7f27417b3d893dea27516206f4f3342a5d"
+      ],
+      "branches": [
+        "X",
+        "XY"
+      ],
+      "removed_in_branches": [],
+      "evidence": [
+        {
+          "revision_sha": "3c0cbf660c7a294e1c135924c36cc4159470f516",
+          "branch": "X",
+          "path": "app/store.py",
+          "location": {
+            "path": "app/store.py",
+            "start_line": 26,
+            "end_line": 26,
+            "start_col": 9,
+            "end_col": 26
+          },
+          "extraction_method": "python_ast_state",
+          "summary": "app.store.ProductStore.__init__ init state:app.store.ProductStore._price_cache",
+          "resolution_status": "resolved",
+          "uncertainty": "Python reference aliasing is not tracked across arbitrary callers."
+        },
+        {
+          "revision_sha": "b3c74a7f27417b3d893dea27516206f4f3342a5d",
+          "branch": "XY",
+          "path": "app/store.py",
+          "location": {
+            "path": "app/store.py",
+            "start_line": 26,
+            "end_line": 26,
+            "start_col": 9,
+            "end_col": 26
+          },
+          "extraction_method": "python_ast_state",
+          "summary": "app.store.ProductStore.__init__ init state:app.store.ProductStore._price_cache",
+          "resolution_status": "resolved",
+          "uncertainty": "Python reference aliasing is not tracked across arbitrary callers."
+        }
+      ],
+      "uncertainty": "Scoped to static class/module identity; external aliasing untracked.",
+      "metadata": {}
+    },
+    {
+      "edge_id": "WRITES:sym:app.store.ProductStore.__init__->state_node:state:app.store.ProductStore.cache_hits",
+      "source_id": "sym:app.store.ProductStore.__init__",
+      "target_id": "state_node:state:app.store.ProductStore.cache_hits",
+      "edge_type": "WRITES",
+      "provenance": "statically_resolved",
+      "resolution_status": "resolved",
+      "revisions": [
+        "0107e8065e11928f90616fbbc822f4ac6fa2c893",
+        "1f1753025f35893df6b0a643ddf96b8d8291db8f",
+        "3c0cbf660c7a294e1c135924c36cc4159470f516",
+        "b3c74a7f27417b3d893dea27516206f4f3342a5d"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [
+        {
+          "revision_sha": "0107e8065e11928f90616fbbc822f4ac6fa2c893",
+          "branch": "B",
+          "path": "app/store.py",
+          "location": {
+            "path": "app/store.py",
+            "start_line": 24,
+            "end_line": 24,
+            "start_col": 9,
+            "end_col": 24
+          },
+          "extraction_method": "python_ast_state",
+          "summary": "app.store.ProductStore.__init__ init state:app.store.ProductStore.cache_hits",
+          "resolution_status": "resolved",
+          "uncertainty": "Python reference aliasing is not tracked across arbitrary callers."
+        },
+        {
+          "revision_sha": "3c0cbf660c7a294e1c135924c36cc4159470f516",
+          "branch": "X",
+          "path": "app/store.py",
+          "location": {
+            "path": "app/store.py",
+            "start_line": 24,
+            "end_line": 24,
+            "start_col": 9,
+            "end_col": 24
+          },
+          "extraction_method": "python_ast_state",
+          "summary": "app.store.ProductStore.__init__ init state:app.store.ProductStore.cache_hits",
+          "resolution_status": "resolved",
+          "uncertainty": "Python reference aliasing is not tracked across arbitrary callers."
+        },
+        {
+          "revision_sha": "b3c74a7f27417b3d893dea27516206f4f3342a5d",
+          "branch": "XY",
+          "path": "app/store.py",
+          "location": {
+            "path": "app/store.py",
+            "start_line": 24,
+            "end_line": 24,
+            "start_col": 9,
+            "end_col": 24
+          },
+          "extraction_method": "python_ast_state",
+          "summary": "app.store.ProductStore.__init__ init state:app.store.ProductStore.cache_hits",
+          "resolution_status": "resolved",
+          "uncertainty": "Python reference aliasing is not tracked across arbitrary callers."
+        },
+        {
+          "revision_sha": "1f1753025f35893df6b0a643ddf96b8d8291db8f",
+          "branch": "Y",
+          "path": "app/store.py",
+          "location": {
+            "path": "app/store.py",
+            "start_line": 24,
+            "end_line": 24,
+            "start_col": 9,
+            "end_col": 24
+          },
+          "extraction_method": "python_ast_state",
+          "summary": "app.store.ProductStore.__init__ init state:app.store.ProductStore.cache_hits",
+          "resolution_status": "resolved",
+          "uncertainty": "Python reference aliasing is not tracked across arbitrary callers."
+        }
+      ],
+      "uncertainty": "Scoped to static class/module identity; external aliasing untracked.",
+      "metadata": {}
+    },
+    {
+      "edge_id": "WRITES:sym:app.store.ProductStore.__init__->state_node:state:app.store.ProductStore.cache_misses",
+      "source_id": "sym:app.store.ProductStore.__init__",
+      "target_id": "state_node:state:app.store.ProductStore.cache_misses",
+      "edge_type": "WRITES",
+      "provenance": "statically_resolved",
+      "resolution_status": "resolved",
+      "revisions": [
+        "0107e8065e11928f90616fbbc822f4ac6fa2c893",
+        "1f1753025f35893df6b0a643ddf96b8d8291db8f",
+        "3c0cbf660c7a294e1c135924c36cc4159470f516",
+        "b3c74a7f27417b3d893dea27516206f4f3342a5d"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [
+        {
+          "revision_sha": "0107e8065e11928f90616fbbc822f4ac6fa2c893",
+          "branch": "B",
+          "path": "app/store.py",
+          "location": {
+            "path": "app/store.py",
+            "start_line": 25,
+            "end_line": 25,
+            "start_col": 9,
+            "end_col": 26
+          },
+          "extraction_method": "python_ast_state",
+          "summary": "app.store.ProductStore.__init__ init state:app.store.ProductStore.cache_misses",
+          "resolution_status": "resolved",
+          "uncertainty": "Python reference aliasing is not tracked across arbitrary callers."
+        },
+        {
+          "revision_sha": "3c0cbf660c7a294e1c135924c36cc4159470f516",
+          "branch": "X",
+          "path": "app/store.py",
+          "location": {
+            "path": "app/store.py",
+            "start_line": 25,
+            "end_line": 25,
+            "start_col": 9,
+            "end_col": 26
+          },
+          "extraction_method": "python_ast_state",
+          "summary": "app.store.ProductStore.__init__ init state:app.store.ProductStore.cache_misses",
+          "resolution_status": "resolved",
+          "uncertainty": "Python reference aliasing is not tracked across arbitrary callers."
+        },
+        {
+          "revision_sha": "b3c74a7f27417b3d893dea27516206f4f3342a5d",
+          "branch": "XY",
+          "path": "app/store.py",
+          "location": {
+            "path": "app/store.py",
+            "start_line": 25,
+            "end_line": 25,
+            "start_col": 9,
+            "end_col": 26
+          },
+          "extraction_method": "python_ast_state",
+          "summary": "app.store.ProductStore.__init__ init state:app.store.ProductStore.cache_misses",
+          "resolution_status": "resolved",
+          "uncertainty": "Python reference aliasing is not tracked across arbitrary callers."
+        },
+        {
+          "revision_sha": "1f1753025f35893df6b0a643ddf96b8d8291db8f",
+          "branch": "Y",
+          "path": "app/store.py",
+          "location": {
+            "path": "app/store.py",
+            "start_line": 25,
+            "end_line": 25,
+            "start_col": 9,
+            "end_col": 26
+          },
+          "extraction_method": "python_ast_state",
+          "summary": "app.store.ProductStore.__init__ init state:app.store.ProductStore.cache_misses",
+          "resolution_status": "resolved",
+          "uncertainty": "Python reference aliasing is not tracked across arbitrary callers."
+        }
+      ],
+      "uncertainty": "Scoped to static class/module identity; external aliasing untracked.",
+      "metadata": {}
+    },
+    {
+      "edge_id": "WRITES:sym:app.store.ProductStore.apply_bulk_adjustment->sql:sql_table:products",
+      "source_id": "sym:app.store.ProductStore.apply_bulk_adjustment",
+      "target_id": "sql:sql_table:products",
+      "edge_type": "WRITES",
+      "provenance": "statically_resolved",
+      "resolution_status": "resolved",
+      "revisions": [
+        "1f1753025f35893df6b0a643ddf96b8d8291db8f",
+        "b3c74a7f27417b3d893dea27516206f4f3342a5d"
+      ],
+      "branches": [
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [
+        {
+          "revision_sha": "b3c74a7f27417b3d893dea27516206f4f3342a5d",
+          "branch": "XY",
+          "path": "app/store.py",
+          "location": {
+            "path": "app/store.py",
+            "start_line": 63,
+            "end_line": 66,
+            "start_col": 15,
+            "end_col": 10
+          },
+          "extraction_method": "conservative_static_sql",
+          "summary": "UPDATE on sql_table:products (in_loop=False)",
+          "resolution_status": "resolved",
+          "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+        },
+        {
+          "revision_sha": "1f1753025f35893df6b0a643ddf96b8d8291db8f",
+          "branch": "Y",
+          "path": "app/store.py",
+          "location": {
+            "path": "app/store.py",
+            "start_line": 56,
+            "end_line": 59,
+            "start_col": 15,
+            "end_col": 10
+          },
+          "extraction_method": "conservative_static_sql",
+          "summary": "UPDATE on sql_table:products (in_loop=False)",
+          "resolution_status": "resolved",
+          "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+        }
+      ],
+      "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped.",
+      "metadata": {
+        "in_loop": false,
+        "operation": "UPDATE"
+      }
+    },
+    {
+      "edge_id": "WRITES:sym:app.store.ProductStore.update_price->sql:sql_table:products",
+      "source_id": "sym:app.store.ProductStore.update_price",
+      "target_id": "sql:sql_table:products",
+      "edge_type": "WRITES",
+      "provenance": "statically_resolved",
+      "resolution_status": "resolved",
+      "revisions": [
+        "0107e8065e11928f90616fbbc822f4ac6fa2c893",
+        "1f1753025f35893df6b0a643ddf96b8d8291db8f",
+        "3c0cbf660c7a294e1c135924c36cc4159470f516",
+        "b3c74a7f27417b3d893dea27516206f4f3342a5d"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [
+        {
+          "revision_sha": "0107e8065e11928f90616fbbc822f4ac6fa2c893",
+          "branch": "B",
+          "path": "app/store.py",
+          "location": {
+            "path": "app/store.py",
+            "start_line": 38,
+            "end_line": 41,
+            "start_col": 9,
+            "end_col": 10
+          },
+          "extraction_method": "conservative_static_sql",
+          "summary": "UPDATE on sql_table:products (in_loop=False)",
+          "resolution_status": "resolved",
+          "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+        },
+        {
+          "revision_sha": "3c0cbf660c7a294e1c135924c36cc4159470f516",
+          "branch": "X",
+          "path": "app/store.py",
+          "location": {
+            "path": "app/store.py",
+            "start_line": 44,
+            "end_line": 47,
+            "start_col": 9,
+            "end_col": 10
+          },
+          "extraction_method": "conservative_static_sql",
+          "summary": "UPDATE on sql_table:products (in_loop=False)",
+          "resolution_status": "resolved",
+          "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+        },
+        {
+          "revision_sha": "b3c74a7f27417b3d893dea27516206f4f3342a5d",
+          "branch": "XY",
+          "path": "app/store.py",
+          "location": {
+            "path": "app/store.py",
+            "start_line": 44,
+            "end_line": 47,
+            "start_col": 9,
+            "end_col": 10
+          },
+          "extraction_method": "conservative_static_sql",
+          "summary": "UPDATE on sql_table:products (in_loop=False)",
+          "resolution_status": "resolved",
+          "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+        },
+        {
+          "revision_sha": "1f1753025f35893df6b0a643ddf96b8d8291db8f",
+          "branch": "Y",
+          "path": "app/store.py",
+          "location": {
+            "path": "app/store.py",
+            "start_line": 38,
+            "end_line": 41,
+            "start_col": 9,
+            "end_col": 10
+          },
+          "extraction_method": "conservative_static_sql",
+          "summary": "UPDATE on sql_table:products (in_loop=False)",
+          "resolution_status": "resolved",
+          "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+        }
+      ],
+      "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped.",
+      "metadata": {
+        "in_loop": false,
+        "operation": "UPDATE"
+      }
+    }
+  ]
+}

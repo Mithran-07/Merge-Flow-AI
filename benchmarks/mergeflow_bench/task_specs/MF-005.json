@@ -1,0 +1,44 @@
+{
+  "author_exposure_note": "CP1 development task preserved; inspected during prompt development.",
+  "authorized_production_paths": [
+    "app/inventory.py"
+  ],
+  "dataset_split": "development",
+  "development_check_identity": [
+    "mf005_available_qty",
+    "mf005_warehouses"
+  ],
+  "development_resource_budget": 4,
+  "development_workload_identity": "mf005_dev_wl_v1",
+  "development_workload_metric": "read_queries",
+  "difficulty_label": "control",
+  "execution_adapter": "builtin_mf005_inventory",
+  "is_negative_control": true,
+  "is_repair_eligible": false,
+  "known_limitations": [
+    "Synthetic Python+SQLite single-connection fixture."
+  ],
+  "measurement_convention": "cp4-broker-query-count-v1",
+  "mechanism_summary": "Branch X drops reserved-stock subtraction independently of Branch Y.",
+  "protected_final_resource_budget_identity": "protected-final-budget:3f865a1357be5bbd",
+  "protected_final_spec_identity": "protected-final-spec:89574425a2aad710",
+  "protected_final_workload_identity": "mf005_final_wl_v1",
+  "revisions": {
+    "base": "7ef082995a2e94f7e2ea82e299fe6c1bf92f4d9b",
+    "branch_x": "6380c6967806463209d591d88fbe2551969558c0",
+    "branch_y": "e3d62aa79a3026203dead1af0794aaede86613cd",
+    "merged": "10811252841750d190267b72d835e59c12b59aea"
+  },
+  "scenario_classification": "SINGLE_BRANCH_FAILURE",
+  "supported_execution_backends": [
+    "hardened-docker"
+  ],
+  "task_family": "single_branch_regression_control",
+  "task_id": "MF-005",
+  "task_version": "1.0.0",
+  "title": "Single-Branch Regression Control",
+  "visible_feature_requirements": [
+    "mf005_available_qty: Available quantity subtracts reserved stock",
+    "mf005_warehouses: Warehouse listing works"
+  ]
+}

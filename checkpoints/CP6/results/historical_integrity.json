@@ -1,0 +1,9 @@
+{
+  "schema_version": "cp6-historical-integrity-v1",
+  "checked_files_count": 633,
+  "drifts_count": 0,
+  "missing_count": 0,
+  "zero_drift_verified": true,
+  "drifts": [],
+  "missing": []
+}

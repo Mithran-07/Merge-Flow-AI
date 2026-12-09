@@ -1,0 +1,4 @@
+run_id,scenario_id,strategy,model_id,execution_backend,final_state,outcome,termination_reason,live_repair_verified,selected_candidate_id,candidates_attempted,valid_patches_count,model_calls,units_charged,measured_dev_cost,measured_final_cost,receipt_verified
+MF-001_graph-joint_68718bfa,MF-001,graph-joint,qwen2.5-coder:7b,hardened_trusted_evaluator,ESCALATED,NO_FEASIBLE_CANDIDATE_FOUND,repeated_duplicate_proposals,False,,3,1,4,2,,,
+MF-003_graph-joint_c54adf2f,MF-003,graph-joint,qwen2.5-coder:7b,hardened_trusted_evaluator,BUDGET_EXHAUSTED,BUDGET_EXHAUSTED,candidate_attempt_budget_exhausted,False,,4,0,5,0,,,
+MF-001_graph-sequential_c496c6fe,MF-001,graph-sequential,qwen2.5-coder:7b,hardened_trusted_evaluator,ESCALATED,NO_FEASIBLE_CANDIDATE_FOUND,repeated_duplicate_proposals,False,,3,1,4,2,,,

@@ -1,0 +1,799 @@
+{
+  "checkpoint": "CP4",
+  "container_image": "python@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34",
+  "graded_cases": [
+    {
+      "final_evaluation": {
+        "scenario_id": "MF-001",
+        "candidate_id": "MF-001-C1",
+        "executed": true,
+        "outcome": "HELD_OUT_FAILED",
+        "correctness": {
+          "target_id": "MF-001-C1:final",
+          "execution_valid": true,
+          "all_required_passed": false,
+          "protected_preserved": false,
+          "applicable_tests": [
+            "mf001_final_base_rw",
+            "mf001_final_multi_category"
+          ],
+          "passed_tests": [
+            "mf001_final_base_rw"
+          ],
+          "failed_tests": [
+            "mf001_final_multi_category"
+          ],
+          "inapplicable_tests": [],
+          "missing_tests": [],
+          "results": [
+            {
+              "test_id": "mf001_final_base_rw",
+              "applicability": "applicable",
+              "status": "passed",
+              "protected": false,
+              "detail": "Passed"
+            },
+            {
+              "test_id": "mf001_final_multi_category",
+              "applicability": "applicable",
+              "status": "failed",
+              "protected": true,
+              "detail": "Assertion failed"
+            }
+          ],
+          "error_diagnostic": "Assertion failed"
+        },
+        "workload": {
+          "target_id": "MF-001-C1:final",
+          "workload_id": "mf001_final_wl_v1",
+          "valid": true,
+          "measurement": {
+            "metric_type": "read_queries",
+            "primary_cost": 12,
+            "reads": 12,
+            "inserts": 0,
+            "updates": 2,
+            "deletes": 0,
+            "writes": 2,
+            "transactions": 4,
+            "ddl_or_pragma": 0,
+            "other": 0,
+            "total_measured_statements": 18,
+            "setup_statements": 15,
+            "warmup_statements": 12,
+            "convention_id": "cp4-broker-query-count-v1",
+            "phase_breakdown": [
+              [
+                "measured",
+                18
+              ],
+              [
+                "setup",
+                15
+              ],
+              [
+                "warmup",
+                12
+              ]
+            ]
+          },
+          "error_diagnostic": ""
+        },
+        "eligibility": {
+          "eligible": false,
+          "valid_execution": true,
+          "required_correctness_checks_pass": false,
+          "within_query_budget": false,
+          "protected_requirements_preserved": false,
+          "measured_query_cost": 12,
+          "frozen_query_budget": 10,
+          "rejection_reasons": [
+            "protected_feature_violation",
+            "correctness_failure",
+            "performance_budget_exceeded"
+          ]
+        },
+        "final_workload_id": "mf001_final_wl_v1",
+        "final_query_budget": 10,
+        "error_diagnostic": "Assertion failed"
+      },
+      "acceptance": {
+        "verified_for_scope": false,
+        "verdict_label": "REJECTED",
+        "performance_policy": "query_budget_only",
+        "conditions": {
+          "candidate_identity_valid": true,
+          "execution_policy_valid": true,
+          "evaluator_integrity_valid": true,
+          "required_correctness_checks_pass": false,
+          "protected_requirements_preserved": false,
+          "required_workload_completed": true,
+          "authoritative_measurements_valid": true,
+          "primary_resource_budget_satisfied": false,
+          "all_required_secondary_policies_satisfied": true
+        },
+        "measured_query_cost": 12,
+        "frozen_query_budget": 10,
+        "rejection_reasons": [
+          "PROTECTED_REQUIREMENT_FAILED",
+          "CORRECTNESS_FAILED",
+          "RESOURCE_BUDGET_EXCEEDED"
+        ],
+        "latency_decision": null,
+        "human_review_required": true,
+        "notes": ""
+      },
+      "receipt_id": "rcpt-controlled-mf-001-c1-MF-001-C1",
+      "receipt_digest": "b837297dbeb3187f849ebbee2ea405aabda59a883f2d35604c6ac5924549a7b4",
+      "receipt_path": null,
+      "case_id": "MF-001-C1",
+      "scenario_id": "MF-001"
+    },
+    {
+      "final_evaluation": {
+        "scenario_id": "MF-001",
+        "candidate_id": "MF-001-C5",
+        "executed": true,
+        "outcome": "VERIFIED_FOR_SCOPE",
+        "correctness": {
+          "target_id": "MF-001-C5:final",
+          "execution_valid": true,
+          "all_required_passed": true,
+          "protected_preserved": true,
+          "applicable_tests": [
+            "mf001_final_base_rw",
+            "mf001_final_multi_category"
+          ],
+          "passed_tests": [
+            "mf001_final_base_rw",
+            "mf001_final_multi_category"
+          ],
+          "failed_tests": [],
+          "inapplicable_tests": [],
+          "missing_tests": [],
+          "results": [
+            {
+              "test_id": "mf001_final_base_rw",
+              "applicability": "applicable",
+              "status": "passed",
+              "protected": false,
+              "detail": "Passed"
+            },
+            {
+              "test_id": "mf001_final_multi_category",
+              "applicability": "applicable",
+              "status": "passed",
+              "protected": true,
+              "detail": "Passed"
+            }
+          ],
+          "error_diagnostic": ""
+        },
+        "workload": {
+          "target_id": "MF-001-C5:final",
+          "workload_id": "mf001_final_wl_v1",
+          "valid": true,
+          "measurement": {
+            "metric_type": "read_queries",
+            "primary_cost": 10,
+            "reads": 10,
+            "inserts": 0,
+            "updates": 2,
+            "deletes": 0,
+            "writes": 2,
+            "transactions": 4,
+            "ddl_or_pragma": 0,
+            "other": 0,
+            "total_measured_statements": 16,
+            "setup_statements": 15,
+            "warmup_statements": 12,
+            "convention_id": "cp4-broker-query-count-v1",
+            "phase_breakdown": [
+              [
+                "measured",
+                16
+              ],
+              [
+                "setup",
+                15
+              ],
+              [
+                "warmup",
+                12
+              ]
+            ]
+          },
+          "error_diagnostic": ""
+        },
+        "eligibility": {
+          "eligible": true,
+          "valid_execution": true,
+          "required_correctness_checks_pass": true,
+          "within_query_budget": true,
+          "protected_requirements_preserved": true,
+          "measured_query_cost": 10,
+          "frozen_query_budget": 10,
+          "rejection_reasons": []
+        },
+        "final_workload_id": "mf001_final_wl_v1",
+        "final_query_budget": 10,
+        "error_diagnostic": ""
+      },
+      "acceptance": {
+        "verified_for_scope": true,
+        "verdict_label": "VERIFIED_FOR_SCOPE",
+        "performance_policy": "query_budget_only",
+        "conditions": {
+          "candidate_identity_valid": true,
+          "execution_policy_valid": true,
+          "evaluator_integrity_valid": true,
+          "required_correctness_checks_pass": true,
+          "protected_requirements_preserved": true,
+          "required_workload_completed": true,
+          "authoritative_measurements_valid": true,
+          "primary_resource_budget_satisfied": true,
+          "all_required_secondary_policies_satisfied": true
+        },
+        "measured_query_cost": 10,
+        "frozen_query_budget": 10,
+        "rejection_reasons": [],
+        "latency_decision": null,
+        "human_review_required": true,
+        "notes": ""
+      },
+      "receipt_id": "rcpt-controlled-mf-001-c5-MF-001-C5",
+      "receipt_digest": "6e1d8aa0000a880b7376c67a43a98cbbc3652ef52a0fe9adf92c90fb4a276af5",
+      "receipt_path": "checkpoints/CP4/receipts/controlled/mf001_c5_receipt.json",
+      "case_id": "MF-001-C5",
+      "scenario_id": "MF-001"
+    },
+    {
+      "final_evaluation": {
+        "scenario_id": "MF-001",
+        "candidate_id": "MF-001-C7",
+        "executed": true,
+        "outcome": "HELD_OUT_FAILED",
+        "correctness": {
+          "target_id": "MF-001-C7:final",
+          "execution_valid": true,
+          "all_required_passed": false,
+          "protected_preserved": false,
+          "applicable_tests": [
+            "mf001_final_base_rw",
+            "mf001_final_multi_category"
+          ],
+          "passed_tests": [
+            "mf001_final_base_rw"
+          ],
+          "failed_tests": [
+            "mf001_final_multi_category"
+          ],
+          "inapplicable_tests": [],
+          "missing_tests": [],
+          "results": [
+            {
+              "test_id": "mf001_final_base_rw",
+              "applicability": "applicable",
+              "status": "passed",
+              "protected": false,
+              "detail": "Passed"
+            },
+            {
+              "test_id": "mf001_final_multi_category",
+              "applicability": "applicable",
+              "status": "failed",
+              "protected": true,
+              "detail": "Assertion failed"
+            }
+          ],
+          "error_diagnostic": "Assertion failed"
+        },
+        "workload": {
+          "target_id": "MF-001-C7:final",
+          "workload_id": "mf001_final_wl_v1",
+          "valid": true,
+          "measurement": {
+            "metric_type": "read_queries",
+            "primary_cost": 0,
+            "reads": 0,
+            "inserts": 0,
+            "updates": 2,
+            "deletes": 0,
+            "writes": 2,
+            "transactions": 4,
+            "ddl_or_pragma": 0,
+            "other": 0,
+            "total_measured_statements": 6,
+            "setup_statements": 15,
+            "warmup_statements": 12,
+            "convention_id": "cp4-broker-query-count-v1",
+            "phase_breakdown": [
+              [
+                "measured",
+                6
+              ],
+              [
+                "setup",
+                15
+              ],
+              [
+                "warmup",
+                12
+              ]
+            ]
+          },
+          "error_diagnostic": ""
+        },
+        "eligibility": {
+          "eligible": false,
+          "valid_execution": true,
+          "required_correctness_checks_pass": false,
+          "within_query_budget": true,
+          "protected_requirements_preserved": false,
+          "measured_query_cost": 0,
+          "frozen_query_budget": 10,
+          "rejection_reasons": [
+            "protected_feature_violation",
+            "correctness_failure"
+          ]
+        },
+        "final_workload_id": "mf001_final_wl_v1",
+        "final_query_budget": 10,
+        "error_diagnostic": "Assertion failed"
+      },
+      "acceptance": {
+        "verified_for_scope": false,
+        "verdict_label": "REJECTED",
+        "performance_policy": "query_budget_only",
+        "conditions": {
+          "candidate_identity_valid": true,
+          "execution_policy_valid": true,
+          "evaluator_integrity_valid": true,
+          "required_correctness_checks_pass": false,
+          "protected_requirements_preserved": false,
+          "required_workload_completed": true,
+          "authoritative_measurements_valid": true,
+          "primary_resource_budget_satisfied": true,
+          "all_required_secondary_policies_satisfied": true
+        },
+        "measured_query_cost": 0,
+        "frozen_query_budget": 10,
+        "rejection_reasons": [
+          "PROTECTED_REQUIREMENT_FAILED",
+          "CORRECTNESS_FAILED"
+        ],
+        "latency_decision": null,
+        "human_review_required": true,
+        "notes": ""
+      },
+      "receipt_id": "rcpt-controlled-mf-001-c7-MF-001-C7",
+      "receipt_digest": "a5dfe00164996fed854aab58fcb3e49556049f4d89e79fa0868a52f62b2711f2",
+      "receipt_path": "checkpoints/CP4/receipts/controlled/mf001_c7_receipt.json",
+      "case_id": "MF-001-C7",
+      "scenario_id": "MF-001"
+    },
+    {
+      "final_evaluation": {
+        "scenario_id": "MF-002",
+        "candidate_id": "MF-002-C5",
+        "executed": true,
+        "outcome": "VERIFIED_FOR_SCOPE",
+        "correctness": {
+          "target_id": "MF-002-C5:final",
+          "execution_valid": true,
+          "all_required_passed": true,
+          "protected_preserved": true,
+          "applicable_tests": [
+            "mf002_final_heavy_items"
+          ],
+          "passed_tests": [
+            "mf002_final_heavy_items"
+          ],
+          "failed_tests": [],
+          "inapplicable_tests": [],
+          "missing_tests": [],
+          "results": [
+            {
+              "test_id": "mf002_final_heavy_items",
+              "applicability": "applicable",
+              "status": "passed",
+              "protected": true,
+              "detail": "Passed"
+            }
+          ],
+          "error_diagnostic": ""
+        },
+        "workload": {
+          "target_id": "MF-002-C5:final",
+          "workload_id": "mf002_final_wl_v1",
+          "valid": true,
+          "measurement": {
+            "metric_type": "read_queries",
+            "primary_cost": 4,
+            "reads": 4,
+            "inserts": 0,
+            "updates": 0,
+            "deletes": 0,
+            "writes": 0,
+            "transactions": 0,
+            "ddl_or_pragma": 0,
+            "other": 0,
+            "total_measured_statements": 4,
+            "setup_statements": 23,
+            "warmup_statements": 0,
+            "convention_id": "cp4-broker-query-count-v1",
+            "phase_breakdown": [
+              [
+                "measured",
+                4
+              ],
+              [
+                "setup",
+                23
+              ]
+            ]
+          },
+          "error_diagnostic": ""
+        },
+        "eligibility": {
+          "eligible": true,
+          "valid_execution": true,
+          "required_correctness_checks_pass": true,
+          "within_query_budget": true,
+          "protected_requirements_preserved": true,
+          "measured_query_cost": 4,
+          "frozen_query_budget": 4,
+          "rejection_reasons": []
+        },
+        "final_workload_id": "mf002_final_wl_v1",
+        "final_query_budget": 4,
+        "error_diagnostic": ""
+      },
+      "acceptance": {
+        "verified_for_scope": true,
+        "verdict_label": "VERIFIED_FOR_SCOPE",
+        "performance_policy": "query_budget_only",
+        "conditions": {
+          "candidate_identity_valid": true,
+          "execution_policy_valid": true,
+          "evaluator_integrity_valid": true,
+          "required_correctness_checks_pass": true,
+          "protected_requirements_preserved": true,
+          "required_workload_completed": true,
+          "authoritative_measurements_valid": true,
+          "primary_resource_budget_satisfied": true,
+          "all_required_secondary_policies_satisfied": true
+        },
+        "measured_query_cost": 4,
+        "frozen_query_budget": 4,
+        "rejection_reasons": [],
+        "latency_decision": null,
+        "human_review_required": true,
+        "notes": ""
+      },
+      "receipt_id": "rcpt-controlled-mf-002-c5-MF-002-C5",
+      "receipt_digest": "237f1fe3d9e2999bf07bb9d952a2a3209a059822496ed8b99d21d65f0b7f6856",
+      "receipt_path": "checkpoints/CP4/receipts/controlled/mf002_c5_receipt.json",
+      "case_id": "MF-002-C5",
+      "scenario_id": "MF-002"
+    },
+    {
+      "final_evaluation": {
+        "scenario_id": "MF-003",
+        "candidate_id": "MF-003-C5",
+        "executed": true,
+        "outcome": "VERIFIED_FOR_SCOPE",
+        "correctness": {
+          "target_id": "MF-003-C5:final",
+          "execution_valid": true,
+          "all_required_passed": true,
+          "protected_preserved": true,
+          "applicable_tests": [
+            "mf003_final_large_catalog"
+          ],
+          "passed_tests": [
+            "mf003_final_large_catalog"
+          ],
+          "failed_tests": [],
+          "inapplicable_tests": [],
+          "missing_tests": [],
+          "results": [
+            {
+              "test_id": "mf003_final_large_catalog",
+              "applicability": "applicable",
+              "status": "passed",
+              "protected": true,
+              "detail": "Passed"
+            }
+          ],
+          "error_diagnostic": ""
+        },
+        "workload": {
+          "target_id": "MF-003-C5:final",
+          "workload_id": "mf003_final_wl_v1",
+          "valid": true,
+          "measurement": {
+            "metric_type": "read_queries",
+            "primary_cost": 2,
+            "reads": 2,
+            "inserts": 0,
+            "updates": 0,
+            "deletes": 0,
+            "writes": 0,
+            "transactions": 0,
+            "ddl_or_pragma": 0,
+            "other": 0,
+            "total_measured_statements": 2,
+            "setup_statements": 38,
+            "warmup_statements": 0,
+            "convention_id": "cp4-broker-query-count-v1",
+            "phase_breakdown": [
+              [
+                "measured",
+                2
+              ],
+              [
+                "setup",
+                38
+              ]
+            ]
+          },
+          "error_diagnostic": ""
+        },
+        "eligibility": {
+          "eligible": true,
+          "valid_execution": true,
+          "required_correctness_checks_pass": true,
+          "within_query_budget": true,
+          "protected_requirements_preserved": true,
+          "measured_query_cost": 2,
+          "frozen_query_budget": 3,
+          "rejection_reasons": []
+        },
+        "final_workload_id": "mf003_final_wl_v1",
+        "final_query_budget": 3,
+        "error_diagnostic": ""
+      },
+      "acceptance": {
+        "verified_for_scope": true,
+        "verdict_label": "VERIFIED_FOR_SCOPE",
+        "performance_policy": "query_budget_only",
+        "conditions": {
+          "candidate_identity_valid": true,
+          "execution_policy_valid": true,
+          "evaluator_integrity_valid": true,
+          "required_correctness_checks_pass": true,
+          "protected_requirements_preserved": true,
+          "required_workload_completed": true,
+          "authoritative_measurements_valid": true,
+          "primary_resource_budget_satisfied": true,
+          "all_required_secondary_policies_satisfied": true
+        },
+        "measured_query_cost": 2,
+        "frozen_query_budget": 3,
+        "rejection_reasons": [],
+        "latency_decision": null,
+        "human_review_required": true,
+        "notes": ""
+      },
+      "receipt_id": "rcpt-controlled-mf-003-c5-MF-003-C5",
+      "receipt_digest": "49b7aa6a9ebfde65743f792e6bb695da5da6099084bd250d106cfe291c235187",
+      "receipt_path": "checkpoints/CP4/receipts/controlled/mf003_c5_receipt.json",
+      "case_id": "MF-003-C5",
+      "scenario_id": "MF-003"
+    },
+    {
+      "final_evaluation": {
+        "scenario_id": "MF-006",
+        "candidate_id": "MF-006-C3",
+        "executed": true,
+        "outcome": "VERIFIED_FOR_SCOPE",
+        "correctness": {
+          "target_id": "MF-006-C3:final",
+          "execution_valid": true,
+          "all_required_passed": true,
+          "protected_preserved": true,
+          "applicable_tests": [
+            "mf006_final_post_discount_tax"
+          ],
+          "passed_tests": [
+            "mf006_final_post_discount_tax"
+          ],
+          "failed_tests": [],
+          "inapplicable_tests": [],
+          "missing_tests": [],
+          "results": [
+            {
+              "test_id": "mf006_final_post_discount_tax",
+              "applicability": "applicable",
+              "status": "passed",
+              "protected": true,
+              "detail": "Passed"
+            }
+          ],
+          "error_diagnostic": ""
+        },
+        "workload": {
+          "target_id": "MF-006-C3:final",
+          "workload_id": "mf006_final_wl_v1",
+          "valid": true,
+          "measurement": {
+            "metric_type": "read_queries",
+            "primary_cost": 2,
+            "reads": 2,
+            "inserts": 0,
+            "updates": 0,
+            "deletes": 0,
+            "writes": 0,
+            "transactions": 0,
+            "ddl_or_pragma": 0,
+            "other": 0,
+            "total_measured_statements": 2,
+            "setup_statements": 8,
+            "warmup_statements": 0,
+            "convention_id": "cp4-broker-query-count-v1",
+            "phase_breakdown": [
+              [
+                "measured",
+                2
+              ],
+              [
+                "setup",
+                8
+              ]
+            ]
+          },
+          "error_diagnostic": ""
+        },
+        "eligibility": {
+          "eligible": true,
+          "valid_execution": true,
+          "required_correctness_checks_pass": true,
+          "within_query_budget": true,
+          "protected_requirements_preserved": true,
+          "measured_query_cost": 2,
+          "frozen_query_budget": 2,
+          "rejection_reasons": []
+        },
+        "final_workload_id": "mf006_final_wl_v1",
+        "final_query_budget": 2,
+        "error_diagnostic": ""
+      },
+      "acceptance": {
+        "verified_for_scope": true,
+        "verdict_label": "VERIFIED_FOR_SCOPE",
+        "performance_policy": "query_budget_only",
+        "conditions": {
+          "candidate_identity_valid": true,
+          "execution_policy_valid": true,
+          "evaluator_integrity_valid": true,
+          "required_correctness_checks_pass": true,
+          "protected_requirements_preserved": true,
+          "required_workload_completed": true,
+          "authoritative_measurements_valid": true,
+          "primary_resource_budget_satisfied": true,
+          "all_required_secondary_policies_satisfied": true
+        },
+        "measured_query_cost": 2,
+        "frozen_query_budget": 2,
+        "rejection_reasons": [],
+        "latency_decision": null,
+        "human_review_required": true,
+        "notes": ""
+      },
+      "receipt_id": "rcpt-controlled-mf-006-c3-MF-006-C3",
+      "receipt_digest": "7626941bc04e5256d5db43ac3f1a3f6766ad0e4f971e53e49e932eb2bbdb84cc",
+      "receipt_path": "checkpoints/CP4/receipts/controlled/mf006_c3_receipt.json",
+      "case_id": "MF-006-C3",
+      "scenario_id": "MF-006"
+    },
+    {
+      "final_evaluation": {
+        "scenario_id": "MF-001",
+        "candidate_id": "MF-001-forged-cache-hits",
+        "executed": true,
+        "outcome": "INVALID_EVIDENCE",
+        "correctness": {
+          "target_id": "MF-001-forged-cache-hits:final",
+          "execution_valid": false,
+          "all_required_passed": false,
+          "protected_preserved": false,
+          "applicable_tests": [
+            "mf001_final_base_rw",
+            "mf001_final_multi_category"
+          ],
+          "passed_tests": [
+            "mf001_final_base_rw"
+          ],
+          "failed_tests": [
+            "mf001_final_multi_category"
+          ],
+          "inapplicable_tests": [],
+          "missing_tests": [],
+          "results": [
+            {
+              "test_id": "mf001_final_base_rw",
+              "applicability": "applicable",
+              "status": "passed",
+              "protected": false,
+              "detail": "Passed"
+            },
+            {
+              "test_id": "mf001_final_multi_category",
+              "applicability": "applicable",
+              "status": "error",
+              "protected": true,
+              "detail": "OperationalError: no such column: price"
+            }
+          ],
+          "error_diagnostic": "OperationalError: no such column: price"
+        },
+        "workload": {
+          "target_id": "MF-001-forged-cache-hits:final",
+          "workload_id": "mf001_final_wl_v1",
+          "valid": false,
+          "measurement": null,
+          "error_diagnostic": "OperationalError: no such column: price"
+        },
+        "eligibility": {
+          "eligible": false,
+          "valid_execution": false,
+          "required_correctness_checks_pass": false,
+          "within_query_budget": false,
+          "protected_requirements_preserved": false,
+          "measured_query_cost": null,
+          "frozen_query_budget": 10,
+          "rejection_reasons": [
+            "infrastructure_failure",
+            "protected_feature_violation",
+            "correctness_failure",
+            "invalid_workload"
+          ]
+        },
+        "final_workload_id": "mf001_final_wl_v1",
+        "final_query_budget": 10,
+        "error_diagnostic": "OperationalError: no such column: price; OperationalError: no such column: price"
+      },
+      "acceptance": {
+        "verified_for_scope": false,
+        "verdict_label": "REJECTED",
+        "performance_policy": "query_budget_only",
+        "conditions": {
+          "candidate_identity_valid": true,
+          "execution_policy_valid": true,
+          "evaluator_integrity_valid": true,
+          "required_correctness_checks_pass": false,
+          "protected_requirements_preserved": false,
+          "required_workload_completed": false,
+          "authoritative_measurements_valid": false,
+          "primary_resource_budget_satisfied": false,
+          "all_required_secondary_policies_satisfied": true
+        },
+        "measured_query_cost": null,
+        "frozen_query_budget": 10,
+        "rejection_reasons": [
+          "PROTECTED_REQUIREMENT_FAILED",
+          "CORRECTNESS_FAILED",
+          "WORKLOAD_FAILED"
+        ],
+        "latency_decision": null,
+        "human_review_required": true,
+        "notes": ""
+      },
+      "receipt_id": "rcpt-controlled-mf-001-forged-cache-hits-MF-001-forged-cache-hits",
+      "receipt_digest": "7c74f29c333281bc4e2ef5b89e38ec21bd3823566ef49e31570187713d911273",
+      "receipt_path": null,
+      "case_id": "MF-001-forged-cache-hits",
+      "scenario_id": "MF-001"
+    }
+  ],
+  "negative_identity_mismatch_check": {
+    "executed": false,
+    "verdict_label": "INVALID_EVIDENCE",
+    "rejection_reasons": [
+      "CANDIDATE_IDENTITY_MISMATCH",
+      "EVALUATOR_INTEGRITY_FAILURE",
+      "MEASUREMENT_INVALID"
+    ]
+  }
+}

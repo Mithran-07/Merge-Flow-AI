@@ -1,0 +1,1436 @@
+{
+  "schema_version": "cp2-graph-v1",
+  "representation": "unified_revision_aware_directed_graph",
+  "summary": {
+    "node_count": 20,
+    "edge_count": 21,
+    "removed_in_branch_edge_count": 1,
+    "nodes_by_type": {
+      "BRANCH_CHANGE": 2,
+      "FILE": 1,
+      "MODULE": 3,
+      "REVISION": 4,
+      "SHARED_STATE": 1,
+      "SQL_RESOURCE": 2,
+      "SYMBOL": 7
+    },
+    "edges_by_type": {
+      "CALLS": 3,
+      "CHANGES": 5,
+      "CONTAINS": 7,
+      "DEFINES": 1,
+      "IMPORTS": 2,
+      "READS": 2,
+      "WRITES": 1
+    },
+    "edges_by_provenance": {
+      "direct_ast_or_git": 13,
+      "statically_resolved": 8
+    }
+  },
+  "nodes": [
+    {
+      "node_id": "branch_change:X",
+      "node_type": "BRANCH_CHANGE",
+      "label": "Branch X Changes",
+      "revisions": [
+        "58326bc577ebd679771552cfaa8585f4872e2fb9"
+      ],
+      "branches": [
+        "X"
+      ],
+      "path": null,
+      "location": null,
+      "resolution_status": "resolved",
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "node_id": "branch_change:Y",
+      "node_type": "BRANCH_CHANGE",
+      "label": "Branch Y Changes",
+      "revisions": [
+        "1c925b7b3fd190c7c293249c480a1e4a3a827b5e"
+      ],
+      "branches": [
+        "Y"
+      ],
+      "path": null,
+      "location": null,
+      "resolution_status": "resolved",
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "node_id": "file:app/checkout.py",
+      "node_type": "FILE",
+      "label": "app/checkout.py",
+      "revisions": [
+        "0e3f3ba465e3c4e234cb40f7cc92a66b4334f4df",
+        "1c925b7b3fd190c7c293249c480a1e4a3a827b5e",
+        "58326bc577ebd679771552cfaa8585f4872e2fb9",
+        "93a6e59df02944000857fe1b55b5b6e1c7adbf27"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "path": "app/checkout.py",
+      "location": null,
+      "resolution_status": "resolved",
+      "uncertainty": "",
+      "metadata": {
+        "change_type": "modified",
+        "is_binary": false
+      }
+    },
+    {
+      "node_id": "mod:__future__.annotations",
+      "node_type": "MODULE",
+      "label": "__future__.annotations",
+      "revisions": [
+        "0e3f3ba465e3c4e234cb40f7cc92a66b4334f4df",
+        "1c925b7b3fd190c7c293249c480a1e4a3a827b5e",
+        "58326bc577ebd679771552cfaa8585f4872e2fb9",
+        "93a6e59df02944000857fe1b55b5b6e1c7adbf27"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "path": null,
+      "location": null,
+      "resolution_status": "external",
+      "uncertainty": "External library import boundary (not parsed statically).",
+      "metadata": {}
+    },
+    {
+      "node_id": "mod:app.checkout",
+      "node_type": "MODULE",
+      "label": "app.checkout",
+      "revisions": [
+        "0e3f3ba465e3c4e234cb40f7cc92a66b4334f4df",
+        "1c925b7b3fd190c7c293249c480a1e4a3a827b5e",
+        "58326bc577ebd679771552cfaa8585f4872e2fb9",
+        "93a6e59df02944000857fe1b55b5b6e1c7adbf27"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "path": "app/checkout.py",
+      "location": null,
+      "resolution_status": "resolved",
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "node_id": "mod:sqlite3",
+      "node_type": "MODULE",
+      "label": "sqlite3",
+      "revisions": [
+        "0e3f3ba465e3c4e234cb40f7cc92a66b4334f4df",
+        "1c925b7b3fd190c7c293249c480a1e4a3a827b5e",
+        "58326bc577ebd679771552cfaa8585f4872e2fb9",
+        "93a6e59df02944000857fe1b55b5b6e1c7adbf27"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "path": null,
+      "location": null,
+      "resolution_status": "external",
+      "uncertainty": "External library import boundary (not parsed statically).",
+      "metadata": {}
+    },
+    {
+      "node_id": "rev:B:93a6e59df029",
+      "node_type": "REVISION",
+      "label": "B@93a6e59df029",
+      "revisions": [
+        "93a6e59df02944000857fe1b55b5b6e1c7adbf27"
+      ],
+      "branches": [
+        "B"
+      ],
+      "path": null,
+      "location": null,
+      "resolution_status": "resolved",
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "node_id": "rev:X:58326bc577eb",
+      "node_type": "REVISION",
+      "label": "X@58326bc577eb",
+      "revisions": [
+        "58326bc577ebd679771552cfaa8585f4872e2fb9"
+      ],
+      "branches": [
+        "X"
+      ],
+      "path": null,
+      "location": null,
+      "resolution_status": "resolved",
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "node_id": "rev:XY:0e3f3ba465e3",
+      "node_type": "REVISION",
+      "label": "XY@0e3f3ba465e3",
+      "revisions": [
+        "0e3f3ba465e3c4e234cb40f7cc92a66b4334f4df"
+      ],
+      "branches": [
+        "XY"
+      ],
+      "path": null,
+      "location": null,
+      "resolution_status": "resolved",
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "node_id": "rev:Y:1c925b7b3fd1",
+      "node_type": "REVISION",
+      "label": "Y@1c925b7b3fd1",
+      "revisions": [
+        "1c925b7b3fd190c7c293249c480a1e4a3a827b5e"
+      ],
+      "branches": [
+        "Y"
+      ],
+      "path": null,
+      "location": null,
+      "resolution_status": "resolved",
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "node_id": "sql:sql_table:discounts",
+      "node_type": "SQL_RESOURCE",
+      "label": "sql_table:discounts",
+      "revisions": [
+        "0e3f3ba465e3c4e234cb40f7cc92a66b4334f4df",
+        "58326bc577ebd679771552cfaa8585f4872e2fb9"
+      ],
+      "branches": [
+        "X",
+        "XY"
+      ],
+      "path": null,
+      "location": null,
+      "resolution_status": "resolved",
+      "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped.",
+      "metadata": {
+        "database_context": "unresolved_connection:self.conn"
+      }
+    },
+    {
+      "node_id": "sql:sql_table:tax_rates",
+      "node_type": "SQL_RESOURCE",
+      "label": "sql_table:tax_rates",
+      "revisions": [
+        "0e3f3ba465e3c4e234cb40f7cc92a66b4334f4df",
+        "1c925b7b3fd190c7c293249c480a1e4a3a827b5e"
+      ],
+      "branches": [
+        "XY",
+        "Y"
+      ],
+      "path": null,
+      "location": null,
+      "resolution_status": "resolved",
+      "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped.",
+      "metadata": {
+        "database_context": "unresolved_connection:self.conn"
+      }
+    },
+    {
+      "node_id": "state_node:state:app.checkout.CheckoutService.conn",
+      "node_type": "SHARED_STATE",
+      "label": "state:app.checkout.CheckoutService.conn",
+      "revisions": [
+        "93a6e59df02944000857fe1b55b5b6e1c7adbf27"
+      ],
+      "branches": [
+        "B"
+      ],
+      "path": null,
+      "location": null,
+      "resolution_status": "resolved",
+      "uncertainty": "Scoped to static class/module identity; external aliasing untracked.",
+      "metadata": {}
+    },
+    {
+      "node_id": "sym:app.checkout.CheckoutService",
+      "node_type": "SYMBOL",
+      "label": "app.checkout.CheckoutService",
+      "revisions": [
+        "0e3f3ba465e3c4e234cb40f7cc92a66b4334f4df",
+        "1c925b7b3fd190c7c293249c480a1e4a3a827b5e",
+        "58326bc577ebd679771552cfaa8585f4872e2fb9",
+        "93a6e59df02944000857fe1b55b5b6e1c7adbf27"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "path": "app/checkout.py",
+      "location": {
+        "path": "app/checkout.py",
+        "start_line": 28,
+        "end_line": 45,
+        "start_col": 1,
+        "end_col": 77
+      },
+      "resolution_status": "resolved",
+      "uncertainty": "",
+      "metadata": {
+        "kind": "class"
+      }
+    },
+    {
+      "node_id": "sym:app.checkout.CheckoutService.__init__",
+      "node_type": "SYMBOL",
+      "label": "app.checkout.CheckoutService.__init__",
+      "revisions": [
+        "0e3f3ba465e3c4e234cb40f7cc92a66b4334f4df",
+        "1c925b7b3fd190c7c293249c480a1e4a3a827b5e",
+        "58326bc577ebd679771552cfaa8585f4872e2fb9",
+        "93a6e59df02944000857fe1b55b5b6e1c7adbf27"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "path": "app/checkout.py",
+      "location": {
+        "path": "app/checkout.py",
+        "start_line": 29,
+        "end_line": 30,
+        "start_col": 5,
+        "end_col": 25
+      },
+      "resolution_status": "resolved",
+      "uncertainty": "",
+      "metadata": {
+        "kind": "method"
+      }
+    },
+    {
+      "node_id": "sym:app.checkout.CheckoutService._add_tax",
+      "node_type": "SYMBOL",
+      "label": "app.checkout.CheckoutService._add_tax",
+      "revisions": [
+        "0e3f3ba465e3c4e234cb40f7cc92a66b4334f4df",
+        "1c925b7b3fd190c7c293249c480a1e4a3a827b5e",
+        "58326bc577ebd679771552cfaa8585f4872e2fb9",
+        "93a6e59df02944000857fe1b55b5b6e1c7adbf27"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "path": "app/checkout.py",
+      "location": {
+        "path": "app/checkout.py",
+        "start_line": 44,
+        "end_line": 45,
+        "start_col": 5,
+        "end_col": 77
+      },
+      "resolution_status": "resolved",
+      "uncertainty": "",
+      "metadata": {
+        "change_kind": "modified",
+        "kind": "method"
+      }
+    },
+    {
+      "node_id": "sym:app.checkout.CheckoutService._compute_discount_amount",
+      "node_type": "SYMBOL",
+      "label": "app.checkout.CheckoutService._compute_discount_amount",
+      "revisions": [
+        "0e3f3ba465e3c4e234cb40f7cc92a66b4334f4df",
+        "1c925b7b3fd190c7c293249c480a1e4a3a827b5e",
+        "58326bc577ebd679771552cfaa8585f4872e2fb9",
+        "93a6e59df02944000857fe1b55b5b6e1c7adbf27"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "path": "app/checkout.py",
+      "location": {
+        "path": "app/checkout.py",
+        "start_line": 32,
+        "end_line": 33,
+        "start_col": 5,
+        "end_col": 17
+      },
+      "resolution_status": "resolved",
+      "uncertainty": "",
+      "metadata": {
+        "change_kind": "modified",
+        "kind": "method"
+      }
+    },
+    {
+      "node_id": "sym:app.checkout.CheckoutService._get_tax_rate_pct",
+      "node_type": "SYMBOL",
+      "label": "app.checkout.CheckoutService._get_tax_rate_pct",
+      "revisions": [
+        "0e3f3ba465e3c4e234cb40f7cc92a66b4334f4df",
+        "1c925b7b3fd190c7c293249c480a1e4a3a827b5e",
+        "58326bc577ebd679771552cfaa8585f4872e2fb9",
+        "93a6e59df02944000857fe1b55b5b6e1c7adbf27"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "path": "app/checkout.py",
+      "location": {
+        "path": "app/checkout.py",
+        "start_line": 35,
+        "end_line": 36,
+        "start_col": 5,
+        "end_col": 17
+      },
+      "resolution_status": "resolved",
+      "uncertainty": "",
+      "metadata": {
+        "change_kind": "modified",
+        "kind": "method"
+      }
+    },
+    {
+      "node_id": "sym:app.checkout.CheckoutService.calculate_total",
+      "node_type": "SYMBOL",
+      "label": "app.checkout.CheckoutService.calculate_total",
+      "revisions": [
+        "0e3f3ba465e3c4e234cb40f7cc92a66b4334f4df",
+        "1c925b7b3fd190c7c293249c480a1e4a3a827b5e",
+        "58326bc577ebd679771552cfaa8585f4872e2fb9",
+        "93a6e59df02944000857fe1b55b5b6e1c7adbf27"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "path": "app/checkout.py",
+      "location": {
+        "path": "app/checkout.py",
+        "start_line": 38,
+        "end_line": 42,
+        "start_col": 5,
+        "end_col": 63
+      },
+      "resolution_status": "resolved",
+      "uncertainty": "",
+      "metadata": {
+        "kind": "method"
+      }
+    },
+    {
+      "node_id": "sym:app.checkout.init_schema",
+      "node_type": "SYMBOL",
+      "label": "app.checkout.init_schema",
+      "revisions": [
+        "0e3f3ba465e3c4e234cb40f7cc92a66b4334f4df",
+        "1c925b7b3fd190c7c293249c480a1e4a3a827b5e",
+        "58326bc577ebd679771552cfaa8585f4872e2fb9",
+        "93a6e59df02944000857fe1b55b5b6e1c7adbf27"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "path": "app/checkout.py",
+      "location": {
+        "path": "app/checkout.py",
+        "start_line": 8,
+        "end_line": 25,
+        "start_col": 1,
+        "end_col": 18
+      },
+      "resolution_status": "resolved",
+      "uncertainty": "",
+      "metadata": {
+        "kind": "function"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "edge_id": "CALLS:sym:app.checkout.CheckoutService.calculate_total->sym:app.checkout.CheckoutService._add_tax",
+      "source_id": "sym:app.checkout.CheckoutService.calculate_total",
+      "target_id": "sym:app.checkout.CheckoutService._add_tax",
+      "edge_type": "CALLS",
+      "provenance": "statically_resolved",
+      "resolution_status": "resolved",
+      "revisions": [
+        "0e3f3ba465e3c4e234cb40f7cc92a66b4334f4df",
+        "1c925b7b3fd190c7c293249c480a1e4a3a827b5e",
+        "58326bc577ebd679771552cfaa8585f4872e2fb9",
+        "93a6e59df02944000857fe1b55b5b6e1c7adbf27"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [
+        {
+          "revision_sha": "93a6e59df02944000857fe1b55b5b6e1c7adbf27",
+          "branch": "B",
+          "path": "app/checkout.py",
+          "location": {
+            "path": "app/checkout.py",
+            "start_line": 42,
+            "end_line": 42,
+            "start_col": 16,
+            "end_col": 63
+          },
+          "extraction_method": "python_ast_call",
+          "summary": "app.checkout.CheckoutService.calculate_total calls app.checkout.CheckoutService._add_tax",
+          "resolution_status": "resolved",
+          "uncertainty": ""
+        },
+        {
+          "revision_sha": "58326bc577ebd679771552cfaa8585f4872e2fb9",
+          "branch": "X",
+          "path": "app/checkout.py",
+          "location": {
+            "path": "app/checkout.py",
+            "start_line": 44,
+            "end_line": 44,
+            "start_col": 16,
+            "end_col": 63
+          },
+          "extraction_method": "python_ast_call",
+          "summary": "app.checkout.CheckoutService.calculate_total calls app.checkout.CheckoutService._add_tax",
+          "resolution_status": "resolved",
+          "uncertainty": ""
+        },
+        {
+          "revision_sha": "0e3f3ba465e3c4e234cb40f7cc92a66b4334f4df",
+          "branch": "XY",
+          "path": "app/checkout.py",
+          "location": {
+            "path": "app/checkout.py",
+            "start_line": 47,
+            "end_line": 47,
+            "start_col": 16,
+            "end_col": 63
+          },
+          "extraction_method": "python_ast_call",
+          "summary": "app.checkout.CheckoutService.calculate_total calls app.checkout.CheckoutService._add_tax",
+          "resolution_status": "resolved",
+          "uncertainty": ""
+        },
+        {
+          "revision_sha": "1c925b7b3fd190c7c293249c480a1e4a3a827b5e",
+          "branch": "Y",
+          "path": "app/checkout.py",
+          "location": {
+            "path": "app/checkout.py",
+            "start_line": 45,
+            "end_line": 45,
+            "start_col": 16,
+            "end_col": 63
+          },
+          "extraction_method": "python_ast_call",
+          "summary": "app.checkout.CheckoutService.calculate_total calls app.checkout.CheckoutService._add_tax",
+          "resolution_status": "resolved",
+          "uncertainty": ""
+        }
+      ],
+      "uncertainty": "",
+      "metadata": {
+        "in_loop": false
+      }
+    },
+    {
+      "edge_id": "CALLS:sym:app.checkout.CheckoutService.calculate_total->sym:app.checkout.CheckoutService._compute_discount_amount",
+      "source_id": "sym:app.checkout.CheckoutService.calculate_total",
+      "target_id": "sym:app.checkout.CheckoutService._compute_discount_amount",
+      "edge_type": "CALLS",
+      "provenance": "statically_resolved",
+      "resolution_status": "resolved",
+      "revisions": [
+        "0e3f3ba465e3c4e234cb40f7cc92a66b4334f4df",
+        "1c925b7b3fd190c7c293249c480a1e4a3a827b5e",
+        "58326bc577ebd679771552cfaa8585f4872e2fb9",
+        "93a6e59df02944000857fe1b55b5b6e1c7adbf27"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [
+        {
+          "revision_sha": "93a6e59df02944000857fe1b55b5b6e1c7adbf27",
+          "branch": "B",
+          "path": "app/checkout.py",
+          "location": {
+            "path": "app/checkout.py",
+            "start_line": 39,
+            "end_line": 39,
+            "start_col": 20,
+            "end_col": 70
+          },
+          "extraction_method": "python_ast_call",
+          "summary": "app.checkout.CheckoutService.calculate_total calls app.checkout.CheckoutService._compute_discount_amount",
+          "resolution_status": "resolved",
+          "uncertainty": ""
+        },
+        {
+          "revision_sha": "58326bc577ebd679771552cfaa8585f4872e2fb9",
+          "branch": "X",
+          "path": "app/checkout.py",
+          "location": {
+            "path": "app/checkout.py",
+            "start_line": 41,
+            "end_line": 41,
+            "start_col": 20,
+            "end_col": 70
+          },
+          "extraction_method": "python_ast_call",
+          "summary": "app.checkout.CheckoutService.calculate_total calls app.checkout.CheckoutService._compute_discount_amount",
+          "resolution_status": "resolved",
+          "uncertainty": ""
+        },
+        {
+          "revision_sha": "0e3f3ba465e3c4e234cb40f7cc92a66b4334f4df",
+          "branch": "XY",
+          "path": "app/checkout.py",
+          "location": {
+            "path": "app/checkout.py",
+            "start_line": 44,
+            "end_line": 44,
+            "start_col": 20,
+            "end_col": 70
+          },
+          "extraction_method": "python_ast_call",
+          "summary": "app.checkout.CheckoutService.calculate_total calls app.checkout.CheckoutService._compute_discount_amount",
+          "resolution_status": "resolved",
+          "uncertainty": ""
+        },
+        {
+          "revision_sha": "1c925b7b3fd190c7c293249c480a1e4a3a827b5e",
+          "branch": "Y",
+          "path": "app/checkout.py",
+          "location": {
+            "path": "app/checkout.py",
+            "start_line": 42,
+            "end_line": 42,
+            "start_col": 20,
+            "end_col": 70
+          },
+          "extraction_method": "python_ast_call",
+          "summary": "app.checkout.CheckoutService.calculate_total calls app.checkout.CheckoutService._compute_discount_amount",
+          "resolution_status": "resolved",
+          "uncertainty": ""
+        }
+      ],
+      "uncertainty": "",
+      "metadata": {
+        "in_loop": false
+      }
+    },
+    {
+      "edge_id": "CALLS:sym:app.checkout.CheckoutService.calculate_total->sym:app.checkout.CheckoutService._get_tax_rate_pct",
+      "source_id": "sym:app.checkout.CheckoutService.calculate_total",
+      "target_id": "sym:app.checkout.CheckoutService._get_tax_rate_pct",
+      "edge_type": "CALLS",
+      "provenance": "statically_resolved",
+      "resolution_status": "resolved",
+      "revisions": [
+        "0e3f3ba465e3c4e234cb40f7cc92a66b4334f4df",
+        "1c925b7b3fd190c7c293249c480a1e4a3a827b5e",
+        "58326bc577ebd679771552cfaa8585f4872e2fb9",
+        "93a6e59df02944000857fe1b55b5b6e1c7adbf27"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [
+        {
+          "revision_sha": "93a6e59df02944000857fe1b55b5b6e1c7adbf27",
+          "branch": "B",
+          "path": "app/checkout.py",
+          "location": {
+            "path": "app/checkout.py",
+            "start_line": 41,
+            "end_line": 41,
+            "start_col": 16,
+            "end_col": 46
+          },
+          "extraction_method": "python_ast_call",
+          "summary": "app.checkout.CheckoutService.calculate_total calls app.checkout.CheckoutService._get_tax_rate_pct",
+          "resolution_status": "resolved",
+          "uncertainty": ""
+        },
+        {
+          "revision_sha": "58326bc577ebd679771552cfaa8585f4872e2fb9",
+          "branch": "X",
+          "path": "app/checkout.py",
+          "location": {
+            "path": "app/checkout.py",
+            "start_line": 43,
+            "end_line": 43,
+            "start_col": 16,
+            "end_col": 46
+          },
+          "extraction_method": "python_ast_call",
+          "summary": "app.checkout.CheckoutService.calculate_total calls app.checkout.CheckoutService._get_tax_rate_pct",
+          "resolution_status": "resolved",
+          "uncertainty": ""
+        },
+        {
+          "revision_sha": "0e3f3ba465e3c4e234cb40f7cc92a66b4334f4df",
+          "branch": "XY",
+          "path": "app/checkout.py",
+          "location": {
+            "path": "app/checkout.py",
+            "start_line": 46,
+            "end_line": 46,
+            "start_col": 16,
+            "end_col": 46
+          },
+          "extraction_method": "python_ast_call",
+          "summary": "app.checkout.CheckoutService.calculate_total calls app.checkout.CheckoutService._get_tax_rate_pct",
+          "resolution_status": "resolved",
+          "uncertainty": ""
+        },
+        {
+          "revision_sha": "1c925b7b3fd190c7c293249c480a1e4a3a827b5e",
+          "branch": "Y",
+          "path": "app/checkout.py",
+          "location": {
+            "path": "app/checkout.py",
+            "start_line": 44,
+            "end_line": 44,
+            "start_col": 16,
+            "end_col": 46
+          },
+          "extraction_method": "python_ast_call",
+          "summary": "app.checkout.CheckoutService.calculate_total calls app.checkout.CheckoutService._get_tax_rate_pct",
+          "resolution_status": "resolved",
+          "uncertainty": ""
+        }
+      ],
+      "uncertainty": "",
+      "metadata": {
+        "in_loop": false
+      }
+    },
+    {
+      "edge_id": "CHANGES:branch_change:X->file:app/checkout.py",
+      "source_id": "branch_change:X",
+      "target_id": "file:app/checkout.py",
+      "edge_type": "CHANGES",
+      "provenance": "direct_ast_or_git",
+      "resolution_status": "resolved",
+      "revisions": [
+        "58326bc577ebd679771552cfaa8585f4872e2fb9"
+      ],
+      "branches": [
+        "X",
+        "XY"
+      ],
+      "removed_in_branches": [],
+      "evidence": [],
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "edge_id": "CHANGES:branch_change:X->sym:app.checkout.CheckoutService._compute_discount_amount",
+      "source_id": "branch_change:X",
+      "target_id": "sym:app.checkout.CheckoutService._compute_discount_amount",
+      "edge_type": "CHANGES",
+      "provenance": "direct_ast_or_git",
+      "resolution_status": "resolved",
+      "revisions": [
+        "58326bc577ebd679771552cfaa8585f4872e2fb9"
+      ],
+      "branches": [
+        "X",
+        "XY"
+      ],
+      "removed_in_branches": [],
+      "evidence": [
+        {
+          "revision_sha": "58326bc577ebd679771552cfaa8585f4872e2fb9",
+          "branch": "X",
+          "path": "app/checkout.py",
+          "location": {
+            "path": "app/checkout.py",
+            "start_line": 32,
+            "end_line": 35,
+            "start_col": 5,
+            "end_col": 45
+          },
+          "extraction_method": "git_hunk_ast_fingerprint",
+          "summary": "modified: app.checkout.CheckoutService._compute_discount_amount",
+          "resolution_status": "resolved",
+          "uncertainty": ""
+        }
+      ],
+      "uncertainty": "",
+      "metadata": {
+        "structural_changed": true
+      }
+    },
+    {
+      "edge_id": "CHANGES:branch_change:Y->file:app/checkout.py",
+      "source_id": "branch_change:Y",
+      "target_id": "file:app/checkout.py",
+      "edge_type": "CHANGES",
+      "provenance": "direct_ast_or_git",
+      "resolution_status": "resolved",
+      "revisions": [
+        "1c925b7b3fd190c7c293249c480a1e4a3a827b5e"
+      ],
+      "branches": [
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [],
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "edge_id": "CHANGES:branch_change:Y->sym:app.checkout.CheckoutService._add_tax",
+      "source_id": "branch_change:Y",
+      "target_id": "sym:app.checkout.CheckoutService._add_tax",
+      "edge_type": "CHANGES",
+      "provenance": "direct_ast_or_git",
+      "resolution_status": "resolved",
+      "revisions": [
+        "1c925b7b3fd190c7c293249c480a1e4a3a827b5e"
+      ],
+      "branches": [
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [
+        {
+          "revision_sha": "1c925b7b3fd190c7c293249c480a1e4a3a827b5e",
+          "branch": "Y",
+          "path": "app/checkout.py",
+          "location": {
+            "path": "app/checkout.py",
+            "start_line": 47,
+            "end_line": 48,
+            "start_col": 5,
+            "end_col": 70
+          },
+          "extraction_method": "git_hunk_ast_fingerprint",
+          "summary": "modified: app.checkout.CheckoutService._add_tax",
+          "resolution_status": "resolved",
+          "uncertainty": ""
+        }
+      ],
+      "uncertainty": "",
+      "metadata": {
+        "structural_changed": true
+      }
+    },
+    {
+      "edge_id": "CHANGES:branch_change:Y->sym:app.checkout.CheckoutService._get_tax_rate_pct",
+      "source_id": "branch_change:Y",
+      "target_id": "sym:app.checkout.CheckoutService._get_tax_rate_pct",
+      "edge_type": "CHANGES",
+      "provenance": "direct_ast_or_git",
+      "resolution_status": "resolved",
+      "revisions": [
+        "1c925b7b3fd190c7c293249c480a1e4a3a827b5e"
+      ],
+      "branches": [
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [
+        {
+          "revision_sha": "1c925b7b3fd190c7c293249c480a1e4a3a827b5e",
+          "branch": "Y",
+          "path": "app/checkout.py",
+          "location": {
+            "path": "app/checkout.py",
+            "start_line": 35,
+            "end_line": 39,
+            "start_col": 5,
+            "end_col": 53
+          },
+          "extraction_method": "git_hunk_ast_fingerprint",
+          "summary": "modified: app.checkout.CheckoutService._get_tax_rate_pct",
+          "resolution_status": "resolved",
+          "uncertainty": ""
+        }
+      ],
+      "uncertainty": "",
+      "metadata": {
+        "structural_changed": true
+      }
+    },
+    {
+      "edge_id": "CONTAINS:mod:app.checkout->sym:app.checkout.CheckoutService",
+      "source_id": "mod:app.checkout",
+      "target_id": "sym:app.checkout.CheckoutService",
+      "edge_type": "CONTAINS",
+      "provenance": "direct_ast_or_git",
+      "resolution_status": "resolved",
+      "revisions": [
+        "0e3f3ba465e3c4e234cb40f7cc92a66b4334f4df",
+        "1c925b7b3fd190c7c293249c480a1e4a3a827b5e",
+        "58326bc577ebd679771552cfaa8585f4872e2fb9",
+        "93a6e59df02944000857fe1b55b5b6e1c7adbf27"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [],
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "edge_id": "CONTAINS:mod:app.checkout->sym:app.checkout.init_schema",
+      "source_id": "mod:app.checkout",
+      "target_id": "sym:app.checkout.init_schema",
+      "edge_type": "CONTAINS",
+      "provenance": "direct_ast_or_git",
+      "resolution_status": "resolved",
+      "revisions": [
+        "0e3f3ba465e3c4e234cb40f7cc92a66b4334f4df",
+        "1c925b7b3fd190c7c293249c480a1e4a3a827b5e",
+        "58326bc577ebd679771552cfaa8585f4872e2fb9",
+        "93a6e59df02944000857fe1b55b5b6e1c7adbf27"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [],
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "edge_id": "CONTAINS:sym:app.checkout.CheckoutService->sym:app.checkout.CheckoutService.__init__",
+      "source_id": "sym:app.checkout.CheckoutService",
+      "target_id": "sym:app.checkout.CheckoutService.__init__",
+      "edge_type": "CONTAINS",
+      "provenance": "direct_ast_or_git",
+      "resolution_status": "resolved",
+      "revisions": [
+        "0e3f3ba465e3c4e234cb40f7cc92a66b4334f4df",
+        "1c925b7b3fd190c7c293249c480a1e4a3a827b5e",
+        "58326bc577ebd679771552cfaa8585f4872e2fb9",
+        "93a6e59df02944000857fe1b55b5b6e1c7adbf27"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [],
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "edge_id": "CONTAINS:sym:app.checkout.CheckoutService->sym:app.checkout.CheckoutService._add_tax",
+      "source_id": "sym:app.checkout.CheckoutService",
+      "target_id": "sym:app.checkout.CheckoutService._add_tax",
+      "edge_type": "CONTAINS",
+      "provenance": "direct_ast_or_git",
+      "resolution_status": "resolved",
+      "revisions": [
+        "0e3f3ba465e3c4e234cb40f7cc92a66b4334f4df",
+        "1c925b7b3fd190c7c293249c480a1e4a3a827b5e",
+        "58326bc577ebd679771552cfaa8585f4872e2fb9",
+        "93a6e59df02944000857fe1b55b5b6e1c7adbf27"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [],
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "edge_id": "CONTAINS:sym:app.checkout.CheckoutService->sym:app.checkout.CheckoutService._compute_discount_amount",
+      "source_id": "sym:app.checkout.CheckoutService",
+      "target_id": "sym:app.checkout.CheckoutService._compute_discount_amount",
+      "edge_type": "CONTAINS",
+      "provenance": "direct_ast_or_git",
+      "resolution_status": "resolved",
+      "revisions": [
+        "0e3f3ba465e3c4e234cb40f7cc92a66b4334f4df",
+        "1c925b7b3fd190c7c293249c480a1e4a3a827b5e",
+        "58326bc577ebd679771552cfaa8585f4872e2fb9",
+        "93a6e59df02944000857fe1b55b5b6e1c7adbf27"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [],
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "edge_id": "CONTAINS:sym:app.checkout.CheckoutService->sym:app.checkout.CheckoutService._get_tax_rate_pct",
+      "source_id": "sym:app.checkout.CheckoutService",
+      "target_id": "sym:app.checkout.CheckoutService._get_tax_rate_pct",
+      "edge_type": "CONTAINS",
+      "provenance": "direct_ast_or_git",
+      "resolution_status": "resolved",
+      "revisions": [
+        "0e3f3ba465e3c4e234cb40f7cc92a66b4334f4df",
+        "1c925b7b3fd190c7c293249c480a1e4a3a827b5e",
+        "58326bc577ebd679771552cfaa8585f4872e2fb9",
+        "93a6e59df02944000857fe1b55b5b6e1c7adbf27"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [],
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "edge_id": "CONTAINS:sym:app.checkout.CheckoutService->sym:app.checkout.CheckoutService.calculate_total",
+      "source_id": "sym:app.checkout.CheckoutService",
+      "target_id": "sym:app.checkout.CheckoutService.calculate_total",
+      "edge_type": "CONTAINS",
+      "provenance": "direct_ast_or_git",
+      "resolution_status": "resolved",
+      "revisions": [
+        "0e3f3ba465e3c4e234cb40f7cc92a66b4334f4df",
+        "1c925b7b3fd190c7c293249c480a1e4a3a827b5e",
+        "58326bc577ebd679771552cfaa8585f4872e2fb9",
+        "93a6e59df02944000857fe1b55b5b6e1c7adbf27"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [],
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "edge_id": "DEFINES:file:app/checkout.py->mod:app.checkout",
+      "source_id": "file:app/checkout.py",
+      "target_id": "mod:app.checkout",
+      "edge_type": "DEFINES",
+      "provenance": "direct_ast_or_git",
+      "resolution_status": "resolved",
+      "revisions": [
+        "0e3f3ba465e3c4e234cb40f7cc92a66b4334f4df",
+        "1c925b7b3fd190c7c293249c480a1e4a3a827b5e",
+        "58326bc577ebd679771552cfaa8585f4872e2fb9",
+        "93a6e59df02944000857fe1b55b5b6e1c7adbf27"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [],
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "edge_id": "IMPORTS:mod:app.checkout->mod:__future__.annotations",
+      "source_id": "mod:app.checkout",
+      "target_id": "mod:__future__.annotations",
+      "edge_type": "IMPORTS",
+      "provenance": "statically_resolved",
+      "resolution_status": "external",
+      "revisions": [
+        "0e3f3ba465e3c4e234cb40f7cc92a66b4334f4df",
+        "1c925b7b3fd190c7c293249c480a1e4a3a827b5e",
+        "58326bc577ebd679771552cfaa8585f4872e2fb9",
+        "93a6e59df02944000857fe1b55b5b6e1c7adbf27"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [
+        {
+          "revision_sha": "93a6e59df02944000857fe1b55b5b6e1c7adbf27",
+          "branch": "B",
+          "path": "app/checkout.py",
+          "location": {
+            "path": "app/checkout.py",
+            "start_line": 3,
+            "end_line": 3,
+            "start_col": 1,
+            "end_col": 35
+          },
+          "extraction_method": "python_ast_import",
+          "summary": "Import binding annotations -> __future__.annotations",
+          "resolution_status": "external",
+          "uncertainty": "External library import boundary (not parsed statically)."
+        },
+        {
+          "revision_sha": "58326bc577ebd679771552cfaa8585f4872e2fb9",
+          "branch": "X",
+          "path": "app/checkout.py",
+          "location": {
+            "path": "app/checkout.py",
+            "start_line": 3,
+            "end_line": 3,
+            "start_col": 1,
+            "end_col": 35
+          },
+          "extraction_method": "python_ast_import",
+          "summary": "Import binding annotations -> __future__.annotations",
+          "resolution_status": "external",
+          "uncertainty": "External library import boundary (not parsed statically)."
+        },
+        {
+          "revision_sha": "0e3f3ba465e3c4e234cb40f7cc92a66b4334f4df",
+          "branch": "XY",
+          "path": "app/checkout.py",
+          "location": {
+            "path": "app/checkout.py",
+            "start_line": 3,
+            "end_line": 3,
+            "start_col": 1,
+            "end_col": 35
+          },
+          "extraction_method": "python_ast_import",
+          "summary": "Import binding annotations -> __future__.annotations",
+          "resolution_status": "external",
+          "uncertainty": "External library import boundary (not parsed statically)."
+        },
+        {
+          "revision_sha": "1c925b7b3fd190c7c293249c480a1e4a3a827b5e",
+          "branch": "Y",
+          "path": "app/checkout.py",
+          "location": {
+            "path": "app/checkout.py",
+            "start_line": 3,
+            "end_line": 3,
+            "start_col": 1,
+            "end_col": 35
+          },
+          "extraction_method": "python_ast_import",
+          "summary": "Import binding annotations -> __future__.annotations",
+          "resolution_status": "external",
+          "uncertainty": "External library import boundary (not parsed statically)."
+        }
+      ],
+      "uncertainty": "External library import boundary (not parsed statically).",
+      "metadata": {}
+    },
+    {
+      "edge_id": "IMPORTS:mod:app.checkout->mod:sqlite3",
+      "source_id": "mod:app.checkout",
+      "target_id": "mod:sqlite3",
+      "edge_type": "IMPORTS",
+      "provenance": "statically_resolved",
+      "resolution_status": "external",
+      "revisions": [
+        "0e3f3ba465e3c4e234cb40f7cc92a66b4334f4df",
+        "1c925b7b3fd190c7c293249c480a1e4a3a827b5e",
+        "58326bc577ebd679771552cfaa8585f4872e2fb9",
+        "93a6e59df02944000857fe1b55b5b6e1c7adbf27"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [
+        {
+          "revision_sha": "93a6e59df02944000857fe1b55b5b6e1c7adbf27",
+          "branch": "B",
+          "path": "app/checkout.py",
+          "location": {
+            "path": "app/checkout.py",
+            "start_line": 5,
+            "end_line": 5,
+            "start_col": 1,
+            "end_col": 15
+          },
+          "extraction_method": "python_ast_import",
+          "summary": "Import binding sqlite3 -> sqlite3",
+          "resolution_status": "external",
+          "uncertainty": "External library import boundary (not parsed statically)."
+        },
+        {
+          "revision_sha": "58326bc577ebd679771552cfaa8585f4872e2fb9",
+          "branch": "X",
+          "path": "app/checkout.py",
+          "location": {
+            "path": "app/checkout.py",
+            "start_line": 5,
+            "end_line": 5,
+            "start_col": 1,
+            "end_col": 15
+          },
+          "extraction_method": "python_ast_import",
+          "summary": "Import binding sqlite3 -> sqlite3",
+          "resolution_status": "external",
+          "uncertainty": "External library import boundary (not parsed statically)."
+        },
+        {
+          "revision_sha": "0e3f3ba465e3c4e234cb40f7cc92a66b4334f4df",
+          "branch": "XY",
+          "path": "app/checkout.py",
+          "location": {
+            "path": "app/checkout.py",
+            "start_line": 5,
+            "end_line": 5,
+            "start_col": 1,
+            "end_col": 15
+          },
+          "extraction_method": "python_ast_import",
+          "summary": "Import binding sqlite3 -> sqlite3",
+          "resolution_status": "external",
+          "uncertainty": "External library import boundary (not parsed statically)."
+        },
+        {
+          "revision_sha": "1c925b7b3fd190c7c293249c480a1e4a3a827b5e",
+          "branch": "Y",
+          "path": "app/checkout.py",
+          "location": {
+            "path": "app/checkout.py",
+            "start_line": 5,
+            "end_line": 5,
+            "start_col": 1,
+            "end_col": 15
+          },
+          "extraction_method": "python_ast_import",
+          "summary": "Import binding sqlite3 -> sqlite3",
+          "resolution_status": "external",
+          "uncertainty": "External library import boundary (not parsed statically)."
+        }
+      ],
+      "uncertainty": "External library import boundary (not parsed statically).",
+      "metadata": {}
+    },
+    {
+      "edge_id": "READS:sym:app.checkout.CheckoutService._compute_discount_amount->sql:sql_table:discounts",
+      "source_id": "sym:app.checkout.CheckoutService._compute_discount_amount",
+      "target_id": "sql:sql_table:discounts",
+      "edge_type": "READS",
+      "provenance": "statically_resolved",
+      "resolution_status": "resolved",
+      "revisions": [
+        "0e3f3ba465e3c4e234cb40f7cc92a66b4334f4df",
+        "58326bc577ebd679771552cfaa8585f4872e2fb9"
+      ],
+      "branches": [
+        "X",
+        "XY"
+      ],
+      "removed_in_branches": [],
+      "evidence": [
+        {
+          "revision_sha": "58326bc577ebd679771552cfaa8585f4872e2fb9",
+          "branch": "X",
+          "path": "app/checkout.py",
+          "location": {
+            "path": "app/checkout.py",
+            "start_line": 33,
+            "end_line": 33,
+            "start_col": 15,
+            "end_col": 83
+          },
+          "extraction_method": "conservative_static_sql",
+          "summary": "SELECT on sql_table:discounts (in_loop=False)",
+          "resolution_status": "resolved",
+          "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+        },
+        {
+          "revision_sha": "0e3f3ba465e3c4e234cb40f7cc92a66b4334f4df",
+          "branch": "XY",
+          "path": "app/checkout.py",
+          "location": {
+            "path": "app/checkout.py",
+            "start_line": 33,
+            "end_line": 33,
+            "start_col": 15,
+            "end_col": 83
+          },
+          "extraction_method": "conservative_static_sql",
+          "summary": "SELECT on sql_table:discounts (in_loop=False)",
+          "resolution_status": "resolved",
+          "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+        }
+      ],
+      "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped.",
+      "metadata": {
+        "in_loop": false,
+        "operation": "SELECT"
+      }
+    },
+    {
+      "edge_id": "READS:sym:app.checkout.CheckoutService._get_tax_rate_pct->sql:sql_table:tax_rates",
+      "source_id": "sym:app.checkout.CheckoutService._get_tax_rate_pct",
+      "target_id": "sql:sql_table:tax_rates",
+      "edge_type": "READS",
+      "provenance": "statically_resolved",
+      "resolution_status": "resolved",
+      "revisions": [
+        "0e3f3ba465e3c4e234cb40f7cc92a66b4334f4df",
+        "1c925b7b3fd190c7c293249c480a1e4a3a827b5e"
+      ],
+      "branches": [
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [
+        {
+          "revision_sha": "0e3f3ba465e3c4e234cb40f7cc92a66b4334f4df",
+          "branch": "XY",
+          "path": "app/checkout.py",
+          "location": {
+            "path": "app/checkout.py",
+            "start_line": 38,
+            "end_line": 40,
+            "start_col": 15,
+            "end_col": 10
+          },
+          "extraction_method": "conservative_static_sql",
+          "summary": "SELECT on sql_table:tax_rates (in_loop=False)",
+          "resolution_status": "resolved",
+          "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+        },
+        {
+          "revision_sha": "1c925b7b3fd190c7c293249c480a1e4a3a827b5e",
+          "branch": "Y",
+          "path": "app/checkout.py",
+          "location": {
+            "path": "app/checkout.py",
+            "start_line": 36,
+            "end_line": 38,
+            "start_col": 15,
+            "end_col": 10
+          },
+          "extraction_method": "conservative_static_sql",
+          "summary": "SELECT on sql_table:tax_rates (in_loop=False)",
+          "resolution_status": "resolved",
+          "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+        }
+      ],
+      "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped.",
+      "metadata": {
+        "in_loop": false,
+        "operation": "SELECT"
+      }
+    },
+    {
+      "edge_id": "WRITES:sym:app.checkout.CheckoutService.__init__->state_node:state:app.checkout.CheckoutService.conn",
+      "source_id": "sym:app.checkout.CheckoutService.__init__",
+      "target_id": "state_node:state:app.checkout.CheckoutService.conn",
+      "edge_type": "WRITES",
+      "provenance": "statically_resolved",
+      "resolution_status": "resolved",
+      "revisions": [
+        "93a6e59df02944000857fe1b55b5b6e1c7adbf27"
+      ],
+      "branches": [
+        "B"
+      ],
+      "removed_in_branches": [
+        "X",
+        "Y"
+      ],
+      "evidence": [
+        {
+          "revision_sha": "93a6e59df02944000857fe1b55b5b6e1c7adbf27",
+          "branch": "B",
+          "path": "app/checkout.py",
+          "location": {
+            "path": "app/checkout.py",
+            "start_line": 30,
+            "end_line": 30,
+            "start_col": 9,
+            "end_col": 18
+          },
+          "extraction_method": "python_ast_state",
+          "summary": "app.checkout.CheckoutService.__init__ init state:app.checkout.CheckoutService.conn",
+          "resolution_status": "resolved",
+          "uncertainty": "Python reference aliasing is not tracked across arbitrary callers."
+        }
+      ],
+      "uncertainty": "Scoped to static class/module identity; external aliasing untracked.",
+      "metadata": {}
+    }
+  ]
+}

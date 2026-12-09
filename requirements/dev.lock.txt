@@ -1,0 +1,10 @@
+# Auto-generated from clean Python 3.11.15 venv on macOS arm64 (F-004 remediation).
+# Excludes build-backend packages (setuptools/wheel/pip) and mergeflow package itself.
+# Install with: pip install -r <lockfile> && pip install --no-deps -e .
+
+iniconfig==2.3.1
+packaging==26.4
+pluggy==1.7.0
+Pygments==2.21.0
+pytest==9.2.0
+ruff==0.17.6

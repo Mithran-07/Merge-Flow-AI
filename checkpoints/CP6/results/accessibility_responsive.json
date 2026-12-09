@@ -1,0 +1,25 @@
+{
+  "schema_version": "cp6-accessibility-responsive-v1",
+  "viewports_verified_zero_overflow": [
+    "1440x900",
+    "1280x800",
+    "1024x768",
+    "768x1024",
+    "390x844"
+  ],
+  "themes_verified": [
+    "dark",
+    "light"
+  ],
+  "reduced_motion_css_present": true,
+  "focus_visible_css_present": true,
+  "landmarks_verified": [
+    "Primary Navigation <nav>",
+    "<main>",
+    "<header>",
+    "role=dialog modal",
+    "aria-label form controls"
+  ],
+  "console_errors_during_e2e": 0,
+  "api_5xx_errors_during_e2e": 0
+}

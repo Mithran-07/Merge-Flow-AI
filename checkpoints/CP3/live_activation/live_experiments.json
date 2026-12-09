@@ -1,0 +1,615 @@
+{
+  "activation_protocol_id": "cp3-live-activation-v1.0.0",
+  "model_id": "qwen2.5:3b-instruct",
+  "container_image": "python@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34",
+  "notice": "Real live Ollama + Docker runs strictly separated from preserved CP3 mock results and from preserved pre-fix defect diagnostic runs.",
+  "summary_totals": {
+    "protocol_runs_count": 3,
+    "pre_fix_diagnostic_runs_count": 3,
+    "protocol_runs_verified_repaired": 0,
+    "protocol_runs_executed_diagnostic_in_container": 3,
+    "protocol_runs_executed_llm_candidate_in_container": 0,
+    "total_protocol_llm_proposals": 12,
+    "total_protocol_valid_applicable_patches": 0
+  },
+  "protocol_runs": [
+    {
+      "run_id": "MF-001_graph-joint_fe797786",
+      "category": "frozen_protocol_run",
+      "diagnostic_note": "",
+      "scenario_id": "MF-001",
+      "strategy_name": "graph-joint",
+      "provider": "ollama",
+      "model_id": "qwen2.5:3b-instruct",
+      "is_mock_run": false,
+      "container_image": "python@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34",
+      "final_state": "BUDGET_EXHAUSTED",
+      "termination_reason": "candidate_attempt_budget_exhausted",
+      "outcome": "BUDGET_EXHAUSTED",
+      "success": false,
+      "selected_candidate_id": null,
+      "measured_dev_cost": null,
+      "measured_final_cost": null,
+      "budget_consumption": {
+        "model_calls": 5,
+        "validation_retries": 0,
+        "candidate_proposals": 4,
+        "unique_accepted_patches": 0,
+        "correctness_runs": 0,
+        "diagnostic_runs": 1,
+        "workload_runs": 0,
+        "total_units_charged": 0,
+        "tool_calls": 1,
+        "duplicate_proposals": 1,
+        "elapsed_seconds": 154.8433,
+        "reported_input_tokens": 33530,
+        "reported_output_tokens": 3193,
+        "estimated_input_tokens": null,
+        "estimated_output_tokens": null,
+        "exhausted": true,
+        "exhaustion_reason": "candidate_attempt_budget_exhausted (4/4)"
+      },
+      "model_call_latencies_ms": [
+        24581.763,
+        40344.506,
+        28178.009,
+        37200.601,
+        22345.77
+      ],
+      "hypotheses_summary": [
+        {
+          "hypothesis_id": "INT-001",
+          "evidence_state": "probe_supported",
+          "requested_probe": "probe_cache_read_update_read",
+          "probe_result": {
+            "probe_id": "probe_cache_read_update_read",
+            "executed": true,
+            "relevant_to_hypothesis": true,
+            "supports_hypothesis": true,
+            "observed_summary": "get_price(1) before=1000, after bulk +500=1000",
+            "details": {
+              "before": 1000,
+              "after": 1000
+            },
+            "execution_status": "completed",
+            "error_diagnostic": ""
+          }
+        }
+      ],
+      "candidates_summary": [
+        {
+          "candidate_id": "repair-INT-001",
+          "parent_identity": "448c69063dd36a8f6b8f96ed9bee9e48c558fc8e",
+          "modified_files": [],
+          "validation_passed": false,
+          "rejected_reason": "missing_unified_diff_file_headers; invalid_patch_paths: No target file paths found inside candidate patch diff.",
+          "patch_hash": "f8f711c8988903b54ab0acd35f25bcb7590a6e80f0e396ccb0f675b25b49de8d"
+        },
+        {
+          "candidate_id": "repair-INT-001",
+          "parent_identity": "448c69063dd36a8f6b8f96ed9bee9e48c558fc8e",
+          "modified_files": [],
+          "validation_passed": false,
+          "rejected_reason": "missing_unified_diff_file_headers; invalid_patch_paths: No target file paths found inside candidate patch diff.",
+          "patch_hash": "ac824062acc7d0a9d310d8fca2922c4ec257e79ff5f4ac0034a045f3f882c14d"
+        },
+        {
+          "candidate_id": "repair-INT-001",
+          "parent_identity": "448c69063dd36a8f6b8f96ed9bee9e48c558fc8e",
+          "modified_files": [],
+          "validation_passed": false,
+          "rejected_reason": "duplicate_patch_hash",
+          "patch_hash": "ac824062acc7d0a9d310d8fca2922c4ec257e79ff5f4ac0034a045f3f882c14d"
+        },
+        {
+          "candidate_id": "repair-INT-002",
+          "parent_identity": "448c69063dd36a8f6b8f96ed9bee9e48c558fc8e",
+          "modified_files": [
+            "app/store.py"
+          ],
+          "validation_passed": false,
+          "rejected_reason": "Failed to apply candidate patch: Git command failed (rc=128): apply --check - \u2014 error: corrupt patch at <stdin>:12",
+          "patch_hash": "e5dcf97626b0589cb67eceea653e1de848846a92a91de2a634ac483590aaecc4"
+        }
+      ],
+      "event_count": 25,
+      "event_types": [
+        "RUN_STARTED",
+        "CONTEXT_BUILT",
+        "MODEL_REQUESTED",
+        "MODEL_RESPONDED",
+        "HYPOTHESIS_CREATED",
+        "TOOL_REQUESTED",
+        "DIAGNOSTIC_EXECUTED",
+        "MODEL_REQUESTED",
+        "MODEL_RESPONDED",
+        "PATCH_PROPOSED",
+        "PATCH_REJECTED",
+        "MODEL_REQUESTED",
+        "MODEL_RESPONDED",
+        "PATCH_PROPOSED",
+        "PATCH_REJECTED",
+        "MODEL_REQUESTED",
+        "MODEL_RESPONDED",
+        "PATCH_PROPOSED",
+        "PATCH_REJECTED",
+        "MODEL_REQUESTED",
+        "MODEL_RESPONDED",
+        "PATCH_PROPOSED",
+        "PATCH_REJECTED",
+        "SEARCH_TERMINATED",
+        "RUN_COMPLETED"
+      ],
+      "bundle_dir": "checkpoints/CP3/live_activation/runs/MF-001_graph-joint_fe797786"
+    },
+    {
+      "run_id": "MF-003_graph-joint_38de5614",
+      "category": "frozen_protocol_run",
+      "diagnostic_note": "",
+      "scenario_id": "MF-003",
+      "strategy_name": "graph-joint",
+      "provider": "ollama",
+      "model_id": "qwen2.5:3b-instruct",
+      "is_mock_run": false,
+      "container_image": "python@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34",
+      "final_state": "BUDGET_EXHAUSTED",
+      "termination_reason": "candidate_attempt_budget_exhausted",
+      "outcome": "BUDGET_EXHAUSTED",
+      "success": false,
+      "selected_candidate_id": null,
+      "measured_dev_cost": null,
+      "measured_final_cost": null,
+      "budget_consumption": {
+        "model_calls": 6,
+        "validation_retries": 1,
+        "candidate_proposals": 4,
+        "unique_accepted_patches": 0,
+        "correctness_runs": 0,
+        "diagnostic_runs": 1,
+        "workload_runs": 0,
+        "total_units_charged": 0,
+        "tool_calls": 1,
+        "duplicate_proposals": 1,
+        "elapsed_seconds": 298.7199,
+        "reported_input_tokens": 39619,
+        "reported_output_tokens": 5917,
+        "estimated_input_tokens": null,
+        "estimated_output_tokens": null,
+        "exhausted": true,
+        "exhaustion_reason": "candidate_attempt_budget_exhausted (4/4)"
+      },
+      "model_call_latencies_ms": [
+        31931.567,
+        69667.253,
+        49133.598,
+        48612.977,
+        48567.814,
+        48667.756
+      ],
+      "hypotheses_summary": [
+        {
+          "hypothesis_id": "INT-001",
+          "evidence_state": "inconclusive",
+          "requested_probe": "probe_rec_stock_filter_and_queries",
+          "probe_result": {
+            "probe_id": "probe_rec_stock_filter_and_queries",
+            "executed": true,
+            "relevant_to_hypothesis": false,
+            "supports_hypothesis": null,
+            "observed_summary": "No runnable probe probe_rec_stock_filter_and_queries for MF-003",
+            "details": {},
+            "execution_status": "completed",
+            "error_diagnostic": ""
+          }
+        }
+      ],
+      "candidates_summary": [
+        {
+          "candidate_id": "repair-INT-001",
+          "parent_identity": "fff94785e7f5b30640b89f531f2f198b8013f7de",
+          "modified_files": [
+            "app/catalog.py"
+          ],
+          "validation_passed": false,
+          "rejected_reason": "Failed to apply candidate patch: Git command failed (rc=1): apply --check - \u2014 error: patch failed: app/catalog.py:40\nerror: app/catalog.py: patch does not apply",
+          "patch_hash": "6b3cd8dc44704eecbb2e3eafac875f4c22acd73b65a2f0be91935a20baadc90f"
+        },
+        {
+          "candidate_id": "repair-INT-002",
+          "parent_identity": "fff94785e7f5b30640b89f531f2f198b8013f7de",
+          "modified_files": [
+            "app/catalog.py"
+          ],
+          "validation_passed": false,
+          "rejected_reason": "duplicate_patch_hash",
+          "patch_hash": "6b3cd8dc44704eecbb2e3eafac875f4c22acd73b65a2f0be91935a20baadc90f"
+        },
+        {
+          "candidate_id": "repair-INT-002",
+          "parent_identity": "fff94785e7f5b30640b89f531f2f198b8013f7de",
+          "modified_files": [],
+          "validation_passed": false,
+          "rejected_reason": "missing_unified_diff_file_headers; invalid_patch_paths: No target file paths found inside candidate patch diff.",
+          "patch_hash": "04688e42a59622dc220a46d72a1b9898e9b715b17afc173a9d6bb29abbbb04a1"
+        },
+        {
+          "candidate_id": "repair-INT-003",
+          "parent_identity": "fff94785e7f5b30640b89f531f2f198b8013f7de",
+          "modified_files": [],
+          "validation_passed": false,
+          "rejected_reason": "missing_unified_diff_file_headers; invalid_patch_paths: No target file paths found inside candidate patch diff.",
+          "patch_hash": "b9f5e4d45d8fb6f3294368be4a7ff80e46a9f6438c393c22d444c85a971e792a"
+        }
+      ],
+      "event_count": 27,
+      "event_types": [
+        "RUN_STARTED",
+        "CONTEXT_BUILT",
+        "MODEL_REQUESTED",
+        "MODEL_RESPONDED",
+        "HYPOTHESIS_CREATED",
+        "TOOL_REQUESTED",
+        "DIAGNOSTIC_EXECUTED",
+        "MODEL_REQUESTED",
+        "MODEL_RESPONDED",
+        "MODEL_REQUESTED",
+        "MODEL_RESPONDED",
+        "PATCH_PROPOSED",
+        "PATCH_REJECTED",
+        "MODEL_REQUESTED",
+        "MODEL_RESPONDED",
+        "PATCH_PROPOSED",
+        "PATCH_REJECTED",
+        "MODEL_REQUESTED",
+        "MODEL_RESPONDED",
+        "PATCH_PROPOSED",
+        "PATCH_REJECTED",
+        "MODEL_REQUESTED",
+        "MODEL_RESPONDED",
+        "PATCH_PROPOSED",
+        "PATCH_REJECTED",
+        "SEARCH_TERMINATED",
+        "RUN_COMPLETED"
+      ],
+      "bundle_dir": "checkpoints/CP3/live_activation/runs/MF-003_graph-joint_38de5614"
+    },
+    {
+      "run_id": "MF-001_graph-sequential_069e5f0f",
+      "category": "frozen_protocol_run",
+      "diagnostic_note": "",
+      "scenario_id": "MF-001",
+      "strategy_name": "graph-sequential",
+      "provider": "ollama",
+      "model_id": "qwen2.5:3b-instruct",
+      "is_mock_run": false,
+      "container_image": "python@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34",
+      "final_state": "BUDGET_EXHAUSTED",
+      "termination_reason": "candidate_attempt_budget_exhausted",
+      "outcome": "BUDGET_EXHAUSTED",
+      "success": false,
+      "selected_candidate_id": null,
+      "measured_dev_cost": null,
+      "measured_final_cost": null,
+      "budget_consumption": {
+        "model_calls": 5,
+        "validation_retries": 0,
+        "candidate_proposals": 4,
+        "unique_accepted_patches": 0,
+        "correctness_runs": 0,
+        "diagnostic_runs": 1,
+        "workload_runs": 0,
+        "total_units_charged": 0,
+        "tool_calls": 1,
+        "duplicate_proposals": 1,
+        "elapsed_seconds": 169.909,
+        "reported_input_tokens": 32107,
+        "reported_output_tokens": 3587,
+        "estimated_input_tokens": null,
+        "estimated_output_tokens": null,
+        "exhausted": true,
+        "exhaustion_reason": "candidate_attempt_budget_exhausted (4/4)"
+      },
+      "model_call_latencies_ms": [
+        6672.898,
+        37367.102,
+        25589.027,
+        37662.168,
+        61137.822
+      ],
+      "hypotheses_summary": [
+        {
+          "hypothesis_id": "INT-001",
+          "evidence_state": "probe_supported",
+          "requested_probe": "probe_cache_read_update_read",
+          "probe_result": {
+            "probe_id": "probe_cache_read_update_read",
+            "executed": true,
+            "relevant_to_hypothesis": true,
+            "supports_hypothesis": true,
+            "observed_summary": "get_price(1) before=1000, after bulk +500=1000",
+            "details": {
+              "before": 1000,
+              "after": 1000
+            },
+            "execution_status": "completed",
+            "error_diagnostic": ""
+          }
+        }
+      ],
+      "candidates_summary": [
+        {
+          "candidate_id": "INT-001",
+          "parent_identity": "448c69063dd36a8f6b8f96ed9bee9e48c558fc8e",
+          "modified_files": [],
+          "validation_passed": false,
+          "rejected_reason": "missing_unified_diff_file_headers; invalid_patch_paths: No target file paths found inside candidate patch diff.",
+          "patch_hash": "d2c09f74f84ddeabfed8b7a866e0c7b4bd0fc09cbdf599fb6620f3de57bc4d22"
+        },
+        {
+          "candidate_id": "INT-001",
+          "parent_identity": "448c69063dd36a8f6b8f96ed9bee9e48c558fc8e",
+          "modified_files": [],
+          "validation_passed": false,
+          "rejected_reason": "missing_unified_diff_file_headers; invalid_patch_paths: No target file paths found inside candidate patch diff.",
+          "patch_hash": "ac824062acc7d0a9d310d8fca2922c4ec257e79ff5f4ac0034a045f3f882c14d"
+        },
+        {
+          "candidate_id": "INT-001",
+          "parent_identity": "448c69063dd36a8f6b8f96ed9bee9e48c558fc8e",
+          "modified_files": [],
+          "validation_passed": false,
+          "rejected_reason": "missing_unified_diff_file_headers; invalid_patch_paths: No target file paths found inside candidate patch diff.",
+          "patch_hash": "f8f711c8988903b54ab0acd35f25bcb7590a6e80f0e396ccb0f675b25b49de8d"
+        },
+        {
+          "candidate_id": "INT-001",
+          "parent_identity": "448c69063dd36a8f6b8f96ed9bee9e48c558fc8e",
+          "modified_files": [],
+          "validation_passed": false,
+          "rejected_reason": "duplicate_patch_hash",
+          "patch_hash": "ac824062acc7d0a9d310d8fca2922c4ec257e79ff5f4ac0034a045f3f882c14d"
+        }
+      ],
+      "event_count": 25,
+      "event_types": [
+        "RUN_STARTED",
+        "CONTEXT_BUILT",
+        "MODEL_REQUESTED",
+        "MODEL_RESPONDED",
+        "HYPOTHESIS_CREATED",
+        "TOOL_REQUESTED",
+        "DIAGNOSTIC_EXECUTED",
+        "MODEL_REQUESTED",
+        "MODEL_RESPONDED",
+        "PATCH_PROPOSED",
+        "PATCH_REJECTED",
+        "MODEL_REQUESTED",
+        "MODEL_RESPONDED",
+        "PATCH_PROPOSED",
+        "PATCH_REJECTED",
+        "MODEL_REQUESTED",
+        "MODEL_RESPONDED",
+        "PATCH_PROPOSED",
+        "PATCH_REJECTED",
+        "MODEL_REQUESTED",
+        "MODEL_RESPONDED",
+        "PATCH_PROPOSED",
+        "PATCH_REJECTED",
+        "SEARCH_TERMINATED",
+        "RUN_COMPLETED"
+      ],
+      "bundle_dir": "checkpoints/CP3/live_activation/runs/MF-001_graph-sequential_069e5f0f"
+    }
+  ],
+  "preserved_pre_fix_runs": [
+    {
+      "run_id": "MF-001_graph-joint_432cba9e",
+      "category": "preserved_pre_fix_defect_run",
+      "diagnostic_note": "Pre-fix run 2: Ollama default num_ctx=2048 truncated ~5.2k prompt to 2050 tokens, losing source/history tails.",
+      "scenario_id": "MF-001",
+      "strategy_name": "graph-joint",
+      "provider": "ollama",
+      "model_id": "qwen2.5:3b-instruct",
+      "is_mock_run": false,
+      "container_image": "python@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34",
+      "final_state": "INVALID_EVIDENCE",
+      "termination_reason": "repeated_invalid_outputs",
+      "outcome": "NO_FEASIBLE_CANDIDATE_FOUND",
+      "success": false,
+      "selected_candidate_id": null,
+      "measured_dev_cost": null,
+      "measured_final_cost": null,
+      "budget_consumption": {
+        "model_calls": 7,
+        "validation_retries": 4,
+        "candidate_proposals": 1,
+        "unique_accepted_patches": 0,
+        "correctness_runs": 0,
+        "diagnostic_runs": 0,
+        "workload_runs": 0,
+        "total_units_charged": 0,
+        "tool_calls": 1,
+        "duplicate_proposals": 0,
+        "elapsed_seconds": 259.4596,
+        "reported_input_tokens": 14350,
+        "reported_output_tokens": 6839,
+        "estimated_input_tokens": null,
+        "estimated_output_tokens": null,
+        "exhausted": true,
+        "exhaustion_reason": "repeated_invalid_outputs (4/4)"
+      },
+      "model_call_latencies_ms": [
+        8499.423,
+        17257.307,
+        33797.14,
+        35712.697,
+        48201.224,
+        56163.385,
+        58898.911
+      ],
+      "hypotheses_summary": [
+        {
+          "hypothesis_id": "HYP-002",
+          "evidence_state": "scenario_failure_observed",
+          "requested_probe": "request_diagnostic",
+          "probe_result": null
+        }
+      ],
+      "candidates_summary": [
+        {
+          "candidate_id": "HYP-002",
+          "parent_identity": "HYP-002",
+          "modified_files": [
+            "app/store.py"
+          ],
+          "validation_passed": false,
+          "rejected_reason": "parent_ref_mismatch (got 'HYP-002', expected '448c69063dd36a8f6b8f96ed9bee9e48c558fc8e')",
+          "patch_hash": "dbf29e7e3eec9b56238026bc2d1cc34371b6e088ec619869390cf4aad5a56102"
+        }
+      ],
+      "event_count": 23,
+      "event_types": [
+        "RUN_STARTED",
+        "CONTEXT_BUILT",
+        "MODEL_REQUESTED",
+        "MODEL_RESPONDED",
+        "HYPOTHESIS_CREATED",
+        "TOOL_REQUESTED",
+        "TOOL_REJECTED",
+        "MODEL_REQUESTED",
+        "MODEL_RESPONDED",
+        "PATCH_PROPOSED",
+        "PATCH_REJECTED",
+        "MODEL_REQUESTED",
+        "MODEL_RESPONDED",
+        "MODEL_REQUESTED",
+        "MODEL_RESPONDED",
+        "MODEL_REQUESTED",
+        "MODEL_RESPONDED",
+        "MODEL_REQUESTED",
+        "MODEL_RESPONDED",
+        "MODEL_REQUESTED",
+        "MODEL_RESPONDED",
+        "SEARCH_TERMINATED",
+        "RUN_COMPLETED"
+      ],
+      "bundle_dir": "checkpoints/CP3/live_activation/runs/MF-001_graph-joint_432cba9e"
+    },
+    {
+      "run_id": "MF-001_graph-joint_76aba79e",
+      "category": "preserved_pre_fix_defect_run",
+      "diagnostic_note": "Pre-fix run 1: unconstrained format=json + identical prompt retries caused 5x {} schema_error.",
+      "scenario_id": "MF-001",
+      "strategy_name": "graph-joint",
+      "provider": "ollama",
+      "model_id": "qwen2.5:3b-instruct",
+      "is_mock_run": false,
+      "container_image": "python@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34",
+      "final_state": "INVALID_EVIDENCE",
+      "termination_reason": "repeated_invalid_outputs",
+      "outcome": "NO_FEASIBLE_CANDIDATE_FOUND",
+      "success": false,
+      "selected_candidate_id": null,
+      "measured_dev_cost": null,
+      "measured_final_cost": null,
+      "budget_consumption": {
+        "model_calls": 5,
+        "validation_retries": 4,
+        "candidate_proposals": 0,
+        "unique_accepted_patches": 0,
+        "correctness_runs": 0,
+        "diagnostic_runs": 0,
+        "workload_runs": 0,
+        "total_units_charged": 0,
+        "tool_calls": 0,
+        "duplicate_proposals": 0,
+        "elapsed_seconds": 5.7143,
+        "reported_input_tokens": 10250,
+        "reported_output_tokens": 10,
+        "estimated_input_tokens": null,
+        "estimated_output_tokens": null,
+        "exhausted": true,
+        "exhaustion_reason": "repeated_invalid_outputs (4/4)"
+      },
+      "model_call_latencies_ms": [
+        4506.875,
+        67.554,
+        67.554,
+        89.301,
+        75.695
+      ],
+      "hypotheses_summary": [],
+      "candidates_summary": [],
+      "event_count": 13,
+      "event_types": [
+        "RUN_STARTED",
+        "CONTEXT_BUILT",
+        "MODEL_REQUESTED",
+        "MODEL_RESPONDED",
+        "MODEL_REQUESTED",
+        "MODEL_RESPONDED",
+        "MODEL_REQUESTED",
+        "MODEL_RESPONDED",
+        "MODEL_REQUESTED",
+        "MODEL_RESPONDED",
+        "MODEL_REQUESTED",
+        "MODEL_RESPONDED",
+        "RUN_COMPLETED"
+      ],
+      "bundle_dir": "checkpoints/CP3/live_activation/runs/MF-001_graph-joint_76aba79e"
+    },
+    {
+      "run_id": "MF-001_graph-sequential_12c48bc2",
+      "category": "preserved_pre_fix_defect_run",
+      "diagnostic_note": "Pre-fix run 3: docker image inspect python@sha256:... intermittently failed under containerd snapshotter despite local image presence; fixed via docker image ls --digests fallback.",
+      "scenario_id": "MF-001",
+      "strategy_name": "graph-sequential",
+      "provider": "ollama",
+      "model_id": "qwen2.5:3b-instruct",
+      "is_mock_run": false,
+      "container_image": "python@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34",
+      "final_state": "EXECUTION_UNAVAILABLE",
+      "termination_reason": "execution_unavailable",
+      "outcome": "INFRASTRUCTURE_ERROR",
+      "success": false,
+      "selected_candidate_id": null,
+      "measured_dev_cost": null,
+      "measured_final_cost": null,
+      "budget_consumption": {
+        "model_calls": 1,
+        "validation_retries": 0,
+        "candidate_proposals": 0,
+        "unique_accepted_patches": 0,
+        "correctness_runs": 0,
+        "diagnostic_runs": 1,
+        "workload_runs": 0,
+        "total_units_charged": 0,
+        "tool_calls": 1,
+        "duplicate_proposals": 0,
+        "elapsed_seconds": 31.756,
+        "reported_input_tokens": 5337,
+        "reported_output_tokens": 261,
+        "estimated_input_tokens": null,
+        "estimated_output_tokens": null,
+        "exhausted": false,
+        "exhaustion_reason": ""
+      },
+      "model_call_latencies_ms": [
+        30240.697
+      ],
+      "hypotheses_summary": [],
+      "candidates_summary": [],
+      "event_count": 7,
+      "event_types": [
+        "RUN_STARTED",
+        "CONTEXT_BUILT",
+        "MODEL_REQUESTED",
+        "MODEL_RESPONDED",
+        "HYPOTHESIS_CREATED",
+        "TOOL_REQUESTED",
+        "RUN_COMPLETED"
+      ],
+      "bundle_dir": "checkpoints/CP3/live_activation/runs/MF-001_graph-sequential_12c48bc2"
+    }
+  ]
+}

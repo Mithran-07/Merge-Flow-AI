@@ -1,0 +1,172 @@
+{
+  "resolved_immutable_image": "python@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34",
+  "baseline_container_phases": {
+    "diagnostic_probe": {
+      "executed": true,
+      "relevant": true,
+      "supports": true,
+      "summary": "get_price(1) before=1000, after bulk +500=1000"
+    },
+    "dev_correctness": {
+      "status": "completed",
+      "elapsed_seconds": 0.185,
+      "passed_tests": [
+        "mf001_base_rw",
+        "mf001_cache_hits"
+      ],
+      "failed_tests": [
+        "mf001_bulk_visibility"
+      ]
+    },
+    "dev_workload": {
+      "status": "completed",
+      "elapsed_seconds": 0.1954,
+      "canary_verified": true,
+      "primary_cost": 0
+    }
+  },
+  "in_container_isolation_probe": {
+    "uid": 65534,
+    "gid": 65534,
+    "cwd": "/workspace",
+    "env_keys": [
+      "GPG_KEY",
+      "HOME",
+      "HOSTNAME",
+      "LANG",
+      "PATH",
+      "PYTHONDONTWRITEBYTECODE",
+      "PYTHONHASHSEED",
+      "PYTHONUNBUFFERED",
+      "PYTHON_SHA256",
+      "PYTHON_VERSION"
+    ],
+    "secret_leaked": {
+      "MERGEFLOW_PROBE_SECRET": false,
+      "OPENAI_API_KEY": false,
+      "GITHUB_TOKEN": false
+    },
+    "Uid": "65534\t65534\t65534\t65534",
+    "Gid": "65534\t65534\t65534\t65534",
+    "CapInh": "0000000000000000",
+    "CapPrm": "0000000000000000",
+    "CapEff": "0000000000000000",
+    "NoNewPrivs": "1",
+    "network": {
+      "tcp_external": "OSError: [Errno 101] Network is unreachable",
+      "http_loopback": "URLError: <urlopen error [Errno 111] Connection refused>"
+    },
+    "fs": {
+      "/__probe_root": "OSError",
+      "/workspace/__probe_ws": "OSError",
+      "/eval_harness/__probe_hs": "OSError",
+      "/eval_harness/worker.py": "OSError",
+      "tmp_write": "ok",
+      "tmp_noexec": "BLOCKED:PermissionError"
+    },
+    "mounts": [
+      "overlay / overlay ro,relatime,lowerdir=/var/lib/desktop-containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/612/fs:/var/lib/desktop-containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/569/fs:/var/lib/desktop-containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/568/fs:/var/lib/desktop-containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/567/fs:/var/lib/desktop-containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/566/fs,upperdir=/var/lib/desktop-containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/613/fs,workdir=/var/lib/desktop-containerd/daemon/io.containerd.snapshotter.v1.overlayfs/snapshots/613/work 0 0",
+      "tmpfs /tmp tmpfs rw,nosuid,nodev,noexec,relatime,size=65536k 0 0",
+      "/run/host_mark/private /workspace fakeowner ro,nosuid,nodev,relatime,fakeowner 0 0",
+      "/run/host_mark/private /eval_harness fakeowner ro,nosuid,nodev,relatime,fakeowner 0 0"
+    ],
+    "sensitive_paths_exist": {
+      "/var/run/docker.sock": false,
+      "/run/docker.sock": false,
+      "/root/.ssh": "PermissionError (Permission denied)",
+      "/root/.aws": "PermissionError (Permission denied)",
+      "/root/.docker": "PermissionError (Permission denied)",
+      "/workspace/.git": false,
+      "/workspace/.env": false,
+      "/src": false
+    },
+    "dev_phase_spec_contains_final_test": false,
+    "cgroups": {
+      "/sys/fs/cgroup/cpu.max": "100000 100000",
+      "/sys/fs/cgroup/memory.max": "268435456",
+      "/sys/fs/cgroup/pids.max": "64"
+    }
+  },
+  "timeout_probe": {
+    "configured_timeout_seconds": 2.0,
+    "status": "timeout",
+    "elapsed_seconds": 2.0895,
+    "diagnostic": "Container timed out after 2.0s",
+    "leftover_containers": []
+  },
+  "output_limit_probe": {
+    "configured_max_output_bytes": 2048,
+    "status": "completed",
+    "stderr_bytes": 2071,
+    "truncated_marker_present": true,
+    "stderr_tail": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\n... [output truncated]"
+  },
+  "evaluation_integrity_probes": {
+    "pre_fix_stdout_forgery_defect_observed": "Unmodified ContainerExecutionRunner returned completed primary_cost=1 on print(forged_json)+sys.exit(0); fixed cleanly via stdin ephemeral result_nonce + stdout redirect + hmac.compare_digest.",
+    "post_fix_stdout_forgery_live_docker": {
+      "status": "invalid_evidence",
+      "payload": null,
+      "diagnostic": "Malformed worker JSON output: list index out of range"
+    },
+    "live_workload_trace_tamper_probe": {
+      "status": "completed",
+      "canary_verified": true,
+      "primary_cost": 0
+    },
+    "live_correctness_extension_tamper_probe": {
+      "status": "completed",
+      "execution_valid": false,
+      "error_in_results": true
+    },
+    "final_evaluation_has_zero_search_retry_edges": true,
+    "sanitized_task_contains_no_candidate_pool_ids": true
+  },
+  "fallback_refusal_probes": {
+    "allow_host_fallback_true_rejected": true,
+    "missing_image_refused_without_host_exec": true
+  },
+  "temp_cleanup": {
+    "new_leaked_mergeflow_temp_dirs": []
+  },
+  "residual_limitations": [
+    "Candidate code executes in the same Python process inside the container as phase_spec/worker measurement code; this provides isolation within the declared constrained synthetic-fixture threat model and is NOT a hardened adversarial sandbox against arbitrary Python C-extension/frame-introspection attacks.",
+    "Host kernel and Docker Desktop Linux VM remain shared container runtime boundaries."
+  ],
+  "docker_inspect_host_config": {
+    "User": "65534:65534",
+    "NetworkMode": "none",
+    "ReadonlyRootfs": true,
+    "CapDrop": [
+      "ALL"
+    ],
+    "SecurityOpt": [
+      "no-new-privileges:true"
+    ],
+    "NanoCpus": 1000000000,
+    "Memory": 268435456,
+    "PidsLimit": 64,
+    "Tmpfs": {
+      "/tmp": "rw,noexec,nosuid,size=64m"
+    },
+    "Mounts": [
+      {
+        "Destination": "/workspace",
+        "Mode": "ro",
+        "Propagation": "rprivate",
+        "RW": false,
+        "Source": "<temp_dir>",
+        "Type": "bind"
+      },
+      {
+        "Destination": "/eval_harness",
+        "Mode": "ro",
+        "Propagation": "rprivate",
+        "RW": false,
+        "Source": "<temp_dir>",
+        "Type": "bind"
+      }
+    ],
+    "Image": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34"
+  },
+  "original_workspace_preserved": true
+}

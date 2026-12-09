@@ -1,0 +1,420 @@
+{
+  "schema_version": "cp7-dependency-inventory-v1",
+  "core_runtime_dependencies": [],
+  "python_dependencies": [
+    {
+      "ecosystem": "python",
+      "name": "annotated-doc",
+      "version": "0.0.7",
+      "license_metadata": "MIT",
+      "profile": "studio"
+    },
+    {
+      "ecosystem": "python",
+      "name": "annotated-types",
+      "version": "0.8.0",
+      "license_metadata": "MIT",
+      "profile": "studio"
+    },
+    {
+      "ecosystem": "python",
+      "name": "anyio",
+      "version": "4.16.0",
+      "license_metadata": "MIT",
+      "profile": "studio"
+    },
+    {
+      "ecosystem": "python",
+      "name": "certifi",
+      "version": "2026.11.20",
+      "license_metadata": "MPL-2.0",
+      "profile": "studio"
+    },
+    {
+      "ecosystem": "python",
+      "name": "click",
+      "version": "8.5.1",
+      "license_metadata": "BSD-3-Clause",
+      "profile": "studio"
+    },
+    {
+      "ecosystem": "python",
+      "name": "fastapi",
+      "version": "0.165.1",
+      "license_metadata": "MIT",
+      "profile": "studio"
+    },
+    {
+      "ecosystem": "python",
+      "name": "h11",
+      "version": "0.16.0",
+      "license_metadata": "MIT",
+      "profile": "studio"
+    },
+    {
+      "ecosystem": "python",
+      "name": "httpcore",
+      "version": "1.0.9",
+      "license_metadata": "BSD-3-Clause",
+      "profile": "studio"
+    },
+    {
+      "ecosystem": "python",
+      "name": "httptools",
+      "version": "0.9.0",
+      "license_metadata": "MIT",
+      "profile": "studio"
+    },
+    {
+      "ecosystem": "python",
+      "name": "httpx",
+      "version": "0.29.0",
+      "license_metadata": "BSD-3-Clause",
+      "profile": "studio"
+    },
+    {
+      "ecosystem": "python",
+      "name": "idna",
+      "version": "3.20",
+      "license_metadata": "BSD-3-Clause",
+      "profile": "studio"
+    },
+    {
+      "ecosystem": "python",
+      "name": "iniconfig",
+      "version": "2.3.1",
+      "license_metadata": "MIT",
+      "profile": "dev"
+    },
+    {
+      "ecosystem": "python",
+      "name": "opentelemetry-api",
+      "version": "1.45.3",
+      "license_metadata": "Apache-2.0",
+      "profile": "studio"
+    },
+    {
+      "ecosystem": "python",
+      "name": "packaging",
+      "version": "26.4",
+      "license_metadata": "Apache-2.0 OR BSD-2-Clause",
+      "profile": "dev"
+    },
+    {
+      "ecosystem": "python",
+      "name": "pip",
+      "version": "26.0.1",
+      "license_metadata": "MIT",
+      "profile": "dev"
+    },
+    {
+      "ecosystem": "python",
+      "name": "pluggy",
+      "version": "1.7.0",
+      "license_metadata": "MIT",
+      "profile": "dev"
+    },
+    {
+      "ecosystem": "python",
+      "name": "pydantic",
+      "version": "2.14.4",
+      "license_metadata": "MIT",
+      "profile": "studio"
+    },
+    {
+      "ecosystem": "python",
+      "name": "pydantic_core",
+      "version": "2.50.5",
+      "license_metadata": "MIT",
+      "profile": "studio"
+    },
+    {
+      "ecosystem": "python",
+      "name": "Pygments",
+      "version": "2.21.0",
+      "license_metadata": "BSD-2-Clause",
+      "profile": "dev"
+    },
+    {
+      "ecosystem": "python",
+      "name": "pytest",
+      "version": "9.2.0",
+      "license_metadata": "MIT",
+      "profile": "dev"
+    },
+    {
+      "ecosystem": "python",
+      "name": "python-dotenv",
+      "version": "1.2.4",
+      "license_metadata": "BSD-3-Clause",
+      "profile": "studio"
+    },
+    {
+      "ecosystem": "python",
+      "name": "PyYAML",
+      "version": "6.0.4",
+      "license_metadata": "MIT",
+      "profile": "studio"
+    },
+    {
+      "ecosystem": "python",
+      "name": "ruff",
+      "version": "0.17.6",
+      "license_metadata": "MIT",
+      "profile": "dev"
+    },
+    {
+      "ecosystem": "python",
+      "name": "setuptools",
+      "version": "82.0.0",
+      "license_metadata": "MIT",
+      "profile": "dev"
+    },
+    {
+      "ecosystem": "python",
+      "name": "starlette",
+      "version": "1.10.0",
+      "license_metadata": "BSD-3-Clause",
+      "profile": "studio"
+    },
+    {
+      "ecosystem": "python",
+      "name": "typing-inspection",
+      "version": "0.4.5",
+      "license_metadata": "MIT",
+      "profile": "studio"
+    },
+    {
+      "ecosystem": "python",
+      "name": "typing_extensions",
+      "version": "4.16.0",
+      "license_metadata": "PSF-2.0",
+      "profile": "studio"
+    },
+    {
+      "ecosystem": "python",
+      "name": "uvicorn",
+      "version": "0.55.0",
+      "license_metadata": "BSD-3-Clause",
+      "profile": "studio"
+    },
+    {
+      "ecosystem": "python",
+      "name": "uvloop",
+      "version": "0.23.0",
+      "license_metadata": "MIT License",
+      "profile": "studio"
+    },
+    {
+      "ecosystem": "python",
+      "name": "watchfiles",
+      "version": "1.3.0",
+      "license_metadata": "MIT",
+      "profile": "studio"
+    },
+    {
+      "ecosystem": "python",
+      "name": "websockets",
+      "version": "17.4",
+      "license_metadata": "BSD-3-Clause",
+      "profile": "studio"
+    }
+  ],
+  "npm_direct_dependencies": [
+    {
+      "ecosystem": "npm",
+      "name": "@fontsource/inter",
+      "version": "5.3.0",
+      "license_metadata": "OFL-1.1",
+      "group": "runtime"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@fontsource/jetbrains-mono",
+      "version": "5.3.0",
+      "license_metadata": "OFL-1.1",
+      "group": "runtime"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@tanstack/react-query",
+      "version": "5.108.4",
+      "license_metadata": "MIT",
+      "group": "runtime"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@xyflow/react",
+      "version": "12.12.1",
+      "license_metadata": "MIT",
+      "group": "runtime"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "lucide-react",
+      "version": "0.460.0",
+      "license_metadata": "ISC",
+      "group": "runtime"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "react",
+      "version": "18.3.1",
+      "license_metadata": "MIT",
+      "group": "runtime"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "react-dom",
+      "version": "18.3.1",
+      "license_metadata": "MIT",
+      "group": "runtime"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "react-router-dom",
+      "version": "6.30.6",
+      "license_metadata": "MIT",
+      "group": "runtime"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "recharts",
+      "version": "2.15.4",
+      "license_metadata": "MIT",
+      "group": "runtime"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@eslint/js",
+      "version": "9.39.5",
+      "license_metadata": "MIT",
+      "group": "dev"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@playwright/test",
+      "version": "1.65.2",
+      "license_metadata": "Apache-2.0",
+      "group": "dev"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@tailwindcss/vite",
+      "version": "4.3.5",
+      "license_metadata": "MIT",
+      "group": "dev"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@testing-library/jest-dom",
+      "version": "6.9.1",
+      "license_metadata": "MIT",
+      "group": "dev"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@testing-library/react",
+      "version": "16.3.3",
+      "license_metadata": "MIT",
+      "group": "dev"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@testing-library/user-event",
+      "version": "14.6.14",
+      "license_metadata": "MIT",
+      "group": "dev"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@types/react",
+      "version": "18.3.32",
+      "license_metadata": "MIT",
+      "group": "dev"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@types/react-dom",
+      "version": "18.3.7",
+      "license_metadata": "MIT",
+      "group": "dev"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "@vitejs/plugin-react",
+      "version": "4.7.0",
+      "license_metadata": "MIT",
+      "group": "dev"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "eslint",
+      "version": "9.39.5",
+      "license_metadata": "MIT",
+      "group": "dev"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "eslint-plugin-react-hooks",
+      "version": "5.2.0",
+      "license_metadata": "MIT",
+      "group": "dev"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "jsdom",
+      "version": "25.0.1",
+      "license_metadata": "MIT",
+      "group": "dev"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "tailwindcss",
+      "version": "4.3.5",
+      "license_metadata": "MIT",
+      "group": "dev"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "typescript",
+      "version": "5.9.3",
+      "license_metadata": "Apache-2.0",
+      "group": "dev"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "typescript-eslint",
+      "version": "8.74.0",
+      "license_metadata": "MIT",
+      "group": "dev"
+    },
+    {
+      "ecosystem": "npm",
+      "name": "vitest",
+      "version": "2.1.9",
+      "license_metadata": "MIT",
+      "group": "dev"
+    }
+  ],
+  "runtime_container_and_models": [
+    {
+      "ecosystem": "docker",
+      "name": "python:3.11-slim",
+      "digest": "python@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34",
+      "purpose": "Hardened container runtime (not bundled in repo)"
+    },
+    {
+      "ecosystem": "ollama",
+      "name": "qwen2.5-coder:7b",
+      "digest": "dae161e27b0e",
+      "purpose": "Local inference model weight (user-local ~/.ollama/models, NEVER bundled)"
+    },
+    {
+      "ecosystem": "ollama",
+      "name": "qwen2.5:3b-instruct",
+      "digest": "357c53fb659c",
+      "purpose": "Secondary calibrated weight (user-local ~/.ollama/models, NEVER bundled)"
+    }
+  ]
+}

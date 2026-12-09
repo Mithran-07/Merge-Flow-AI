@@ -1,0 +1,19 @@
+{
+  "schema_version": "cp7-audit-readiness-v1",
+  "release_candidate_version": "v0.1.0-rc.1",
+  "rc_manifest_digest_sha256": "672db5970193e657a3bbb31819be58349df8af454d68f18eddee956dbc560598",
+  "audit_handover_doc": "docs/AUDIT_HANDOVER.md",
+  "codex_prompt_doc": "docs/CODEX_FINAL_AUDIT_PROMPT.md",
+  "historical_zero_drift": true,
+  "final_regression_all_passed": true,
+  "readiness_states": {
+    "IMPLEMENTATION_STATUS": "COMPLETE_LOCAL_RC",
+    "REPRODUCIBILITY_STATUS": "VERIFIED_MACOS_ARM64_CLEAN_INSTALL",
+    "RELEASE_CANDIDATE_STATUS": "LOCAL_RC_v0_1_0_RC_1_READY",
+    "SECURITY_REVIEW_STATUS": "FIRST_PARTY_SELF_REVIEW_PASS_WITH_DISCLOSED_NPM_ADVISORIES_AND_UNRUN_PIP_AUDIT",
+    "RESEARCH_STATUS": "PRESERVED_HONEST_NEGATIVE_HELD_OUT_0_OF_24",
+    "INDEPENDENT_AUDIT_STATUS": "PENDING_CODEX_AUDIT",
+    "LICENSE_STATUS": "PENDING_DEVELOPER_DECISION",
+    "PUBLICATION_STATUS": "NOT_PUBLISHED"
+  }
+}

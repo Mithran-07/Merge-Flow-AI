@@ -1,0 +1,99 @@
+{
+  "checkpoint": "CP7",
+  "all_passed": true,
+  "total_commands": 13,
+  "passed_commands": 13,
+  "commands": {
+    "help": {
+      "command": ".venv/bin/mergeflow --help",
+      "returncode": 0,
+      "duration_s": 0.112,
+      "stdout_preview": "usage: mergeflow [-h] [--version] COMMAND ...\n\nMergeFlow AI CLI (CP1/CP2): deterministic evaluation and static change\nintelligence.\n\npositional arguments:\n  COMMAND\n    status      Show MergeFlow AI project identity, version, and current\n                checkpoint status.\n    doctor      Run safe, read-only local environment checks.\n    scenarios   Inspect registered CP1 controlled benchmark scenarios.\n    evaluate    Generate disposable Git fixture and run four-revision\n                evaluation for one scenario.\n    compare     Compare baseline and joint search policies on one scenario.\n    pilot       Execute the full six-scenario CP1 proof-of-value experiment.\n    analyze     Run read-only Git+AST Change Intelligence analysis on a\n                scenario or local repo.\n    graph       Build and inspect the revision-aware Shared Change-Impact\n                Graph.\n    context     Build the budgeted, sanitized Investigation Context payload\n                for CP3.\n    intelligence\n                Evaluate Change Intelligence retrieval quality, ablation, and\n                reproducibility.\n    agent       Run CP3 bounded agent checks, strategy comparisons, and run\n                report inspection.\n    execution   Inspect CP4 hardened Docker+broker readiness and verify\n                container isolation.\n    verification\n                Run CP4 independent final grading and emit canonical receipts.\n    benchmark   Run CP4 paired warmup/randomized statistical performance\n                benchmarks.\n    receipt     Independently verify CP4 canonical verification receipts.\n    bench       Manage MergeFlow-Bench tasks, QA validation, planning,\n                execution, & statistics.\n    studio      Start or inspect MergeFlow Studio full-stack local web\n                application (CP6).\n\noptions:\n  -h, --help    show this help message and exit\n  --version     show program's version number and exit",
+      "stderr": ""
+    },
+    "version": {
+      "command": ".venv/bin/mergeflow --version",
+      "returncode": 0,
+      "duration_s": 0.112,
+      "stdout_preview": "mergeflow 0.1.0rc1",
+      "stderr": ""
+    },
+    "status": {
+      "command": ".venv/bin/mergeflow status",
+      "returncode": 0,
+      "duration_s": 0.112,
+      "stdout_preview": "Project: MergeFlow AI\nVersion: 0.1.0rc1\nCheckpoint: CP7\nStatus: CP7 local release candidate (v0.1.0-rc.1): MergeFlow-Core, MergeFlow-Bench, and MergeFlow Studio packaged, verified, and audit-ready implemented",
+      "stderr": ""
+    },
+    "doctor": {
+      "command": ".venv/bin/mergeflow doctor",
+      "returncode": 0,
+      "duration_s": 0.124,
+      "stdout_preview": "MergeFlow AI v0.1.0rc1 \u2014 Environment Doctor (OK)\n[OK] python_version: 3.11.15 (Python 3.11.15 meets >=3.11 requirement (<REPO_ROOT>/.venv/bin/python))\n[OK] operating_system: macOS 27.0.1 (Darwin kernel 27.0.0)\n[OK] cpu_architecture: arm64 (Detected machine architecture: arm64)\n[OK] git: git version 2.54.0 (Apple Git-157) (Resolved at /usr/bin/git)\n[OK] sqlite: 3.53.4 (Python sqlite3 module bound to SQLite 3.53.4)\n[OK] virtual_env: active (Active virtual environment at <REPO_ROOT>/.venv)",
+      "stderr": ""
+    },
+    "scenarios_list": {
+      "command": ".venv/bin/mergeflow scenarios list",
+      "returncode": 0,
+      "duration_s": 0.11,
+      "stdout_preview": "MergeFlow AI CP1 Scenarios (6 total):\n- MF-001 [repair] Product Price Cache and Bulk Price Updates (metric=read_queries, dev_budget=6, candidates=7)\n- MF-002 [repair] Pagination Ordering and Batched Detail Retrieval (metric=read_queries, dev_budget=4, candidates=6)\n- MF-003 [repair] Filtering and Recommendation Query Amplification (metric=read_queries, dev_budget=3, candidates=6)\n- MF-004 [control] Clean Integration Control (metric=dml_queries, dev_budget=6, candidates=0)\n- MF-005 [control] Single-Branch Regression Control (metric=read_queries, dev_budget=4, candidates=0)\n- MF-006 [control] Equal-Cost Repair Control (metric=read_queries, dev_budget=2, candidates=6)",
+      "stderr": ""
+    },
+    "agent_doctor": {
+      "command": ".venv/bin/mergeflow agent doctor",
+      "returncode": 0,
+      "duration_s": 1.454,
+      "stdout_preview": "MergeFlow-Core | CP4 Agent Doctor\nLive execution ready: True\n[OK] #01 docker_daemon_and_cli: Docker version 29.10.1, build c48360f\n[OK] #02 pinned_container_image: python:3.11-slim (id=sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34)\n[OK] #03 hardened_trusted_evaluator: hardened_trusted_evaluator\n[OK] #04 worker_ipc_runtime_script: candidate_worker.py\n[OK] #05 sqlite_resource_broker: SQLite 3.53.4 authorizer+trace host broker\n[OK] #06 ollama_provider_and_api: models=['qwen2.5-coder:7b', 'qwen2.5:3b-instruct']\n[OK] #07 selected_model_ready: model=qwen2.5-coder:7b, live=True, disk=True\n[OK] #08 independent_final_grader: registered_scenarios=6\n[OK] #09 verification_receipts: cp4-verification-receipt-v1 canonical SHA-256 receipts & verifier\n[OK] #10 statistical_benchmarking: paired bootstrap benchmark & practical equivalence gate ready\n[OK] #11 legacy_cp3_compatibility: restricted_container\n[OK] Mock provider & controller unit harness: available (non-live test double only)",
+      "stderr": ""
+    },
+    "agent_providers": {
+      "command": ".venv/bin/mergeflow agent providers",
+      "returncode": 0,
+      "duration_s": 0.145,
+      "stdout_preview": "MergeFlow-Core | CP3 Providers\n- mock [OK, test_double]: mock-deterministic-v1\n- ollama [OK]: endpoint=http://127.0.0.1:11434, live_models=['qwen2.5-coder:7b', 'qwen2.5:3b-instruct'], disk_manifests=['qwen2.5:3b-instruct', 'qwen2.5-coder:7b']",
+      "stderr": ""
+    },
+    "execution_doctor": {
+      "command": ".venv/bin/mergeflow execution doctor --json",
+      "returncode": 0,
+      "duration_s": 0.396,
+      "stdout_preview": "{\n  \"current_checkpoint\": \"CP7\",\n  \"ready_for_live_execution\": true,\n  \"hardened_execution\": {\n    \"backend_kind\": \"hardened_trusted_evaluator\",\n    \"executable_path\": \"/usr/local/bin/docker\",\n    \"docker_version\": \"Docker version 29.10.1, build c48360f\",\n    \"daemon_running\": true,\n    \"server_version\": \"29.10.1\",\n    \"configured_image\": \"python:3.11-slim\",\n    \"image_available\": true,\n    \"image_id\": \"sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34\",\n    \"app_bundle_present\": true,\n    \"policy_valid\": true,\n    \"ready_for_live_execution\": true,\n    \"blocker_reason\": null,\n    \"manual_setup_commands\": [],\n    \"residual_limitations\": [\n      \"Runs candidate modules inside restricted Docker over typed stdin/stdout IPC while keeping correctness assertions, SQLite DB state, and query accounting on host.\",\n      \"Docker VM/host kernel boundaries and non-DB pure-CPU paths remain outside scope.\"\n    ]\n  },\n  \"legacy_execution\": {\n    \"backend_kind\": \"restricted_container\",\n    \"executable_path\": \"/usr/local/bin/docker\",\n    \"docker_version\": \"Docker version 29.10.1, build c48360f\",\n    \"daemon_running\": true,\n    \"server_version\": \"29.10.1\",\n    \"configured_image\": \"python:3.11-slim\",\n    \"image_available\": true,\n    \"image_id\": \"sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34\",\n    \"app_bundle_present\": true,\n    \"policy_valid\": true,\n    \"ready_for_live_execution\": true,\n    \"blocker_reason\": null,\n    \"manual_setup_commands\": [],\n    \"residual_limitations\": [\n      \"Evaluates candidate modules inside a restricted container with guarded SQLite connection proxy + trace canary; valid only within constrained pilot threat model.\",\n      \"Host kernel and Docker VM remain shared container runtime boundaries.\"\n    ]\n  },\n  \"policy\": {\n    \"container_image\": \"python:3.11-slim\",\n    \"network_disabled\": true,\n    \"read_only_root_fs\": true,\n    \"drop_all_capabilities\": true,\n    \"no_new_privileges\": true,\n    \"non_root_user\": \"65534:65534\",\n    \"cpu_limit\": \"1.0\",\n    \"memory_limit\": \"256m\",\n    \"pids_limit\": 64,\n    \"tmpfs_size\": \"64m\",\n    \"timeout_seconds\": 15.0,\n    \"max_output_bytes\": 65536,\n    \"max_patch_bytes\": 32768,\n    \"max_changed_files\": 4,\n    \"max_changed_lines\": 200,\n    \"allow_host_fallback\": false,\n    \"allowed_env_vars\": [\n      \"PYTHONUNBUFFERED\",\n      \"PYTHONDONTWRITEBYTECODE\",\n      \"PYTHONHASHSEED\"\n    ]\n  },\n  \"worker_script_present\": true,\n  \"sqlite_version\": \"3.53.4\"\n}",
+      "stderr": ""
+    },
+    "bench_list": {
+      "command": ".venv/bin/mergeflow bench list --json",
+      "returncode": 0,
+      "duration_s": 5.055,
+      "stdout_preview": "{\n  \"total_tasks\": 18,\n  \"split\": \"all\",\n  \"tasks\": [\n    {\n      \"task_id\": \"MF-001\",\n      \"title\": \"Product Price Cache and Bulk Price Updates\",\n      \"task_family\": \"cache_consistency_invalidation\",\n      \"dataset_split\": \"development\",\n      \"classification\": \"COMBINED_SEMANTIC_AND_PERFORMANCE_INTERFERENCE\",\n      \"is_repair_eligible\": true,\n      \"is_negative_control\": false,\n      \"dev_query_budget\": 6\n    },\n    {\n      \"task_id\": \"MF-002\",\n      \"title\": \"Pagination Ordering and Batched Detail Retrieval\",\n      \"task_family\": \"pagination_batched_retrieval\",\n      \"dataset_split\": \"development\",\n      \"classification\": \"COMBINED_ONLY_SEMANTIC_INTERFERENCE\",\n      \"is_repair_eligible\": true,\n      \"is_negative_control\": false,\n      \"dev_query_budget\": 4\n    },\n    {\n      \"task_id\": \"MF-003\",\n      \"title\": \"Filtering and Recommendation Query Amplification\",\n      \"task_family\": \"filtering_recommendation_amplification\",\n      \"dataset_split\": \"development\",\n      \"classification\": \"COMBINED_SEMANTIC_AND_PERFORMANCE_INTERFERENCE\",\n      \"is_repair_eligible\": true,\n      \"is_negative_control\": false,\n      \"dev_query_budget\": 3\n    },\n    {\n      \"task_id\": \"MF-004\",\n      \"title\": \"Clean Integration Control\",\n      \"task_family\": \"clean_integration_control\",\n      \"dataset_split\": \"development\",\n      \"classification\": \"CLEAN_INTEGRATION\",\n      \"is_repair_eligible\": false,\n      \"is_negative_control\": true,\n      \"dev_query_budget\": 6\n    },\n    {\n      \"task_id\": \"MF-005\",\n      \"title\": \"Single-Branch Regression Control\",\n      \"task_family\": \"single_branch_regression_control\",\n      \"dataset_split\": \"development\",\n      \"classification\": \"SINGLE_BRANCH_FAILURE\",\n      \"is_repair_eligible\": false,\n      \"is_negative_control\": true,\n      \"dev_query_budget\": 4\n    },\n    {\n      \"task_id\": \"MF-006\",\n      \"title\": \"Equal-Cost Repair Control\",\n      \"task_family\": \"equal_cost_sequential_composition\",\n      \"dataset_split\": \"development\",\n      \"classification\": \"COMBINATION_REQUIREMENT_FAILURE_UNATTRIBUTED\",\n      \"is_repair_eligible\": true,\n      \"is_negative_control\": false,\n      \"dev_query_budget\": 2\n    },\n    {\n      \"task_id\": \"MF-007\",\n      \"title\": \"Atomic Batch Transfer and Ledger Summary\",\n      \"task_family\": \"transaction_atomic_transfer\",\n      \"dataset_split\": \"calibration\",\n      \"classification\": \"COMBINED_SEMANTIC_AND_PERFORMANCE_INTERFERENCE\",\n      \"is_repair_eligible\": true,\n      \"is_negative_control\": false,\n      \"dev_query_",
+      "stderr": ""
+    },
+    "bench_inspect_mf010": {
+      "command": ".venv/bin/mergeflow bench inspect --task MF-010 --json",
+      "returncode": 0,
+      "duration_s": 5.302,
+      "stdout_preview": "{\n  \"task_id\": \"MF-010\",\n  \"task_version\": \"1.0.0\",\n  \"title\": \"Canonical Subscriber Email Deduplication and Segment Rollup\",\n  \"mechanism_summary\": \"Branch X canonicalizes emails on single inserts; Branch Y batch-imports using raw case-sensitive equality and executes per-segment DISTINCT counts.\",\n  \"task_family\": \"deduplication_uniqueness_constraint\",\n  \"difficulty_label\": \"medium\",\n  \"dataset_split\": \"held_out\",\n  \"scenario_classification\": \"COMBINED_SEMANTIC_AND_PERFORMANCE_INTERFERENCE\",\n  \"is_repair_eligible\": true,\n  \"is_negative_control\": false,\n  \"authorized_production_paths\": [\n    \"app/subscribers.py\"\n  ],\n  \"revisions\": {\n    \"base\": \"65b53b486e23290bf74b2d92e916ccad83f1ac1f\",\n    \"branch_x\": \"db4e622b00d953d70ccd69cd6f4e7d6e40d0b61a\",\n    \"branch_y\": \"10eca14e0b546dbf4c158777b573443694232dbd\",\n    \"merged\": \"a3a735b60bf9fb11da5989f8ec5146ea4aec15cf\"\n  },\n  \"visible_feature_requirements\": [\n    \"mf010_exact_dup: Exact duplicate email skipped\",\n    \"mf010_canon_single: Canonical email deduplicated\",\n    \"mf010_batch_dedupe: import_batch and count_unique_by_segment prevent canonical duplicates\"\n  ],\n  \"development_check_identity\": [\n    \"mf010_exact_dup\",\n    \"mf010_canon_single\",\n    \"mf010_batch_dedupe\"\n  ],\n  \"development_workload_identity\": \"mf010_dev_wl_v1\",\n  \"development_workload_metric\": \"read_queries\",\n  \"development_resource_budget\": 3,\n  \"measurement_convention\": \"cp4-broker-query-count-v1\",\n  \"execution_adapter\": \"adapter_mf010_subscribers\",\n  \"supported_execution_backends\": [\n    \"hardened-docker\"\n  ],\n  \"protected_final_spec_identity\": \"protected-final-spec:6fe0c2a81217089b\",\n  \"protected_final_workload_identity\": \"mf010_final_wl_v1\",\n  \"protected_final_resource_budget_identity\": \"protected-final-budget:2883d0dba1922539\",\n  \"known_limitations\": [\n    \"Assumes ASCII/Unicode lowercase email equivalence.\"\n  ],\n  \"author_exposure_note\": \"Runtime-agent-held-out unseen task family constructed in Phase C.\"\n}",
+      "stderr": ""
+    },
+    "bench_validate_mf010_docker": {
+      "command": ".venv/bin/mergeflow bench validate --task MF-010 --backend docker --json",
+      "returncode": 0,
+      "duration_s": 16.269,
+      "stdout_preview": "{\n  \"backend\": \"docker\",\n  \"total_validated_target\": 1,\n  \"status_counts\": {\n    \"VALIDATED\": 1,\n    \"CONDITIONALLY_VALIDATED\": 0,\n    \"REJECTED\": 0,\n    \"UNSUPPORTED\": 0\n  },\n  \"eligible_primary_repair_count\": 1,\n  \"validated_control_count\": 0,\n  \"unsupported_count\": 0,\n  \"rejected_count\": 0,\n  \"zero_counter_drift_all\": true,\n  \"protected_exclusion_all_clean\": true,\n  \"reports\": [\n    {\n      \"task_id\": \"MF-010\",\n      \"task_family\": \"deduplication_uniqueness_constraint\",\n      \"dataset_split\": \"held_out\",\n      \"status\": \"VALIDATED\",\n      \"eligible_for_primary_benchmark\": true,\n      \"backend_used\": \"docker\",\n      \"exclusion_reason\": \"\",\n      \"checks\": [\n        {\n          \"check_name\": \"schema_validity\",\n          \"passed\": true,\n          \"detail\": \"OK\",\n          \"metadata\": {}\n        },\n        {\n          \"check_name\": \"unique_task_identity\",\n          \"passed\": true,\n          \"detail\": \"Unique\",\n          \"metadata\": {}\n        },\n        {\n          \"check_name\": \"valid_family_identity\",\n          \"passed\": true,\n          \"detail\": \"family=deduplication_uniqueness_constraint\",\n          \"metadata\": {}\n        },\n        {\n          \"check_name\": \"real_revision_topology\",\n          \"passed\": true,\n          \"detail\": \"merge_clean=True\",\n          \"metadata\": {}\n        },\n        {\n          \"check_name\": \"deterministic_initialization\",\n          \"passed\": true,\n          \"detail\": \"Git SHAs identical across 2x init\",\n          \"metadata\": {}\n        },\n        {\n          \"check_name\": \"applicability_matrix_complete\",\n          \"passed\": true,\n          \"detail\": \"Zero missing checks\",\n          \"metadata\": {}\n        },\n        {\n          \"check_name\": \"branch_feature_and_initial_bxy\",\n          \"passed\": true,\n          \"detail\": \"BXY valid=True, expected_ok=True\",\n          \"metadata\": {}\n        },\n        {\n          \"check_name\": \"reproducible_xy_behavior\",\n          \"passed\": true,\n          \"detail\": \"classification=combined_only_semantic_interference, repair=True\",\n          \"metadata\": {}\n        },\n        {\n          \"check_name\": \"external_execution_adapter\",\n          \"passed\": true,\n          \"detail\": \"adapter=adapter_mf010_subscribers, corr_valid=True\",\n          \"metadata\": {}\n        },\n        {\n          \"check_name\": \"authoritative_query_counter_parity\",\n          \"passed\": true,\n          \"detail\": \"broker_q=7, host_q=7, drift=0\",\n          \"metadata\": {}\n        },\n        {\n          \"check_name\": \"reproducible_wor",
+      "stderr": ""
+    },
+    "studio_ingest": {
+      "command": ".venv/bin/mergeflow studio ingest --json",
+      "returncode": 0,
+      "duration_s": 6.709,
+      "stdout_preview": "{\n  \"duration_ms\": 6392.85,\n  \"counts\": {\n    \"repositories\": 18,\n    \"analyses\": 6,\n    \"agent_runs\": 57,\n    \"run_events\": 0,\n    \"campaigns\": 1,\n    \"receipts\": 7,\n    \"artifacts\": 103\n  },\n  \"consistency\": {\n    \"checked_artifacts\": 180,\n    \"missing_artifacts_count\": 0,\n    \"missing_artifacts\": [],\n    \"checked_receipts\": 7,\n    \"missing_receipts_count\": 0,\n    \"missing_receipts\": [],\n    \"consistent\": true\n  }\n}",
+      "stderr": ""
+    },
+    "studio_status": {
+      "command": ".venv/bin/mergeflow studio status --json",
+      "returncode": 0,
+      "duration_s": 0.415,
+      "stdout_preview": "{\n  \"capabilities\": {\n    \"python_version\": \"3.11.15\",\n    \"mergeflow_version\": \"0.1.0rc1\",\n    \"api_version\": \"1.0.0\",\n    \"active_checkpoint\": \"CP7\",\n    \"execution_backend\": \"hardened_trusted_evaluator\",\n    \"hardened_image\": \"python:3.11-slim\",\n    \"max_concurrent_heavy_jobs\": 1,\n    \"active_heavy_jobs\": 0,\n    \"database_path\": \"studio.db\",\n    \"database_size_bytes\": 847872,\n    \"evidence_artifacts_count\": 180,\n    \"docker_version\": \"Docker version 29.10.1, build c48360f\",\n    \"docker_daemon_running\": true,\n    \"ollama_version\": \"0.40.19\",\n    \"ollama_available\": true,\n    \"installed_models\": [\n      \"qwen2.5-coder:7b\",\n      \"qwen2.5:3b-instruct\"\n    ],\n    \"allowed_roots_count\": 1,\n    \"limitations\": [\n      \"Local-first single-developer loopback instance only (no public SaaS auth).\",\n      \"Arbitrary registered repositories support read-only CP2 static analysis only; live repair execution requires validated controlled benchmark adapters.\",\n      \"Local 7B inference achieved 0/24 held-out verified repairs in CP5.\"\n    ]\n  },\n  \"consistency\": {\n    \"checked_artifacts\": 180,\n    \"missing_artifacts_count\": 0,\n    \"missing_artifacts\": [],\n    \"checked_receipts\": 7,\n    \"missing_receipts_count\": 0,\n    \"missing_receipts\": [],\n    \"consistent\": true\n  }\n}",
+      "stderr": ""
+    }
+  }
+}

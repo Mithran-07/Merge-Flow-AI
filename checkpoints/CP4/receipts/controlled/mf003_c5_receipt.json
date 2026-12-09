@@ -1,0 +1,130 @@
+{
+  "acceptance_conditions": {
+    "all_required_secondary_policies_satisfied": true,
+    "authoritative_measurements_valid": true,
+    "candidate_identity_valid": true,
+    "evaluator_integrity_valid": true,
+    "execution_policy_valid": true,
+    "primary_resource_budget_satisfied": true,
+    "protected_requirements_preserved": true,
+    "required_correctness_checks_pass": true,
+    "required_workload_completed": true
+  },
+  "acceptance_policy": "query_budget_only",
+  "artifact_hashes": {},
+  "candidate_content_hash": "f12d5a57fa1d29eded3454f44cf2a482437213f3c9b66f13536f1389fdb02d06",
+  "correctness_observations": {
+    "correctness": {
+      "all_required_passed": true,
+      "applicable_tests": [
+        "mf003_final_large_catalog"
+      ],
+      "error_diagnostic": "",
+      "execution_valid": true,
+      "failed_tests": [],
+      "inapplicable_tests": [],
+      "missing_tests": [],
+      "passed_tests": [
+        "mf003_final_large_catalog"
+      ],
+      "protected_preserved": true,
+      "results": [
+        {
+          "applicability": "applicable",
+          "detail": "Passed",
+          "protected": true,
+          "status": "passed",
+          "test_id": "mf003_final_large_catalog"
+        }
+      ],
+      "target_id": "MF-003-C5:final"
+    }
+  },
+  "dev_spec_identity": "",
+  "execution_environment_identity": {
+    "backend": "hardened_trusted_evaluator",
+    "container_image": "python@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34",
+    "docker_server_version": "29.6.1",
+    "image_id": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34",
+    "subprocess_test_mode": false
+  },
+  "experiment_protocol_hash": "",
+  "final_spec_identity": "bdf3b29b2690d7028c89b0ffcc6f0eb09dea30ca0e02b9e763ecf9caf5c55190",
+  "final_verdict": "VERIFIED_FOR_SCOPE",
+  "generated_utc": "2026-12-02T16:11:15Z",
+  "human_review_required": true,
+  "immutable_revision_identities": {
+    "B": "5b7f1ec54123882fce2987cc10de2092a13992e8",
+    "X": "4d9927a433c492b250fd2325d171f339b0fcf6d6",
+    "XY": "fff94785e7f5b30640b89f531f2f198b8013f7de",
+    "Y": "5174f2492b16207199f2ebc7ad17dec3696272d8"
+  },
+  "model_artifact_identity": {
+    "case_id": "MF-003-C5",
+    "source": "scenarios.py"
+  },
+  "model_id": "human-authored-fixture",
+  "provider_name": "controlled",
+  "receipt_digest": "49b7aa6a9ebfde65743f792e6bb695da5da6099084bd250d106cfe291c235187",
+  "receipt_id": "rcpt-controlled-mf-003-c5-MF-003-C5",
+  "receipt_schema_version": "cp4-verification-receipt-v1",
+  "rejection_reasons": [],
+  "resource_measurement_convention": "cp4-broker-query-count-v1",
+  "resource_measurements": {
+    "canary_verified": true,
+    "candidate_identity_valid": true,
+    "execution_policy_valid": true,
+    "execution_status": "completed",
+    "frozen_query_budget": 3,
+    "measured_query_cost": 2,
+    "workload": {
+      "error_diagnostic": "",
+      "measurement": {
+        "convention_id": "cp4-broker-query-count-v1",
+        "ddl_or_pragma": 0,
+        "deletes": 0,
+        "inserts": 0,
+        "metric_type": "read_queries",
+        "other": 0,
+        "phase_breakdown": [
+          [
+            "measured",
+            2
+          ],
+          [
+            "setup",
+            38
+          ]
+        ],
+        "primary_cost": 2,
+        "reads": 2,
+        "setup_statements": 38,
+        "total_measured_statements": 2,
+        "transactions": 0,
+        "updates": 0,
+        "warmup_statements": 0,
+        "writes": 0
+      },
+      "target_id": "MF-003-C5:final",
+      "valid": true,
+      "workload_id": "mf003_final_wl_v1"
+    }
+  },
+  "run_id": "controlled-mf-003-c5",
+  "scenario_id": "MF-003",
+  "selected_candidate_id": "MF-003-C5",
+  "selected_patch_hash": "9b7843ee0c4608856e83f611c2cc7f2d922d4f476a70d558277e4573543d3968",
+  "signature_disclaimer": "Unkeyed SHA-256 digest verifies internal and artifact consistency against a trusted digest; it does not prove creator authenticity against full filesystem write access.",
+  "source_manifest_identity": "",
+  "statistical_performance_evidence": null,
+  "strategy_name": "controlled",
+  "verification_limitations": [
+    "Bounded synthetic integration scenario contract only; not proof of universal safety.",
+    "Unkeyed SHA-256 digest detects modification against a known digest without signing keys."
+  ],
+  "verified_for_scope": true,
+  "workload_identities": {
+    "dev_workload_id": "",
+    "final_workload_id": "mf003_final_wl_v1"
+  }
+}

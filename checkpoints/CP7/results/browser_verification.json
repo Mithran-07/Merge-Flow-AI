@@ -1,0 +1,48 @@
+{
+  "checkpoint": "CP7",
+  "version": "0.1.0-rc.1",
+  "bundle_mode": "react_lazy_17_chunks",
+  "returncode": 0,
+  "duration_s": 8.93,
+  "main_health": {
+    "status": "ok",
+    "app_name": "MergeFlow Studio",
+    "subtitle": "Evidence-driven AI integration engineering",
+    "package_version": "0.1.0rc1",
+    "api_version": "1.0.0",
+    "checkpoint": "CP7",
+    "uptime_seconds": 7.6
+  },
+  "unavailable_health": {
+    "status": "ok",
+    "app_name": "MergeFlow Studio",
+    "subtitle": "Evidence-driven AI integration engineering",
+    "package_version": "0.1.0rc1",
+    "api_version": "1.0.0",
+    "checkpoint": "CP7",
+    "uptime_seconds": 7.61
+  },
+  "captured_e2e_screenshots": [
+    "01_overview_dark.png",
+    "02_overview_light.png",
+    "03_repositories.png",
+    "04_intelligence_graph.png",
+    "05_agents_workspace.png",
+    "06_repairs_diff_lineage.png",
+    "07_performance_stats.png",
+    "08_verification_review.png",
+    "09_benchmarks_heldout.png",
+    "10_evidence_receipts.png",
+    "11_settings_unavailable.png",
+    "12_mobile_responsive.png"
+  ],
+  "playwright_stats": {
+    "startTime": "2026-12-03T14:51:12.827Z",
+    "duration": 8202.257000000001,
+    "expected": 2,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "stderr": ""
+}

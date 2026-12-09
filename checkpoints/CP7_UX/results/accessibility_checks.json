@@ -1,0 +1,78 @@
+{
+  "schema_version": "cp7-ux-a11y-v1",
+  "note": "Automated DOM structure + keyboard + reduced-motion checks only; full external WCAG certification not claimed.",
+  "routes": [
+    {
+      "path": "/",
+      "hasMain": true,
+      "hasNav": true,
+      "hasH1": true,
+      "unlabeledInputs": 0
+    },
+    {
+      "path": "/repositories",
+      "hasMain": true,
+      "hasNav": true,
+      "hasH1": true,
+      "unlabeledInputs": 0
+    },
+    {
+      "path": "/intelligence",
+      "hasMain": true,
+      "hasNav": true,
+      "hasH1": true,
+      "unlabeledInputs": 0
+    },
+    {
+      "path": "/agents",
+      "hasMain": true,
+      "hasNav": true,
+      "hasH1": true,
+      "unlabeledInputs": 0
+    },
+    {
+      "path": "/repairs",
+      "hasMain": true,
+      "hasNav": true,
+      "hasH1": true,
+      "unlabeledInputs": 0
+    },
+    {
+      "path": "/performance",
+      "hasMain": true,
+      "hasNav": true,
+      "hasH1": true,
+      "unlabeledInputs": 0
+    },
+    {
+      "path": "/verification",
+      "hasMain": true,
+      "hasNav": true,
+      "hasH1": true,
+      "unlabeledInputs": 0
+    },
+    {
+      "path": "/benchmarks",
+      "hasMain": true,
+      "hasNav": true,
+      "hasH1": true,
+      "unlabeledInputs": 0
+    },
+    {
+      "path": "/evidence",
+      "hasMain": true,
+      "hasNav": true,
+      "hasH1": true,
+      "unlabeledInputs": 0
+    },
+    {
+      "path": "/settings",
+      "hasMain": true,
+      "hasNav": true,
+      "hasH1": true,
+      "unlabeledInputs": 0
+    }
+  ],
+  "all_routes_have_landmarks": true,
+  "total_unlabeled_inputs": 0
+}

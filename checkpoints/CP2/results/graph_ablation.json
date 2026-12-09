@@ -1,0 +1,1366 @@
+{
+  "ablation_version": "cp2-graph-ablation-v1",
+  "summary": {
+    "diff_only": {
+      "all_12_fixtures": {
+        "fixture_count": 12,
+        "micro_precision": 0.4545,
+        "micro_recall": 0.625,
+        "total_true_positives": 5,
+        "total_retrieved": 11,
+        "total_relevant": 8,
+        "total_irrelevant": 6,
+        "top_1_hit_rate": 0.5,
+        "top_3_hit_rate": 0.625,
+        "mean_context_bytes": 7034.92,
+        "mean_runtime_ms": 171.511
+      },
+      "cp1_6_scenarios": {
+        "fixture_count": 6,
+        "micro_precision": 0.5,
+        "micro_recall": 1.0,
+        "total_true_positives": 5,
+        "total_retrieved": 10,
+        "total_relevant": 5,
+        "total_irrelevant": 5,
+        "top_1_hit_rate": 0.8,
+        "top_3_hit_rate": 1.0,
+        "mean_context_bytes": 9900.83,
+        "mean_runtime_ms": 159.677
+      },
+      "supplementary_6_fixtures": {
+        "fixture_count": 6,
+        "micro_precision": 0.0,
+        "micro_recall": 0.0,
+        "total_true_positives": 0,
+        "total_retrieved": 1,
+        "total_relevant": 3,
+        "total_irrelevant": 1,
+        "top_1_hit_rate": 0.0,
+        "top_3_hit_rate": 0.0,
+        "mean_context_bytes": 4169.0,
+        "mean_runtime_ms": 183.345
+      }
+    },
+    "diff_ast": {
+      "all_12_fixtures": {
+        "fixture_count": 12,
+        "micro_precision": 0.4545,
+        "micro_recall": 0.625,
+        "total_true_positives": 5,
+        "total_retrieved": 11,
+        "total_relevant": 8,
+        "total_irrelevant": 6,
+        "top_1_hit_rate": 0.5,
+        "top_3_hit_rate": 0.625,
+        "mean_context_bytes": 7421.67,
+        "mean_runtime_ms": 175.72
+      },
+      "cp1_6_scenarios": {
+        "fixture_count": 6,
+        "micro_precision": 0.5,
+        "micro_recall": 1.0,
+        "total_true_positives": 5,
+        "total_retrieved": 10,
+        "total_relevant": 5,
+        "total_irrelevant": 5,
+        "top_1_hit_rate": 0.8,
+        "top_3_hit_rate": 1.0,
+        "mean_context_bytes": 10598.5,
+        "mean_runtime_ms": 164.855
+      },
+      "supplementary_6_fixtures": {
+        "fixture_count": 6,
+        "micro_precision": 0.0,
+        "micro_recall": 0.0,
+        "total_true_positives": 0,
+        "total_retrieved": 1,
+        "total_relevant": 3,
+        "total_irrelevant": 1,
+        "top_1_hit_rate": 0.0,
+        "top_3_hit_rate": 0.0,
+        "mean_context_bytes": 4244.83,
+        "mean_runtime_ms": 186.586
+      }
+    },
+    "ast_calls_imports": {
+      "all_12_fixtures": {
+        "fixture_count": 12,
+        "micro_precision": 1.0,
+        "micro_recall": 0.625,
+        "total_true_positives": 5,
+        "total_retrieved": 5,
+        "total_relevant": 8,
+        "total_irrelevant": 0,
+        "top_1_hit_rate": 0.625,
+        "top_3_hit_rate": 0.625,
+        "mean_context_bytes": 7124.58,
+        "mean_runtime_ms": 178.612
+      },
+      "cp1_6_scenarios": {
+        "fixture_count": 6,
+        "micro_precision": 1.0,
+        "micro_recall": 0.6,
+        "total_true_positives": 3,
+        "total_retrieved": 3,
+        "total_relevant": 5,
+        "total_irrelevant": 0,
+        "top_1_hit_rate": 0.6,
+        "top_3_hit_rate": 0.6,
+        "mean_context_bytes": 8843.5,
+        "mean_runtime_ms": 166.043
+      },
+      "supplementary_6_fixtures": {
+        "fixture_count": 6,
+        "micro_precision": 1.0,
+        "micro_recall": 0.6667,
+        "total_true_positives": 2,
+        "total_retrieved": 2,
+        "total_relevant": 3,
+        "total_irrelevant": 0,
+        "top_1_hit_rate": 0.6667,
+        "top_3_hit_rate": 0.6667,
+        "mean_context_bytes": 5405.67,
+        "mean_runtime_ms": 191.181
+      }
+    },
+    "full_graph": {
+      "all_12_fixtures": {
+        "fixture_count": 12,
+        "micro_precision": 0.7273,
+        "micro_recall": 1.0,
+        "total_true_positives": 8,
+        "total_retrieved": 11,
+        "total_relevant": 8,
+        "total_irrelevant": 3,
+        "top_1_hit_rate": 1.0,
+        "top_3_hit_rate": 1.0,
+        "mean_context_bytes": 9618.67,
+        "mean_runtime_ms": 172.212
+      },
+      "cp1_6_scenarios": {
+        "fixture_count": 6,
+        "micro_precision": 0.625,
+        "micro_recall": 1.0,
+        "total_true_positives": 5,
+        "total_retrieved": 8,
+        "total_relevant": 5,
+        "total_irrelevant": 3,
+        "top_1_hit_rate": 1.0,
+        "top_3_hit_rate": 1.0,
+        "mean_context_bytes": 12707.5,
+        "mean_runtime_ms": 166.07
+      },
+      "supplementary_6_fixtures": {
+        "fixture_count": 6,
+        "micro_precision": 1.0,
+        "micro_recall": 1.0,
+        "total_true_positives": 3,
+        "total_retrieved": 3,
+        "total_relevant": 3,
+        "total_irrelevant": 0,
+        "top_1_hit_rate": 1.0,
+        "top_3_hit_rate": 1.0,
+        "mean_context_bytes": 6529.83,
+        "mean_runtime_ms": 178.355
+      }
+    }
+  },
+  "per_level_fixtures": {
+    "diff_only": [
+      {
+        "fixture_id": "MF-001",
+        "fixture_kind": "cp1_development_scenario",
+        "retrieved_pairs": [
+          [
+            "app.store.ProductStore.__init__",
+            "app.store.ProductStore.apply_bulk_adjustment"
+          ],
+          [
+            "app.store.ProductStore.get_price",
+            "app.store.ProductStore.apply_bulk_adjustment"
+          ],
+          [
+            "app.store.ProductStore.update_price",
+            "app.store.ProductStore.apply_bulk_adjustment"
+          ]
+        ],
+        "top_category": "shared_data_transformation",
+        "retrieved_count": 3,
+        "relevant_count": 1,
+        "true_positives": 1,
+        "irrelevant_count": 2,
+        "precision": 0.3333,
+        "precision_status": "defined",
+        "recall": 1.0,
+        "recall_status": "defined",
+        "relevant_coverage": 1.0,
+        "top_1_hit": false,
+        "top_3_hit": true,
+        "unresolved_count": 0,
+        "context_serialized_bytes": 14676,
+        "runtime_ms": 161.327,
+        "has_direct_graph_evidence": true
+      },
+      {
+        "fixture_id": "MF-002",
+        "fixture_kind": "cp1_development_scenario",
+        "retrieved_pairs": [
+          [
+            "app.orders.OrdersService._fetch_page",
+            "app.orders.OrdersService._attach_items"
+          ]
+        ],
+        "top_category": "shared_data_transformation",
+        "retrieved_count": 1,
+        "relevant_count": 1,
+        "true_positives": 1,
+        "irrelevant_count": 0,
+        "precision": 1.0,
+        "precision_status": "defined",
+        "recall": 1.0,
+        "recall_status": "defined",
+        "relevant_coverage": 1.0,
+        "top_1_hit": true,
+        "top_3_hit": true,
+        "unresolved_count": 0,
+        "context_serialized_bytes": 7969,
+        "runtime_ms": 157.332,
+        "has_direct_graph_evidence": true
+      },
+      {
+        "fixture_id": "MF-003",
+        "fixture_kind": "cp1_development_scenario",
+        "retrieved_pairs": [
+          [
+            "app.catalog.CatalogService._query_products",
+            "app.catalog.CatalogService._attach_recommendations"
+          ]
+        ],
+        "top_category": "shared_data_transformation",
+        "retrieved_count": 1,
+        "relevant_count": 1,
+        "true_positives": 1,
+        "irrelevant_count": 0,
+        "precision": 1.0,
+        "precision_status": "defined",
+        "recall": 1.0,
+        "recall_status": "defined",
+        "relevant_coverage": 1.0,
+        "top_1_hit": true,
+        "top_3_hit": true,
+        "unresolved_count": 0,
+        "context_serialized_bytes": 8217,
+        "runtime_ms": 163.377,
+        "has_direct_graph_evidence": true
+      },
+      {
+        "fixture_id": "MF-004",
+        "fixture_kind": "cp1_development_control",
+        "retrieved_pairs": [
+          [
+            "app.accounts.AccountService.list_active_users",
+            "app.accounts.AccountService.count_audits"
+          ],
+          [
+            "app.accounts.AccountService.list_active_users",
+            "app.accounts.AccountService.record_audit"
+          ]
+        ],
+        "top_category": "shared_data_transformation",
+        "retrieved_count": 2,
+        "relevant_count": 0,
+        "true_positives": 0,
+        "irrelevant_count": 2,
+        "precision": 0.0,
+        "precision_status": "defined",
+        "recall": null,
+        "recall_status": "undefined_zero_relevant",
+        "relevant_coverage": null,
+        "top_1_hit": null,
+        "top_3_hit": null,
+        "unresolved_count": 0,
+        "context_serialized_bytes": 10499,
+        "runtime_ms": 159.709,
+        "has_direct_graph_evidence": true
+      },
+      {
+        "fixture_id": "MF-005",
+        "fixture_kind": "cp1_development_control",
+        "retrieved_pairs": [
+          [
+            "app.inventory.InventoryService.available_qty",
+            "app.inventory.InventoryService.list_warehouses"
+          ]
+        ],
+        "top_category": "shared_data_transformation",
+        "retrieved_count": 1,
+        "relevant_count": 1,
+        "true_positives": 1,
+        "irrelevant_count": 0,
+        "precision": 1.0,
+        "precision_status": "defined",
+        "recall": 1.0,
+        "recall_status": "defined",
+        "relevant_coverage": 1.0,
+        "top_1_hit": true,
+        "top_3_hit": true,
+        "unresolved_count": 0,
+        "context_serialized_bytes": 7453,
+        "runtime_ms": 158.434,
+        "has_direct_graph_evidence": true
+      },
+      {
+        "fixture_id": "MF-006",
+        "fixture_kind": "cp1_development_control",
+        "retrieved_pairs": [
+          [
+            "app.checkout.CheckoutService._compute_discount_amount",
+            "app.checkout.CheckoutService._add_tax"
+          ],
+          [
+            "app.checkout.CheckoutService._compute_discount_amount",
+            "app.checkout.CheckoutService._get_tax_rate_pct"
+          ]
+        ],
+        "top_category": "shared_data_transformation",
+        "retrieved_count": 2,
+        "relevant_count": 1,
+        "true_positives": 1,
+        "irrelevant_count": 1,
+        "precision": 0.5,
+        "precision_status": "defined",
+        "recall": 1.0,
+        "recall_status": "defined",
+        "relevant_coverage": 1.0,
+        "top_1_hit": true,
+        "top_3_hit": true,
+        "unresolved_count": 0,
+        "context_serialized_bytes": 10591,
+        "runtime_ms": 157.884,
+        "has_direct_graph_evidence": true
+      },
+      {
+        "fixture_id": "SA-001",
+        "fixture_kind": "supplementary_unit_fixture",
+        "retrieved_pairs": [],
+        "top_category": null,
+        "retrieved_count": 0,
+        "relevant_count": 1,
+        "true_positives": 0,
+        "irrelevant_count": 0,
+        "precision": null,
+        "precision_status": "undefined_zero_retrieved",
+        "recall": 0.0,
+        "recall_status": "defined",
+        "relevant_coverage": 0.0,
+        "top_1_hit": false,
+        "top_3_hit": false,
+        "unresolved_count": 0,
+        "context_serialized_bytes": 3743,
+        "runtime_ms": 181.147,
+        "has_direct_graph_evidence": false
+      },
+      {
+        "fixture_id": "SA-002",
+        "fixture_kind": "supplementary_unit_fixture",
+        "retrieved_pairs": [],
+        "top_category": null,
+        "retrieved_count": 0,
+        "relevant_count": 0,
+        "true_positives": 0,
+        "irrelevant_count": 0,
+        "precision": null,
+        "precision_status": "undefined_zero_retrieved",
+        "recall": null,
+        "recall_status": "undefined_zero_relevant",
+        "relevant_coverage": null,
+        "top_1_hit": null,
+        "top_3_hit": null,
+        "unresolved_count": 0,
+        "context_serialized_bytes": 3571,
+        "runtime_ms": 182.556,
+        "has_direct_graph_evidence": false
+      },
+      {
+        "fixture_id": "SA-003",
+        "fixture_kind": "supplementary_unit_fixture",
+        "retrieved_pairs": [],
+        "top_category": null,
+        "retrieved_count": 0,
+        "relevant_count": 1,
+        "true_positives": 0,
+        "irrelevant_count": 0,
+        "precision": null,
+        "precision_status": "undefined_zero_retrieved",
+        "recall": 0.0,
+        "recall_status": "defined",
+        "relevant_coverage": 0.0,
+        "top_1_hit": false,
+        "top_3_hit": false,
+        "unresolved_count": 0,
+        "context_serialized_bytes": 3521,
+        "runtime_ms": 187.563,
+        "has_direct_graph_evidence": false
+      },
+      {
+        "fixture_id": "SA-004",
+        "fixture_kind": "supplementary_unit_fixture",
+        "retrieved_pairs": [],
+        "top_category": null,
+        "retrieved_count": 0,
+        "relevant_count": 1,
+        "true_positives": 0,
+        "irrelevant_count": 0,
+        "precision": null,
+        "precision_status": "undefined_zero_retrieved",
+        "recall": 0.0,
+        "recall_status": "defined",
+        "relevant_coverage": 0.0,
+        "top_1_hit": false,
+        "top_3_hit": false,
+        "unresolved_count": 0,
+        "context_serialized_bytes": 3546,
+        "runtime_ms": 191.689,
+        "has_direct_graph_evidence": false
+      },
+      {
+        "fixture_id": "SA-005",
+        "fixture_kind": "supplementary_unit_fixture",
+        "retrieved_pairs": [
+          [
+            "dyn.executor.run_dynamic_query",
+            "dyn.executor.dispatch_hook"
+          ]
+        ],
+        "top_category": "shared_data_transformation",
+        "retrieved_count": 1,
+        "relevant_count": 0,
+        "true_positives": 0,
+        "irrelevant_count": 1,
+        "precision": 0.0,
+        "precision_status": "defined",
+        "recall": null,
+        "recall_status": "undefined_zero_relevant",
+        "relevant_coverage": null,
+        "top_1_hit": null,
+        "top_3_hit": null,
+        "unresolved_count": 3,
+        "context_serialized_bytes": 7142,
+        "runtime_ms": 166.18,
+        "has_direct_graph_evidence": true
+      },
+      {
+        "fixture_id": "SA-006",
+        "fixture_kind": "supplementary_unit_fixture",
+        "retrieved_pairs": [],
+        "top_category": null,
+        "retrieved_count": 0,
+        "relevant_count": 0,
+        "true_positives": 0,
+        "irrelevant_count": 0,
+        "precision": null,
+        "precision_status": "undefined_zero_retrieved",
+        "recall": null,
+        "recall_status": "undefined_zero_relevant",
+        "relevant_coverage": null,
+        "top_1_hit": null,
+        "top_3_hit": null,
+        "unresolved_count": 0,
+        "context_serialized_bytes": 3491,
+        "runtime_ms": 190.935,
+        "has_direct_graph_evidence": false
+      }
+    ],
+    "diff_ast": [
+      {
+        "fixture_id": "MF-001",
+        "fixture_kind": "cp1_development_scenario",
+        "retrieved_pairs": [
+          [
+            "app.store.ProductStore.__init__",
+            "app.store.ProductStore.apply_bulk_adjustment"
+          ],
+          [
+            "app.store.ProductStore.get_price",
+            "app.store.ProductStore.apply_bulk_adjustment"
+          ],
+          [
+            "app.store.ProductStore.update_price",
+            "app.store.ProductStore.apply_bulk_adjustment"
+          ]
+        ],
+        "top_category": "shared_data_transformation",
+        "retrieved_count": 3,
+        "relevant_count": 1,
+        "true_positives": 1,
+        "irrelevant_count": 2,
+        "precision": 0.3333,
+        "precision_status": "defined",
+        "recall": 1.0,
+        "recall_status": "defined",
+        "relevant_coverage": 1.0,
+        "top_1_hit": false,
+        "top_3_hit": true,
+        "unresolved_count": 0,
+        "context_serialized_bytes": 15957,
+        "runtime_ms": 165.247,
+        "has_direct_graph_evidence": true
+      },
+      {
+        "fixture_id": "MF-002",
+        "fixture_kind": "cp1_development_scenario",
+        "retrieved_pairs": [
+          [
+            "app.orders.OrdersService._fetch_page",
+            "app.orders.OrdersService._attach_items"
+          ]
+        ],
+        "top_category": "shared_data_transformation",
+        "retrieved_count": 1,
+        "relevant_count": 1,
+        "true_positives": 1,
+        "irrelevant_count": 0,
+        "precision": 1.0,
+        "precision_status": "defined",
+        "recall": 1.0,
+        "recall_status": "defined",
+        "relevant_coverage": 1.0,
+        "top_1_hit": true,
+        "top_3_hit": true,
+        "unresolved_count": 0,
+        "context_serialized_bytes": 8297,
+        "runtime_ms": 162.719,
+        "has_direct_graph_evidence": true
+      },
+      {
+        "fixture_id": "MF-003",
+        "fixture_kind": "cp1_development_scenario",
+        "retrieved_pairs": [
+          [
+            "app.catalog.CatalogService._query_products",
+            "app.catalog.CatalogService._attach_recommendations"
+          ]
+        ],
+        "top_category": "shared_data_transformation",
+        "retrieved_count": 1,
+        "relevant_count": 1,
+        "true_positives": 1,
+        "irrelevant_count": 0,
+        "precision": 1.0,
+        "precision_status": "defined",
+        "recall": 1.0,
+        "recall_status": "defined",
+        "relevant_coverage": 1.0,
+        "top_1_hit": true,
+        "top_3_hit": true,
+        "unresolved_count": 0,
+        "context_serialized_bytes": 8593,
+        "runtime_ms": 167.289,
+        "has_direct_graph_evidence": true
+      },
+      {
+        "fixture_id": "MF-004",
+        "fixture_kind": "cp1_development_control",
+        "retrieved_pairs": [
+          [
+            "app.accounts.AccountService.list_active_users",
+            "app.accounts.AccountService.count_audits"
+          ],
+          [
+            "app.accounts.AccountService.list_active_users",
+            "app.accounts.AccountService.record_audit"
+          ]
+        ],
+        "top_category": "shared_data_transformation",
+        "retrieved_count": 2,
+        "relevant_count": 0,
+        "true_positives": 0,
+        "irrelevant_count": 2,
+        "precision": 0.0,
+        "precision_status": "defined",
+        "recall": null,
+        "recall_status": "undefined_zero_relevant",
+        "relevant_coverage": null,
+        "top_1_hit": null,
+        "top_3_hit": null,
+        "unresolved_count": 0,
+        "context_serialized_bytes": 11380,
+        "runtime_ms": 160.579,
+        "has_direct_graph_evidence": true
+      },
+      {
+        "fixture_id": "MF-005",
+        "fixture_kind": "cp1_development_control",
+        "retrieved_pairs": [
+          [
+            "app.inventory.InventoryService.available_qty",
+            "app.inventory.InventoryService.list_warehouses"
+          ]
+        ],
+        "top_category": "shared_data_transformation",
+        "retrieved_count": 1,
+        "relevant_count": 1,
+        "true_positives": 1,
+        "irrelevant_count": 0,
+        "precision": 1.0,
+        "precision_status": "defined",
+        "recall": 1.0,
+        "recall_status": "defined",
+        "relevant_coverage": 1.0,
+        "top_1_hit": true,
+        "top_3_hit": true,
+        "unresolved_count": 0,
+        "context_serialized_bytes": 7849,
+        "runtime_ms": 167.148,
+        "has_direct_graph_evidence": true
+      },
+      {
+        "fixture_id": "MF-006",
+        "fixture_kind": "cp1_development_control",
+        "retrieved_pairs": [
+          [
+            "app.checkout.CheckoutService._compute_discount_amount",
+            "app.checkout.CheckoutService._add_tax"
+          ],
+          [
+            "app.checkout.CheckoutService._compute_discount_amount",
+            "app.checkout.CheckoutService._get_tax_rate_pct"
+          ]
+        ],
+        "top_category": "shared_data_transformation",
+        "retrieved_count": 2,
+        "relevant_count": 1,
+        "true_positives": 1,
+        "irrelevant_count": 1,
+        "precision": 0.5,
+        "precision_status": "defined",
+        "recall": 1.0,
+        "recall_status": "defined",
+        "relevant_coverage": 1.0,
+        "top_1_hit": true,
+        "top_3_hit": true,
+        "unresolved_count": 0,
+        "context_serialized_bytes": 11515,
+        "runtime_ms": 166.145,
+        "has_direct_graph_evidence": true
+      },
+      {
+        "fixture_id": "SA-001",
+        "fixture_kind": "supplementary_unit_fixture",
+        "retrieved_pairs": [],
+        "top_category": null,
+        "retrieved_count": 0,
+        "relevant_count": 1,
+        "true_positives": 0,
+        "irrelevant_count": 0,
+        "precision": null,
+        "precision_status": "undefined_zero_retrieved",
+        "recall": 0.0,
+        "recall_status": "defined",
+        "relevant_coverage": 0.0,
+        "top_1_hit": false,
+        "top_3_hit": false,
+        "unresolved_count": 0,
+        "context_serialized_bytes": 3809,
+        "runtime_ms": 183.605,
+        "has_direct_graph_evidence": false
+      },
+      {
+        "fixture_id": "SA-002",
+        "fixture_kind": "supplementary_unit_fixture",
+        "retrieved_pairs": [],
+        "top_category": null,
+        "retrieved_count": 0,
+        "relevant_count": 0,
+        "true_positives": 0,
+        "irrelevant_count": 0,
+        "precision": null,
+        "precision_status": "undefined_zero_retrieved",
+        "recall": null,
+        "recall_status": "undefined_zero_relevant",
+        "relevant_coverage": null,
+        "top_1_hit": null,
+        "top_3_hit": null,
+        "unresolved_count": 0,
+        "context_serialized_bytes": 3639,
+        "runtime_ms": 193.853,
+        "has_direct_graph_evidence": false
+      },
+      {
+        "fixture_id": "SA-003",
+        "fixture_kind": "supplementary_unit_fixture",
+        "retrieved_pairs": [],
+        "top_category": null,
+        "retrieved_count": 0,
+        "relevant_count": 1,
+        "true_positives": 0,
+        "irrelevant_count": 0,
+        "precision": null,
+        "precision_status": "undefined_zero_retrieved",
+        "recall": 0.0,
+        "recall_status": "defined",
+        "relevant_coverage": 0.0,
+        "top_1_hit": false,
+        "top_3_hit": false,
+        "unresolved_count": 0,
+        "context_serialized_bytes": 3587,
+        "runtime_ms": 188.227,
+        "has_direct_graph_evidence": false
+      },
+      {
+        "fixture_id": "SA-004",
+        "fixture_kind": "supplementary_unit_fixture",
+        "retrieved_pairs": [],
+        "top_category": null,
+        "retrieved_count": 0,
+        "relevant_count": 1,
+        "true_positives": 0,
+        "irrelevant_count": 0,
+        "precision": null,
+        "precision_status": "undefined_zero_retrieved",
+        "recall": 0.0,
+        "recall_status": "defined",
+        "relevant_coverage": 0.0,
+        "top_1_hit": false,
+        "top_3_hit": false,
+        "unresolved_count": 0,
+        "context_serialized_bytes": 3612,
+        "runtime_ms": 187.221,
+        "has_direct_graph_evidence": false
+      },
+      {
+        "fixture_id": "SA-005",
+        "fixture_kind": "supplementary_unit_fixture",
+        "retrieved_pairs": [
+          [
+            "dyn.executor.run_dynamic_query",
+            "dyn.executor.dispatch_hook"
+          ]
+        ],
+        "top_category": "shared_data_transformation",
+        "retrieved_count": 1,
+        "relevant_count": 0,
+        "true_positives": 0,
+        "irrelevant_count": 1,
+        "precision": 0.0,
+        "precision_status": "defined",
+        "recall": null,
+        "recall_status": "undefined_zero_relevant",
+        "relevant_coverage": null,
+        "top_1_hit": null,
+        "top_3_hit": null,
+        "unresolved_count": 3,
+        "context_serialized_bytes": 7265,
+        "runtime_ms": 170.604,
+        "has_direct_graph_evidence": true
+      },
+      {
+        "fixture_id": "SA-006",
+        "fixture_kind": "supplementary_unit_fixture",
+        "retrieved_pairs": [],
+        "top_category": null,
+        "retrieved_count": 0,
+        "relevant_count": 0,
+        "true_positives": 0,
+        "irrelevant_count": 0,
+        "precision": null,
+        "precision_status": "undefined_zero_retrieved",
+        "recall": null,
+        "recall_status": "undefined_zero_relevant",
+        "relevant_coverage": null,
+        "top_1_hit": null,
+        "top_3_hit": null,
+        "unresolved_count": 0,
+        "context_serialized_bytes": 3557,
+        "runtime_ms": 196.005,
+        "has_direct_graph_evidence": false
+      }
+    ],
+    "ast_calls_imports": [
+      {
+        "fixture_id": "MF-001",
+        "fixture_kind": "cp1_development_scenario",
+        "retrieved_pairs": [],
+        "top_category": null,
+        "retrieved_count": 0,
+        "relevant_count": 1,
+        "true_positives": 0,
+        "irrelevant_count": 0,
+        "precision": null,
+        "precision_status": "undefined_zero_retrieved",
+        "recall": 0.0,
+        "recall_status": "defined",
+        "relevant_coverage": 0.0,
+        "top_1_hit": false,
+        "top_3_hit": false,
+        "unresolved_count": 0,
+        "context_serialized_bytes": 9081,
+        "runtime_ms": 163.148,
+        "has_direct_graph_evidence": false
+      },
+      {
+        "fixture_id": "MF-002",
+        "fixture_kind": "cp1_development_scenario",
+        "retrieved_pairs": [
+          [
+            "app.orders.OrdersService._fetch_page",
+            "app.orders.OrdersService._attach_items"
+          ]
+        ],
+        "top_category": "shared_data_transformation",
+        "retrieved_count": 1,
+        "relevant_count": 1,
+        "true_positives": 1,
+        "irrelevant_count": 0,
+        "precision": 1.0,
+        "precision_status": "defined",
+        "recall": 1.0,
+        "recall_status": "defined",
+        "relevant_coverage": 1.0,
+        "top_1_hit": true,
+        "top_3_hit": true,
+        "unresolved_count": 0,
+        "context_serialized_bytes": 10812,
+        "runtime_ms": 159.48,
+        "has_direct_graph_evidence": true
+      },
+      {
+        "fixture_id": "MF-003",
+        "fixture_kind": "cp1_development_scenario",
+        "retrieved_pairs": [
+          [
+            "app.catalog.CatalogService._query_products",
+            "app.catalog.CatalogService._attach_recommendations"
+          ]
+        ],
+        "top_category": "shared_data_transformation",
+        "retrieved_count": 1,
+        "relevant_count": 1,
+        "true_positives": 1,
+        "irrelevant_count": 0,
+        "precision": 1.0,
+        "precision_status": "defined",
+        "recall": 1.0,
+        "recall_status": "defined",
+        "relevant_coverage": 1.0,
+        "top_1_hit": true,
+        "top_3_hit": true,
+        "unresolved_count": 0,
+        "context_serialized_bytes": 11170,
+        "runtime_ms": 166.387,
+        "has_direct_graph_evidence": true
+      },
+      {
+        "fixture_id": "MF-004",
+        "fixture_kind": "cp1_development_control",
+        "retrieved_pairs": [],
+        "top_category": null,
+        "retrieved_count": 0,
+        "relevant_count": 0,
+        "true_positives": 0,
+        "irrelevant_count": 0,
+        "precision": null,
+        "precision_status": "undefined_zero_retrieved",
+        "recall": null,
+        "recall_status": "undefined_zero_relevant",
+        "relevant_coverage": null,
+        "top_1_hit": null,
+        "top_3_hit": null,
+        "unresolved_count": 0,
+        "context_serialized_bytes": 5558,
+        "runtime_ms": 186.773,
+        "has_direct_graph_evidence": false
+      },
+      {
+        "fixture_id": "MF-005",
+        "fixture_kind": "cp1_development_control",
+        "retrieved_pairs": [],
+        "top_category": null,
+        "retrieved_count": 0,
+        "relevant_count": 1,
+        "true_positives": 0,
+        "irrelevant_count": 0,
+        "precision": null,
+        "precision_status": "undefined_zero_retrieved",
+        "recall": 0.0,
+        "recall_status": "defined",
+        "relevant_coverage": 0.0,
+        "top_1_hit": false,
+        "top_3_hit": false,
+        "unresolved_count": 0,
+        "context_serialized_bytes": 4807,
+        "runtime_ms": 162.329,
+        "has_direct_graph_evidence": false
+      },
+      {
+        "fixture_id": "MF-006",
+        "fixture_kind": "cp1_development_control",
+        "retrieved_pairs": [
+          [
+            "app.checkout.CheckoutService._compute_discount_amount",
+            "app.checkout.CheckoutService._add_tax"
+          ]
+        ],
+        "top_category": "shared_data_transformation",
+        "retrieved_count": 1,
+        "relevant_count": 1,
+        "true_positives": 1,
+        "irrelevant_count": 0,
+        "precision": 1.0,
+        "precision_status": "defined",
+        "recall": 1.0,
+        "recall_status": "defined",
+        "relevant_coverage": 1.0,
+        "top_1_hit": true,
+        "top_3_hit": true,
+        "unresolved_count": 0,
+        "context_serialized_bytes": 11633,
+        "runtime_ms": 158.14,
+        "has_direct_graph_evidence": true
+      },
+      {
+        "fixture_id": "SA-001",
+        "fixture_kind": "supplementary_unit_fixture",
+        "retrieved_pairs": [],
+        "top_category": null,
+        "retrieved_count": 0,
+        "relevant_count": 1,
+        "true_positives": 0,
+        "irrelevant_count": 0,
+        "precision": null,
+        "precision_status": "undefined_zero_retrieved",
+        "recall": 0.0,
+        "recall_status": "defined",
+        "relevant_coverage": 0.0,
+        "top_1_hit": false,
+        "top_3_hit": false,
+        "unresolved_count": 0,
+        "context_serialized_bytes": 4628,
+        "runtime_ms": 190.969,
+        "has_direct_graph_evidence": false
+      },
+      {
+        "fixture_id": "SA-002",
+        "fixture_kind": "supplementary_unit_fixture",
+        "retrieved_pairs": [],
+        "top_category": null,
+        "retrieved_count": 0,
+        "relevant_count": 0,
+        "true_positives": 0,
+        "irrelevant_count": 0,
+        "precision": null,
+        "precision_status": "undefined_zero_retrieved",
+        "recall": null,
+        "recall_status": "undefined_zero_relevant",
+        "relevant_coverage": null,
+        "top_1_hit": null,
+        "top_3_hit": null,
+        "unresolved_count": 0,
+        "context_serialized_bytes": 3639,
+        "runtime_ms": 191.173,
+        "has_direct_graph_evidence": false
+      },
+      {
+        "fixture_id": "SA-003",
+        "fixture_kind": "supplementary_unit_fixture",
+        "retrieved_pairs": [
+          [
+            "pricing.fees.compute_surcharge",
+            "billing.invoice.build_invoice"
+          ]
+        ],
+        "top_category": "caller_callee",
+        "retrieved_count": 1,
+        "relevant_count": 1,
+        "true_positives": 1,
+        "irrelevant_count": 0,
+        "precision": 1.0,
+        "precision_status": "defined",
+        "recall": 1.0,
+        "recall_status": "defined",
+        "relevant_coverage": 1.0,
+        "top_1_hit": true,
+        "top_3_hit": true,
+        "unresolved_count": 0,
+        "context_serialized_bytes": 7761,
+        "runtime_ms": 200.381,
+        "has_direct_graph_evidence": true
+      },
+      {
+        "fixture_id": "SA-004",
+        "fixture_kind": "supplementary_unit_fixture",
+        "retrieved_pairs": [
+          [
+            "core.rules.validate_order",
+            "api.handler.submit_order"
+          ]
+        ],
+        "top_category": "caller_callee",
+        "retrieved_count": 1,
+        "relevant_count": 1,
+        "true_positives": 1,
+        "irrelevant_count": 0,
+        "precision": 1.0,
+        "precision_status": "defined",
+        "recall": 1.0,
+        "recall_status": "defined",
+        "relevant_coverage": 1.0,
+        "top_1_hit": true,
+        "top_3_hit": true,
+        "unresolved_count": 0,
+        "context_serialized_bytes": 7625,
+        "runtime_ms": 200.547,
+        "has_direct_graph_evidence": true
+      },
+      {
+        "fixture_id": "SA-005",
+        "fixture_kind": "supplementary_unit_fixture",
+        "retrieved_pairs": [],
+        "top_category": null,
+        "retrieved_count": 0,
+        "relevant_count": 0,
+        "true_positives": 0,
+        "irrelevant_count": 0,
+        "precision": null,
+        "precision_status": "undefined_zero_retrieved",
+        "recall": null,
+        "recall_status": "undefined_zero_relevant",
+        "relevant_coverage": null,
+        "top_1_hit": null,
+        "top_3_hit": null,
+        "unresolved_count": 3,
+        "context_serialized_bytes": 5224,
+        "runtime_ms": 157.398,
+        "has_direct_graph_evidence": false
+      },
+      {
+        "fixture_id": "SA-006",
+        "fixture_kind": "supplementary_unit_fixture",
+        "retrieved_pairs": [],
+        "top_category": null,
+        "retrieved_count": 0,
+        "relevant_count": 0,
+        "true_positives": 0,
+        "irrelevant_count": 0,
+        "precision": null,
+        "precision_status": "undefined_zero_retrieved",
+        "recall": null,
+        "recall_status": "undefined_zero_relevant",
+        "relevant_coverage": null,
+        "top_1_hit": null,
+        "top_3_hit": null,
+        "unresolved_count": 0,
+        "context_serialized_bytes": 3557,
+        "runtime_ms": 206.615,
+        "has_direct_graph_evidence": false
+      }
+    ],
+    "full_graph": [
+      {
+        "fixture_id": "MF-001",
+        "fixture_kind": "cp1_development_scenario",
+        "retrieved_pairs": [
+          [
+            "app.store.ProductStore.get_price",
+            "app.store.ProductStore.apply_bulk_adjustment"
+          ],
+          [
+            "app.store.ProductStore.update_price",
+            "app.store.ProductStore.apply_bulk_adjustment"
+          ],
+          [
+            "app.store.ProductStore.__init__",
+            "app.store.ProductStore.apply_bulk_adjustment"
+          ]
+        ],
+        "top_category": "cache_consistency",
+        "retrieved_count": 3,
+        "relevant_count": 1,
+        "true_positives": 1,
+        "irrelevant_count": 2,
+        "precision": 0.3333,
+        "precision_status": "defined",
+        "recall": 1.0,
+        "recall_status": "defined",
+        "relevant_coverage": 1.0,
+        "top_1_hit": true,
+        "top_3_hit": true,
+        "unresolved_count": 0,
+        "context_serialized_bytes": 16233,
+        "runtime_ms": 228.944,
+        "has_direct_graph_evidence": true
+      },
+      {
+        "fixture_id": "MF-002",
+        "fixture_kind": "cp1_development_scenario",
+        "retrieved_pairs": [
+          [
+            "app.orders.OrdersService._fetch_page",
+            "app.orders.OrdersService._attach_items"
+          ]
+        ],
+        "top_category": "shared_data_transformation",
+        "retrieved_count": 1,
+        "relevant_count": 1,
+        "true_positives": 1,
+        "irrelevant_count": 0,
+        "precision": 1.0,
+        "precision_status": "defined",
+        "recall": 1.0,
+        "recall_status": "defined",
+        "relevant_coverage": 1.0,
+        "top_1_hit": true,
+        "top_3_hit": true,
+        "unresolved_count": 0,
+        "context_serialized_bytes": 12528,
+        "runtime_ms": 143.35,
+        "has_direct_graph_evidence": true
+      },
+      {
+        "fixture_id": "MF-003",
+        "fixture_kind": "cp1_development_scenario",
+        "retrieved_pairs": [
+          [
+            "app.catalog.CatalogService._query_products",
+            "app.catalog.CatalogService._attach_recommendations"
+          ]
+        ],
+        "top_category": "shared_data_transformation",
+        "retrieved_count": 1,
+        "relevant_count": 1,
+        "true_positives": 1,
+        "irrelevant_count": 0,
+        "precision": 1.0,
+        "precision_status": "defined",
+        "recall": 1.0,
+        "recall_status": "defined",
+        "relevant_coverage": 1.0,
+        "top_1_hit": true,
+        "top_3_hit": true,
+        "unresolved_count": 0,
+        "context_serialized_bytes": 13587,
+        "runtime_ms": 164.023,
+        "has_direct_graph_evidence": true
+      },
+      {
+        "fixture_id": "MF-004",
+        "fixture_kind": "cp1_development_control",
+        "retrieved_pairs": [],
+        "top_category": null,
+        "retrieved_count": 0,
+        "relevant_count": 0,
+        "true_positives": 0,
+        "irrelevant_count": 0,
+        "precision": null,
+        "precision_status": "undefined_zero_retrieved",
+        "recall": null,
+        "recall_status": "undefined_zero_relevant",
+        "relevant_coverage": null,
+        "top_1_hit": null,
+        "top_3_hit": null,
+        "unresolved_count": 0,
+        "context_serialized_bytes": 8079,
+        "runtime_ms": 161.215,
+        "has_direct_graph_evidence": false
+      },
+      {
+        "fixture_id": "MF-005",
+        "fixture_kind": "cp1_development_control",
+        "retrieved_pairs": [
+          [
+            "app.inventory.InventoryService.available_qty",
+            "app.inventory.InventoryService.list_warehouses"
+          ]
+        ],
+        "top_category": "shared_db_resource",
+        "retrieved_count": 1,
+        "relevant_count": 1,
+        "true_positives": 1,
+        "irrelevant_count": 0,
+        "precision": 1.0,
+        "precision_status": "defined",
+        "recall": 1.0,
+        "recall_status": "defined",
+        "relevant_coverage": 1.0,
+        "top_1_hit": true,
+        "top_3_hit": true,
+        "unresolved_count": 0,
+        "context_serialized_bytes": 9681,
+        "runtime_ms": 145.289,
+        "has_direct_graph_evidence": true
+      },
+      {
+        "fixture_id": "MF-006",
+        "fixture_kind": "cp1_development_control",
+        "retrieved_pairs": [
+          [
+            "app.checkout.CheckoutService._compute_discount_amount",
+            "app.checkout.CheckoutService._add_tax"
+          ],
+          [
+            "app.checkout.CheckoutService._compute_discount_amount",
+            "app.checkout.CheckoutService._get_tax_rate_pct"
+          ]
+        ],
+        "top_category": "shared_data_transformation",
+        "retrieved_count": 2,
+        "relevant_count": 1,
+        "true_positives": 1,
+        "irrelevant_count": 1,
+        "precision": 0.5,
+        "precision_status": "defined",
+        "recall": 1.0,
+        "recall_status": "defined",
+        "relevant_coverage": 1.0,
+        "top_1_hit": true,
+        "top_3_hit": true,
+        "unresolved_count": 0,
+        "context_serialized_bytes": 16137,
+        "runtime_ms": 153.596,
+        "has_direct_graph_evidence": true
+      },
+      {
+        "fixture_id": "SA-001",
+        "fixture_kind": "supplementary_unit_fixture",
+        "retrieved_pairs": [
+          [
+            "db_writer.updater.adjust_stock",
+            "db_reader.reporter.stock_report"
+          ]
+        ],
+        "top_category": "db_read_write",
+        "retrieved_count": 1,
+        "relevant_count": 1,
+        "true_positives": 1,
+        "irrelevant_count": 0,
+        "precision": 1.0,
+        "precision_status": "defined",
+        "recall": 1.0,
+        "recall_status": "defined",
+        "relevant_coverage": 1.0,
+        "top_1_hit": true,
+        "top_3_hit": true,
+        "unresolved_count": 0,
+        "context_serialized_bytes": 8669,
+        "runtime_ms": 186.497,
+        "has_direct_graph_evidence": true
+      },
+      {
+        "fixture_id": "SA-002",
+        "fixture_kind": "supplementary_unit_fixture",
+        "retrieved_pairs": [],
+        "top_category": null,
+        "retrieved_count": 0,
+        "relevant_count": 0,
+        "true_positives": 0,
+        "irrelevant_count": 0,
+        "precision": null,
+        "precision_status": "undefined_zero_retrieved",
+        "recall": null,
+        "recall_status": "undefined_zero_relevant",
+        "relevant_coverage": null,
+        "top_1_hit": null,
+        "top_3_hit": null,
+        "unresolved_count": 0,
+        "context_serialized_bytes": 5851,
+        "runtime_ms": 182.895,
+        "has_direct_graph_evidence": false
+      },
+      {
+        "fixture_id": "SA-003",
+        "fixture_kind": "supplementary_unit_fixture",
+        "retrieved_pairs": [
+          [
+            "pricing.fees.compute_surcharge",
+            "billing.invoice.build_invoice"
+          ]
+        ],
+        "top_category": "caller_callee",
+        "retrieved_count": 1,
+        "relevant_count": 1,
+        "true_positives": 1,
+        "irrelevant_count": 0,
+        "precision": 1.0,
+        "precision_status": "defined",
+        "recall": 1.0,
+        "recall_status": "defined",
+        "relevant_coverage": 1.0,
+        "top_1_hit": true,
+        "top_3_hit": true,
+        "unresolved_count": 0,
+        "context_serialized_bytes": 7761,
+        "runtime_ms": 170.699,
+        "has_direct_graph_evidence": true
+      },
+      {
+        "fixture_id": "SA-004",
+        "fixture_kind": "supplementary_unit_fixture",
+        "retrieved_pairs": [
+          [
+            "core.rules.validate_order",
+            "api.handler.submit_order"
+          ]
+        ],
+        "top_category": "caller_callee",
+        "retrieved_count": 1,
+        "relevant_count": 1,
+        "true_positives": 1,
+        "irrelevant_count": 0,
+        "precision": 1.0,
+        "precision_status": "defined",
+        "recall": 1.0,
+        "recall_status": "defined",
+        "relevant_coverage": 1.0,
+        "top_1_hit": true,
+        "top_3_hit": true,
+        "unresolved_count": 0,
+        "context_serialized_bytes": 7625,
+        "runtime_ms": 193.792,
+        "has_direct_graph_evidence": true
+      },
+      {
+        "fixture_id": "SA-005",
+        "fixture_kind": "supplementary_unit_fixture",
+        "retrieved_pairs": [],
+        "top_category": null,
+        "retrieved_count": 0,
+        "relevant_count": 0,
+        "true_positives": 0,
+        "irrelevant_count": 0,
+        "precision": null,
+        "precision_status": "undefined_zero_retrieved",
+        "recall": null,
+        "recall_status": "undefined_zero_relevant",
+        "relevant_coverage": null,
+        "top_1_hit": null,
+        "top_3_hit": null,
+        "unresolved_count": 3,
+        "context_serialized_bytes": 5716,
+        "runtime_ms": 151.65,
+        "has_direct_graph_evidence": false
+      },
+      {
+        "fixture_id": "SA-006",
+        "fixture_kind": "supplementary_unit_fixture",
+        "retrieved_pairs": [],
+        "top_category": null,
+        "retrieved_count": 0,
+        "relevant_count": 0,
+        "true_positives": 0,
+        "irrelevant_count": 0,
+        "precision": null,
+        "precision_status": "undefined_zero_retrieved",
+        "recall": null,
+        "recall_status": "undefined_zero_relevant",
+        "relevant_coverage": null,
+        "top_1_hit": null,
+        "top_3_hit": null,
+        "unresolved_count": 0,
+        "context_serialized_bytes": 3557,
+        "runtime_ms": 184.598,
+        "has_direct_graph_evidence": false
+      }
+    ]
+  }
+}

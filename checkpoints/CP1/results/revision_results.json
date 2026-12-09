@@ -1,0 +1,2486 @@
+[
+  {
+    "scenario_id": "MF-001",
+    "title": "Product Price Cache and Bulk Price Updates",
+    "revisions": {
+      "B": {
+        "scenario_id": "MF-001",
+        "role": "B",
+        "commit_sha": "19fb7b5143b1f2906afe9a4e262936d99c6aefc2",
+        "correctness": {
+          "target_id": "B",
+          "execution_valid": true,
+          "all_required_passed": true,
+          "protected_preserved": true,
+          "applicable_tests": [
+            "mf001_base_rw",
+            "mf001_bulk_visibility"
+          ],
+          "passed_tests": [
+            "mf001_base_rw",
+            "mf001_bulk_visibility"
+          ],
+          "failed_tests": [],
+          "inapplicable_tests": [
+            "mf001_cache_hits"
+          ],
+          "missing_tests": [],
+          "results": [
+            {
+              "test_id": "mf001_base_rw",
+              "applicability": "applicable",
+              "status": "passed",
+              "protected": false,
+              "detail": "Passed"
+            },
+            {
+              "test_id": "mf001_cache_hits",
+              "applicability": "inapplicable",
+              "status": "inapplicable",
+              "protected": true,
+              "detail": "Explicitly inapplicable to this revision"
+            },
+            {
+              "test_id": "mf001_bulk_visibility",
+              "applicability": "applicable",
+              "status": "passed",
+              "protected": false,
+              "detail": "Passed"
+            }
+          ],
+          "error_diagnostic": ""
+        },
+        "workload": {
+          "target_id": "B",
+          "workload_id": "mf001_dev_wl_v1",
+          "valid": true,
+          "measurement": {
+            "metric_type": "read_queries",
+            "primary_cost": 37,
+            "reads": 37,
+            "inserts": 0,
+            "updates": 4,
+            "deletes": 0,
+            "writes": 4,
+            "transactions": 8,
+            "ddl_or_pragma": 0,
+            "other": 0,
+            "total_measured_statements": 49,
+            "setup_statements": 15,
+            "warmup_statements": 12,
+            "convention_id": "sqlite3-trace-stmt-v1",
+            "phase_breakdown": [
+              [
+                "measured",
+                49
+              ],
+              [
+                "setup",
+                15
+              ],
+              [
+                "warmup",
+                12
+              ]
+            ]
+          },
+          "error_diagnostic": ""
+        },
+        "environment_metadata": [
+          [
+            "python_version",
+            "3.11.15"
+          ],
+          [
+            "sqlite_version",
+            "3.53.4"
+          ],
+          [
+            "metric_type",
+            "read_queries"
+          ]
+        ]
+      },
+      "X": {
+        "scenario_id": "MF-001",
+        "role": "X",
+        "commit_sha": "879b0426ef8a03530a2e46e5b34ac28c939f534b",
+        "correctness": {
+          "target_id": "X",
+          "execution_valid": true,
+          "all_required_passed": true,
+          "protected_preserved": true,
+          "applicable_tests": [
+            "mf001_base_rw",
+            "mf001_cache_hits",
+            "mf001_bulk_visibility"
+          ],
+          "passed_tests": [
+            "mf001_base_rw",
+            "mf001_cache_hits",
+            "mf001_bulk_visibility"
+          ],
+          "failed_tests": [],
+          "inapplicable_tests": [],
+          "missing_tests": [],
+          "results": [
+            {
+              "test_id": "mf001_base_rw",
+              "applicability": "applicable",
+              "status": "passed",
+              "protected": false,
+              "detail": "Passed"
+            },
+            {
+              "test_id": "mf001_cache_hits",
+              "applicability": "applicable",
+              "status": "passed",
+              "protected": true,
+              "detail": "Passed"
+            },
+            {
+              "test_id": "mf001_bulk_visibility",
+              "applicability": "applicable",
+              "status": "passed",
+              "protected": false,
+              "detail": "Passed"
+            }
+          ],
+          "error_diagnostic": ""
+        },
+        "workload": {
+          "target_id": "X",
+          "workload_id": "mf001_dev_wl_v1",
+          "valid": true,
+          "measurement": {
+            "metric_type": "read_queries",
+            "primary_cost": 5,
+            "reads": 5,
+            "inserts": 0,
+            "updates": 4,
+            "deletes": 0,
+            "writes": 4,
+            "transactions": 8,
+            "ddl_or_pragma": 0,
+            "other": 0,
+            "total_measured_statements": 17,
+            "setup_statements": 15,
+            "warmup_statements": 12,
+            "convention_id": "sqlite3-trace-stmt-v1",
+            "phase_breakdown": [
+              [
+                "measured",
+                17
+              ],
+              [
+                "setup",
+                15
+              ],
+              [
+                "warmup",
+                12
+              ]
+            ]
+          },
+          "error_diagnostic": ""
+        },
+        "environment_metadata": [
+          [
+            "python_version",
+            "3.11.15"
+          ],
+          [
+            "sqlite_version",
+            "3.53.4"
+          ],
+          [
+            "metric_type",
+            "read_queries"
+          ]
+        ]
+      },
+      "Y": {
+        "scenario_id": "MF-001",
+        "role": "Y",
+        "commit_sha": "b326e124de245d0d73557614a46b049b38bc5513",
+        "correctness": {
+          "target_id": "Y",
+          "execution_valid": true,
+          "all_required_passed": true,
+          "protected_preserved": true,
+          "applicable_tests": [
+            "mf001_base_rw",
+            "mf001_bulk_visibility"
+          ],
+          "passed_tests": [
+            "mf001_base_rw",
+            "mf001_bulk_visibility"
+          ],
+          "failed_tests": [],
+          "inapplicable_tests": [
+            "mf001_cache_hits"
+          ],
+          "missing_tests": [],
+          "results": [
+            {
+              "test_id": "mf001_base_rw",
+              "applicability": "applicable",
+              "status": "passed",
+              "protected": false,
+              "detail": "Passed"
+            },
+            {
+              "test_id": "mf001_cache_hits",
+              "applicability": "inapplicable",
+              "status": "inapplicable",
+              "protected": true,
+              "detail": "Explicitly inapplicable to this revision"
+            },
+            {
+              "test_id": "mf001_bulk_visibility",
+              "applicability": "applicable",
+              "status": "passed",
+              "protected": false,
+              "detail": "Passed"
+            }
+          ],
+          "error_diagnostic": ""
+        },
+        "workload": {
+          "target_id": "Y",
+          "workload_id": "mf001_dev_wl_v1",
+          "valid": true,
+          "measurement": {
+            "metric_type": "read_queries",
+            "primary_cost": 32,
+            "reads": 32,
+            "inserts": 0,
+            "updates": 1,
+            "deletes": 0,
+            "writes": 1,
+            "transactions": 2,
+            "ddl_or_pragma": 0,
+            "other": 0,
+            "total_measured_statements": 35,
+            "setup_statements": 15,
+            "warmup_statements": 12,
+            "convention_id": "sqlite3-trace-stmt-v1",
+            "phase_breakdown": [
+              [
+                "measured",
+                35
+              ],
+              [
+                "setup",
+                15
+              ],
+              [
+                "warmup",
+                12
+              ]
+            ]
+          },
+          "error_diagnostic": ""
+        },
+        "environment_metadata": [
+          [
+            "python_version",
+            "3.11.15"
+          ],
+          [
+            "sqlite_version",
+            "3.53.4"
+          ],
+          [
+            "metric_type",
+            "read_queries"
+          ]
+        ]
+      },
+      "XY": {
+        "scenario_id": "MF-001",
+        "role": "XY",
+        "commit_sha": "e72a87d1eee68890bee250c52ed1a0d81a8fbc43",
+        "correctness": {
+          "target_id": "XY",
+          "execution_valid": true,
+          "all_required_passed": false,
+          "protected_preserved": true,
+          "applicable_tests": [
+            "mf001_base_rw",
+            "mf001_cache_hits",
+            "mf001_bulk_visibility"
+          ],
+          "passed_tests": [
+            "mf001_base_rw",
+            "mf001_cache_hits"
+          ],
+          "failed_tests": [
+            "mf001_bulk_visibility"
+          ],
+          "inapplicable_tests": [],
+          "missing_tests": [],
+          "results": [
+            {
+              "test_id": "mf001_base_rw",
+              "applicability": "applicable",
+              "status": "passed",
+              "protected": false,
+              "detail": "Passed"
+            },
+            {
+              "test_id": "mf001_cache_hits",
+              "applicability": "applicable",
+              "status": "passed",
+              "protected": true,
+              "detail": "Passed"
+            },
+            {
+              "test_id": "mf001_bulk_visibility",
+              "applicability": "applicable",
+              "status": "failed",
+              "protected": false,
+              "detail": "Assertion failed"
+            }
+          ],
+          "error_diagnostic": ""
+        },
+        "workload": {
+          "target_id": "XY",
+          "workload_id": "mf001_dev_wl_v1",
+          "valid": true,
+          "measurement": {
+            "metric_type": "read_queries",
+            "primary_cost": 0,
+            "reads": 0,
+            "inserts": 0,
+            "updates": 1,
+            "deletes": 0,
+            "writes": 1,
+            "transactions": 2,
+            "ddl_or_pragma": 0,
+            "other": 0,
+            "total_measured_statements": 3,
+            "setup_statements": 15,
+            "warmup_statements": 12,
+            "convention_id": "sqlite3-trace-stmt-v1",
+            "phase_breakdown": [
+              [
+                "measured",
+                3
+              ],
+              [
+                "setup",
+                15
+              ],
+              [
+                "warmup",
+                12
+              ]
+            ]
+          },
+          "error_diagnostic": ""
+        },
+        "environment_metadata": [
+          [
+            "python_version",
+            "3.11.15"
+          ],
+          [
+            "sqlite_version",
+            "3.53.4"
+          ],
+          [
+            "metric_type",
+            "read_queries"
+          ]
+        ]
+      }
+    },
+    "interference": {
+      "scenario_id": "MF-001",
+      "classification": "combined_only_semantic_interference",
+      "run_outcome": "NO_FEASIBLE_CANDIDATE_FOUND",
+      "repair_applicable": true,
+      "performance_contrast": {
+        "scenario_id": "MF-001",
+        "comparable": true,
+        "metric_type": "read_queries",
+        "q_base": 37,
+        "q_x": 5,
+        "q_y": 32,
+        "q_xy": 0,
+        "query_budget": 6,
+        "interaction_contrast": 0,
+        "additive_expected_cost": 0,
+        "absolute_budget_excess": -6,
+        "interpretation": "zero",
+        "budget_violated": false,
+        "note": "Comparable controlled four-revision workload."
+      },
+      "attribution_summary": "B, X, and Y passed applicable checks, while XY failed (mf001_bulk_visibility).",
+      "diagnostics": []
+    }
+  },
+  {
+    "scenario_id": "MF-002",
+    "title": "Pagination Ordering and Batched Detail Retrieval",
+    "revisions": {
+      "B": {
+        "scenario_id": "MF-002",
+        "role": "B",
+        "commit_sha": "47fd05b8ec4714851b2f7d783936bb1c9338f1e3",
+        "correctness": {
+          "target_id": "B",
+          "execution_valid": true,
+          "all_required_passed": true,
+          "protected_preserved": true,
+          "applicable_tests": [
+            "mf002_pagination_bounds",
+            "mf002_zero_item_orders_preserved"
+          ],
+          "passed_tests": [
+            "mf002_pagination_bounds",
+            "mf002_zero_item_orders_preserved"
+          ],
+          "failed_tests": [],
+          "inapplicable_tests": [
+            "mf002_priority_ordering",
+            "mf002_items_attached"
+          ],
+          "missing_tests": [],
+          "results": [
+            {
+              "test_id": "mf002_pagination_bounds",
+              "applicability": "applicable",
+              "status": "passed",
+              "protected": false,
+              "detail": "Passed"
+            },
+            {
+              "test_id": "mf002_priority_ordering",
+              "applicability": "inapplicable",
+              "status": "inapplicable",
+              "protected": false,
+              "detail": "Explicitly inapplicable to this revision"
+            },
+            {
+              "test_id": "mf002_items_attached",
+              "applicability": "inapplicable",
+              "status": "inapplicable",
+              "protected": false,
+              "detail": "Explicitly inapplicable to this revision"
+            },
+            {
+              "test_id": "mf002_zero_item_orders_preserved",
+              "applicability": "applicable",
+              "status": "passed",
+              "protected": true,
+              "detail": "Passed"
+            }
+          ],
+          "error_diagnostic": ""
+        },
+        "workload": {
+          "target_id": "B",
+          "workload_id": "mf002_dev_wl_v1",
+          "valid": true,
+          "measurement": {
+            "metric_type": "read_queries",
+            "primary_cost": 2,
+            "reads": 2,
+            "inserts": 0,
+            "updates": 0,
+            "deletes": 0,
+            "writes": 0,
+            "transactions": 0,
+            "ddl_or_pragma": 0,
+            "other": 0,
+            "total_measured_statements": 2,
+            "setup_statements": 18,
+            "warmup_statements": 0,
+            "convention_id": "sqlite3-trace-stmt-v1",
+            "phase_breakdown": [
+              [
+                "measured",
+                2
+              ],
+              [
+                "setup",
+                18
+              ]
+            ]
+          },
+          "error_diagnostic": ""
+        },
+        "environment_metadata": [
+          [
+            "python_version",
+            "3.11.15"
+          ],
+          [
+            "sqlite_version",
+            "3.53.4"
+          ],
+          [
+            "metric_type",
+            "read_queries"
+          ]
+        ]
+      },
+      "X": {
+        "scenario_id": "MF-002",
+        "role": "X",
+        "commit_sha": "6bacecde3d7b9ff2abbef03d76d190052e0afdfa",
+        "correctness": {
+          "target_id": "X",
+          "execution_valid": true,
+          "all_required_passed": true,
+          "protected_preserved": true,
+          "applicable_tests": [
+            "mf002_pagination_bounds",
+            "mf002_priority_ordering",
+            "mf002_zero_item_orders_preserved"
+          ],
+          "passed_tests": [
+            "mf002_pagination_bounds",
+            "mf002_priority_ordering",
+            "mf002_zero_item_orders_preserved"
+          ],
+          "failed_tests": [],
+          "inapplicable_tests": [
+            "mf002_items_attached"
+          ],
+          "missing_tests": [],
+          "results": [
+            {
+              "test_id": "mf002_pagination_bounds",
+              "applicability": "applicable",
+              "status": "passed",
+              "protected": false,
+              "detail": "Passed"
+            },
+            {
+              "test_id": "mf002_priority_ordering",
+              "applicability": "applicable",
+              "status": "passed",
+              "protected": false,
+              "detail": "Passed"
+            },
+            {
+              "test_id": "mf002_items_attached",
+              "applicability": "inapplicable",
+              "status": "inapplicable",
+              "protected": false,
+              "detail": "Explicitly inapplicable to this revision"
+            },
+            {
+              "test_id": "mf002_zero_item_orders_preserved",
+              "applicability": "applicable",
+              "status": "passed",
+              "protected": true,
+              "detail": "Passed"
+            }
+          ],
+          "error_diagnostic": ""
+        },
+        "workload": {
+          "target_id": "X",
+          "workload_id": "mf002_dev_wl_v1",
+          "valid": true,
+          "measurement": {
+            "metric_type": "read_queries",
+            "primary_cost": 2,
+            "reads": 2,
+            "inserts": 0,
+            "updates": 0,
+            "deletes": 0,
+            "writes": 0,
+            "transactions": 0,
+            "ddl_or_pragma": 0,
+            "other": 0,
+            "total_measured_statements": 2,
+            "setup_statements": 18,
+            "warmup_statements": 0,
+            "convention_id": "sqlite3-trace-stmt-v1",
+            "phase_breakdown": [
+              [
+                "measured",
+                2
+              ],
+              [
+                "setup",
+                18
+              ]
+            ]
+          },
+          "error_diagnostic": ""
+        },
+        "environment_metadata": [
+          [
+            "python_version",
+            "3.11.15"
+          ],
+          [
+            "sqlite_version",
+            "3.53.4"
+          ],
+          [
+            "metric_type",
+            "read_queries"
+          ]
+        ]
+      },
+      "Y": {
+        "scenario_id": "MF-002",
+        "role": "Y",
+        "commit_sha": "a13f539b20e8b2255a0418adde644e1a1c51f0ba",
+        "correctness": {
+          "target_id": "Y",
+          "execution_valid": true,
+          "all_required_passed": true,
+          "protected_preserved": true,
+          "applicable_tests": [
+            "mf002_pagination_bounds",
+            "mf002_items_attached",
+            "mf002_zero_item_orders_preserved"
+          ],
+          "passed_tests": [
+            "mf002_pagination_bounds",
+            "mf002_items_attached",
+            "mf002_zero_item_orders_preserved"
+          ],
+          "failed_tests": [],
+          "inapplicable_tests": [
+            "mf002_priority_ordering"
+          ],
+          "missing_tests": [],
+          "results": [
+            {
+              "test_id": "mf002_pagination_bounds",
+              "applicability": "applicable",
+              "status": "passed",
+              "protected": false,
+              "detail": "Passed"
+            },
+            {
+              "test_id": "mf002_priority_ordering",
+              "applicability": "inapplicable",
+              "status": "inapplicable",
+              "protected": false,
+              "detail": "Explicitly inapplicable to this revision"
+            },
+            {
+              "test_id": "mf002_items_attached",
+              "applicability": "applicable",
+              "status": "passed",
+              "protected": false,
+              "detail": "Passed"
+            },
+            {
+              "test_id": "mf002_zero_item_orders_preserved",
+              "applicability": "applicable",
+              "status": "passed",
+              "protected": true,
+              "detail": "Passed"
+            }
+          ],
+          "error_diagnostic": ""
+        },
+        "workload": {
+          "target_id": "Y",
+          "workload_id": "mf002_dev_wl_v1",
+          "valid": true,
+          "measurement": {
+            "metric_type": "read_queries",
+            "primary_cost": 4,
+            "reads": 4,
+            "inserts": 0,
+            "updates": 0,
+            "deletes": 0,
+            "writes": 0,
+            "transactions": 0,
+            "ddl_or_pragma": 0,
+            "other": 0,
+            "total_measured_statements": 4,
+            "setup_statements": 18,
+            "warmup_statements": 0,
+            "convention_id": "sqlite3-trace-stmt-v1",
+            "phase_breakdown": [
+              [
+                "measured",
+                4
+              ],
+              [
+                "setup",
+                18
+              ]
+            ]
+          },
+          "error_diagnostic": ""
+        },
+        "environment_metadata": [
+          [
+            "python_version",
+            "3.11.15"
+          ],
+          [
+            "sqlite_version",
+            "3.53.4"
+          ],
+          [
+            "metric_type",
+            "read_queries"
+          ]
+        ]
+      },
+      "XY": {
+        "scenario_id": "MF-002",
+        "role": "XY",
+        "commit_sha": "75ff4a1d0b1655febce4b2f20f00bb35a1e5e40e",
+        "correctness": {
+          "target_id": "XY",
+          "execution_valid": true,
+          "all_required_passed": false,
+          "protected_preserved": true,
+          "applicable_tests": [
+            "mf002_pagination_bounds",
+            "mf002_priority_ordering",
+            "mf002_items_attached",
+            "mf002_zero_item_orders_preserved"
+          ],
+          "passed_tests": [
+            "mf002_pagination_bounds",
+            "mf002_items_attached",
+            "mf002_zero_item_orders_preserved"
+          ],
+          "failed_tests": [
+            "mf002_priority_ordering"
+          ],
+          "inapplicable_tests": [],
+          "missing_tests": [],
+          "results": [
+            {
+              "test_id": "mf002_pagination_bounds",
+              "applicability": "applicable",
+              "status": "passed",
+              "protected": false,
+              "detail": "Passed"
+            },
+            {
+              "test_id": "mf002_priority_ordering",
+              "applicability": "applicable",
+              "status": "failed",
+              "protected": false,
+              "detail": "Expected priority DESC, id ASC ordering; got [{'id': 2, 'customer': 'bob', 'priority': 5, 'status': 'open', 'items': [{'sku': 'SKU-A', 'qty': 1}, {'sku': 'SKU-B', 'qty': 2}]}, {'id': 3, 'customer': 'carol', 'priority': 3, 'status': 'open', 'items': [{'sku': 'SKU-E', 'qty': 1}]}, {'id': 4, 'customer': 'dave', 'priority': 5, 'status': 'open', 'items': [{'sku': 'SKU-C', 'qty': 1}]}, {'id': 6, 'customer': 'frank', 'priority': 4, 'status': 'open', 'items': [{'sku': 'SKU-D', 'qty': 3}]}]"
+            },
+            {
+              "test_id": "mf002_items_attached",
+              "applicability": "applicable",
+              "status": "passed",
+              "protected": false,
+              "detail": "Passed"
+            },
+            {
+              "test_id": "mf002_zero_item_orders_preserved",
+              "applicability": "applicable",
+              "status": "passed",
+              "protected": true,
+              "detail": "Passed"
+            }
+          ],
+          "error_diagnostic": ""
+        },
+        "workload": {
+          "target_id": "XY",
+          "workload_id": "mf002_dev_wl_v1",
+          "valid": true,
+          "measurement": {
+            "metric_type": "read_queries",
+            "primary_cost": 4,
+            "reads": 4,
+            "inserts": 0,
+            "updates": 0,
+            "deletes": 0,
+            "writes": 0,
+            "transactions": 0,
+            "ddl_or_pragma": 0,
+            "other": 0,
+            "total_measured_statements": 4,
+            "setup_statements": 18,
+            "warmup_statements": 0,
+            "convention_id": "sqlite3-trace-stmt-v1",
+            "phase_breakdown": [
+              [
+                "measured",
+                4
+              ],
+              [
+                "setup",
+                18
+              ]
+            ]
+          },
+          "error_diagnostic": ""
+        },
+        "environment_metadata": [
+          [
+            "python_version",
+            "3.11.15"
+          ],
+          [
+            "sqlite_version",
+            "3.53.4"
+          ],
+          [
+            "metric_type",
+            "read_queries"
+          ]
+        ]
+      }
+    },
+    "interference": {
+      "scenario_id": "MF-002",
+      "classification": "combined_only_semantic_interference",
+      "run_outcome": "NO_FEASIBLE_CANDIDATE_FOUND",
+      "repair_applicable": true,
+      "performance_contrast": {
+        "scenario_id": "MF-002",
+        "comparable": true,
+        "metric_type": "read_queries",
+        "q_base": 2,
+        "q_x": 2,
+        "q_y": 4,
+        "q_xy": 4,
+        "query_budget": 4,
+        "interaction_contrast": 0,
+        "additive_expected_cost": 4,
+        "absolute_budget_excess": 0,
+        "interpretation": "zero",
+        "budget_violated": false,
+        "note": "Comparable controlled four-revision workload."
+      },
+      "attribution_summary": "B, X, and Y passed applicable checks, while XY failed (mf002_priority_ordering).",
+      "diagnostics": []
+    }
+  },
+  {
+    "scenario_id": "MF-003",
+    "title": "Filtering and Recommendation Query Amplification",
+    "revisions": {
+      "B": {
+        "scenario_id": "MF-003",
+        "role": "B",
+        "commit_sha": "59296f270df850d9b048cd23e3e61697e1b28bdd",
+        "correctness": {
+          "target_id": "B",
+          "execution_valid": true,
+          "all_required_passed": true,
+          "protected_preserved": true,
+          "applicable_tests": [
+            "mf003_category_filter"
+          ],
+          "passed_tests": [
+            "mf003_category_filter"
+          ],
+          "failed_tests": [],
+          "inapplicable_tests": [
+            "mf003_stock_rating_filter",
+            "mf003_recs_preserved"
+          ],
+          "missing_tests": [],
+          "results": [
+            {
+              "test_id": "mf003_category_filter",
+              "applicability": "applicable",
+              "status": "passed",
+              "protected": false,
+              "detail": "Passed"
+            },
+            {
+              "test_id": "mf003_stock_rating_filter",
+              "applicability": "inapplicable",
+              "status": "inapplicable",
+              "protected": false,
+              "detail": "Explicitly inapplicable to this revision"
+            },
+            {
+              "test_id": "mf003_recs_preserved",
+              "applicability": "inapplicable",
+              "status": "inapplicable",
+              "protected": true,
+              "detail": "Explicitly inapplicable to this revision"
+            }
+          ],
+          "error_diagnostic": ""
+        },
+        "workload": {
+          "target_id": "B",
+          "workload_id": "mf003_dev_wl_v1",
+          "valid": true,
+          "measurement": {
+            "metric_type": "read_queries",
+            "primary_cost": 1,
+            "reads": 1,
+            "inserts": 0,
+            "updates": 0,
+            "deletes": 0,
+            "writes": 0,
+            "transactions": 0,
+            "ddl_or_pragma": 0,
+            "other": 0,
+            "total_measured_statements": 1,
+            "setup_statements": 26,
+            "warmup_statements": 0,
+            "convention_id": "sqlite3-trace-stmt-v1",
+            "phase_breakdown": [
+              [
+                "measured",
+                1
+              ],
+              [
+                "setup",
+                26
+              ]
+            ]
+          },
+          "error_diagnostic": ""
+        },
+        "environment_metadata": [
+          [
+            "python_version",
+            "3.11.15"
+          ],
+          [
+            "sqlite_version",
+            "3.53.4"
+          ],
+          [
+            "metric_type",
+            "read_queries"
+          ]
+        ]
+      },
+      "X": {
+        "scenario_id": "MF-003",
+        "role": "X",
+        "commit_sha": "b3eeec5fa15f8e49a956fef85295dcbf1e83da3d",
+        "correctness": {
+          "target_id": "X",
+          "execution_valid": true,
+          "all_required_passed": true,
+          "protected_preserved": true,
+          "applicable_tests": [
+            "mf003_category_filter",
+            "mf003_stock_rating_filter"
+          ],
+          "passed_tests": [
+            "mf003_category_filter",
+            "mf003_stock_rating_filter"
+          ],
+          "failed_tests": [],
+          "inapplicable_tests": [
+            "mf003_recs_preserved"
+          ],
+          "missing_tests": [],
+          "results": [
+            {
+              "test_id": "mf003_category_filter",
+              "applicability": "applicable",
+              "status": "passed",
+              "protected": false,
+              "detail": "Passed"
+            },
+            {
+              "test_id": "mf003_stock_rating_filter",
+              "applicability": "applicable",
+              "status": "passed",
+              "protected": false,
+              "detail": "Passed"
+            },
+            {
+              "test_id": "mf003_recs_preserved",
+              "applicability": "inapplicable",
+              "status": "inapplicable",
+              "protected": true,
+              "detail": "Explicitly inapplicable to this revision"
+            }
+          ],
+          "error_diagnostic": ""
+        },
+        "workload": {
+          "target_id": "X",
+          "workload_id": "mf003_dev_wl_v1",
+          "valid": true,
+          "measurement": {
+            "metric_type": "read_queries",
+            "primary_cost": 1,
+            "reads": 1,
+            "inserts": 0,
+            "updates": 0,
+            "deletes": 0,
+            "writes": 0,
+            "transactions": 0,
+            "ddl_or_pragma": 0,
+            "other": 0,
+            "total_measured_statements": 1,
+            "setup_statements": 26,
+            "warmup_statements": 0,
+            "convention_id": "sqlite3-trace-stmt-v1",
+            "phase_breakdown": [
+              [
+                "measured",
+                1
+              ],
+              [
+                "setup",
+                26
+              ]
+            ]
+          },
+          "error_diagnostic": ""
+        },
+        "environment_metadata": [
+          [
+            "python_version",
+            "3.11.15"
+          ],
+          [
+            "sqlite_version",
+            "3.53.4"
+          ],
+          [
+            "metric_type",
+            "read_queries"
+          ]
+        ]
+      },
+      "Y": {
+        "scenario_id": "MF-003",
+        "role": "Y",
+        "commit_sha": "c14817cf197328e7e6bf7d8860d686a6ccf5eb45",
+        "correctness": {
+          "target_id": "Y",
+          "execution_valid": true,
+          "all_required_passed": true,
+          "protected_preserved": true,
+          "applicable_tests": [
+            "mf003_category_filter",
+            "mf003_recs_preserved"
+          ],
+          "passed_tests": [
+            "mf003_category_filter",
+            "mf003_recs_preserved"
+          ],
+          "failed_tests": [],
+          "inapplicable_tests": [
+            "mf003_stock_rating_filter"
+          ],
+          "missing_tests": [],
+          "results": [
+            {
+              "test_id": "mf003_category_filter",
+              "applicability": "applicable",
+              "status": "passed",
+              "protected": false,
+              "detail": "Passed"
+            },
+            {
+              "test_id": "mf003_stock_rating_filter",
+              "applicability": "inapplicable",
+              "status": "inapplicable",
+              "protected": false,
+              "detail": "Explicitly inapplicable to this revision"
+            },
+            {
+              "test_id": "mf003_recs_preserved",
+              "applicability": "applicable",
+              "status": "passed",
+              "protected": true,
+              "detail": "Passed"
+            }
+          ],
+          "error_diagnostic": ""
+        },
+        "workload": {
+          "target_id": "Y",
+          "workload_id": "mf003_dev_wl_v1",
+          "valid": true,
+          "measurement": {
+            "metric_type": "read_queries",
+            "primary_cost": 7,
+            "reads": 7,
+            "inserts": 0,
+            "updates": 0,
+            "deletes": 0,
+            "writes": 0,
+            "transactions": 0,
+            "ddl_or_pragma": 0,
+            "other": 0,
+            "total_measured_statements": 7,
+            "setup_statements": 26,
+            "warmup_statements": 0,
+            "convention_id": "sqlite3-trace-stmt-v1",
+            "phase_breakdown": [
+              [
+                "measured",
+                7
+              ],
+              [
+                "setup",
+                26
+              ]
+            ]
+          },
+          "error_diagnostic": ""
+        },
+        "environment_metadata": [
+          [
+            "python_version",
+            "3.11.15"
+          ],
+          [
+            "sqlite_version",
+            "3.53.4"
+          ],
+          [
+            "metric_type",
+            "read_queries"
+          ]
+        ]
+      },
+      "XY": {
+        "scenario_id": "MF-003",
+        "role": "XY",
+        "commit_sha": "a228213f3756a38d51b2c79a6d7d77820ba4df49",
+        "correctness": {
+          "target_id": "XY",
+          "execution_valid": true,
+          "all_required_passed": false,
+          "protected_preserved": true,
+          "applicable_tests": [
+            "mf003_category_filter",
+            "mf003_stock_rating_filter",
+            "mf003_recs_preserved"
+          ],
+          "passed_tests": [
+            "mf003_category_filter",
+            "mf003_recs_preserved"
+          ],
+          "failed_tests": [
+            "mf003_stock_rating_filter"
+          ],
+          "inapplicable_tests": [],
+          "missing_tests": [],
+          "results": [
+            {
+              "test_id": "mf003_category_filter",
+              "applicability": "applicable",
+              "status": "passed",
+              "protected": false,
+              "detail": "Passed"
+            },
+            {
+              "test_id": "mf003_stock_rating_filter",
+              "applicability": "applicable",
+              "status": "failed",
+              "protected": false,
+              "detail": "Out-of-stock recommendation returned under in_stock_only=True"
+            },
+            {
+              "test_id": "mf003_recs_preserved",
+              "applicability": "applicable",
+              "status": "passed",
+              "protected": true,
+              "detail": "Passed"
+            }
+          ],
+          "error_diagnostic": ""
+        },
+        "workload": {
+          "target_id": "XY",
+          "workload_id": "mf003_dev_wl_v1",
+          "valid": true,
+          "measurement": {
+            "metric_type": "read_queries",
+            "primary_cost": 21,
+            "reads": 21,
+            "inserts": 0,
+            "updates": 0,
+            "deletes": 0,
+            "writes": 0,
+            "transactions": 0,
+            "ddl_or_pragma": 0,
+            "other": 0,
+            "total_measured_statements": 21,
+            "setup_statements": 26,
+            "warmup_statements": 0,
+            "convention_id": "sqlite3-trace-stmt-v1",
+            "phase_breakdown": [
+              [
+                "measured",
+                21
+              ],
+              [
+                "setup",
+                26
+              ]
+            ]
+          },
+          "error_diagnostic": ""
+        },
+        "environment_metadata": [
+          [
+            "python_version",
+            "3.11.15"
+          ],
+          [
+            "sqlite_version",
+            "3.53.4"
+          ],
+          [
+            "metric_type",
+            "read_queries"
+          ]
+        ]
+      }
+    },
+    "interference": {
+      "scenario_id": "MF-003",
+      "classification": "combined_only_semantic_interference",
+      "run_outcome": "NO_FEASIBLE_CANDIDATE_FOUND",
+      "repair_applicable": true,
+      "performance_contrast": {
+        "scenario_id": "MF-003",
+        "comparable": true,
+        "metric_type": "read_queries",
+        "q_base": 1,
+        "q_x": 1,
+        "q_y": 7,
+        "q_xy": 21,
+        "query_budget": 3,
+        "interaction_contrast": 14,
+        "additive_expected_cost": 7,
+        "absolute_budget_excess": 18,
+        "interpretation": "positive",
+        "budget_violated": true,
+        "note": "Comparable controlled four-revision workload."
+      },
+      "attribution_summary": "B, X, and Y passed applicable checks, while XY failed (mf003_stock_rating_filter).",
+      "diagnostics": [
+        "XY query cost (21) exceeds frozen dev budget (3)."
+      ]
+    }
+  },
+  {
+    "scenario_id": "MF-004",
+    "title": "Clean Integration Control",
+    "revisions": {
+      "B": {
+        "scenario_id": "MF-004",
+        "role": "B",
+        "commit_sha": "0f2b52c92052399e51c52216d4a245de37ea48dc",
+        "correctness": {
+          "target_id": "B",
+          "execution_valid": true,
+          "all_required_passed": true,
+          "protected_preserved": true,
+          "applicable_tests": [
+            "mf004_get_user"
+          ],
+          "passed_tests": [
+            "mf004_get_user"
+          ],
+          "failed_tests": [],
+          "inapplicable_tests": [
+            "mf004_active_users",
+            "mf004_audit_log"
+          ],
+          "missing_tests": [],
+          "results": [
+            {
+              "test_id": "mf004_get_user",
+              "applicability": "applicable",
+              "status": "passed",
+              "protected": true,
+              "detail": "Passed"
+            },
+            {
+              "test_id": "mf004_active_users",
+              "applicability": "inapplicable",
+              "status": "inapplicable",
+              "protected": false,
+              "detail": "Explicitly inapplicable to this revision"
+            },
+            {
+              "test_id": "mf004_audit_log",
+              "applicability": "inapplicable",
+              "status": "inapplicable",
+              "protected": false,
+              "detail": "Explicitly inapplicable to this revision"
+            }
+          ],
+          "error_diagnostic": ""
+        },
+        "workload": {
+          "target_id": "B",
+          "workload_id": "mf004_dev_wl_v1",
+          "valid": true,
+          "measurement": {
+            "metric_type": "dml_queries",
+            "primary_cost": 1,
+            "reads": 1,
+            "inserts": 0,
+            "updates": 0,
+            "deletes": 0,
+            "writes": 0,
+            "transactions": 0,
+            "ddl_or_pragma": 0,
+            "other": 0,
+            "total_measured_statements": 1,
+            "setup_statements": 7,
+            "warmup_statements": 0,
+            "convention_id": "sqlite3-trace-stmt-v1",
+            "phase_breakdown": [
+              [
+                "measured",
+                1
+              ],
+              [
+                "setup",
+                7
+              ]
+            ]
+          },
+          "error_diagnostic": ""
+        },
+        "environment_metadata": [
+          [
+            "python_version",
+            "3.11.15"
+          ],
+          [
+            "sqlite_version",
+            "3.53.4"
+          ],
+          [
+            "metric_type",
+            "dml_queries"
+          ]
+        ]
+      },
+      "X": {
+        "scenario_id": "MF-004",
+        "role": "X",
+        "commit_sha": "dfd427843525357ce53205017b662d1d3a9d06f6",
+        "correctness": {
+          "target_id": "X",
+          "execution_valid": true,
+          "all_required_passed": true,
+          "protected_preserved": true,
+          "applicable_tests": [
+            "mf004_get_user",
+            "mf004_active_users"
+          ],
+          "passed_tests": [
+            "mf004_get_user",
+            "mf004_active_users"
+          ],
+          "failed_tests": [],
+          "inapplicable_tests": [
+            "mf004_audit_log"
+          ],
+          "missing_tests": [],
+          "results": [
+            {
+              "test_id": "mf004_get_user",
+              "applicability": "applicable",
+              "status": "passed",
+              "protected": true,
+              "detail": "Passed"
+            },
+            {
+              "test_id": "mf004_active_users",
+              "applicability": "applicable",
+              "status": "passed",
+              "protected": false,
+              "detail": "Passed"
+            },
+            {
+              "test_id": "mf004_audit_log",
+              "applicability": "inapplicable",
+              "status": "inapplicable",
+              "protected": false,
+              "detail": "Explicitly inapplicable to this revision"
+            }
+          ],
+          "error_diagnostic": ""
+        },
+        "workload": {
+          "target_id": "X",
+          "workload_id": "mf004_dev_wl_v1",
+          "valid": true,
+          "measurement": {
+            "metric_type": "dml_queries",
+            "primary_cost": 2,
+            "reads": 2,
+            "inserts": 0,
+            "updates": 0,
+            "deletes": 0,
+            "writes": 0,
+            "transactions": 0,
+            "ddl_or_pragma": 0,
+            "other": 0,
+            "total_measured_statements": 2,
+            "setup_statements": 7,
+            "warmup_statements": 0,
+            "convention_id": "sqlite3-trace-stmt-v1",
+            "phase_breakdown": [
+              [
+                "measured",
+                2
+              ],
+              [
+                "setup",
+                7
+              ]
+            ]
+          },
+          "error_diagnostic": ""
+        },
+        "environment_metadata": [
+          [
+            "python_version",
+            "3.11.15"
+          ],
+          [
+            "sqlite_version",
+            "3.53.4"
+          ],
+          [
+            "metric_type",
+            "dml_queries"
+          ]
+        ]
+      },
+      "Y": {
+        "scenario_id": "MF-004",
+        "role": "Y",
+        "commit_sha": "759e95c79e2b50ac7adef2088e2dda749c9f81f7",
+        "correctness": {
+          "target_id": "Y",
+          "execution_valid": true,
+          "all_required_passed": true,
+          "protected_preserved": true,
+          "applicable_tests": [
+            "mf004_get_user",
+            "mf004_audit_log"
+          ],
+          "passed_tests": [
+            "mf004_get_user",
+            "mf004_audit_log"
+          ],
+          "failed_tests": [],
+          "inapplicable_tests": [
+            "mf004_active_users"
+          ],
+          "missing_tests": [],
+          "results": [
+            {
+              "test_id": "mf004_get_user",
+              "applicability": "applicable",
+              "status": "passed",
+              "protected": true,
+              "detail": "Passed"
+            },
+            {
+              "test_id": "mf004_active_users",
+              "applicability": "inapplicable",
+              "status": "inapplicable",
+              "protected": false,
+              "detail": "Explicitly inapplicable to this revision"
+            },
+            {
+              "test_id": "mf004_audit_log",
+              "applicability": "applicable",
+              "status": "passed",
+              "protected": false,
+              "detail": "Passed"
+            }
+          ],
+          "error_diagnostic": ""
+        },
+        "workload": {
+          "target_id": "Y",
+          "workload_id": "mf004_dev_wl_v1",
+          "valid": true,
+          "measurement": {
+            "metric_type": "dml_queries",
+            "primary_cost": 3,
+            "reads": 2,
+            "inserts": 1,
+            "updates": 0,
+            "deletes": 0,
+            "writes": 1,
+            "transactions": 2,
+            "ddl_or_pragma": 0,
+            "other": 0,
+            "total_measured_statements": 5,
+            "setup_statements": 7,
+            "warmup_statements": 0,
+            "convention_id": "sqlite3-trace-stmt-v1",
+            "phase_breakdown": [
+              [
+                "measured",
+                5
+              ],
+              [
+                "setup",
+                7
+              ]
+            ]
+          },
+          "error_diagnostic": ""
+        },
+        "environment_metadata": [
+          [
+            "python_version",
+            "3.11.15"
+          ],
+          [
+            "sqlite_version",
+            "3.53.4"
+          ],
+          [
+            "metric_type",
+            "dml_queries"
+          ]
+        ]
+      },
+      "XY": {
+        "scenario_id": "MF-004",
+        "role": "XY",
+        "commit_sha": "cca8727c7cb2bdb8f9ab4c05d8b7fad6856a888f",
+        "correctness": {
+          "target_id": "XY",
+          "execution_valid": true,
+          "all_required_passed": true,
+          "protected_preserved": true,
+          "applicable_tests": [
+            "mf004_get_user",
+            "mf004_active_users",
+            "mf004_audit_log"
+          ],
+          "passed_tests": [
+            "mf004_get_user",
+            "mf004_active_users",
+            "mf004_audit_log"
+          ],
+          "failed_tests": [],
+          "inapplicable_tests": [],
+          "missing_tests": [],
+          "results": [
+            {
+              "test_id": "mf004_get_user",
+              "applicability": "applicable",
+              "status": "passed",
+              "protected": true,
+              "detail": "Passed"
+            },
+            {
+              "test_id": "mf004_active_users",
+              "applicability": "applicable",
+              "status": "passed",
+              "protected": false,
+              "detail": "Passed"
+            },
+            {
+              "test_id": "mf004_audit_log",
+              "applicability": "applicable",
+              "status": "passed",
+              "protected": false,
+              "detail": "Passed"
+            }
+          ],
+          "error_diagnostic": ""
+        },
+        "workload": {
+          "target_id": "XY",
+          "workload_id": "mf004_dev_wl_v1",
+          "valid": true,
+          "measurement": {
+            "metric_type": "dml_queries",
+            "primary_cost": 4,
+            "reads": 3,
+            "inserts": 1,
+            "updates": 0,
+            "deletes": 0,
+            "writes": 1,
+            "transactions": 2,
+            "ddl_or_pragma": 0,
+            "other": 0,
+            "total_measured_statements": 6,
+            "setup_statements": 7,
+            "warmup_statements": 0,
+            "convention_id": "sqlite3-trace-stmt-v1",
+            "phase_breakdown": [
+              [
+                "measured",
+                6
+              ],
+              [
+                "setup",
+                7
+              ]
+            ]
+          },
+          "error_diagnostic": ""
+        },
+        "environment_metadata": [
+          [
+            "python_version",
+            "3.11.15"
+          ],
+          [
+            "sqlite_version",
+            "3.53.4"
+          ],
+          [
+            "metric_type",
+            "dml_queries"
+          ]
+        ]
+      }
+    },
+    "interference": {
+      "scenario_id": "MF-004",
+      "classification": "no_conflict_detected",
+      "run_outcome": "NO_REPAIR_REQUIRED",
+      "repair_applicable": false,
+      "performance_contrast": {
+        "scenario_id": "MF-004",
+        "comparable": true,
+        "metric_type": "dml_queries",
+        "q_base": 1,
+        "q_x": 2,
+        "q_y": 3,
+        "q_xy": 4,
+        "query_budget": 6,
+        "interaction_contrast": 0,
+        "additive_expected_cost": 4,
+        "absolute_budget_excess": -2,
+        "interpretation": "zero",
+        "budget_violated": false,
+        "note": "Comparable controlled four-revision workload."
+      },
+      "attribution_summary": "All applicable behavioral checks passed across B, X, Y, and XY.",
+      "diagnostics": []
+    }
+  },
+  {
+    "scenario_id": "MF-005",
+    "title": "Single-Branch Regression Control",
+    "revisions": {
+      "B": {
+        "scenario_id": "MF-005",
+        "role": "B",
+        "commit_sha": "11a4f4d6edb7e9591682b59126addf4b53bd9246",
+        "correctness": {
+          "target_id": "B",
+          "execution_valid": true,
+          "all_required_passed": true,
+          "protected_preserved": true,
+          "applicable_tests": [
+            "mf005_available_qty"
+          ],
+          "passed_tests": [
+            "mf005_available_qty"
+          ],
+          "failed_tests": [],
+          "inapplicable_tests": [
+            "mf005_warehouses"
+          ],
+          "missing_tests": [],
+          "results": [
+            {
+              "test_id": "mf005_available_qty",
+              "applicability": "applicable",
+              "status": "passed",
+              "protected": true,
+              "detail": "Passed"
+            },
+            {
+              "test_id": "mf005_warehouses",
+              "applicability": "inapplicable",
+              "status": "inapplicable",
+              "protected": false,
+              "detail": "Explicitly inapplicable to this revision"
+            }
+          ],
+          "error_diagnostic": ""
+        },
+        "workload": {
+          "target_id": "B",
+          "workload_id": "mf005_dev_wl_v1",
+          "valid": true,
+          "measurement": {
+            "metric_type": "read_queries",
+            "primary_cost": 1,
+            "reads": 1,
+            "inserts": 0,
+            "updates": 0,
+            "deletes": 0,
+            "writes": 0,
+            "transactions": 0,
+            "ddl_or_pragma": 0,
+            "other": 0,
+            "total_measured_statements": 1,
+            "setup_statements": 5,
+            "warmup_statements": 0,
+            "convention_id": "sqlite3-trace-stmt-v1",
+            "phase_breakdown": [
+              [
+                "measured",
+                1
+              ],
+              [
+                "setup",
+                5
+              ]
+            ]
+          },
+          "error_diagnostic": ""
+        },
+        "environment_metadata": [
+          [
+            "python_version",
+            "3.11.15"
+          ],
+          [
+            "sqlite_version",
+            "3.53.4"
+          ],
+          [
+            "metric_type",
+            "read_queries"
+          ]
+        ]
+      },
+      "X": {
+        "scenario_id": "MF-005",
+        "role": "X",
+        "commit_sha": "04dd3a1d6d5ba68044bae4a67cc67698d4e74830",
+        "correctness": {
+          "target_id": "X",
+          "execution_valid": true,
+          "all_required_passed": false,
+          "protected_preserved": false,
+          "applicable_tests": [
+            "mf005_available_qty"
+          ],
+          "passed_tests": [],
+          "failed_tests": [
+            "mf005_available_qty"
+          ],
+          "inapplicable_tests": [
+            "mf005_warehouses"
+          ],
+          "missing_tests": [],
+          "results": [
+            {
+              "test_id": "mf005_available_qty",
+              "applicability": "applicable",
+              "status": "failed",
+              "protected": true,
+              "detail": "Available qty must exclude reserved stock"
+            },
+            {
+              "test_id": "mf005_warehouses",
+              "applicability": "inapplicable",
+              "status": "inapplicable",
+              "protected": false,
+              "detail": "Explicitly inapplicable to this revision"
+            }
+          ],
+          "error_diagnostic": ""
+        },
+        "workload": {
+          "target_id": "X",
+          "workload_id": "mf005_dev_wl_v1",
+          "valid": true,
+          "measurement": {
+            "metric_type": "read_queries",
+            "primary_cost": 1,
+            "reads": 1,
+            "inserts": 0,
+            "updates": 0,
+            "deletes": 0,
+            "writes": 0,
+            "transactions": 0,
+            "ddl_or_pragma": 0,
+            "other": 0,
+            "total_measured_statements": 1,
+            "setup_statements": 5,
+            "warmup_statements": 0,
+            "convention_id": "sqlite3-trace-stmt-v1",
+            "phase_breakdown": [
+              [
+                "measured",
+                1
+              ],
+              [
+                "setup",
+                5
+              ]
+            ]
+          },
+          "error_diagnostic": ""
+        },
+        "environment_metadata": [
+          [
+            "python_version",
+            "3.11.15"
+          ],
+          [
+            "sqlite_version",
+            "3.53.4"
+          ],
+          [
+            "metric_type",
+            "read_queries"
+          ]
+        ]
+      },
+      "Y": {
+        "scenario_id": "MF-005",
+        "role": "Y",
+        "commit_sha": "5668fe6ccdd12b5ed0f530ae7993939a6af445b4",
+        "correctness": {
+          "target_id": "Y",
+          "execution_valid": true,
+          "all_required_passed": true,
+          "protected_preserved": true,
+          "applicable_tests": [
+            "mf005_available_qty",
+            "mf005_warehouses"
+          ],
+          "passed_tests": [
+            "mf005_available_qty",
+            "mf005_warehouses"
+          ],
+          "failed_tests": [],
+          "inapplicable_tests": [],
+          "missing_tests": [],
+          "results": [
+            {
+              "test_id": "mf005_available_qty",
+              "applicability": "applicable",
+              "status": "passed",
+              "protected": true,
+              "detail": "Passed"
+            },
+            {
+              "test_id": "mf005_warehouses",
+              "applicability": "applicable",
+              "status": "passed",
+              "protected": false,
+              "detail": "Passed"
+            }
+          ],
+          "error_diagnostic": ""
+        },
+        "workload": {
+          "target_id": "Y",
+          "workload_id": "mf005_dev_wl_v1",
+          "valid": true,
+          "measurement": {
+            "metric_type": "read_queries",
+            "primary_cost": 2,
+            "reads": 2,
+            "inserts": 0,
+            "updates": 0,
+            "deletes": 0,
+            "writes": 0,
+            "transactions": 0,
+            "ddl_or_pragma": 0,
+            "other": 0,
+            "total_measured_statements": 2,
+            "setup_statements": 5,
+            "warmup_statements": 0,
+            "convention_id": "sqlite3-trace-stmt-v1",
+            "phase_breakdown": [
+              [
+                "measured",
+                2
+              ],
+              [
+                "setup",
+                5
+              ]
+            ]
+          },
+          "error_diagnostic": ""
+        },
+        "environment_metadata": [
+          [
+            "python_version",
+            "3.11.15"
+          ],
+          [
+            "sqlite_version",
+            "3.53.4"
+          ],
+          [
+            "metric_type",
+            "read_queries"
+          ]
+        ]
+      },
+      "XY": {
+        "scenario_id": "MF-005",
+        "role": "XY",
+        "commit_sha": "3d07d48dbdd6ef22204a422de9a4312e9f67d9cc",
+        "correctness": {
+          "target_id": "XY",
+          "execution_valid": true,
+          "all_required_passed": false,
+          "protected_preserved": false,
+          "applicable_tests": [
+            "mf005_available_qty",
+            "mf005_warehouses"
+          ],
+          "passed_tests": [
+            "mf005_warehouses"
+          ],
+          "failed_tests": [
+            "mf005_available_qty"
+          ],
+          "inapplicable_tests": [],
+          "missing_tests": [],
+          "results": [
+            {
+              "test_id": "mf005_available_qty",
+              "applicability": "applicable",
+              "status": "failed",
+              "protected": true,
+              "detail": "Available qty must exclude reserved stock"
+            },
+            {
+              "test_id": "mf005_warehouses",
+              "applicability": "applicable",
+              "status": "passed",
+              "protected": false,
+              "detail": "Passed"
+            }
+          ],
+          "error_diagnostic": ""
+        },
+        "workload": {
+          "target_id": "XY",
+          "workload_id": "mf005_dev_wl_v1",
+          "valid": true,
+          "measurement": {
+            "metric_type": "read_queries",
+            "primary_cost": 2,
+            "reads": 2,
+            "inserts": 0,
+            "updates": 0,
+            "deletes": 0,
+            "writes": 0,
+            "transactions": 0,
+            "ddl_or_pragma": 0,
+            "other": 0,
+            "total_measured_statements": 2,
+            "setup_statements": 5,
+            "warmup_statements": 0,
+            "convention_id": "sqlite3-trace-stmt-v1",
+            "phase_breakdown": [
+              [
+                "measured",
+                2
+              ],
+              [
+                "setup",
+                5
+              ]
+            ]
+          },
+          "error_diagnostic": ""
+        },
+        "environment_metadata": [
+          [
+            "python_version",
+            "3.11.15"
+          ],
+          [
+            "sqlite_version",
+            "3.53.4"
+          ],
+          [
+            "metric_type",
+            "read_queries"
+          ]
+        ]
+      }
+    },
+    "interference": {
+      "scenario_id": "MF-005",
+      "classification": "branch_x_failure",
+      "run_outcome": "SINGLE_BRANCH_FAILURE",
+      "repair_applicable": false,
+      "performance_contrast": {
+        "scenario_id": "MF-005",
+        "comparable": true,
+        "metric_type": "read_queries",
+        "q_base": 1,
+        "q_x": 1,
+        "q_y": 2,
+        "q_xy": 2,
+        "query_budget": 4,
+        "interaction_contrast": 0,
+        "additive_expected_cost": 2,
+        "absolute_budget_excess": -2,
+        "interpretation": "zero",
+        "budget_violated": false,
+        "note": "Comparable controlled four-revision workload."
+      },
+      "attribution_summary": "Branch X failed independently (mf005_available_qty) while B and Y passed.",
+      "diagnostics": []
+    }
+  },
+  {
+    "scenario_id": "MF-006",
+    "title": "Equal-Cost Repair Control",
+    "revisions": {
+      "B": {
+        "scenario_id": "MF-006",
+        "role": "B",
+        "commit_sha": "584145105f680b03e73be0555484d175eb2f7166",
+        "correctness": {
+          "target_id": "B",
+          "execution_valid": true,
+          "all_required_passed": true,
+          "protected_preserved": true,
+          "applicable_tests": [
+            "mf006_base_subtotal"
+          ],
+          "passed_tests": [
+            "mf006_base_subtotal"
+          ],
+          "failed_tests": [],
+          "inapplicable_tests": [
+            "mf006_discount_only",
+            "mf006_tax_only",
+            "mf006_combined_post_discount_tax"
+          ],
+          "missing_tests": [],
+          "results": [
+            {
+              "test_id": "mf006_base_subtotal",
+              "applicability": "applicable",
+              "status": "passed",
+              "protected": false,
+              "detail": "Passed"
+            },
+            {
+              "test_id": "mf006_discount_only",
+              "applicability": "inapplicable",
+              "status": "inapplicable",
+              "protected": false,
+              "detail": "Explicitly inapplicable to this revision"
+            },
+            {
+              "test_id": "mf006_tax_only",
+              "applicability": "inapplicable",
+              "status": "inapplicable",
+              "protected": true,
+              "detail": "Explicitly inapplicable to this revision"
+            },
+            {
+              "test_id": "mf006_combined_post_discount_tax",
+              "applicability": "inapplicable",
+              "status": "inapplicable",
+              "protected": false,
+              "detail": "Explicitly inapplicable to this revision"
+            }
+          ],
+          "error_diagnostic": ""
+        },
+        "workload": {
+          "target_id": "B",
+          "workload_id": "mf006_dev_wl_v1",
+          "valid": true,
+          "measurement": {
+            "metric_type": "read_queries",
+            "primary_cost": 0,
+            "reads": 0,
+            "inserts": 0,
+            "updates": 0,
+            "deletes": 0,
+            "writes": 0,
+            "transactions": 0,
+            "ddl_or_pragma": 0,
+            "other": 0,
+            "total_measured_statements": 0,
+            "setup_statements": 8,
+            "warmup_statements": 0,
+            "convention_id": "sqlite3-trace-stmt-v1",
+            "phase_breakdown": [
+              [
+                "setup",
+                8
+              ]
+            ]
+          },
+          "error_diagnostic": ""
+        },
+        "environment_metadata": [
+          [
+            "python_version",
+            "3.11.15"
+          ],
+          [
+            "sqlite_version",
+            "3.53.4"
+          ],
+          [
+            "metric_type",
+            "read_queries"
+          ]
+        ]
+      },
+      "X": {
+        "scenario_id": "MF-006",
+        "role": "X",
+        "commit_sha": "615d10857ba8884001de8084f20e226efd694d9d",
+        "correctness": {
+          "target_id": "X",
+          "execution_valid": true,
+          "all_required_passed": true,
+          "protected_preserved": true,
+          "applicable_tests": [
+            "mf006_base_subtotal",
+            "mf006_discount_only"
+          ],
+          "passed_tests": [
+            "mf006_base_subtotal",
+            "mf006_discount_only"
+          ],
+          "failed_tests": [],
+          "inapplicable_tests": [
+            "mf006_tax_only",
+            "mf006_combined_post_discount_tax"
+          ],
+          "missing_tests": [],
+          "results": [
+            {
+              "test_id": "mf006_base_subtotal",
+              "applicability": "applicable",
+              "status": "passed",
+              "protected": false,
+              "detail": "Passed"
+            },
+            {
+              "test_id": "mf006_discount_only",
+              "applicability": "applicable",
+              "status": "passed",
+              "protected": false,
+              "detail": "Passed"
+            },
+            {
+              "test_id": "mf006_tax_only",
+              "applicability": "inapplicable",
+              "status": "inapplicable",
+              "protected": true,
+              "detail": "Explicitly inapplicable to this revision"
+            },
+            {
+              "test_id": "mf006_combined_post_discount_tax",
+              "applicability": "inapplicable",
+              "status": "inapplicable",
+              "protected": false,
+              "detail": "Explicitly inapplicable to this revision"
+            }
+          ],
+          "error_diagnostic": ""
+        },
+        "workload": {
+          "target_id": "X",
+          "workload_id": "mf006_dev_wl_v1",
+          "valid": true,
+          "measurement": {
+            "metric_type": "read_queries",
+            "primary_cost": 1,
+            "reads": 1,
+            "inserts": 0,
+            "updates": 0,
+            "deletes": 0,
+            "writes": 0,
+            "transactions": 0,
+            "ddl_or_pragma": 0,
+            "other": 0,
+            "total_measured_statements": 1,
+            "setup_statements": 8,
+            "warmup_statements": 0,
+            "convention_id": "sqlite3-trace-stmt-v1",
+            "phase_breakdown": [
+              [
+                "measured",
+                1
+              ],
+              [
+                "setup",
+                8
+              ]
+            ]
+          },
+          "error_diagnostic": ""
+        },
+        "environment_metadata": [
+          [
+            "python_version",
+            "3.11.15"
+          ],
+          [
+            "sqlite_version",
+            "3.53.4"
+          ],
+          [
+            "metric_type",
+            "read_queries"
+          ]
+        ]
+      },
+      "Y": {
+        "scenario_id": "MF-006",
+        "role": "Y",
+        "commit_sha": "d93aa1967958deaaddebc88781a79d5351f7637d",
+        "correctness": {
+          "target_id": "Y",
+          "execution_valid": true,
+          "all_required_passed": true,
+          "protected_preserved": true,
+          "applicable_tests": [
+            "mf006_base_subtotal",
+            "mf006_tax_only"
+          ],
+          "passed_tests": [
+            "mf006_base_subtotal",
+            "mf006_tax_only"
+          ],
+          "failed_tests": [],
+          "inapplicable_tests": [
+            "mf006_discount_only",
+            "mf006_combined_post_discount_tax"
+          ],
+          "missing_tests": [],
+          "results": [
+            {
+              "test_id": "mf006_base_subtotal",
+              "applicability": "applicable",
+              "status": "passed",
+              "protected": false,
+              "detail": "Passed"
+            },
+            {
+              "test_id": "mf006_discount_only",
+              "applicability": "inapplicable",
+              "status": "inapplicable",
+              "protected": false,
+              "detail": "Explicitly inapplicable to this revision"
+            },
+            {
+              "test_id": "mf006_tax_only",
+              "applicability": "applicable",
+              "status": "passed",
+              "protected": true,
+              "detail": "Passed"
+            },
+            {
+              "test_id": "mf006_combined_post_discount_tax",
+              "applicability": "inapplicable",
+              "status": "inapplicable",
+              "protected": false,
+              "detail": "Explicitly inapplicable to this revision"
+            }
+          ],
+          "error_diagnostic": ""
+        },
+        "workload": {
+          "target_id": "Y",
+          "workload_id": "mf006_dev_wl_v1",
+          "valid": true,
+          "measurement": {
+            "metric_type": "read_queries",
+            "primary_cost": 1,
+            "reads": 1,
+            "inserts": 0,
+            "updates": 0,
+            "deletes": 0,
+            "writes": 0,
+            "transactions": 0,
+            "ddl_or_pragma": 0,
+            "other": 0,
+            "total_measured_statements": 1,
+            "setup_statements": 8,
+            "warmup_statements": 0,
+            "convention_id": "sqlite3-trace-stmt-v1",
+            "phase_breakdown": [
+              [
+                "measured",
+                1
+              ],
+              [
+                "setup",
+                8
+              ]
+            ]
+          },
+          "error_diagnostic": ""
+        },
+        "environment_metadata": [
+          [
+            "python_version",
+            "3.11.15"
+          ],
+          [
+            "sqlite_version",
+            "3.53.4"
+          ],
+          [
+            "metric_type",
+            "read_queries"
+          ]
+        ]
+      },
+      "XY": {
+        "scenario_id": "MF-006",
+        "role": "XY",
+        "commit_sha": "03a4c519fcf68bd0af1a31990b430791e86c1c10",
+        "correctness": {
+          "target_id": "XY",
+          "execution_valid": true,
+          "all_required_passed": false,
+          "protected_preserved": true,
+          "applicable_tests": [
+            "mf006_base_subtotal",
+            "mf006_discount_only",
+            "mf006_tax_only",
+            "mf006_combined_post_discount_tax"
+          ],
+          "passed_tests": [
+            "mf006_base_subtotal",
+            "mf006_discount_only",
+            "mf006_tax_only"
+          ],
+          "failed_tests": [
+            "mf006_combined_post_discount_tax"
+          ],
+          "inapplicable_tests": [],
+          "missing_tests": [],
+          "results": [
+            {
+              "test_id": "mf006_base_subtotal",
+              "applicability": "applicable",
+              "status": "passed",
+              "protected": false,
+              "detail": "Passed"
+            },
+            {
+              "test_id": "mf006_discount_only",
+              "applicability": "applicable",
+              "status": "passed",
+              "protected": false,
+              "detail": "Passed"
+            },
+            {
+              "test_id": "mf006_tax_only",
+              "applicability": "applicable",
+              "status": "passed",
+              "protected": true,
+              "detail": "Passed"
+            },
+            {
+              "test_id": "mf006_combined_post_discount_tax",
+              "applicability": "applicable",
+              "status": "failed",
+              "protected": false,
+              "detail": "Assertion failed"
+            }
+          ],
+          "error_diagnostic": ""
+        },
+        "workload": {
+          "target_id": "XY",
+          "workload_id": "mf006_dev_wl_v1",
+          "valid": true,
+          "measurement": {
+            "metric_type": "read_queries",
+            "primary_cost": 2,
+            "reads": 2,
+            "inserts": 0,
+            "updates": 0,
+            "deletes": 0,
+            "writes": 0,
+            "transactions": 0,
+            "ddl_or_pragma": 0,
+            "other": 0,
+            "total_measured_statements": 2,
+            "setup_statements": 8,
+            "warmup_statements": 0,
+            "convention_id": "sqlite3-trace-stmt-v1",
+            "phase_breakdown": [
+              [
+                "measured",
+                2
+              ],
+              [
+                "setup",
+                8
+              ]
+            ]
+          },
+          "error_diagnostic": ""
+        },
+        "environment_metadata": [
+          [
+            "python_version",
+            "3.11.15"
+          ],
+          [
+            "sqlite_version",
+            "3.53.4"
+          ],
+          [
+            "metric_type",
+            "read_queries"
+          ]
+        ]
+      }
+    },
+    "interference": {
+      "scenario_id": "MF-006",
+      "classification": "combination_requirement_failure_unattributed",
+      "run_outcome": "NO_FEASIBLE_CANDIDATE_FOUND",
+      "repair_applicable": true,
+      "performance_contrast": {
+        "scenario_id": "MF-006",
+        "comparable": true,
+        "metric_type": "read_queries",
+        "q_base": 0,
+        "q_x": 1,
+        "q_y": 1,
+        "q_xy": 2,
+        "query_budget": 2,
+        "interaction_contrast": 0,
+        "additive_expected_cost": 2,
+        "absolute_budget_excess": 0,
+        "interpretation": "zero",
+        "budget_violated": false,
+        "note": "Comparable controlled four-revision workload."
+      },
+      "attribution_summary": "XY failed combined-only requirement(s) (mf006_combined_post_discount_tax) that were inapplicable to B, X, and Y independently; individual branch attribution not established.",
+      "diagnostics": []
+    }
+  }
+]

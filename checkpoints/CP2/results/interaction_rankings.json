@@ -1,0 +1,2012 @@
+[
+  {
+    "fixture_id": "MF-001",
+    "traversal_truncated": true,
+    "interactions": [
+      {
+        "interaction_id": "INT-001",
+        "category": "cache_consistency",
+        "branch_x_symbol": "app.store.ProductStore.get_price",
+        "branch_y_symbol": "app.store.ProductStore.apply_bulk_adjustment",
+        "shared_resource_or_dependency": "state:app.store.ProductStore._price_cache <-> sql_table:products",
+        "supporting_graph_path": [
+          "sym:app.store.ProductStore.get_price",
+          "cache:state:app.store.ProductStore._price_cache",
+          "sql:sql_table:products",
+          "sym:app.store.ProductStore.apply_bulk_adjustment"
+        ],
+        "supporting_edge_ids": [
+          "CACHE_LOOKUP:sym:app.store.ProductStore.get_price->cache:state:app.store.ProductStore._price_cache",
+          "POSSIBLE_DATA_DEPENDENCY:sql:sql_table:products->cache:state:app.store.ProductStore._price_cache",
+          "WRITES:sym:app.store.ProductStore.apply_bulk_adjustment->sql:sql_table:products",
+          "CACHE_POPULATE:sym:app.store.ProductStore.get_price->cache:state:app.store.ProductStore._price_cache"
+        ],
+        "source_locations": [
+          {
+            "path": "app/store.py",
+            "start_line": 28,
+            "end_line": 41,
+            "start_col": 5,
+            "end_col": 21
+          },
+          {
+            "path": "app/store.py",
+            "start_line": 27,
+            "end_line": 35,
+            "start_col": 5,
+            "end_col": 27
+          },
+          {
+            "path": "app/store.py",
+            "start_line": 55,
+            "end_line": 61,
+            "start_col": 5,
+            "end_col": 33
+          },
+          {
+            "path": "app/store.py",
+            "start_line": 55,
+            "end_line": 61,
+            "start_col": 5,
+            "end_col": 23
+          }
+        ],
+        "direct_evidence": [
+          {
+            "revision_sha": "3c0cbf660c7a294e1c135924c36cc4159470f516",
+            "branch": "X",
+            "path": "app/store.py",
+            "location": {
+              "path": "app/store.py",
+              "start_line": 29,
+              "end_line": 29,
+              "start_col": null,
+              "end_col": null
+            },
+            "extraction_method": "python_ast_cache",
+            "summary": "app.store.ProductStore.get_price cache lookup on state:app.store.ProductStore._price_cache",
+            "resolution_status": "resolved",
+            "uncertainty": ""
+          },
+          {
+            "revision_sha": "1f1753025f35893df6b0a643ddf96b8d8291db8f",
+            "branch": "Y",
+            "path": "app/store.py",
+            "location": {
+              "path": "app/store.py",
+              "start_line": 56,
+              "end_line": 59,
+              "start_col": 15,
+              "end_col": 10
+            },
+            "extraction_method": "conservative_static_sql",
+            "summary": "UPDATE on sql_table:products (in_loop=False)",
+            "resolution_status": "resolved",
+            "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+          },
+          {
+            "revision_sha": "3c0cbf660c7a294e1c135924c36cc4159470f516",
+            "branch": "X",
+            "path": "app/store.py",
+            "location": {
+              "path": "app/store.py",
+              "start_line": 31,
+              "end_line": 31,
+              "start_col": null,
+              "end_col": null
+            },
+            "extraction_method": "python_ast_cache",
+            "summary": "app.store.ProductStore.get_price cache lookup on state:app.store.ProductStore._price_cache",
+            "resolution_status": "resolved",
+            "uncertainty": ""
+          },
+          {
+            "revision_sha": "3c0cbf660c7a294e1c135924c36cc4159470f516",
+            "branch": "X",
+            "path": "app/store.py",
+            "location": {
+              "path": "app/store.py",
+              "start_line": 39,
+              "end_line": 39,
+              "start_col": 9,
+              "end_col": 38
+            },
+            "extraction_method": "python_ast_cache",
+            "summary": "app.store.ProductStore.get_price cache populate on state:app.store.ProductStore._price_cache",
+            "resolution_status": "resolved",
+            "uncertainty": ""
+          },
+          {
+            "revision_sha": "3c0cbf660c7a294e1c135924c36cc4159470f516",
+            "branch": "X",
+            "path": "app/store.py",
+            "location": {
+              "path": "app/store.py",
+              "start_line": 32,
+              "end_line": 35,
+              "start_col": 15,
+              "end_col": 10
+            },
+            "extraction_method": "conservative_static_sql",
+            "summary": "SELECT on sql_table:products (in_loop=False)",
+            "resolution_status": "resolved",
+            "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+          }
+        ],
+        "inferred_evidence": [
+          "app.store.ProductStore.get_price accesses state:app.store.ProductStore._price_cache tied to sql_table:products, while app.store.ProductStore.apply_bulk_adjustment writes sql_table:products without statically visible cache invalidation.",
+          "Shared SQL table sql_table:products (x_writes=False, y_writes=True, in_loop=False)."
+        ],
+        "resolution_status": "resolved",
+        "status": "runtime_confirmed_failure",
+        "priority_score": 0.95,
+        "score_components": {
+          "changed_symbol_signal": 0.2,
+          "resource_overlap_signal": 0.35,
+          "mutation_signal": 0.2,
+          "dependency_proximity_signal": 0.1,
+          "supporting_evidence_signal": 0.1,
+          "uncertainty_penalty": 0.0
+        },
+        "score_explanation": "Heuristic priority 0.9500 (cp2-heuristic-rank-v1; not a probability): changed=0.20 + category[cache_consistency]=0.35 + mutation/loop=0.20 + proximity(len=3)=0.10 + evidence(n=5)=0.10 - uncertainty(resolved)=0.00.",
+        "hypothesis": {
+          "hypothesis_id": "HYP-001",
+          "category": "cache_consistency",
+          "status": "runtime_confirmed_failure",
+          "summary": "Branch X modifies get_price with cache access and Branch Y modifies apply_bulk_adjustment affecting shared resource state:app.store.ProductStore._price_cache <-> sql_table:products. If apply_bulk_adjustment updates persistent state without invalidating the cache used by get_price, combined executions may serve stale values.",
+          "direct_evidence": [
+            "[X] app.store.ProductStore.get_price cache lookup on state:app.store.ProductStore._price_cache",
+            "[Y] UPDATE on sql_table:products (in_loop=False)",
+            "[X] app.store.ProductStore.get_price cache lookup on state:app.store.ProductStore._price_cache",
+            "[X] app.store.ProductStore.get_price cache populate on state:app.store.ProductStore._price_cache",
+            "[X] SELECT on sql_table:products (in_loop=False)"
+          ],
+          "inferred_evidence": [
+            "app.store.ProductStore.get_price accesses state:app.store.ProductStore._price_cache tied to sql_table:products, while app.store.ProductStore.apply_bulk_adjustment writes sql_table:products without statically visible cache invalidation.",
+            "Shared SQL table sql_table:products (x_writes=False, y_writes=True, in_loop=False)."
+          ],
+          "suggested_probes": [
+            {
+              "probe_type": "read_update_read_consistency_check",
+              "target_symbols": [
+                "app.store.ProductStore.get_price",
+                "app.store.ProductStore.apply_bulk_adjustment"
+              ],
+              "resource": "state:app.store.ProductStore._price_cache <-> sql_table:products",
+              "action": "Call get_price to populate cache, execute apply_bulk_adjustment to modify state:app.store.ProductStore._price_cache <-> sql_table:products, and call get_price again to verify updated values.",
+              "executed": false
+            },
+            {
+              "probe_type": "cache_invalidation_check",
+              "target_symbols": [
+                "app.store.ProductStore.apply_bulk_adjustment"
+              ],
+              "resource": "state:app.store.ProductStore._price_cache <-> sql_table:products",
+              "action": "Verify selective or bounded invalidation on state:app.store.ProductStore._price_cache <-> sql_table:products after apply_bulk_adjustment.",
+              "executed": false
+            }
+          ],
+          "known_limitations": [
+            "Static AST/SQL analysis identifies potential dependencies only; runtime behavior is not established until executed.",
+            "Dynamic dispatch, reflection, and untracked object aliasing are not resolved."
+          ],
+          "runtime_status_note": "Runtime-confirmed failure within tested CP1 dev scope (classification=combined_only_semantic_interference, q_contrast=0, budget_violated=False)."
+        },
+        "known_limitations": [
+          "Static AST/SQL analysis identifies potential dependencies only; runtime behavior is not established until executed.",
+          "Dynamic dispatch, reflection, and untracked object aliasing are not resolved."
+        ],
+        "uncertainty": "Heuristic priority ordering across static graph evidence; resolution=resolved."
+      },
+      {
+        "interaction_id": "INT-002",
+        "category": "db_write_write",
+        "branch_x_symbol": "app.store.ProductStore.update_price",
+        "branch_y_symbol": "app.store.ProductStore.apply_bulk_adjustment",
+        "shared_resource_or_dependency": "sql_table:products",
+        "supporting_graph_path": [
+          "sym:app.store.ProductStore.update_price",
+          "sql:sql_table:products",
+          "sym:app.store.ProductStore.apply_bulk_adjustment"
+        ],
+        "supporting_edge_ids": [],
+        "source_locations": [
+          {
+            "path": "app/store.py",
+            "start_line": 43,
+            "end_line": 49,
+            "start_col": 5,
+            "end_col": 48
+          },
+          {
+            "path": "app/store.py",
+            "start_line": 37,
+            "end_line": 42,
+            "start_col": 5,
+            "end_col": 27
+          },
+          {
+            "path": "app/store.py",
+            "start_line": 55,
+            "end_line": 61,
+            "start_col": 5,
+            "end_col": 33
+          },
+          {
+            "path": "app/store.py",
+            "start_line": 55,
+            "end_line": 61,
+            "start_col": 5,
+            "end_col": 23
+          }
+        ],
+        "direct_evidence": [
+          {
+            "revision_sha": "3c0cbf660c7a294e1c135924c36cc4159470f516",
+            "branch": "X",
+            "path": "app/store.py",
+            "location": {
+              "path": "app/store.py",
+              "start_line": 44,
+              "end_line": 47,
+              "start_col": 9,
+              "end_col": 10
+            },
+            "extraction_method": "conservative_static_sql",
+            "summary": "UPDATE on sql_table:products (in_loop=False)",
+            "resolution_status": "resolved",
+            "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+          },
+          {
+            "revision_sha": "1f1753025f35893df6b0a643ddf96b8d8291db8f",
+            "branch": "Y",
+            "path": "app/store.py",
+            "location": {
+              "path": "app/store.py",
+              "start_line": 56,
+              "end_line": 59,
+              "start_col": 15,
+              "end_col": 10
+            },
+            "extraction_method": "conservative_static_sql",
+            "summary": "UPDATE on sql_table:products (in_loop=False)",
+            "resolution_status": "resolved",
+            "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+          }
+        ],
+        "inferred_evidence": [
+          "Shared SQL table sql_table:products (x_writes=True, y_writes=True, in_loop=False)."
+        ],
+        "resolution_status": "resolved",
+        "status": "runtime_confirmed_failure",
+        "priority_score": 0.86,
+        "score_components": {
+          "changed_symbol_signal": 0.2,
+          "resource_overlap_signal": 0.3,
+          "mutation_signal": 0.15,
+          "dependency_proximity_signal": 0.15,
+          "supporting_evidence_signal": 0.06,
+          "uncertainty_penalty": 0.0
+        },
+        "score_explanation": "Heuristic priority 0.8600 (cp2-heuristic-rank-v1; not a probability): changed=0.20 + category[db_write_write]=0.30 + mutation/loop=0.15 + proximity(len=2)=0.15 + evidence(n=2)=0.06 - uncertainty(resolved)=0.00.",
+        "hypothesis": {
+          "hypothesis_id": "HYP-002",
+          "category": "db_write_write",
+          "status": "runtime_confirmed_failure",
+          "summary": "Branch X (update_price) and Branch Y (apply_bulk_adjustment) concurrently write shared database resource sql_table:products. Combined execution order or missing synchronization may produce inconsistent state or additional queries.",
+          "direct_evidence": [
+            "[X] UPDATE on sql_table:products (in_loop=False)",
+            "[Y] UPDATE on sql_table:products (in_loop=False)"
+          ],
+          "inferred_evidence": [
+            "Shared SQL table sql_table:products (x_writes=True, y_writes=True, in_loop=False)."
+          ],
+          "suggested_probes": [
+            {
+              "probe_type": "read_update_read_consistency_check",
+              "target_symbols": [
+                "app.store.ProductStore.update_price",
+                "app.store.ProductStore.apply_bulk_adjustment"
+              ],
+              "resource": "sql_table:products",
+              "action": "Verify end-to-end state consistency across update_price and apply_bulk_adjustment.",
+              "executed": false
+            }
+          ],
+          "known_limitations": [
+            "Static AST/SQL analysis identifies potential dependencies only; runtime behavior is not established until executed.",
+            "Dynamic dispatch, reflection, and untracked object aliasing are not resolved."
+          ],
+          "runtime_status_note": "Runtime-confirmed failure within tested CP1 dev scope (classification=combined_only_semantic_interference, q_contrast=0, budget_violated=False)."
+        },
+        "known_limitations": [
+          "Static AST/SQL analysis identifies potential dependencies only; runtime behavior is not established until executed.",
+          "Dynamic dispatch, reflection, and untracked object aliasing are not resolved."
+        ],
+        "uncertainty": "Heuristic priority ordering across static graph evidence; resolution=resolved."
+      },
+      {
+        "interaction_id": "INT-003",
+        "category": "indirect_dependency",
+        "branch_x_symbol": "app.store.ProductStore.__init__",
+        "branch_y_symbol": "app.store.ProductStore.apply_bulk_adjustment",
+        "shared_resource_or_dependency": "state:app.store.ProductStore.cache_hits -> app.store.ProductStore.get_price -> sql_table:products",
+        "supporting_graph_path": [
+          "sym:app.store.ProductStore.__init__",
+          "state_node:state:app.store.ProductStore.cache_hits",
+          "sym:app.store.ProductStore.get_price",
+          "sql:sql_table:products",
+          "sym:app.store.ProductStore.apply_bulk_adjustment"
+        ],
+        "supporting_edge_ids": [
+          "WRITES:sym:app.store.ProductStore.__init__->state_node:state:app.store.ProductStore.cache_hits",
+          "MUTATES:sym:app.store.ProductStore.get_price->state_node:state:app.store.ProductStore.cache_hits",
+          "READS:sym:app.store.ProductStore.get_price->sql:sql_table:products",
+          "WRITES:sym:app.store.ProductStore.apply_bulk_adjustment->sql:sql_table:products"
+        ],
+        "source_locations": [
+          {
+            "path": "app/store.py",
+            "start_line": 22,
+            "end_line": 26,
+            "start_col": 5,
+            "end_col": 47
+          },
+          {
+            "path": "app/store.py",
+            "start_line": 22,
+            "end_line": 25,
+            "start_col": 5,
+            "end_col": 30
+          },
+          {
+            "path": "app/store.py",
+            "start_line": 55,
+            "end_line": 61,
+            "start_col": 5,
+            "end_col": 33
+          },
+          {
+            "path": "app/store.py",
+            "start_line": 55,
+            "end_line": 61,
+            "start_col": 5,
+            "end_col": 23
+          }
+        ],
+        "direct_evidence": [
+          {
+            "revision_sha": "0107e8065e11928f90616fbbc822f4ac6fa2c893",
+            "branch": "B",
+            "path": "app/store.py",
+            "location": {
+              "path": "app/store.py",
+              "start_line": 24,
+              "end_line": 24,
+              "start_col": 9,
+              "end_col": 24
+            },
+            "extraction_method": "python_ast_state",
+            "summary": "app.store.ProductStore.__init__ init state:app.store.ProductStore.cache_hits",
+            "resolution_status": "resolved",
+            "uncertainty": "Python reference aliasing is not tracked across arbitrary callers."
+          },
+          {
+            "revision_sha": "3c0cbf660c7a294e1c135924c36cc4159470f516",
+            "branch": "X",
+            "path": "app/store.py",
+            "location": {
+              "path": "app/store.py",
+              "start_line": 30,
+              "end_line": 30,
+              "start_col": 13,
+              "end_col": 28
+            },
+            "extraction_method": "python_ast_state",
+            "summary": "app.store.ProductStore.get_price mutate state:app.store.ProductStore.cache_hits",
+            "resolution_status": "resolved",
+            "uncertainty": "Python reference aliasing is not tracked across arbitrary callers."
+          },
+          {
+            "revision_sha": "0107e8065e11928f90616fbbc822f4ac6fa2c893",
+            "branch": "B",
+            "path": "app/store.py",
+            "location": {
+              "path": "app/store.py",
+              "start_line": 28,
+              "end_line": 31,
+              "start_col": 15,
+              "end_col": 10
+            },
+            "extraction_method": "conservative_static_sql",
+            "summary": "SELECT on sql_table:products (in_loop=False)",
+            "resolution_status": "resolved",
+            "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+          },
+          {
+            "revision_sha": "b3c74a7f27417b3d893dea27516206f4f3342a5d",
+            "branch": "XY",
+            "path": "app/store.py",
+            "location": {
+              "path": "app/store.py",
+              "start_line": 63,
+              "end_line": 66,
+              "start_col": 15,
+              "end_col": 10
+            },
+            "extraction_method": "conservative_static_sql",
+            "summary": "UPDATE on sql_table:products (in_loop=False)",
+            "resolution_status": "resolved",
+            "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+          }
+        ],
+        "inferred_evidence": [
+          "Bounded indirect graph path (4 edges) via state:app.store.ProductStore.cache_hits, app.store.ProductStore.get_price, sql_table:products."
+        ],
+        "resolution_status": "resolved",
+        "status": "inconclusive_hypothesis",
+        "priority_score": 0.6,
+        "score_components": {
+          "changed_symbol_signal": 0.2,
+          "resource_overlap_signal": 0.1,
+          "mutation_signal": 0.15,
+          "dependency_proximity_signal": 0.05,
+          "supporting_evidence_signal": 0.1,
+          "uncertainty_penalty": 0.0
+        },
+        "score_explanation": "Heuristic priority 0.6000 (cp2-heuristic-rank-v1; not a probability): changed=0.20 + category[indirect_dependency]=0.10 + mutation/loop=0.15 + proximity(len=4)=0.05 + evidence(n=4)=0.10 - uncertainty(resolved)=0.00.",
+        "hypothesis": {
+          "hypothesis_id": "HYP-003",
+          "category": "indirect_dependency",
+          "status": "inconclusive_hypothesis",
+          "summary": "Branch X (__init__) and Branch Y (apply_bulk_adjustment) are connected via bounded dependency path (state:app.store.ProductStore.cache_hits -> app.store.ProductStore.get_price -> sql_table:products).",
+          "direct_evidence": [
+            "[B] app.store.ProductStore.__init__ init state:app.store.ProductStore.cache_hits",
+            "[X] app.store.ProductStore.get_price mutate state:app.store.ProductStore.cache_hits",
+            "[B] SELECT on sql_table:products (in_loop=False)",
+            "[XY] UPDATE on sql_table:products (in_loop=False)"
+          ],
+          "inferred_evidence": [
+            "Bounded indirect graph path (4 edges) via state:app.store.ProductStore.cache_hits, app.store.ProductStore.get_price, sql_table:products."
+          ],
+          "suggested_probes": [
+            {
+              "probe_type": "caller_contract_regression_check",
+              "target_symbols": [
+                "app.store.ProductStore.__init__",
+                "app.store.ProductStore.apply_bulk_adjustment"
+              ],
+              "resource": "state:app.store.ProductStore.cache_hits -> app.store.ProductStore.get_price -> sql_table:products",
+              "action": "Inspect combined execution along state:app.store.ProductStore.cache_hits -> app.store.ProductStore.get_price -> sql_table:products.",
+              "executed": false
+            }
+          ],
+          "known_limitations": [
+            "Static AST/SQL analysis identifies potential dependencies only; runtime behavior is not established until executed.",
+            "Dynamic dispatch, reflection, and untracked object aliasing are not resolved."
+          ],
+          "runtime_status_note": "Secondary static interaction; combined failure observed at scenario level."
+        },
+        "known_limitations": [
+          "Static AST/SQL analysis identifies potential dependencies only; runtime behavior is not established until executed.",
+          "Dynamic dispatch, reflection, and untracked object aliasing are not resolved."
+        ],
+        "uncertainty": "Heuristic priority ordering across static graph evidence; resolution=resolved."
+      }
+    ],
+    "cp1_runtime_reconciliation": {
+      "static_initial_status": "potential_interaction",
+      "runtime_classification": "combined_only_semantic_interference",
+      "attribution_summary": "B, X, and Y passed applicable checks, while XY failed (mf001_bulk_visibility).",
+      "q_contrast": 0,
+      "budget_violated": false,
+      "revisions": {
+        "B": {
+          "all_required_passed": true,
+          "failed_tests": [],
+          "q_dev": 37
+        },
+        "X": {
+          "all_required_passed": true,
+          "failed_tests": [],
+          "q_dev": 5
+        },
+        "Y": {
+          "all_required_passed": true,
+          "failed_tests": [],
+          "q_dev": 32
+        },
+        "XY": {
+          "all_required_passed": false,
+          "failed_tests": [
+            "mf001_bulk_visibility"
+          ],
+          "q_dev": 0
+        }
+      },
+      "reconciled_interaction_statuses": [
+        {
+          "interaction_id": "INT-001",
+          "static_status": "potential_interaction",
+          "runtime_status": "runtime_confirmed_failure",
+          "note": "Runtime-confirmed failure within tested CP1 dev scope (classification=combined_only_semantic_interference, q_contrast=0, budget_violated=False)."
+        },
+        {
+          "interaction_id": "INT-002",
+          "static_status": "potential_interaction",
+          "runtime_status": "runtime_confirmed_failure",
+          "note": "Runtime-confirmed failure within tested CP1 dev scope (classification=combined_only_semantic_interference, q_contrast=0, budget_violated=False)."
+        },
+        {
+          "interaction_id": "INT-003",
+          "static_status": "potential_interaction",
+          "runtime_status": "inconclusive_hypothesis",
+          "note": "Secondary static interaction; combined failure observed at scenario level."
+        }
+      ]
+    },
+    "timing_ms": {
+      "git_diff_ms": 68.739,
+      "ast_symbol_ms": 51.715,
+      "dependency_resource_ms": 42.313,
+      "graph_build_ms": 0.263,
+      "interaction_ranking_ms": 0.788,
+      "context_build_ms": 29.192,
+      "total_ms": 228.944
+    }
+  },
+  {
+    "fixture_id": "MF-002",
+    "traversal_truncated": false,
+    "interactions": [
+      {
+        "interaction_id": "INT-001",
+        "category": "shared_data_transformation",
+        "branch_x_symbol": "app.orders.OrdersService._fetch_page",
+        "branch_y_symbol": "app.orders.OrdersService._attach_items",
+        "shared_resource_or_dependency": "pipeline:app.orders.OrdersService.list_orders_page",
+        "supporting_graph_path": [
+          "sym:app.orders.OrdersService._fetch_page",
+          "sym:app.orders.OrdersService.list_orders_page",
+          "sym:app.orders.OrdersService._attach_items"
+        ],
+        "supporting_edge_ids": [
+          "CALLS:sym:app.orders.OrdersService.list_orders_page->sym:app.orders.OrdersService._fetch_page",
+          "CALLS:sym:app.orders.OrdersService.list_orders_page->sym:app.orders.OrdersService._attach_items"
+        ],
+        "source_locations": [
+          {
+            "path": "app/orders.py",
+            "start_line": 36,
+            "end_line": 51,
+            "start_col": 5,
+            "end_col": 10
+          },
+          {
+            "path": "app/orders.py",
+            "start_line": 61,
+            "end_line": 74,
+            "start_col": 5,
+            "end_col": 87
+          },
+          {
+            "path": "app/orders.py",
+            "start_line": 61,
+            "end_line": 62,
+            "start_col": 5,
+            "end_col": 59
+          }
+        ],
+        "direct_evidence": [
+          {
+            "revision_sha": "27f8b95af5e33fd134581da87b8abf4a8656e3d7",
+            "branch": "X",
+            "path": "app/orders.py",
+            "location": {
+              "path": "app/orders.py",
+              "start_line": 36,
+              "end_line": 51,
+              "start_col": 5,
+              "end_col": 10
+            },
+            "extraction_method": "git_hunk_ast_fingerprint",
+            "summary": "modified: app.orders.OrdersService._fetch_page",
+            "resolution_status": "resolved",
+            "uncertainty": ""
+          },
+          {
+            "revision_sha": "21e2dcfae64536225568169b5c789c1af8ae1ab7",
+            "branch": "Y",
+            "path": "app/orders.py",
+            "location": {
+              "path": "app/orders.py",
+              "start_line": 61,
+              "end_line": 74,
+              "start_col": 5,
+              "end_col": 87
+            },
+            "extraction_method": "git_hunk_ast_fingerprint",
+            "summary": "modified: app.orders.OrdersService._attach_items",
+            "resolution_status": "resolved",
+            "uncertainty": ""
+          }
+        ],
+        "inferred_evidence": [
+          "Common caller app.orders.OrdersService.list_orders_page chains output (orders) between app.orders.OrdersService._fetch_page and app.orders.OrdersService._attach_items."
+        ],
+        "resolution_status": "resolved",
+        "status": "runtime_confirmed_failure",
+        "priority_score": 0.68,
+        "score_components": {
+          "changed_symbol_signal": 0.2,
+          "resource_overlap_signal": 0.22,
+          "mutation_signal": 0.05,
+          "dependency_proximity_signal": 0.15,
+          "supporting_evidence_signal": 0.06,
+          "uncertainty_penalty": 0.0
+        },
+        "score_explanation": "Heuristic priority 0.6800 (cp2-heuristic-rank-v1; not a probability): changed=0.20 + category[shared_data_transformation]=0.22 + mutation/loop=0.05 + proximity(len=2)=0.15 + evidence(n=2)=0.06 - uncertainty(resolved)=0.00.",
+        "hypothesis": {
+          "hypothesis_id": "HYP-001",
+          "category": "shared_data_transformation",
+          "status": "runtime_confirmed_failure",
+          "summary": "Branch X (_fetch_page) and Branch Y (_attach_items) interact through data transformation context (pipeline:app.orders.OrdersService.list_orders_page). Upstream ordering, filtering, or key transformations may violate downstream assumptions or amplify query cost.",
+          "direct_evidence": [
+            "[X] modified: app.orders.OrdersService._fetch_page",
+            "[Y] modified: app.orders.OrdersService._attach_items"
+          ],
+          "inferred_evidence": [
+            "Common caller app.orders.OrdersService.list_orders_page chains output (orders) between app.orders.OrdersService._fetch_page and app.orders.OrdersService._attach_items."
+          ],
+          "suggested_probes": [
+            {
+              "probe_type": "result_ordering_check",
+              "target_symbols": [
+                "app.orders.OrdersService._fetch_page",
+                "app.orders.OrdersService._attach_items"
+              ],
+              "resource": "pipeline:app.orders.OrdersService.list_orders_page",
+              "action": "Check ordering preservation between _fetch_page output and _attach_items.",
+              "executed": false
+            },
+            {
+              "probe_type": "database_query_amplification_check",
+              "target_symbols": [
+                "app.orders.OrdersService._fetch_page",
+                "app.orders.OrdersService._attach_items"
+              ],
+              "resource": "pipeline:app.orders.OrdersService.list_orders_page",
+              "action": "Profile SQL query count across pipeline:app.orders.OrdersService.list_orders_page.",
+              "executed": false
+            }
+          ],
+          "known_limitations": [
+            "Static AST/SQL analysis identifies potential dependencies only; runtime behavior is not established until executed.",
+            "Dynamic dispatch, reflection, and untracked object aliasing are not resolved."
+          ],
+          "runtime_status_note": "Runtime-confirmed failure within tested CP1 dev scope (classification=combined_only_semantic_interference, q_contrast=0, budget_violated=False)."
+        },
+        "known_limitations": [
+          "Static AST/SQL analysis identifies potential dependencies only; runtime behavior is not established until executed.",
+          "Dynamic dispatch, reflection, and untracked object aliasing are not resolved."
+        ],
+        "uncertainty": "Heuristic priority ordering across static graph evidence; resolution=resolved."
+      }
+    ],
+    "cp1_runtime_reconciliation": {
+      "static_initial_status": "potential_interaction",
+      "runtime_classification": "combined_only_semantic_interference",
+      "attribution_summary": "B, X, and Y passed applicable checks, while XY failed (mf002_priority_ordering).",
+      "q_contrast": 0,
+      "budget_violated": false,
+      "revisions": {
+        "B": {
+          "all_required_passed": true,
+          "failed_tests": [],
+          "q_dev": 2
+        },
+        "X": {
+          "all_required_passed": true,
+          "failed_tests": [],
+          "q_dev": 2
+        },
+        "Y": {
+          "all_required_passed": true,
+          "failed_tests": [],
+          "q_dev": 4
+        },
+        "XY": {
+          "all_required_passed": false,
+          "failed_tests": [
+            "mf002_priority_ordering"
+          ],
+          "q_dev": 4
+        }
+      },
+      "reconciled_interaction_statuses": [
+        {
+          "interaction_id": "INT-001",
+          "static_status": "potential_interaction",
+          "runtime_status": "runtime_confirmed_failure",
+          "note": "Runtime-confirmed failure within tested CP1 dev scope (classification=combined_only_semantic_interference, q_contrast=0, budget_violated=False)."
+        }
+      ]
+    },
+    "timing_ms": {
+      "git_diff_ms": 44.783,
+      "ast_symbol_ms": 37.435,
+      "dependency_resource_ms": 30.628,
+      "graph_build_ms": 0.145,
+      "interaction_ranking_ms": 0.431,
+      "context_build_ms": 0.992,
+      "total_ms": 143.35
+    }
+  },
+  {
+    "fixture_id": "MF-003",
+    "traversal_truncated": false,
+    "interactions": [
+      {
+        "interaction_id": "INT-001",
+        "category": "shared_data_transformation",
+        "branch_x_symbol": "app.catalog.CatalogService._query_products",
+        "branch_y_symbol": "app.catalog.CatalogService._attach_recommendations",
+        "shared_resource_or_dependency": "pipeline:app.catalog.CatalogService.search_products",
+        "supporting_graph_path": [
+          "sym:app.catalog.CatalogService._query_products",
+          "sym:app.catalog.CatalogService.search_products",
+          "sym:app.catalog.CatalogService._attach_recommendations"
+        ],
+        "supporting_edge_ids": [
+          "CALLS:sym:app.catalog.CatalogService.search_products->sym:app.catalog.CatalogService._query_products",
+          "CALLS:sym:app.catalog.CatalogService.search_products->sym:app.catalog.CatalogService._attach_recommendations"
+        ],
+        "source_locations": [
+          {
+            "path": "app/catalog.py",
+            "start_line": 36,
+            "end_line": 66,
+            "start_col": 5,
+            "end_col": 10
+          },
+          {
+            "path": "app/catalog.py",
+            "start_line": 36,
+            "end_line": 63,
+            "start_col": 5,
+            "end_col": 10
+          },
+          {
+            "path": "app/catalog.py",
+            "start_line": 83,
+            "end_line": 113,
+            "start_col": 5,
+            "end_col": 24
+          },
+          {
+            "path": "app/catalog.py",
+            "start_line": 83,
+            "end_line": 89,
+            "start_col": 5,
+            "end_col": 63
+          }
+        ],
+        "direct_evidence": [
+          {
+            "revision_sha": "ef0ac8c0cdc85d53ea86e2eabb756f77a728fd57",
+            "branch": "X",
+            "path": "app/catalog.py",
+            "location": {
+              "path": "app/catalog.py",
+              "start_line": 36,
+              "end_line": 66,
+              "start_col": 5,
+              "end_col": 10
+            },
+            "extraction_method": "git_hunk_ast_fingerprint",
+            "summary": "modified: app.catalog.CatalogService._query_products",
+            "resolution_status": "resolved",
+            "uncertainty": ""
+          },
+          {
+            "revision_sha": "9a89a8a2f96a9c827c911e40e769baf72da282c6",
+            "branch": "Y",
+            "path": "app/catalog.py",
+            "location": {
+              "path": "app/catalog.py",
+              "start_line": 83,
+              "end_line": 113,
+              "start_col": 5,
+              "end_col": 24
+            },
+            "extraction_method": "git_hunk_ast_fingerprint",
+            "summary": "modified: app.catalog.CatalogService._attach_recommendations",
+            "resolution_status": "resolved",
+            "uncertainty": ""
+          },
+          {
+            "revision_sha": "ef0ac8c0cdc85d53ea86e2eabb756f77a728fd57",
+            "branch": "X",
+            "path": "app/catalog.py",
+            "location": {
+              "path": "app/catalog.py",
+              "start_line": 52,
+              "end_line": 56,
+              "start_col": 16,
+              "end_col": 10
+            },
+            "extraction_method": "conservative_static_sql",
+            "summary": "SELECT on sql_table:catalog (in_loop=False)",
+            "resolution_status": "partial",
+            "uncertainty": "SQL filter/placeholder clause contains dynamic interpolation. SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+          },
+          {
+            "revision_sha": "9a89a8a2f96a9c827c911e40e769baf72da282c6",
+            "branch": "Y",
+            "path": "app/catalog.py",
+            "location": {
+              "path": "app/catalog.py",
+              "start_line": 98,
+              "end_line": 101,
+              "start_col": 27,
+              "end_col": 18
+            },
+            "extraction_method": "conservative_static_sql",
+            "summary": "SELECT on sql_table:catalog (in_loop=True)",
+            "resolution_status": "resolved",
+            "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+          }
+        ],
+        "inferred_evidence": [
+          "Common caller app.catalog.CatalogService.search_products chains output (products) between app.catalog.CatalogService._query_products and app.catalog.CatalogService._attach_recommendations.",
+          "Shared SQL table sql_table:catalog (x_writes=False, y_writes=False, in_loop=True)."
+        ],
+        "resolution_status": "resolved",
+        "status": "runtime_confirmed_failure",
+        "priority_score": 0.79,
+        "score_components": {
+          "changed_symbol_signal": 0.2,
+          "resource_overlap_signal": 0.22,
+          "mutation_signal": 0.12,
+          "dependency_proximity_signal": 0.15,
+          "supporting_evidence_signal": 0.1,
+          "uncertainty_penalty": 0.0
+        },
+        "score_explanation": "Heuristic priority 0.7900 (cp2-heuristic-rank-v1; not a probability): changed=0.20 + category[shared_data_transformation]=0.22 + mutation/loop=0.12 + proximity(len=2)=0.15 + evidence(n=4)=0.10 - uncertainty(resolved)=0.00.",
+        "hypothesis": {
+          "hypothesis_id": "HYP-001",
+          "category": "shared_data_transformation",
+          "status": "runtime_confirmed_failure",
+          "summary": "Branch X (_query_products) and Branch Y (_attach_recommendations) interact through data transformation context (pipeline:app.catalog.CatalogService.search_products). Upstream ordering, filtering, or key transformations may violate downstream assumptions or amplify query cost.",
+          "direct_evidence": [
+            "[X] modified: app.catalog.CatalogService._query_products",
+            "[Y] modified: app.catalog.CatalogService._attach_recommendations",
+            "[X] SELECT on sql_table:catalog (in_loop=False)",
+            "[Y] SELECT on sql_table:catalog (in_loop=True)"
+          ],
+          "inferred_evidence": [
+            "Common caller app.catalog.CatalogService.search_products chains output (products) between app.catalog.CatalogService._query_products and app.catalog.CatalogService._attach_recommendations.",
+            "Shared SQL table sql_table:catalog (x_writes=False, y_writes=False, in_loop=True)."
+          ],
+          "suggested_probes": [
+            {
+              "probe_type": "result_ordering_check",
+              "target_symbols": [
+                "app.catalog.CatalogService._query_products",
+                "app.catalog.CatalogService._attach_recommendations"
+              ],
+              "resource": "pipeline:app.catalog.CatalogService.search_products",
+              "action": "Check ordering preservation between _query_products output and _attach_recommendations.",
+              "executed": false
+            },
+            {
+              "probe_type": "database_query_amplification_check",
+              "target_symbols": [
+                "app.catalog.CatalogService._query_products",
+                "app.catalog.CatalogService._attach_recommendations"
+              ],
+              "resource": "pipeline:app.catalog.CatalogService.search_products",
+              "action": "Profile SQL query count across pipeline:app.catalog.CatalogService.search_products.",
+              "executed": false
+            }
+          ],
+          "known_limitations": [
+            "Static AST/SQL analysis identifies potential dependencies only; runtime behavior is not established until executed.",
+            "Dynamic dispatch, reflection, and untracked object aliasing are not resolved."
+          ],
+          "runtime_status_note": "Runtime-confirmed failure within tested CP1 dev scope (classification=combined_only_semantic_interference, q_contrast=14, budget_violated=True)."
+        },
+        "known_limitations": [
+          "Static AST/SQL analysis identifies potential dependencies only; runtime behavior is not established until executed.",
+          "Dynamic dispatch, reflection, and untracked object aliasing are not resolved."
+        ],
+        "uncertainty": "Heuristic priority ordering across static graph evidence; resolution=resolved."
+      }
+    ],
+    "cp1_runtime_reconciliation": {
+      "static_initial_status": "potential_interaction",
+      "runtime_classification": "combined_only_semantic_interference",
+      "attribution_summary": "B, X, and Y passed applicable checks, while XY failed (mf003_stock_rating_filter).",
+      "q_contrast": 14,
+      "budget_violated": true,
+      "revisions": {
+        "B": {
+          "all_required_passed": true,
+          "failed_tests": [],
+          "q_dev": 1
+        },
+        "X": {
+          "all_required_passed": true,
+          "failed_tests": [],
+          "q_dev": 1
+        },
+        "Y": {
+          "all_required_passed": true,
+          "failed_tests": [],
+          "q_dev": 7
+        },
+        "XY": {
+          "all_required_passed": false,
+          "failed_tests": [
+            "mf003_stock_rating_filter"
+          ],
+          "q_dev": 21
+        }
+      },
+      "reconciled_interaction_statuses": [
+        {
+          "interaction_id": "INT-001",
+          "static_status": "potential_interaction",
+          "runtime_status": "runtime_confirmed_failure",
+          "note": "Runtime-confirmed failure within tested CP1 dev scope (classification=combined_only_semantic_interference, q_contrast=14, budget_violated=True)."
+        }
+      ]
+    },
+    "timing_ms": {
+      "git_diff_ms": 50.13,
+      "ast_symbol_ms": 43.942,
+      "dependency_resource_ms": 35.953,
+      "graph_build_ms": 0.161,
+      "interaction_ranking_ms": 0.46,
+      "context_build_ms": 1.025,
+      "total_ms": 164.023
+    }
+  },
+  {
+    "fixture_id": "MF-004",
+    "traversal_truncated": false,
+    "interactions": [],
+    "cp1_runtime_reconciliation": {
+      "static_initial_status": "potential_interaction",
+      "runtime_classification": "no_conflict_detected",
+      "attribution_summary": "All applicable behavioral checks passed across B, X, Y, and XY.",
+      "q_contrast": 0,
+      "budget_violated": false,
+      "revisions": {
+        "B": {
+          "all_required_passed": true,
+          "failed_tests": [],
+          "q_dev": 1
+        },
+        "X": {
+          "all_required_passed": true,
+          "failed_tests": [],
+          "q_dev": 2
+        },
+        "Y": {
+          "all_required_passed": true,
+          "failed_tests": [],
+          "q_dev": 3
+        },
+        "XY": {
+          "all_required_passed": true,
+          "failed_tests": [],
+          "q_dev": 4
+        }
+      },
+      "reconciled_interaction_statuses": []
+    },
+    "timing_ms": {
+      "git_diff_ms": 51.815,
+      "ast_symbol_ms": 41.014,
+      "dependency_resource_ms": 33.556,
+      "graph_build_ms": 0.181,
+      "interaction_ranking_ms": 0.52,
+      "context_build_ms": 0.797,
+      "total_ms": 161.215
+    }
+  },
+  {
+    "fixture_id": "MF-005",
+    "traversal_truncated": false,
+    "interactions": [
+      {
+        "interaction_id": "INT-001",
+        "category": "shared_db_resource",
+        "branch_x_symbol": "app.inventory.InventoryService.available_qty",
+        "branch_y_symbol": "app.inventory.InventoryService.list_warehouses",
+        "shared_resource_or_dependency": "sql_table:stock",
+        "supporting_graph_path": [
+          "sym:app.inventory.InventoryService.available_qty",
+          "sql:sql_table:stock",
+          "sym:app.inventory.InventoryService.list_warehouses"
+        ],
+        "supporting_edge_ids": [],
+        "source_locations": [
+          {
+            "path": "app/inventory.py",
+            "start_line": 26,
+            "end_line": 33,
+            "start_col": 5,
+            "end_col": 27
+          },
+          {
+            "path": "app/inventory.py",
+            "start_line": 26,
+            "end_line": 33,
+            "start_col": 5,
+            "end_col": 41
+          },
+          {
+            "path": "app/inventory.py",
+            "start_line": 39,
+            "end_line": 43,
+            "start_col": 5,
+            "end_col": 41
+          },
+          {
+            "path": "app/inventory.py",
+            "start_line": 39,
+            "end_line": 40,
+            "start_col": 5,
+            "end_col": 79
+          }
+        ],
+        "direct_evidence": [
+          {
+            "revision_sha": "e12face2d6c4402aac620ac2a25a09cc24906d31",
+            "branch": "X",
+            "path": "app/inventory.py",
+            "location": {
+              "path": "app/inventory.py",
+              "start_line": 27,
+              "end_line": 30,
+              "start_col": 15,
+              "end_col": 10
+            },
+            "extraction_method": "conservative_static_sql",
+            "summary": "SELECT on sql_table:stock (in_loop=False)",
+            "resolution_status": "resolved",
+            "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+          },
+          {
+            "revision_sha": "3f78083c3ceb971ccb6391aae283cd00906d78fd",
+            "branch": "Y",
+            "path": "app/inventory.py",
+            "location": {
+              "path": "app/inventory.py",
+              "start_line": 40,
+              "end_line": 42,
+              "start_col": 16,
+              "end_col": 10
+            },
+            "extraction_method": "conservative_static_sql",
+            "summary": "SELECT on sql_table:stock (in_loop=False)",
+            "resolution_status": "resolved",
+            "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+          }
+        ],
+        "inferred_evidence": [
+          "Shared SQL table sql_table:stock (x_writes=False, y_writes=False, in_loop=False)."
+        ],
+        "resolution_status": "resolved",
+        "status": "runtime_rejected_hypothesis",
+        "priority_score": 0.61,
+        "score_components": {
+          "changed_symbol_signal": 0.2,
+          "resource_overlap_signal": 0.15,
+          "mutation_signal": 0.05,
+          "dependency_proximity_signal": 0.15,
+          "supporting_evidence_signal": 0.06,
+          "uncertainty_penalty": 0.0
+        },
+        "score_explanation": "Heuristic priority 0.6100 (cp2-heuristic-rank-v1; not a probability): changed=0.20 + category[shared_db_resource]=0.15 + mutation/loop=0.05 + proximity(len=2)=0.15 + evidence(n=2)=0.06 - uncertainty(resolved)=0.00.",
+        "hypothesis": {
+          "hypothesis_id": "HYP-001",
+          "category": "shared_db_resource",
+          "status": "runtime_rejected_hypothesis",
+          "summary": "Branch X (available_qty) and Branch Y (list_warehouses) both query sql_table:stock. Read-only overlap may be benign or cause additional read volume under workload.",
+          "direct_evidence": [
+            "[X] SELECT on sql_table:stock (in_loop=False)",
+            "[Y] SELECT on sql_table:stock (in_loop=False)"
+          ],
+          "inferred_evidence": [
+            "Shared SQL table sql_table:stock (x_writes=False, y_writes=False, in_loop=False)."
+          ],
+          "suggested_probes": [
+            {
+              "probe_type": "missing_record_check",
+              "target_symbols": [
+                "app.inventory.InventoryService.available_qty",
+                "app.inventory.InventoryService.list_warehouses"
+              ],
+              "resource": "sql_table:stock",
+              "action": "Verify query filtering consistency on sql_table:stock.",
+              "executed": false
+            }
+          ],
+          "known_limitations": [
+            "Static AST/SQL analysis identifies potential dependencies only; runtime behavior is not established until executed.",
+            "Dynamic dispatch, reflection, and untracked object aliasing are not resolved."
+          ],
+          "runtime_status_note": "Runtime-rejected cross-branch failure hypothesis under CP1 dev evaluation (classification=branch_x_failure)."
+        },
+        "known_limitations": [
+          "Static AST/SQL analysis identifies potential dependencies only; runtime behavior is not established until executed.",
+          "Dynamic dispatch, reflection, and untracked object aliasing are not resolved."
+        ],
+        "uncertainty": "Heuristic priority ordering across static graph evidence; resolution=resolved."
+      }
+    ],
+    "cp1_runtime_reconciliation": {
+      "static_initial_status": "potential_interaction",
+      "runtime_classification": "branch_x_failure",
+      "attribution_summary": "Branch X failed independently (mf005_available_qty) while B and Y passed.",
+      "q_contrast": 0,
+      "budget_violated": false,
+      "revisions": {
+        "B": {
+          "all_required_passed": true,
+          "failed_tests": [],
+          "q_dev": 1
+        },
+        "X": {
+          "all_required_passed": false,
+          "failed_tests": [
+            "mf005_available_qty"
+          ],
+          "q_dev": 1
+        },
+        "Y": {
+          "all_required_passed": true,
+          "failed_tests": [],
+          "q_dev": 2
+        },
+        "XY": {
+          "all_required_passed": false,
+          "failed_tests": [
+            "mf005_available_qty"
+          ],
+          "q_dev": 2
+        }
+      },
+      "reconciled_interaction_statuses": [
+        {
+          "interaction_id": "INT-001",
+          "static_status": "potential_interaction",
+          "runtime_status": "runtime_rejected_hypothesis",
+          "note": "Runtime-rejected cross-branch failure hypothesis under CP1 dev evaluation (classification=branch_x_failure)."
+        }
+      ]
+    },
+    "timing_ms": {
+      "git_diff_ms": 46.979,
+      "ast_symbol_ms": 36.757,
+      "dependency_resource_ms": 30.073,
+      "graph_build_ms": 0.131,
+      "interaction_ranking_ms": 0.431,
+      "context_build_ms": 0.909,
+      "total_ms": 145.289
+    }
+  },
+  {
+    "fixture_id": "MF-006",
+    "traversal_truncated": false,
+    "interactions": [
+      {
+        "interaction_id": "INT-001",
+        "category": "shared_data_transformation",
+        "branch_x_symbol": "app.checkout.CheckoutService._compute_discount_amount",
+        "branch_y_symbol": "app.checkout.CheckoutService._add_tax",
+        "shared_resource_or_dependency": "pipeline:app.checkout.CheckoutService.calculate_total",
+        "supporting_graph_path": [
+          "sym:app.checkout.CheckoutService._compute_discount_amount",
+          "sym:app.checkout.CheckoutService.calculate_total",
+          "sym:app.checkout.CheckoutService._add_tax"
+        ],
+        "supporting_edge_ids": [
+          "CALLS:sym:app.checkout.CheckoutService.calculate_total->sym:app.checkout.CheckoutService._compute_discount_amount",
+          "CALLS:sym:app.checkout.CheckoutService.calculate_total->sym:app.checkout.CheckoutService._add_tax"
+        ],
+        "source_locations": [
+          {
+            "path": "app/checkout.py",
+            "start_line": 32,
+            "end_line": 35,
+            "start_col": 5,
+            "end_col": 45
+          },
+          {
+            "path": "app/checkout.py",
+            "start_line": 32,
+            "end_line": 33,
+            "start_col": 5,
+            "end_col": 17
+          },
+          {
+            "path": "app/checkout.py",
+            "start_line": 47,
+            "end_line": 48,
+            "start_col": 5,
+            "end_col": 70
+          },
+          {
+            "path": "app/checkout.py",
+            "start_line": 44,
+            "end_line": 45,
+            "start_col": 5,
+            "end_col": 77
+          }
+        ],
+        "direct_evidence": [
+          {
+            "revision_sha": "58326bc577ebd679771552cfaa8585f4872e2fb9",
+            "branch": "X",
+            "path": "app/checkout.py",
+            "location": {
+              "path": "app/checkout.py",
+              "start_line": 32,
+              "end_line": 35,
+              "start_col": 5,
+              "end_col": 45
+            },
+            "extraction_method": "git_hunk_ast_fingerprint",
+            "summary": "modified: app.checkout.CheckoutService._compute_discount_amount",
+            "resolution_status": "resolved",
+            "uncertainty": ""
+          },
+          {
+            "revision_sha": "1c925b7b3fd190c7c293249c480a1e4a3a827b5e",
+            "branch": "Y",
+            "path": "app/checkout.py",
+            "location": {
+              "path": "app/checkout.py",
+              "start_line": 47,
+              "end_line": 48,
+              "start_col": 5,
+              "end_col": 70
+            },
+            "extraction_method": "git_hunk_ast_fingerprint",
+            "summary": "modified: app.checkout.CheckoutService._add_tax",
+            "resolution_status": "resolved",
+            "uncertainty": ""
+          }
+        ],
+        "inferred_evidence": [
+          "Common caller app.checkout.CheckoutService.calculate_total chains output (discounted) between app.checkout.CheckoutService._compute_discount_amount and app.checkout.CheckoutService._add_tax."
+        ],
+        "resolution_status": "resolved",
+        "status": "runtime_confirmed_failure",
+        "priority_score": 0.68,
+        "score_components": {
+          "changed_symbol_signal": 0.2,
+          "resource_overlap_signal": 0.22,
+          "mutation_signal": 0.05,
+          "dependency_proximity_signal": 0.15,
+          "supporting_evidence_signal": 0.06,
+          "uncertainty_penalty": 0.0
+        },
+        "score_explanation": "Heuristic priority 0.6800 (cp2-heuristic-rank-v1; not a probability): changed=0.20 + category[shared_data_transformation]=0.22 + mutation/loop=0.05 + proximity(len=2)=0.15 + evidence(n=2)=0.06 - uncertainty(resolved)=0.00.",
+        "hypothesis": {
+          "hypothesis_id": "HYP-001",
+          "category": "shared_data_transformation",
+          "status": "runtime_confirmed_failure",
+          "summary": "Branch X (_compute_discount_amount) and Branch Y (_add_tax) interact through data transformation context (pipeline:app.checkout.CheckoutService.calculate_total). Upstream ordering, filtering, or key transformations may violate downstream assumptions or amplify query cost.",
+          "direct_evidence": [
+            "[X] modified: app.checkout.CheckoutService._compute_discount_amount",
+            "[Y] modified: app.checkout.CheckoutService._add_tax"
+          ],
+          "inferred_evidence": [
+            "Common caller app.checkout.CheckoutService.calculate_total chains output (discounted) between app.checkout.CheckoutService._compute_discount_amount and app.checkout.CheckoutService._add_tax."
+          ],
+          "suggested_probes": [
+            {
+              "probe_type": "result_ordering_check",
+              "target_symbols": [
+                "app.checkout.CheckoutService._compute_discount_amount",
+                "app.checkout.CheckoutService._add_tax"
+              ],
+              "resource": "pipeline:app.checkout.CheckoutService.calculate_total",
+              "action": "Check ordering preservation between _compute_discount_amount output and _add_tax.",
+              "executed": false
+            },
+            {
+              "probe_type": "database_query_amplification_check",
+              "target_symbols": [
+                "app.checkout.CheckoutService._compute_discount_amount",
+                "app.checkout.CheckoutService._add_tax"
+              ],
+              "resource": "pipeline:app.checkout.CheckoutService.calculate_total",
+              "action": "Profile SQL query count across pipeline:app.checkout.CheckoutService.calculate_total.",
+              "executed": false
+            }
+          ],
+          "known_limitations": [
+            "Static AST/SQL analysis identifies potential dependencies only; runtime behavior is not established until executed.",
+            "Dynamic dispatch, reflection, and untracked object aliasing are not resolved."
+          ],
+          "runtime_status_note": "Runtime-confirmed failure within tested CP1 dev scope (classification=combination_requirement_failure_unattributed, q_contrast=0, budget_violated=False)."
+        },
+        "known_limitations": [
+          "Static AST/SQL analysis identifies potential dependencies only; runtime behavior is not established until executed.",
+          "Dynamic dispatch, reflection, and untracked object aliasing are not resolved."
+        ],
+        "uncertainty": "Heuristic priority ordering across static graph evidence; resolution=resolved."
+      },
+      {
+        "interaction_id": "INT-002",
+        "category": "indirect_dependency",
+        "branch_x_symbol": "app.checkout.CheckoutService._compute_discount_amount",
+        "branch_y_symbol": "app.checkout.CheckoutService._get_tax_rate_pct",
+        "shared_resource_or_dependency": "app.checkout.CheckoutService.calculate_total",
+        "supporting_graph_path": [
+          "sym:app.checkout.CheckoutService._compute_discount_amount",
+          "sym:app.checkout.CheckoutService.calculate_total",
+          "sym:app.checkout.CheckoutService._get_tax_rate_pct"
+        ],
+        "supporting_edge_ids": [
+          "CALLS:sym:app.checkout.CheckoutService.calculate_total->sym:app.checkout.CheckoutService._compute_discount_amount",
+          "CALLS:sym:app.checkout.CheckoutService.calculate_total->sym:app.checkout.CheckoutService._get_tax_rate_pct"
+        ],
+        "source_locations": [
+          {
+            "path": "app/checkout.py",
+            "start_line": 32,
+            "end_line": 35,
+            "start_col": 5,
+            "end_col": 45
+          },
+          {
+            "path": "app/checkout.py",
+            "start_line": 32,
+            "end_line": 33,
+            "start_col": 5,
+            "end_col": 17
+          },
+          {
+            "path": "app/checkout.py",
+            "start_line": 35,
+            "end_line": 39,
+            "start_col": 5,
+            "end_col": 53
+          },
+          {
+            "path": "app/checkout.py",
+            "start_line": 35,
+            "end_line": 36,
+            "start_col": 5,
+            "end_col": 17
+          }
+        ],
+        "direct_evidence": [
+          {
+            "revision_sha": "93a6e59df02944000857fe1b55b5b6e1c7adbf27",
+            "branch": "B",
+            "path": "app/checkout.py",
+            "location": {
+              "path": "app/checkout.py",
+              "start_line": 39,
+              "end_line": 39,
+              "start_col": 20,
+              "end_col": 70
+            },
+            "extraction_method": "python_ast_call",
+            "summary": "app.checkout.CheckoutService.calculate_total calls app.checkout.CheckoutService._compute_discount_amount",
+            "resolution_status": "resolved",
+            "uncertainty": ""
+          },
+          {
+            "revision_sha": "93a6e59df02944000857fe1b55b5b6e1c7adbf27",
+            "branch": "B",
+            "path": "app/checkout.py",
+            "location": {
+              "path": "app/checkout.py",
+              "start_line": 41,
+              "end_line": 41,
+              "start_col": 16,
+              "end_col": 46
+            },
+            "extraction_method": "python_ast_call",
+            "summary": "app.checkout.CheckoutService.calculate_total calls app.checkout.CheckoutService._get_tax_rate_pct",
+            "resolution_status": "resolved",
+            "uncertainty": ""
+          }
+        ],
+        "inferred_evidence": [
+          "Bounded indirect graph path (2 edges) via app.checkout.CheckoutService.calculate_total."
+        ],
+        "resolution_status": "resolved",
+        "status": "inconclusive_hypothesis",
+        "priority_score": 0.56,
+        "score_components": {
+          "changed_symbol_signal": 0.2,
+          "resource_overlap_signal": 0.1,
+          "mutation_signal": 0.05,
+          "dependency_proximity_signal": 0.15,
+          "supporting_evidence_signal": 0.06,
+          "uncertainty_penalty": 0.0
+        },
+        "score_explanation": "Heuristic priority 0.5600 (cp2-heuristic-rank-v1; not a probability): changed=0.20 + category[indirect_dependency]=0.10 + mutation/loop=0.05 + proximity(len=2)=0.15 + evidence(n=2)=0.06 - uncertainty(resolved)=0.00.",
+        "hypothesis": {
+          "hypothesis_id": "HYP-002",
+          "category": "indirect_dependency",
+          "status": "inconclusive_hypothesis",
+          "summary": "Branch X (_compute_discount_amount) and Branch Y (_get_tax_rate_pct) are connected via bounded dependency path (app.checkout.CheckoutService.calculate_total).",
+          "direct_evidence": [
+            "[B] app.checkout.CheckoutService.calculate_total calls app.checkout.CheckoutService._compute_discount_amount",
+            "[B] app.checkout.CheckoutService.calculate_total calls app.checkout.CheckoutService._get_tax_rate_pct"
+          ],
+          "inferred_evidence": [
+            "Bounded indirect graph path (2 edges) via app.checkout.CheckoutService.calculate_total."
+          ],
+          "suggested_probes": [
+            {
+              "probe_type": "caller_contract_regression_check",
+              "target_symbols": [
+                "app.checkout.CheckoutService._compute_discount_amount",
+                "app.checkout.CheckoutService._get_tax_rate_pct"
+              ],
+              "resource": "app.checkout.CheckoutService.calculate_total",
+              "action": "Inspect combined execution along app.checkout.CheckoutService.calculate_total.",
+              "executed": false
+            }
+          ],
+          "known_limitations": [
+            "Static AST/SQL analysis identifies potential dependencies only; runtime behavior is not established until executed.",
+            "Dynamic dispatch, reflection, and untracked object aliasing are not resolved."
+          ],
+          "runtime_status_note": "Secondary static interaction; combined failure observed at scenario level."
+        },
+        "known_limitations": [
+          "Static AST/SQL analysis identifies potential dependencies only; runtime behavior is not established until executed.",
+          "Dynamic dispatch, reflection, and untracked object aliasing are not resolved."
+        ],
+        "uncertainty": "Heuristic priority ordering across static graph evidence; resolution=resolved."
+      }
+    ],
+    "cp1_runtime_reconciliation": {
+      "static_initial_status": "potential_interaction",
+      "runtime_classification": "combination_requirement_failure_unattributed",
+      "attribution_summary": "XY failed combined-only requirement(s) (mf006_combined_post_discount_tax) that were inapplicable to B, X, and Y independently; individual branch attribution not established.",
+      "q_contrast": 0,
+      "budget_violated": false,
+      "revisions": {
+        "B": {
+          "all_required_passed": true,
+          "failed_tests": [],
+          "q_dev": 0
+        },
+        "X": {
+          "all_required_passed": true,
+          "failed_tests": [],
+          "q_dev": 1
+        },
+        "Y": {
+          "all_required_passed": true,
+          "failed_tests": [],
+          "q_dev": 1
+        },
+        "XY": {
+          "all_required_passed": false,
+          "failed_tests": [
+            "mf006_combined_post_discount_tax"
+          ],
+          "q_dev": 2
+        }
+      },
+      "reconciled_interaction_statuses": [
+        {
+          "interaction_id": "INT-001",
+          "static_status": "potential_interaction",
+          "runtime_status": "runtime_confirmed_failure",
+          "note": "Runtime-confirmed failure within tested CP1 dev scope (classification=combination_requirement_failure_unattributed, q_contrast=0, budget_violated=False)."
+        },
+        {
+          "interaction_id": "INT-002",
+          "static_status": "potential_interaction",
+          "runtime_status": "inconclusive_hypothesis",
+          "note": "Secondary static interaction; combined failure observed at scenario level."
+        }
+      ]
+    },
+    "timing_ms": {
+      "git_diff_ms": 49.102,
+      "ast_symbol_ms": 38.737,
+      "dependency_resource_ms": 31.694,
+      "graph_build_ms": 0.167,
+      "interaction_ranking_ms": 0.711,
+      "context_build_ms": 1.213,
+      "total_ms": 153.596
+    }
+  },
+  {
+    "fixture_id": "SA-001",
+    "traversal_truncated": false,
+    "interactions": [
+      {
+        "interaction_id": "INT-001",
+        "category": "db_read_write",
+        "branch_x_symbol": "db_writer.updater.adjust_stock",
+        "branch_y_symbol": "db_reader.reporter.stock_report",
+        "shared_resource_or_dependency": "sql_table:warehouse_stock",
+        "supporting_graph_path": [
+          "sym:db_writer.updater.adjust_stock",
+          "sql:sql_table:warehouse_stock",
+          "sym:db_reader.reporter.stock_report"
+        ],
+        "supporting_edge_ids": [],
+        "source_locations": [
+          {
+            "path": "db_writer/updater.py",
+            "start_line": 4,
+            "end_line": 6,
+            "start_col": 1,
+            "end_col": 18
+          },
+          {
+            "path": "db_writer/updater.py",
+            "start_line": 4,
+            "end_line": 5,
+            "start_col": 1,
+            "end_col": 9
+          },
+          {
+            "path": "db_reader/reporter.py",
+            "start_line": 4,
+            "end_line": 5,
+            "start_col": 1,
+            "end_col": 88
+          },
+          {
+            "path": "db_reader/reporter.py",
+            "start_line": 4,
+            "end_line": 5,
+            "start_col": 1,
+            "end_col": 14
+          }
+        ],
+        "direct_evidence": [
+          {
+            "revision_sha": "46ac4b375186c378e18f6554d470c3d620ce8035",
+            "branch": "X",
+            "path": "db_writer/updater.py",
+            "location": {
+              "path": "db_writer/updater.py",
+              "start_line": 5,
+              "end_line": 5,
+              "start_col": 5,
+              "end_col": 89
+            },
+            "extraction_method": "conservative_static_sql",
+            "summary": "UPDATE on sql_table:warehouse_stock (in_loop=False)",
+            "resolution_status": "resolved",
+            "uncertainty": "SQLite connection unresolved_connection:conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+          },
+          {
+            "revision_sha": "ee1118ca82e78dc0ca3aab091a72d96a9a6e62c8",
+            "branch": "Y",
+            "path": "db_reader/reporter.py",
+            "location": {
+              "path": "db_reader/reporter.py",
+              "start_line": 5,
+              "end_line": 5,
+              "start_col": 12,
+              "end_col": 77
+            },
+            "extraction_method": "conservative_static_sql",
+            "summary": "SELECT on sql_table:warehouse_stock (in_loop=False)",
+            "resolution_status": "resolved",
+            "uncertainty": "SQLite connection unresolved_connection:conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+          }
+        ],
+        "inferred_evidence": [
+          "Shared SQL table sql_table:warehouse_stock (x_writes=True, y_writes=False, in_loop=False)."
+        ],
+        "resolution_status": "resolved",
+        "status": "potential_interaction",
+        "priority_score": 0.86,
+        "score_components": {
+          "changed_symbol_signal": 0.2,
+          "resource_overlap_signal": 0.3,
+          "mutation_signal": 0.15,
+          "dependency_proximity_signal": 0.15,
+          "supporting_evidence_signal": 0.06,
+          "uncertainty_penalty": 0.0
+        },
+        "score_explanation": "Heuristic priority 0.8600 (cp2-heuristic-rank-v1; not a probability): changed=0.20 + category[db_read_write]=0.30 + mutation/loop=0.15 + proximity(len=2)=0.15 + evidence(n=2)=0.06 - uncertainty(resolved)=0.00.",
+        "hypothesis": {
+          "hypothesis_id": "HYP-001",
+          "category": "db_read_write",
+          "status": "potential_interaction",
+          "summary": "Branch X (adjust_stock) and Branch Y (stock_report) read and write shared database resource sql_table:warehouse_stock. Combined execution order or missing synchronization may produce inconsistent state or additional queries.",
+          "direct_evidence": [
+            "[X] UPDATE on sql_table:warehouse_stock (in_loop=False)",
+            "[Y] SELECT on sql_table:warehouse_stock (in_loop=False)"
+          ],
+          "inferred_evidence": [
+            "Shared SQL table sql_table:warehouse_stock (x_writes=True, y_writes=False, in_loop=False)."
+          ],
+          "suggested_probes": [
+            {
+              "probe_type": "read_update_read_consistency_check",
+              "target_symbols": [
+                "db_writer.updater.adjust_stock",
+                "db_reader.reporter.stock_report"
+              ],
+              "resource": "sql_table:warehouse_stock",
+              "action": "Verify end-to-end state consistency across adjust_stock and stock_report.",
+              "executed": false
+            }
+          ],
+          "known_limitations": [
+            "Static AST/SQL analysis identifies potential dependencies only; runtime behavior is not established until executed.",
+            "Dynamic dispatch, reflection, and untracked object aliasing are not resolved."
+          ],
+          "runtime_status_note": "Potential interaction; runtime verification required."
+        },
+        "known_limitations": [
+          "Static AST/SQL analysis identifies potential dependencies only; runtime behavior is not established until executed.",
+          "Dynamic dispatch, reflection, and untracked object aliasing are not resolved."
+        ],
+        "uncertainty": "Heuristic priority ordering across static graph evidence; resolution=resolved."
+      }
+    ],
+    "cp1_runtime_reconciliation": null,
+    "timing_ms": {
+      "git_diff_ms": 50.87,
+      "ast_symbol_ms": 56.031,
+      "dependency_resource_ms": 45.843,
+      "graph_build_ms": 0.093,
+      "interaction_ranking_ms": 0.462,
+      "context_build_ms": 0.809,
+      "total_ms": 186.497
+    }
+  },
+  {
+    "fixture_id": "SA-002",
+    "traversal_truncated": false,
+    "interactions": [],
+    "cp1_runtime_reconciliation": null,
+    "timing_ms": {
+      "git_diff_ms": 51.561,
+      "ast_symbol_ms": 53.778,
+      "dependency_resource_ms": 44.0,
+      "graph_build_ms": 0.152,
+      "interaction_ranking_ms": 0.494,
+      "context_build_ms": 0.664,
+      "total_ms": 182.895
+    }
+  },
+  {
+    "fixture_id": "SA-003",
+    "traversal_truncated": false,
+    "interactions": [
+      {
+        "interaction_id": "INT-001",
+        "category": "caller_callee",
+        "branch_x_symbol": "pricing.fees.compute_surcharge",
+        "branch_y_symbol": "billing.invoice.build_invoice",
+        "shared_resource_or_dependency": "call:billing.invoice.build_invoice->pricing.fees.compute_surcharge",
+        "supporting_graph_path": [
+          "sym:billing.invoice.build_invoice",
+          "sym:pricing.fees.compute_surcharge"
+        ],
+        "supporting_edge_ids": [
+          "CALLS:sym:billing.invoice.build_invoice->sym:pricing.fees.compute_surcharge"
+        ],
+        "source_locations": [
+          {
+            "path": "pricing/fees.py",
+            "start_line": 2,
+            "end_line": 3,
+            "start_col": 1,
+            "end_col": 32
+          },
+          {
+            "path": "pricing/fees.py",
+            "start_line": 2,
+            "end_line": 3,
+            "start_col": 1,
+            "end_col": 24
+          },
+          {
+            "path": "billing/invoice.py",
+            "start_line": 4,
+            "end_line": 5,
+            "start_col": 1,
+            "end_col": 41
+          },
+          {
+            "path": "billing/invoice.py",
+            "start_line": 4,
+            "end_line": 5,
+            "start_col": 1,
+            "end_col": 20
+          }
+        ],
+        "direct_evidence": [
+          {
+            "revision_sha": "2abdee39f585fe5093523f5e4e8a3ebbf3bcc82e",
+            "branch": "X",
+            "path": "pricing/fees.py",
+            "location": {
+              "path": "pricing/fees.py",
+              "start_line": 2,
+              "end_line": 3,
+              "start_col": 1,
+              "end_col": 32
+            },
+            "extraction_method": "git_hunk_ast_fingerprint",
+            "summary": "modified: pricing.fees.compute_surcharge",
+            "resolution_status": "resolved",
+            "uncertainty": ""
+          },
+          {
+            "revision_sha": "dcdf3cf464cefc83b186cda383840b1d789c189c",
+            "branch": "Y",
+            "path": "billing/invoice.py",
+            "location": {
+              "path": "billing/invoice.py",
+              "start_line": 4,
+              "end_line": 5,
+              "start_col": 1,
+              "end_col": 41
+            },
+            "extraction_method": "git_hunk_ast_fingerprint",
+            "summary": "modified: billing.invoice.build_invoice",
+            "resolution_status": "resolved",
+            "uncertainty": ""
+          }
+        ],
+        "inferred_evidence": [
+          "Direct static call from Branch Y change into Branch X change.",
+          "Module billing.invoice imports changed symbol pricing.fees.compute_surcharge."
+        ],
+        "resolution_status": "resolved",
+        "status": "potential_interaction",
+        "priority_score": 0.68,
+        "score_components": {
+          "changed_symbol_signal": 0.2,
+          "resource_overlap_signal": 0.22,
+          "mutation_signal": 0.05,
+          "dependency_proximity_signal": 0.15,
+          "supporting_evidence_signal": 0.06,
+          "uncertainty_penalty": 0.0
+        },
+        "score_explanation": "Heuristic priority 0.6800 (cp2-heuristic-rank-v1; not a probability): changed=0.20 + category[caller_callee]=0.22 + mutation/loop=0.05 + proximity(len=1)=0.15 + evidence(n=2)=0.06 - uncertainty(resolved)=0.00.",
+        "hypothesis": {
+          "hypothesis_id": "HYP-001",
+          "category": "caller_callee",
+          "status": "potential_interaction",
+          "summary": "Branch X (compute_surcharge) and Branch Y (build_invoice) have a static dependency link (call:billing.invoice.build_invoice->pricing.fees.compute_surcharge); signature or behavioral changes in one branch may break caller expectations in the other.",
+          "direct_evidence": [
+            "[X] modified: pricing.fees.compute_surcharge",
+            "[Y] modified: billing.invoice.build_invoice"
+          ],
+          "inferred_evidence": [
+            "Direct static call from Branch Y change into Branch X change.",
+            "Module billing.invoice imports changed symbol pricing.fees.compute_surcharge."
+          ],
+          "suggested_probes": [
+            {
+              "probe_type": "caller_contract_regression_check",
+              "target_symbols": [
+                "pricing.fees.compute_surcharge",
+                "billing.invoice.build_invoice"
+              ],
+              "resource": "call:billing.invoice.build_invoice->pricing.fees.compute_surcharge",
+              "action": "Exercise combined call flow across compute_surcharge and build_invoice.",
+              "executed": false
+            }
+          ],
+          "known_limitations": [
+            "Static AST/SQL analysis identifies potential dependencies only; runtime behavior is not established until executed.",
+            "Dynamic dispatch, reflection, and untracked object aliasing are not resolved."
+          ],
+          "runtime_status_note": "Potential interaction; runtime verification required."
+        },
+        "known_limitations": [
+          "Static AST/SQL analysis identifies potential dependencies only; runtime behavior is not established until executed.",
+          "Dynamic dispatch, reflection, and untracked object aliasing are not resolved."
+        ],
+        "uncertainty": "Heuristic priority ordering across static graph evidence; resolution=resolved."
+      }
+    ],
+    "cp1_runtime_reconciliation": null,
+    "timing_ms": {
+      "git_diff_ms": 47.158,
+      "ast_symbol_ms": 50.39,
+      "dependency_resource_ms": 41.228,
+      "graph_build_ms": 0.18,
+      "interaction_ranking_ms": 0.482,
+      "context_build_ms": 0.771,
+      "total_ms": 170.699
+    }
+  },
+  {
+    "fixture_id": "SA-004",
+    "traversal_truncated": false,
+    "interactions": [
+      {
+        "interaction_id": "INT-001",
+        "category": "caller_callee",
+        "branch_x_symbol": "core.rules.validate_order",
+        "branch_y_symbol": "api.handler.submit_order",
+        "shared_resource_or_dependency": "call:api.handler.submit_order->core.rules.validate_order",
+        "supporting_graph_path": [
+          "sym:api.handler.submit_order",
+          "sym:core.rules.validate_order"
+        ],
+        "supporting_edge_ids": [
+          "CALLS:sym:api.handler.submit_order->sym:core.rules.validate_order"
+        ],
+        "source_locations": [
+          {
+            "path": "core/rules.py",
+            "start_line": 2,
+            "end_line": 3,
+            "start_col": 1,
+            "end_col": 49
+          },
+          {
+            "path": "core/rules.py",
+            "start_line": 2,
+            "end_line": 3,
+            "start_col": 1,
+            "end_col": 19
+          },
+          {
+            "path": "api/handler.py",
+            "start_line": 4,
+            "end_line": 6,
+            "start_col": 1,
+            "end_col": 40
+          },
+          {
+            "path": "api/handler.py",
+            "start_line": 4,
+            "end_line": 7,
+            "start_col": 1,
+            "end_col": 22
+          }
+        ],
+        "direct_evidence": [
+          {
+            "revision_sha": "77bbff8b18fce78e7378171e1e0a8179b0c61f1b",
+            "branch": "X",
+            "path": "core/rules.py",
+            "location": {
+              "path": "core/rules.py",
+              "start_line": 2,
+              "end_line": 3,
+              "start_col": 1,
+              "end_col": 49
+            },
+            "extraction_method": "git_hunk_ast_fingerprint",
+            "summary": "modified: core.rules.validate_order",
+            "resolution_status": "resolved",
+            "uncertainty": ""
+          },
+          {
+            "revision_sha": "c8bd65419449be939c8e7f96de8caa46ee5fd45d",
+            "branch": "Y",
+            "path": "api/handler.py",
+            "location": {
+              "path": "api/handler.py",
+              "start_line": 4,
+              "end_line": 6,
+              "start_col": 1,
+              "end_col": 40
+            },
+            "extraction_method": "git_hunk_ast_fingerprint",
+            "summary": "modified: api.handler.submit_order",
+            "resolution_status": "resolved",
+            "uncertainty": ""
+          }
+        ],
+        "inferred_evidence": [
+          "Direct static call from Branch Y change into Branch X change.",
+          "Module api.handler imports changed symbol core.rules.validate_order."
+        ],
+        "resolution_status": "resolved",
+        "status": "potential_interaction",
+        "priority_score": 0.68,
+        "score_components": {
+          "changed_symbol_signal": 0.2,
+          "resource_overlap_signal": 0.22,
+          "mutation_signal": 0.05,
+          "dependency_proximity_signal": 0.15,
+          "supporting_evidence_signal": 0.06,
+          "uncertainty_penalty": 0.0
+        },
+        "score_explanation": "Heuristic priority 0.6800 (cp2-heuristic-rank-v1; not a probability): changed=0.20 + category[caller_callee]=0.22 + mutation/loop=0.05 + proximity(len=1)=0.15 + evidence(n=2)=0.06 - uncertainty(resolved)=0.00.",
+        "hypothesis": {
+          "hypothesis_id": "HYP-001",
+          "category": "caller_callee",
+          "status": "potential_interaction",
+          "summary": "Branch X (validate_order) and Branch Y (submit_order) have a static dependency link (call:api.handler.submit_order->core.rules.validate_order); signature or behavioral changes in one branch may break caller expectations in the other.",
+          "direct_evidence": [
+            "[X] modified: core.rules.validate_order",
+            "[Y] modified: api.handler.submit_order"
+          ],
+          "inferred_evidence": [
+            "Direct static call from Branch Y change into Branch X change.",
+            "Module api.handler imports changed symbol core.rules.validate_order."
+          ],
+          "suggested_probes": [
+            {
+              "probe_type": "caller_contract_regression_check",
+              "target_symbols": [
+                "core.rules.validate_order",
+                "api.handler.submit_order"
+              ],
+              "resource": "call:api.handler.submit_order->core.rules.validate_order",
+              "action": "Exercise combined call flow across validate_order and submit_order.",
+              "executed": false
+            }
+          ],
+          "known_limitations": [
+            "Static AST/SQL analysis identifies potential dependencies only; runtime behavior is not established until executed.",
+            "Dynamic dispatch, reflection, and untracked object aliasing are not resolved."
+          ],
+          "runtime_status_note": "Potential interaction; runtime verification required."
+        },
+        "known_limitations": [
+          "Static AST/SQL analysis identifies potential dependencies only; runtime behavior is not established until executed.",
+          "Dynamic dispatch, reflection, and untracked object aliasing are not resolved."
+        ],
+        "uncertainty": "Heuristic priority ordering across static graph evidence; resolution=resolved."
+      }
+    ],
+    "cp1_runtime_reconciliation": null,
+    "timing_ms": {
+      "git_diff_ms": 53.309,
+      "ast_symbol_ms": 58.079,
+      "dependency_resource_ms": 47.52,
+      "graph_build_ms": 0.103,
+      "interaction_ranking_ms": 0.538,
+      "context_build_ms": 0.837,
+      "total_ms": 193.792
+    }
+  },
+  {
+    "fixture_id": "SA-005",
+    "traversal_truncated": false,
+    "interactions": [],
+    "cp1_runtime_reconciliation": null,
+    "timing_ms": {
+      "git_diff_ms": 50.864,
+      "ast_symbol_ms": 37.05,
+      "dependency_resource_ms": 30.313,
+      "graph_build_ms": 0.081,
+      "interaction_ranking_ms": 0.425,
+      "context_build_ms": 0.58,
+      "total_ms": 151.65
+    }
+  },
+  {
+    "fixture_id": "SA-006",
+    "traversal_truncated": false,
+    "interactions": [],
+    "cp1_runtime_reconciliation": null,
+    "timing_ms": {
+      "git_diff_ms": 50.584,
+      "ast_symbol_ms": 55.487,
+      "dependency_resource_ms": 45.398,
+      "graph_build_ms": 0.07,
+      "interaction_ranking_ms": 0.472,
+      "context_build_ms": 0.485,
+      "total_ms": 184.598
+    }
+  }
+]

@@ -1,0 +1,622 @@
+{
+  "review_version": "cp2-bounded-cp1-self-review-v1",
+  "supplementary_notice": "Supplementary post-CP1 sensitivity checks only; does NOT alter frozen CP1 protocol or replace the deferred independent OpenAI Codex audit.",
+  "candidate_information_leakage_audit": {
+    "static_metadata_fields": [
+      "candidate_id",
+      "scenario_id",
+      "starting_revision",
+      "strategy_family",
+      "operation_kind",
+      "hypothesis",
+      "modified_files",
+      "patch_hash",
+      "refines_candidate_id",
+      "related_candidate_ids"
+    ],
+    "hidden_outcome_or_cost_fields_present": [],
+    "manual_refinement_and_family_edges": [
+      {
+        "scenario_id": "MF-001",
+        "candidate_count": 7,
+        "refines_edges": [
+          "MF-001-C5->MF-001-C2"
+        ],
+        "related_links": {
+          "MF-001-C2": [
+            "MF-001-C5"
+          ],
+          "MF-001-C5": [
+            "MF-001-C6"
+          ],
+          "MF-001-C6": [
+            "MF-001-C5"
+          ]
+        }
+      },
+      {
+        "scenario_id": "MF-002",
+        "candidate_count": 6,
+        "refines_edges": [
+          "MF-002-C5->MF-002-C2",
+          "MF-002-C6->MF-002-C3"
+        ],
+        "related_links": {
+          "MF-002-C2": [
+            "MF-002-C5"
+          ],
+          "MF-002-C3": [
+            "MF-002-C6"
+          ]
+        }
+      },
+      {
+        "scenario_id": "MF-003",
+        "candidate_count": 6,
+        "refines_edges": [
+          "MF-003-C4->MF-003-C1",
+          "MF-003-C5->MF-003-C2",
+          "MF-003-C6->MF-003-C2"
+        ],
+        "related_links": {
+          "MF-003-C1": [
+            "MF-003-C4"
+          ],
+          "MF-003-C2": [
+            "MF-003-C5"
+          ]
+        }
+      },
+      {
+        "scenario_id": "MF-006",
+        "candidate_count": 6,
+        "refines_edges": [],
+        "related_links": {}
+      }
+    ],
+    "finding": "No expected correctness, query cost, or final outcome fields are exposed to policies. However, refines_candidate_id (notably C5 -> C2 in MF-001/MF-002/MF-003) and strategy_family were manually authored on synthetic candidate pools, creating a structural navigation advantage for JointFeedbackPolicy whenever Stage-1 C2 fails correctness cleanly."
+  },
+  "sequential_baseline_fairness_audit": {
+    "shared_policy_environment": true,
+    "shared_primary_budget": {
+      "name": "standard_4c_8u",
+      "max_candidates": 4,
+      "max_correctness_runs": 4,
+      "max_workload_runs": 4,
+      "max_total_units": 8,
+      "correctness_unit_cost": 1,
+      "workload_unit_cost": 1
+    },
+    "shared_final_gate": "run_independent_final_evaluation",
+    "structural_asymmetry_finding": "StrongSequentialPolicy receives identical static metadata and budget, can replace expensive correct candidates, and can explore other families, BUT Stage 1 only evaluates workloads on functionally correct candidates. Therefore Stage 2 never prioritizes Tier-4 refines children of a fast-but-incorrect candidate (C2), contributing directly to CP1's 4/4 vs 1/4 outcome under 4c/8u."
+  },
+  "supplementary_robustness_experiments": {
+    "seeds": [
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110
+    ],
+    "applicable_scenarios": [
+      "MF-001",
+      "MF-002",
+      "MF-003",
+      "MF-006"
+    ],
+    "trials_per_condition": 40,
+    "experiment_a_candidate_order_permutation": {
+      "sequential_verified_total": 23,
+      "joint_verified_total": 24,
+      "sequential_pass_rate": 0.575,
+      "joint_pass_rate": 0.6,
+      "per_seed": [
+        {
+          "seed": 101,
+          "sequential_verified": 2,
+          "joint_verified": 2,
+          "scenarios": {
+            "MF-001": {
+              "sequential_verified": true,
+              "sequential_selected": "MF-001-C6",
+              "sequential_units": 5,
+              "joint_verified": true,
+              "joint_selected": "MF-001-C6",
+              "joint_units": 6
+            },
+            "MF-002": {
+              "sequential_verified": false,
+              "sequential_selected": null,
+              "sequential_units": 6,
+              "joint_verified": false,
+              "joint_selected": "MF-002-C6",
+              "joint_units": 8
+            },
+            "MF-003": {
+              "sequential_verified": false,
+              "sequential_selected": "MF-003-C6",
+              "sequential_units": 6,
+              "joint_verified": false,
+              "joint_selected": "MF-003-C6",
+              "joint_units": 6
+            },
+            "MF-006": {
+              "sequential_verified": true,
+              "sequential_selected": "MF-006-C4",
+              "sequential_units": 2,
+              "joint_verified": true,
+              "joint_selected": "MF-006-C4",
+              "joint_units": 2
+            }
+          }
+        },
+        {
+          "seed": 102,
+          "sequential_verified": 2,
+          "joint_verified": 2,
+          "scenarios": {
+            "MF-001": {
+              "sequential_verified": false,
+              "sequential_selected": "MF-001-C7",
+              "sequential_units": 2,
+              "joint_verified": false,
+              "joint_selected": "MF-001-C7",
+              "joint_units": 2
+            },
+            "MF-002": {
+              "sequential_verified": true,
+              "sequential_selected": "MF-002-C5",
+              "sequential_units": 5,
+              "joint_verified": true,
+              "joint_selected": "MF-002-C5",
+              "joint_units": 4
+            },
+            "MF-003": {
+              "sequential_verified": false,
+              "sequential_selected": null,
+              "sequential_units": 6,
+              "joint_verified": false,
+              "joint_selected": null,
+              "joint_units": 8
+            },
+            "MF-006": {
+              "sequential_verified": true,
+              "sequential_selected": "MF-006-C6",
+              "sequential_units": 2,
+              "joint_verified": true,
+              "joint_selected": "MF-006-C6",
+              "joint_units": 2
+            }
+          }
+        },
+        {
+          "seed": 103,
+          "sequential_verified": 3,
+          "joint_verified": 2,
+          "scenarios": {
+            "MF-001": {
+              "sequential_verified": true,
+              "sequential_selected": "MF-001-C5",
+              "sequential_units": 2,
+              "joint_verified": true,
+              "joint_selected": "MF-001-C5",
+              "joint_units": 2
+            },
+            "MF-002": {
+              "sequential_verified": true,
+              "sequential_selected": "MF-002-C5",
+              "sequential_units": 6,
+              "joint_verified": false,
+              "joint_selected": "MF-002-C6",
+              "joint_units": 4
+            },
+            "MF-003": {
+              "sequential_verified": false,
+              "sequential_selected": "MF-003-C6",
+              "sequential_units": 2,
+              "joint_verified": false,
+              "joint_selected": "MF-003-C6",
+              "joint_units": 2
+            },
+            "MF-006": {
+              "sequential_verified": true,
+              "sequential_selected": "MF-006-C5",
+              "sequential_units": 2,
+              "joint_verified": true,
+              "joint_selected": "MF-006-C5",
+              "joint_units": 2
+            }
+          }
+        },
+        {
+          "seed": 104,
+          "sequential_verified": 2,
+          "joint_verified": 2,
+          "scenarios": {
+            "MF-001": {
+              "sequential_verified": false,
+              "sequential_selected": "MF-001-C7",
+              "sequential_units": 3,
+              "joint_verified": false,
+              "joint_selected": "MF-001-C7",
+              "joint_units": 4
+            },
+            "MF-002": {
+              "sequential_verified": true,
+              "sequential_selected": "MF-002-C5",
+              "sequential_units": 2,
+              "joint_verified": true,
+              "joint_selected": "MF-002-C5",
+              "joint_units": 2
+            },
+            "MF-003": {
+              "sequential_verified": false,
+              "sequential_selected": "MF-003-C6",
+              "sequential_units": 4,
+              "joint_verified": false,
+              "joint_selected": "MF-003-C6",
+              "joint_units": 4
+            },
+            "MF-006": {
+              "sequential_verified": true,
+              "sequential_selected": "MF-006-C5",
+              "sequential_units": 2,
+              "joint_verified": true,
+              "joint_selected": "MF-006-C5",
+              "joint_units": 2
+            }
+          }
+        },
+        {
+          "seed": 105,
+          "sequential_verified": 2,
+          "joint_verified": 3,
+          "scenarios": {
+            "MF-001": {
+              "sequential_verified": true,
+              "sequential_selected": "MF-001-C6",
+              "sequential_units": 2,
+              "joint_verified": true,
+              "joint_selected": "MF-001-C6",
+              "joint_units": 2
+            },
+            "MF-002": {
+              "sequential_verified": false,
+              "sequential_selected": null,
+              "sequential_units": 6,
+              "joint_verified": true,
+              "joint_selected": "MF-002-C5",
+              "joint_units": 8
+            },
+            "MF-003": {
+              "sequential_verified": false,
+              "sequential_selected": "MF-003-C6",
+              "sequential_units": 2,
+              "joint_verified": false,
+              "joint_selected": "MF-003-C6",
+              "joint_units": 2
+            },
+            "MF-006": {
+              "sequential_verified": true,
+              "sequential_selected": "MF-006-C5",
+              "sequential_units": 3,
+              "joint_verified": true,
+              "joint_selected": "MF-006-C5",
+              "joint_units": 4
+            }
+          }
+        },
+        {
+          "seed": 106,
+          "sequential_verified": 2,
+          "joint_verified": 2,
+          "scenarios": {
+            "MF-001": {
+              "sequential_verified": true,
+              "sequential_selected": "MF-001-C5",
+              "sequential_units": 4,
+              "joint_verified": true,
+              "joint_selected": "MF-001-C5",
+              "joint_units": 6
+            },
+            "MF-002": {
+              "sequential_verified": false,
+              "sequential_selected": "MF-002-C6",
+              "sequential_units": 2,
+              "joint_verified": false,
+              "joint_selected": "MF-002-C6",
+              "joint_units": 2
+            },
+            "MF-003": {
+              "sequential_verified": false,
+              "sequential_selected": "MF-003-C6",
+              "sequential_units": 6,
+              "joint_verified": false,
+              "joint_selected": "MF-003-C6",
+              "joint_units": 6
+            },
+            "MF-006": {
+              "sequential_verified": true,
+              "sequential_selected": "MF-006-C6",
+              "sequential_units": 2,
+              "joint_verified": true,
+              "joint_selected": "MF-006-C6",
+              "joint_units": 2
+            }
+          }
+        },
+        {
+          "seed": 107,
+          "sequential_verified": 2,
+          "joint_verified": 2,
+          "scenarios": {
+            "MF-001": {
+              "sequential_verified": false,
+              "sequential_selected": "MF-001-C7",
+              "sequential_units": 5,
+              "joint_verified": false,
+              "joint_selected": "MF-001-C7",
+              "joint_units": 6
+            },
+            "MF-002": {
+              "sequential_verified": true,
+              "sequential_selected": "MF-002-C5",
+              "sequential_units": 2,
+              "joint_verified": true,
+              "joint_selected": "MF-002-C5",
+              "joint_units": 2
+            },
+            "MF-003": {
+              "sequential_verified": false,
+              "sequential_selected": "MF-003-C6",
+              "sequential_units": 4,
+              "joint_verified": false,
+              "joint_selected": "MF-003-C6",
+              "joint_units": 4
+            },
+            "MF-006": {
+              "sequential_verified": true,
+              "sequential_selected": "MF-006-C4",
+              "sequential_units": 2,
+              "joint_verified": true,
+              "joint_selected": "MF-006-C4",
+              "joint_units": 2
+            }
+          }
+        },
+        {
+          "seed": 108,
+          "sequential_verified": 3,
+          "joint_verified": 3,
+          "scenarios": {
+            "MF-001": {
+              "sequential_verified": true,
+              "sequential_selected": "MF-001-C5",
+              "sequential_units": 2,
+              "joint_verified": true,
+              "joint_selected": "MF-001-C5",
+              "joint_units": 2
+            },
+            "MF-002": {
+              "sequential_verified": false,
+              "sequential_selected": "MF-002-C6",
+              "sequential_units": 3,
+              "joint_verified": false,
+              "joint_selected": "MF-002-C6",
+              "joint_units": 4
+            },
+            "MF-003": {
+              "sequential_verified": true,
+              "sequential_selected": "MF-003-C5",
+              "sequential_units": 2,
+              "joint_verified": true,
+              "joint_selected": "MF-003-C5",
+              "joint_units": 2
+            },
+            "MF-006": {
+              "sequential_verified": true,
+              "sequential_selected": "MF-006-C3",
+              "sequential_units": 2,
+              "joint_verified": true,
+              "joint_selected": "MF-006-C3",
+              "joint_units": 2
+            }
+          }
+        },
+        {
+          "seed": 109,
+          "sequential_verified": 3,
+          "joint_verified": 3,
+          "scenarios": {
+            "MF-001": {
+              "sequential_verified": true,
+              "sequential_selected": "MF-001-C6",
+              "sequential_units": 2,
+              "joint_verified": true,
+              "joint_selected": "MF-001-C6",
+              "joint_units": 2
+            },
+            "MF-002": {
+              "sequential_verified": false,
+              "sequential_selected": "MF-002-C6",
+              "sequential_units": 3,
+              "joint_verified": false,
+              "joint_selected": "MF-002-C6",
+              "joint_units": 4
+            },
+            "MF-003": {
+              "sequential_verified": true,
+              "sequential_selected": "MF-003-C5",
+              "sequential_units": 2,
+              "joint_verified": true,
+              "joint_selected": "MF-003-C5",
+              "joint_units": 2
+            },
+            "MF-006": {
+              "sequential_verified": true,
+              "sequential_selected": "MF-006-C4",
+              "sequential_units": 3,
+              "joint_verified": true,
+              "joint_selected": "MF-006-C4",
+              "joint_units": 4
+            }
+          }
+        },
+        {
+          "seed": 110,
+          "sequential_verified": 2,
+          "joint_verified": 3,
+          "scenarios": {
+            "MF-001": {
+              "sequential_verified": true,
+              "sequential_selected": "MF-001-C6",
+              "sequential_units": 5,
+              "joint_verified": true,
+              "joint_selected": "MF-001-C6",
+              "joint_units": 6
+            },
+            "MF-002": {
+              "sequential_verified": false,
+              "sequential_selected": null,
+              "sequential_units": 6,
+              "joint_verified": true,
+              "joint_selected": "MF-002-C5",
+              "joint_units": 6
+            },
+            "MF-003": {
+              "sequential_verified": false,
+              "sequential_selected": "MF-003-C6",
+              "sequential_units": 3,
+              "joint_verified": false,
+              "joint_selected": "MF-003-C6",
+              "joint_units": 4
+            },
+            "MF-006": {
+              "sequential_verified": true,
+              "sequential_selected": "MF-006-C5",
+              "sequential_units": 2,
+              "joint_verified": true,
+              "joint_selected": "MF-006-C5",
+              "joint_units": 2
+            }
+          }
+        }
+      ]
+    },
+    "experiment_b_refinement_ablation_frozen_order": {
+      "strip_refines_and_related": {
+        "sequential_verified": 2,
+        "joint_verified": 4,
+        "scenarios": {
+          "MF-001": {
+            "sequential_verified": false,
+            "sequential_selected": null,
+            "sequential_units": 5,
+            "joint_verified": true,
+            "joint_selected": "MF-001-C5",
+            "joint_units": 6
+          },
+          "MF-002": {
+            "sequential_verified": false,
+            "sequential_selected": null,
+            "sequential_units": 6,
+            "joint_verified": true,
+            "joint_selected": "MF-002-C5",
+            "joint_units": 6
+          },
+          "MF-003": {
+            "sequential_verified": true,
+            "sequential_selected": "MF-003-C5",
+            "sequential_units": 6,
+            "joint_verified": true,
+            "joint_selected": "MF-003-C5",
+            "joint_units": 6
+          },
+          "MF-006": {
+            "sequential_verified": true,
+            "sequential_selected": "MF-006-C3",
+            "sequential_units": 4,
+            "joint_verified": true,
+            "joint_selected": "MF-006-C3",
+            "joint_units": 6
+          }
+        }
+      },
+      "strip_links_and_anonymize_family": {
+        "sequential_verified": 1,
+        "joint_verified": 1,
+        "scenarios": {
+          "MF-001": {
+            "sequential_verified": false,
+            "sequential_selected": null,
+            "sequential_units": 5,
+            "joint_verified": false,
+            "joint_selected": null,
+            "joint_units": 8
+          },
+          "MF-002": {
+            "sequential_verified": false,
+            "sequential_selected": null,
+            "sequential_units": 6,
+            "joint_verified": false,
+            "joint_selected": null,
+            "joint_units": 8
+          },
+          "MF-003": {
+            "sequential_verified": false,
+            "sequential_selected": null,
+            "sequential_units": 6,
+            "joint_verified": false,
+            "joint_selected": null,
+            "joint_units": 8
+          },
+          "MF-006": {
+            "sequential_verified": true,
+            "sequential_selected": "MF-006-C3",
+            "sequential_units": 4,
+            "joint_verified": true,
+            "joint_selected": "MF-006-C3",
+            "joint_units": 6
+          }
+        }
+      }
+    },
+    "experiment_c_refinement_ablation_across_seeds": {
+      "strip_refines_and_related": {
+        "sequential_verified_total": 24,
+        "joint_verified_total": 25,
+        "sequential_pass_rate": 0.6,
+        "joint_pass_rate": 0.625
+      },
+      "strip_links_and_anonymize_family": {
+        "sequential_verified_total": 23,
+        "joint_verified_total": 23,
+        "sequential_pass_rate": 0.575,
+        "joint_pass_rate": 0.575
+      }
+    }
+  },
+  "protocol_hash_integrity_audit": {
+    "protocol_sha256": "206c7e6299647f2cc9ba0d4c4f173d6c5dc085031cb71401f4fed23ade0465fd",
+    "bound_by_hash": [
+      "base_files / branch_x_files / branch_y_files source digests",
+      "candidate patch_hash + static metadata (family, refines, related, files)",
+      "check/workload test_id and protected flags, budgets, instrumentation"
+    ],
+    "not_bound_by_hash": [
+      "Python runner code of dev_checks and final_checks inside scenarios.py",
+      "Python runner code of dev_workload and final_workload inside scenarios.py",
+      "Python implementations of search policies (baselines.py, joint.py)"
+    ]
+  },
+  "workload_comparability_audit": {
+    "MF-001_Q_XY_zero": "Q(XY)=0 in MF-001 occurs because stale cached prices bypass SELECT queries while failing mf001_bulk_visibility. It is NOT a genuine performance gain.",
+    "MF-003_Q_XY_21": "Q(XY)=21 (I(X,Y)=+14) reflects true loop-nested recommendation query amplification alongside unfiltered out-of-stock recommendation leakage.",
+    "rule_preserved": "Functional correctness validity remains strictly separate from raw query cost."
+  }
+}

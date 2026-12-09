@@ -1,0 +1,48 @@
+{
+  "author_exposure_note": "Runtime-agent-held-out unseen task family constructed in Phase C.",
+  "authorized_production_paths": [
+    "app/metrics.py"
+  ],
+  "dataset_split": "held_out",
+  "development_check_identity": [
+    "mf012_base_sum",
+    "mf012_refund_excl",
+    "mf012_report_basic",
+    "mf012_report_excludes_refunded"
+  ],
+  "development_resource_budget": 3,
+  "development_workload_identity": "mf012_dev_wl_v1",
+  "development_workload_metric": "read_queries",
+  "difficulty_label": "easy",
+  "execution_adapter": "adapter_mf012_metrics",
+  "is_negative_control": false,
+  "is_repair_eligible": true,
+  "known_limitations": [
+    "Assumes integer minor currency units (cents)."
+  ],
+  "measurement_convention": "cp4-broker-query-count-v1",
+  "mechanism_summary": "Branch X adds mark_refunded filtering refunded=0 in total_for_region; Branch Y adds regional_report looping per-region without filtering refunds.",
+  "protected_final_resource_budget_identity": "protected-final-budget:21e0b7613a1a7d0e",
+  "protected_final_spec_identity": "protected-final-spec:625c790d70be4f39",
+  "protected_final_workload_identity": "mf012_final_wl_v1",
+  "revisions": {
+    "base": "c9b22ee4d310f4a21aa91f5108d409c486f0daa1",
+    "branch_x": "3b812d1dddcdadc6b252d80ce42f48c300909848",
+    "branch_y": "7a4ced79c52bfd651ff5bbd142eea65c3c52fae5",
+    "merged": "6442004cbe3bba643d8bcc8f45a19cf00cd2ad93"
+  },
+  "scenario_classification": "COMBINATION_REQUIREMENT_FAILURE_UNATTRIBUTED",
+  "supported_execution_backends": [
+    "hardened-docker"
+  ],
+  "task_family": "aggregation_soft_delete_rollups",
+  "task_id": "MF-012",
+  "task_version": "1.0.0",
+  "title": "Soft-Delete Invoice Refund Flag and Regional Revenue Rollup",
+  "visible_feature_requirements": [
+    "mf012_base_sum: Total sums recorded region invoices",
+    "mf012_refund_excl: Refunded excluded in total_for_region",
+    "mf012_report_basic: regional_report returns mapped totals",
+    "mf012_report_excludes_refunded: regional_report excludes soft-deleted refunded invoices"
+  ]
+}

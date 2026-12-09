@@ -1,0 +1,46 @@
+{
+  "author_exposure_note": "Runtime-agent-held-out unseen task family constructed in Phase C.",
+  "authorized_production_paths": [
+    "app/tickets.py"
+  ],
+  "dataset_split": "held_out",
+  "development_check_identity": [
+    "mf015_basic_open",
+    "mf015_single_guards",
+    "mf015_bulk_guards"
+  ],
+  "development_resource_budget": 3,
+  "development_workload_identity": "mf015_dev_wl_v1",
+  "development_workload_metric": "dml_queries",
+  "difficulty_label": "easy",
+  "execution_adapter": "adapter_mf015_tickets",
+  "is_negative_control": false,
+  "is_repair_eligible": true,
+  "known_limitations": [
+    "Assumes synchronous single-operator state transitions."
+  ],
+  "measurement_convention": "cp4-broker-query-count-v1",
+  "mechanism_summary": "Branch X forbids reopening closed tickets or opening with empty assignee; Branch Y bulk-reopens any ticket ID per row without transition guards.",
+  "protected_final_resource_budget_identity": "protected-final-budget:86a6d87e7b4aed01",
+  "protected_final_spec_identity": "protected-final-spec:f1d1e283195eadd3",
+  "protected_final_workload_identity": "mf015_final_wl_v1",
+  "revisions": {
+    "base": "02b01f69b263ebc6def7143aa1869918796a39e8",
+    "branch_x": "973dd29e79f09d41b783bada3584efe6d030bbe8",
+    "branch_y": "e58e2595f5b6d95c9c013fd0de8359a9372c66da",
+    "merged": "c69b27345a77950d8b9e03212f2900e45cfdcc44"
+  },
+  "scenario_classification": "COMBINATION_REQUIREMENT_FAILURE_UNATTRIBUTED",
+  "supported_execution_backends": [
+    "hardened-docker"
+  ],
+  "task_family": "status_transition_audit_guard",
+  "task_id": "MF-015",
+  "task_version": "1.0.0",
+  "title": "Ticket Closed-State Guard and Bulk Reopen Transition",
+  "visible_feature_requirements": [
+    "mf015_basic_open: assign_and_open updates status and assignee",
+    "mf015_single_guards: Closed and blank-assignee guards hold",
+    "mf015_bulk_guards: bulk_reopen preserves closed state and requires assignee"
+  ]
+}

@@ -1,0 +1,400 @@
+{
+  "checkpoint": "CP4",
+  "title": "Advanced Verification, Evaluator Isolation, Statistical Performance Benchmarking and Live Repair Validation",
+  "protocol_version": "cp4-v1.0.0",
+  "engineering_verdict": "CP4 PASS",
+  "live_repair_verdict": "LIVE_REPAIR_NOT_ACHIEVED (0/3 full joint repairs; 2/2 Docker-executed MF-001 candidates solved 3/3 dev correctness at dev Q=12 > budget 6)",
+  "independent_audit_status": "Deferred (implemented in Antigravity; OpenAI Codex comprehensive independent audit reserved for post-development)",
+  "repository_git_state": {
+    "main_project_committed": false,
+    "main_project_pushed": false,
+    "origin_remote": "https://github.com/Mithran-07/Merge-Flow-AI.git"
+  },
+  "environment": {
+    "os": "macOS 27.0.1 (arm64)",
+    "unified_memory_gb": 16.0,
+    "python_version": "3.11.15",
+    "sqlite_version": "3.53.4",
+    "docker_version": "Docker version 29.6.1 (desktop-linux)",
+    "pinned_container_image": "python@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34",
+    "ollama_version": "0.40.13",
+    "ollama_installed_models": [
+      "qwen2.5-coder:7b",
+      "qwen2.5:3b-instruct"
+    ],
+    "runtime_dependencies_count": 0
+  },
+  "verification_summary": {
+    "gates_total": 58,
+    "gates_passed": 57,
+    "gates_failed": 0,
+    "gates_not_applicable": 1,
+    "not_applicable_gates": [
+      "G48"
+    ],
+    "pytest_total": 117,
+    "pytest_passed": 117,
+    "pytest_failed": 0,
+    "pytest_skipped": 0,
+    "ruff_check": "All checks passed!",
+    "ruff_format": "118 files under src/ and tests/ formatted (139 across workspace)",
+    "live_isolation_probes": "20/20 passed",
+    "communication_integrity_probes": "8/8 passed",
+    "resource_broker_checks": "11/11 passed",
+    "measurement_compatibility": "6/6 scenarios exact CP1==CP4 match",
+    "controlled_receipts_valid": "5/5 valid; 4/4 negative tamper/missing checks rejected",
+    "benchmark_valid_pairs": "90/90 pairs across MF-001, MF-002, MF-003 (30/30 each)",
+    "live_llm_runs_executed": 3,
+    "live_llm_repair_verified_count": 0
+  },
+  "gates": [
+    {
+      "gate_id": "G01",
+      "category": "Snapshot & Preservation",
+      "status": "PASS",
+      "evidence": "Pre-CP4 recoverable snapshot saved in gitignored tmp/cp4_pre_snapshot/ and SHA-256 baseline recorded in checkpoints/CP4/source_manifest.json (104 active + 151 historical CP0-CP3 files)."
+    },
+    {
+      "gate_id": "G02",
+      "category": "Historical Preservation",
+      "status": "PASS",
+      "evidence": "All 151 historical files under checkpoints/CP0..CP3 preserved with 0 SHA-256 drift and 0 missing files against source_manifest.json."
+    },
+    {
+      "gate_id": "G03",
+      "category": "CP3 Regression Baseline",
+      "status": "PASS",
+      "evidence": "checkpoints/CP4/results/cp3_regression.json captured baseline 92/92 pytest + ruff + doctor before CP4 implementation."
+    },
+    {
+      "gate_id": "G04",
+      "category": "Threat Model",
+      "status": "PASS",
+      "evidence": "checkpoints/CP4/THREAT_MODEL.md documents 11 sections of trust boundaries, adversary capabilities, evaluator/container mitigations, and explicit residual limitations."
+    },
+    {
+      "gate_id": "G05",
+      "category": "Runtime Readiness",
+      "status": "PASS",
+      "evidence": "checkpoints/CP4/results/runtime_capabilities.json records 16.0 GB M4 host, Docker 29.6.1, pinned python@sha256:70328419..., and Ollama 0.40.13."
+    },
+    {
+      "gate_id": "G06",
+      "category": "Zero External Runtime Dependencies",
+      "status": "PASS",
+      "evidence": "pyproject.toml dependencies = [] preserved; all CP4 execution, verification, receipt, and bootstrap statistics use Python 3.11 stdlib only."
+    },
+    {
+      "gate_id": "G07",
+      "category": "TrustedEvaluator Ownership",
+      "status": "PASS",
+      "evidence": "src/mergeflow/execution/trusted_evaluator.py keeps scenario test assertions, seeders, workloads, and diagnostic rules strictly on host."
+    },
+    {
+      "gate_id": "G08",
+      "category": "Worker Minimization",
+      "status": "PASS",
+      "evidence": "src/mergeflow/execution/candidate_worker.py is standalone stdlib-only with 0 mergeflow imports and 0 check/oracle definitions."
+    },
+    {
+      "gate_id": "G09",
+      "category": "Container Mount Minimization",
+      "status": "PASS",
+      "evidence": "build_hardened_worker_docker_command mounts only /workspace:ro and /worker_runtime:ro (no .git, scenarios.py, eval_harness, phase_spec.py, or docker.sock)."
+    },
+    {
+      "gate_id": "G10",
+      "category": "Typed IPC Protocol",
+      "status": "PASS",
+      "evidence": "src/mergeflow/execution/protocol.py defines cp4-exec-proto-v1 with strict allowlisted MessageType values and canonical JSON-line framing."
+    },
+    {
+      "gate_id": "G11",
+      "category": "Protocol Bounds & Non-Finite Guards",
+      "status": "PASS",
+      "evidence": "ProtocolLimits enforces max_message_bytes=65536, max_total_bytes=2097152, max_requests=512, max_nesting_depth=12, and allow_nan=False; verified in tests/test_execution_protocol.py."
+    },
+    {
+      "gate_id": "G12",
+      "category": "Stdout/Protocol Stream Separation",
+      "status": "PASS",
+      "evidence": "candidate_worker.py duplicates fd=1 for JSON-line IPC and redirects fd=1 + sys.stdout -> sys.stderr before loading candidate modules."
+    },
+    {
+      "gate_id": "G13",
+      "category": "Strict Sequence & Request Correlation",
+      "status": "PASS",
+      "evidence": "HardenedWorkerSession tracks monotonic unique seq numbers and exact request_id pairing with threaded non-blocking stdout/stderr drain."
+    },
+    {
+      "gate_id": "G14",
+      "category": "Host SQLiteResourceBroker",
+      "status": "PASS",
+      "evidence": "src/mergeflow/execution/resource_broker.py owns :memory: SQLite DB exclusively on host; worker exposes BrokerProxyConnection/Cursor over IPC."
+    },
+    {
+      "gate_id": "G15",
+      "category": "SQLite Authorizer & DDL Isolation",
+      "status": "PASS",
+      "evidence": "C-level set_authorizer blocks ATTACH, PRAGMA, ALTER, DROP, CREATE TRIGGER/VIEW, and denies DDL outside host setup phase (11/11 checks in resource_broker_verification.json)."
+    },
+    {
+      "gate_id": "G16",
+      "category": "SQLite Resource Limits & Progress Timeout",
+      "status": "PASS",
+      "evidence": "BrokerLimits enforces max_sql_bytes, max_params, max_result_rows, max_result_bytes, max_resource_requests=256, and set_progress_handler query deadline."
+    },
+    {
+      "gate_id": "G17",
+      "category": "Phase Separation in Accounting",
+      "status": "PASS",
+      "evidence": "setup, warmup, measured, and verify phase transitions occur only on host SQLiteResourceBroker; candidate counter-reset or phase-switch requests are rejected."
+    },
+    {
+      "gate_id": "G18",
+      "category": "External Cache-Hit Verification (MF-001)",
+      "status": "PASS",
+      "evidence": "_mf001_c2 and _mf001_f2 assert both cache_hits increment and broker.snapshot().reads == reads_before; forged cache_hits candidate failed mf001_cache_hits in controlled_candidate_results.json."
+    },
+    {
+      "gate_id": "G19",
+      "category": "CP1 vs CP4 Measurement Compatibility",
+      "status": "PASS",
+      "evidence": "checkpoints/CP4/results/measurement_compatibility.json proves cp4-broker-query-count-v1 matches CP1 sqlite3-trace-stmt-v1 across all 4 broker cases and 6 scenarios."
+    },
+    {
+      "gate_id": "G20",
+      "category": "Live Docker Container Isolation (20 Probes)",
+      "status": "PASS",
+      "evidence": "checkpoints/CP4/results/isolation_verification.json shows 20/20 checks passed live against Docker 29.6.1 (uid=65534, CapEff=0, NoNewPrivs=1, --network=none, ro mounts, tmp noexec, timeouts, cleanup)."
+    },
+    {
+      "gate_id": "G21",
+      "category": "Communication Integrity Probes (8 Probes)",
+      "status": "PASS",
+      "evidence": "checkpoints/CP4/results/communication_integrity.json shows 8/8 probes passed live over Docker IPC (forged PASSED rejected, malformed/oversized/bad-seq rejected, crash vs infra separated)."
+    },
+    {
+      "gate_id": "G22",
+      "category": "Non-Fallback Guarantee",
+      "status": "PASS",
+      "evidence": "allow_host_fallback=True rejected by validate_execution_policy; missing Docker or missing image raises ExecutionUnavailableError / returns exit code 4."
+    },
+    {
+      "gate_id": "G23",
+      "category": "Candidate Crash vs Evaluator Failure Separation",
+      "status": "PASS",
+      "evidence": "Candidate exceptions report execution_status=COMPLETED + execution_valid=False with preserved external broker canary integrity."
+    },
+    {
+      "gate_id": "G24",
+      "category": "Container & Temp Artifact Cleanup",
+      "status": "PASS",
+      "evidence": "All worker sessions invoke container cleanup (docker rm -f) and temp cleanup; isolation probes #18 and #19 verified 0 leftover mergeflow_ containers/files."
+    },
+    {
+      "gate_id": "G25",
+      "category": "Pinned Container Image Integrity",
+      "status": "PASS",
+      "evidence": "All live runs used immutable python@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34; pull attempts never trigger implicitly."
+    },
+    {
+      "gate_id": "G26",
+      "category": "IndependentFinalGrader Construction",
+      "status": "PASS",
+      "evidence": "src/mergeflow/verification/independent_grader.py reconstructs workspace outside search state and runs fresh final_correctness + final_workload Docker containers."
+    },
+    {
+      "gate_id": "G27",
+      "category": "Candidate Content Hash Verification",
+      "status": "PASS",
+      "evidence": "IndependentFinalGrader checks ws_spec.content_hash == expected_content_hash; identity mismatch probe aborted before container spawn with CANDIDATE_IDENTITY_MISMATCH."
+    },
+    {
+      "gate_id": "G28",
+      "category": "Controlled Final Pass & Trap Rejection",
+      "status": "PASS",
+      "evidence": "checkpoints/CP4/results/independent_grading.json confirms MF-001-C5/MF-002-C5/MF-003-C5/MF-006-C3 VERIFIED_FOR_SCOPE, while dev-overfit trap MF-001-C7 and MF-001-C1 are REJECTED."
+    },
+    {
+      "gate_id": "G29",
+      "category": "9-Clause Structured Acceptance Gate",
+      "status": "PASS",
+      "evidence": "src/mergeflow/verification/acceptance.py enforces all 9 AcceptanceConditions clauses and all 15 VerificationRejectionReason codes across 3 PerformanceGatePolicy modes."
+    },
+    {
+      "gate_id": "G30",
+      "category": "Canonical Verification Receipt Schema",
+      "status": "PASS",
+      "evidence": "src/mergeflow/verification/receipts.py implements cp4-verification-receipt-v1 binding candidate/patch/tree/protocol/spec/env hashes, observations, verdict, and canonical SHA-256 digest."
+    },
+    {
+      "gate_id": "G31",
+      "category": "Receipt Verifier Consistency & Anti-Forgery",
+      "status": "PASS",
+      "evidence": "verify_receipt validates schema, canonical digest, relative artifact hashes, and independently recomputes the 9-clause verdict to block contradictory digest-recomputed verdicts."
+    },
+    {
+      "gate_id": "G32",
+      "category": "Controlled Receipt Positive & Negative Verification",
+      "status": "PASS",
+      "evidence": "checkpoints/CP4/results/receipt_verification.json shows 5/5 controlled receipts RECEIPT_VALID (CLI rc=0) and 4/4 tampered/forged/missing checks rejected."
+    },
+    {
+      "gate_id": "G33",
+      "category": "Explicit Receipt Disclaimer & Relative Paths",
+      "status": "PASS",
+      "evidence": "VerificationReceipt records explicit unkeyed SHA-256 integrity disclaimer and rejects absolute or traversing artifact paths."
+    },
+    {
+      "gate_id": "G34",
+      "category": "Controlled Benchmark Workload Specification",
+      "status": "PASS",
+      "evidence": "src/mergeflow/performance/workload.py declares dataset_id, size, operations, warmup, measured boundaries, and seed; frozen in benchmark_protocol.json."
+    },
+    {
+      "gate_id": "G35",
+      "category": "Equivalent Correctness Gate Before Latency",
+      "status": "PASS",
+      "evidence": "ControlledBenchmarkRunner verifies functional equivalence before warmup/timed repetitions and returns NOT_APPLICABLE otherwise (tested in test_performance_benchmark.py)."
+    },
+    {
+      "gate_id": "G36",
+      "category": "Warmup Discard & Seeded Pair Randomization",
+      "status": "PASS",
+      "evidence": "ControlledBenchmarkRunner executes warmup_pairs (5) outside recorded samples and alternates AB/BA order using seeded PRNG (seed=4204)."
+    },
+    {
+      "gate_id": "G37",
+      "category": "Host Monotonic Timing & Stage Separation",
+      "status": "PASS",
+      "evidence": "Host time.perf_counter_ns() separately records startup_ns, init_ns, warmup_ns, measured_ns, and cleanup_ns per trial without host-clock exposure to candidate code."
+    },
+    {
+      "gate_id": "G38",
+      "category": "Edge-Safe Descriptive Statistics (Stdlib)",
+      "status": "PASS",
+      "evidence": "src/mergeflow/performance/statistics.py computes min, max, median, mean, stdev, IQR, MAD, CV, and disclosed nearest-rank p95 handling empty/single/constant/zero/NaN safely."
+    },
+    {
+      "gate_id": "G39",
+      "category": "Seeded Paired Bootstrap CIs & Distinct Estimators",
+      "status": "PASS",
+      "evidence": "paired_bootstrap_ci performs 5000 seeded resamples and keeps median_paired_relative_change and ratio_of_aggregate_medians strictly separate."
+    },
+    {
+      "gate_id": "G40",
+      "category": "Practical Margin Non-Regression & Regression Gate",
+      "status": "PASS",
+      "evidence": "evaluate_practical_threshold classifies CI vs tolerance_ratio=0.10 into NON_REGRESSION_SUPPORTED, REGRESSION_SUPPORTED, INCONCLUSIVE, INVALID_MEASUREMENT, and NOT_APPLICABLE."
+    },
+    {
+      "gate_id": "G41",
+      "category": "Live 30-Pair Statistical Benchmark Campaign",
+      "status": "PASS",
+      "evidence": "checkpoints/CP4/results/statistical_analysis.json reports 30/30 valid pairs each across MF-001/MF-002/MF-003 (Ollama idle): MF-001 -16.2% (-7 Q), MF-002 -45.2% (-6 Q), MF-003 -81.0% (-19 Q); overall PERFORMANCE_IMPROVEMENT_SUPPORTED."
+    },
+    {
+      "gate_id": "G42",
+      "category": "2x Live Independent Final Reproducibility",
+      "status": "PASS",
+      "evidence": "checkpoints/CP4/results/reproducibility.json confirms identical outcomes, query costs, rejection reasons, and content hashes across 2 live Docker runs of MF-001-C5 and MF-001-C7."
+    },
+    {
+      "gate_id": "G43",
+      "category": "Legacy CP3 Controlled Compatibility",
+      "status": "PASS",
+      "evidence": "RestrictedCandidateExecutionRunner (--execution-backend legacy-cp3) preserved cleanly with full CP3 test compatibility."
+    },
+    {
+      "gate_id": "G44",
+      "category": "Circular Import Free Package Initialization",
+      "status": "PASS",
+      "evidence": "Lazy __getattr__ in verification/__init__.py and deferred execution imports in independent_grader.py allow clean imports in any module order."
+    },
+    {
+      "gate_id": "G45",
+      "category": "Authorized Local 7B Model Acquisition & Retention",
+      "status": "PASS",
+      "evidence": "Per developer authorization, pulled qwen2.5-coder:7b (4.7 GB, Q4_K_M) while preserving qwen2.5:3b-instruct (1.9 GB) cleanly."
+    },
+    {
+      "gate_id": "G46",
+      "category": "Neutral 7B Model Calibration & Frozen Live Protocols",
+      "status": "PASS",
+      "evidence": "checkpoints/CP4/results/model_calibration.json shows 3/3 valid schema probes (100% GPU, 5.2 GB @ num_ctx=12288, ~18 tok/s warm); live_model_protocol.json and execution_protocol.json frozen prior to runs."
+    },
+    {
+      "gate_id": "G47",
+      "category": "Live Hardened Agent Execution (qwen2.5-coder:7b)",
+      "status": "PASS",
+      "evidence": "3 live CLI hardened runs executed (checkpoints/CP4/runs/); both MF-001 runs generated valid structured edits executed in hardened Docker + host SQLiteResourceBroker passing 3/3 dev correctness checks at dev Q=12 > budget 6 before terminating on duplicate refinement proposals; MF-003 exhausted 4/4 attempts on exact-match edit errors."
+    },
+    {
+      "gate_id": "G48",
+      "category": "Live LLM Candidate Independent Final Grading & Receipt",
+      "status": "NOT APPLICABLE",
+      "evidence": "Zero original live qwen2.5-coder:7b candidates satisfied dev eligibility (MF-001 CAND-001 solved dev correctness 3/3 but exceeded dev_query_budget 12 > 6), so Stage 3 final grading never triggered cleanly without bypassing dev gates; independent final grading and receipts are verified under controlled G26-G33."
+    },
+    {
+      "gate_id": "G49",
+      "category": "CLI CP4 Commands & Doctor Suite",
+      "status": "PASS",
+      "evidence": "Implemented execution doctor, execution verify-isolation, verification evaluate, benchmark run, receipt verify, and 11-check agent doctor + hardened agent flags."
+    },
+    {
+      "gate_id": "G50",
+      "category": "Provenance Manifest Binding CP4 Modules",
+      "status": "PASS",
+      "evidence": "src/mergeflow/agents/provenance.py hashes CP4 protocol, broker, worker, trusted_evaluator, integrity, verification, and performance modules into cp4-v1.0.0 manifests."
+    },
+    {
+      "gate_id": "G51",
+      "category": "Keep-Alive & Context Window Forwarding",
+      "status": "PASS",
+      "evidence": "num_ctx and keep_alive propagate cleanly across AgentConfiguration, InvestigatorRole, JointReconcilerRole, BoundedAgentController, and OllamaProvider."
+    },
+    {
+      "gate_id": "G52",
+      "category": "Agent Run Receipt Integration",
+      "status": "PASS",
+      "evidence": "BoundedAgentController forwards expected_content_hash + receipt_context to HardenedCandidateExecutionRunner, captures verification_receipt/structured_acceptance, and persists receipt.json."
+    },
+    {
+      "gate_id": "G53",
+      "category": "Offline Test Suite Coverage (All 10 CP4 Modules)",
+      "status": "PASS",
+      "evidence": "All 10 new CP4 test modules pass offline without live daemons; full suite passes 117/117 tests with 0 failures and 0 skips."
+    },
+    {
+      "gate_id": "G54",
+      "category": "Lint & Code Formatting Cleanliness",
+      "status": "PASS",
+      "evidence": "ruff format --check src tests (118 files; 139 across '.') and ruff check . both exit 0 with zero errors."
+    },
+    {
+      "gate_id": "G55",
+      "category": "Schema & JSON Integrity Across CP4 Artifacts",
+      "status": "PASS",
+      "evidence": "Every .json and .jsonl artifact under checkpoints/CP4/ parses cleanly without NaN or malformed syntax."
+    },
+    {
+      "gate_id": "G56",
+      "category": "Privacy & Workspace Path Hygiene",
+      "status": "PASS",
+      "evidence": "Automated scan confirms zero personal home or temp directory strings in src/, docs/, benchmarks/, checkpoints/CP4/, and README.md."
+    },
+    {
+      "gate_id": "G57",
+      "category": "Documentation & Decision Log Synchronization",
+      "status": "PASS",
+      "evidence": "Updated README.md, MASTER_SPECIFICATION.md, ARCHITECTURE.md, PROJECT_STATUS.md, DECISION_LOG.md (ADR-031..034 + Hypotheses), DEVELOPMENT_ROADMAP.md, and benchmarks/README.md."
+    },
+    {
+      "gate_id": "G58",
+      "category": "Git & Scope Discipline",
+      "status": "PASS",
+      "evidence": "CP4 scope only (no CP5-CP7 features); main project remains uncommitted (git rev-parse HEAD unborn) with unchanged origin remote."
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "checkpoint_baseline": "CP4",
+  "verified_utc": "2026-12-02T17:13:20Z",
+  "pytest": {
+    "passed": 117,
+    "failed": 0,
+    "skipped": 0,
+    "duration_seconds": 219.78
+  },
+  "ruff_check": "All checks passed!",
+  "ruff_format_check": "139 files already formatted",
+  "doctor_status": "ok",
+  "agent_doctor_live_execution_ready": true,
+  "docker_version": "Docker version 29.6.1, server 29.6.1",
+  "pinned_container_image": "python@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34",
+  "ollama_version": "0.40.13",
+  "installed_models": [
+    "qwen2.5-coder:7b",
+    "qwen2.5:3b-instruct"
+  ],
+  "controlled_receipt_verification": {
+    "receipt_path": "checkpoints/CP4/receipts/controlled/mf001_c5_receipt.json",
+    "status": "RECEIPT_VALID",
+    "valid": true
+  },
+  "snapshot_dir": "tmp/cp5_pre_snapshot",
+  "source_manifest_path": "checkpoints/CP5/source_manifest.json"
+}

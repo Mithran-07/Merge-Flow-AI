@@ -1,0 +1,70 @@
+{
+  "checkpoint": "CP4",
+  "controlled_receipts": [
+    {
+      "receipt_file": "mf001_c5_receipt.json",
+      "valid": true,
+      "status": "RECEIPT_VALID",
+      "receipt_id": "rcpt-controlled-mf-001-c5-MF-001-C5",
+      "stored_verified_for_scope": true,
+      "recomputed_verified_for_scope": true
+    },
+    {
+      "receipt_file": "mf001_c7_receipt.json",
+      "valid": true,
+      "status": "RECEIPT_VALID",
+      "receipt_id": "rcpt-controlled-mf-001-c7-MF-001-C7",
+      "stored_verified_for_scope": false,
+      "recomputed_verified_for_scope": false
+    },
+    {
+      "receipt_file": "mf002_c5_receipt.json",
+      "valid": true,
+      "status": "RECEIPT_VALID",
+      "receipt_id": "rcpt-controlled-mf-002-c5-MF-002-C5",
+      "stored_verified_for_scope": true,
+      "recomputed_verified_for_scope": true
+    },
+    {
+      "receipt_file": "mf003_c5_receipt.json",
+      "valid": true,
+      "status": "RECEIPT_VALID",
+      "receipt_id": "rcpt-controlled-mf-003-c5-MF-003-C5",
+      "stored_verified_for_scope": true,
+      "recomputed_verified_for_scope": true
+    },
+    {
+      "receipt_file": "mf006_c3_receipt.json",
+      "valid": true,
+      "status": "RECEIPT_VALID",
+      "receipt_id": "rcpt-controlled-mf-006-c3-MF-006-C3",
+      "stored_verified_for_scope": true,
+      "recomputed_verified_for_scope": true
+    }
+  ],
+  "cli_verify_mf001_c5_rc": 0,
+  "negative_checks": [
+    {
+      "case": "tampered_field_digest_mismatch",
+      "valid": false,
+      "status": "HASH_MISMATCH"
+    },
+    {
+      "case": "recomputed_digest_verdict_inconsistent",
+      "valid": false,
+      "status": "VERDICT_INCONSISTENT"
+    },
+    {
+      "case": "expected_content_hash_mismatch",
+      "valid": false,
+      "status": "HASH_MISMATCH"
+    },
+    {
+      "case": "missing_receipt_file",
+      "valid": false,
+      "status": "ARTIFACT_MISSING"
+    }
+  ],
+  "all_positive_valid": true,
+  "all_negative_rejected": true
+}

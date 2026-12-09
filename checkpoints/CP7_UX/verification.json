@@ -1,0 +1,81 @@
+{
+  "schema_version": "cp7-ux-verification-v1",
+  "checkpoint": "CP7-UX",
+  "verdict": "CP7-UX PASS",
+  "release_candidate_version": "v0.1.0-rc.2",
+  "python_package_version": "0.1.0rc2",
+  "frontend_package_version": "0.1.0-rc.2",
+  "audit_status": "PENDING_CODEX_AUDIT",
+  "license_status": "PENDING_DEVELOPER_DECISION",
+  "publication_status": "NOT_PUBLISHED",
+  "manifest_file": "checkpoints/CP7_UX/updated_release_manifest.json",
+  "manifest_file_count": 1223,
+  "manifest_digest_sha256": "3ab3b2c9b4560ce9e810d7347f2bffc5758f53c64392acfa0f4299c9e312f6fc",
+  "historical_integrity": {
+    "cp0_to_cp6_verified": "673/673",
+    "cp7_verified": "31/31",
+    "zero_drift_passed": true
+  },
+  "checks": {
+    "backend_ruff_and_pytest": {
+      "status": "PASS",
+      "ruff_format_files": 254,
+      "ruff_lint_passed": true,
+      "pytest_passed": 183,
+      "pytest_failed": 0,
+      "pytest_skipped": 0,
+      "duration_seconds": 356.20
+    },
+    "frontend_lint_typecheck_unit_build": {
+      "status": "PASS",
+      "eslint_errors": 0,
+      "tsc_errors": 0,
+      "vitest_files_passed": 2,
+      "vitest_tests_passed": 12,
+      "vitest_tests_failed": 0,
+      "vite_build_seconds": 2.95,
+      "non_3d_js_bytes": 1062892,
+      "lazy_3d_js_bytes": 876862
+    },
+    "browser_e2e_and_visual": {
+      "status": "PASS",
+      "playwright_expected": 2,
+      "playwright_unexpected": 0,
+      "playwright_skipped": 0,
+      "duration_seconds": 14.99,
+      "before_screenshots": 13,
+      "after_screenshots": 18,
+      "routes_verified": 10,
+      "viewports_verified": [1920, 1440, 1280, 1024, 768, 390],
+      "horizontal_overflow": false,
+      "webgl_active_on_overview": true,
+      "estimated_fps": 60,
+      "landmarks_all_routes": true,
+      "total_unlabeled_inputs": 0,
+      "walkthrough_demo_video": "UNAVAILABLE_FFMPEG_FALLBACK_TO_SCRIPT (checkpoints/CP7_UX/demo/walkthrough_script.mjs)"
+    },
+    "security_and_dependency_hygiene": {
+      "status": "PASS_WITH_DISCLOSED_LIMITATIONS",
+      "secret_scan_hits": 0,
+      "npm_audit_total_advisories": 8,
+      "npm_audit_new_cp7_ux_runtime_advisories": 0,
+      "pip_audit": "NOT_RUN"
+    }
+  },
+  "acceptance_gates": [
+    {"id": "G01", "name": "Pre-UX snapshot & baseline audit", "status": "PASS", "evidence": "tmp/cp7_ux_pre_snapshot/, checkpoints/CP7_UX/screenshots/before/ (13 PNGs), CURRENT_UI_AUDIT.md"},
+    {"id": "G02", "name": "Deep UI/UX & library web research", "status": "PASS", "evidence": "checkpoints/CP7_UX/research/{SOURCE_REGISTER,UI_UX_DEEP_RESEARCH,...}.md"},
+    {"id": "G03", "name": "3 Distinct Creative Concepts + Weighted Selection", "status": "PASS", "evidence": "checkpoints/CP7_UX/concepts/{concept-a,concept-b,concept-c}/CONCEPT.md & concept_selection.md"},
+    {"id": "G04", "name": "Prism Nexus SVG brand mark & bundled typography", "status": "PASS", "evidence": "apps/studio-web/public/mergeflow-mark.svg, MergeFlowMark.tsx, @fontsource/space-grotesk"},
+    {"id": "G05", "name": "Obsidian Dark & Porcelain Light token palette", "status": "PASS", "evidence": "apps/studio-web/src/styles/tokens.css, 01_overview_dark_1440.png, 16_overview_light_1440.png"},
+    {"id": "G06", "name": "Motion system & reduced-motion adherence", "status": "PASS", "evidence": "MotionAndVisualContext.tsx, ux_redesign.test.tsx, 18_overview_reduced_svg_fallback.png"},
+    {"id": "G07", "name": "Cmd/Ctrl+K Command Palette & Shell redesign", "status": "PASS", "evidence": "CommandPalette.tsx, AppShell.tsx, ux_redesign.test.tsx, E2E Flow I"},
+    {"id": "G08", "name": "Lazy-loaded WebGL 3D scenes + SVG/table fallbacks", "status": "PASS", "evidence": "MergeFlowNexusCanvas.tsx, SpatialGraphCanvas.tsx, VerificationSealCanvas.tsx, rendering_metrics.json (60 FPS)"},
+    {"id": "G09", "name": "Honest Showcase & 0/24 Held-Out scientific framing", "status": "PASS", "evidence": "OverviewPage.tsx, BenchmarksPage.tsx, studio.test.tsx"},
+    {"id": "G10", "name": "Full 10-workspace transformation & split-pane fix", "status": "PASS", "evidence": "All 10 feature pages, BEFORE_AFTER_COMPARISON.md, 01..18 PNGs"},
+    {"id": "G11", "name": "No broken workflows or host fallback bypasses", "status": "PASS", "evidence": "15_settings_unavailable.png, studio.test.tsx, pytest 183/183"},
+    {"id": "G12", "name": "RC v0.1.0-rc.2 bump, dist build & zero historical drift", "status": "PASS", "evidence": "dist/mergeflow-0.1.0rc2*, historical_integrity.json (673/673 + 31/31), updated_release_manifest.json (0 mismatches)"},
+    {"id": "G13", "name": "Responsive 6-viewport layout & DOM accessibility checks", "status": "PASS", "evidence": "responsive_checks.json (all_passed=true), accessibility_checks.json (landmarks=true, unlabeled=0)"},
+    {"id": "G14", "name": "Strict stop before Git commit, push, license choice, or Codex audit", "status": "PASS", "evidence": "NOT_PUBLISHED, PENDING_DEVELOPER_DECISION, PENDING_CODEX_AUDIT"}
+  ]
+}

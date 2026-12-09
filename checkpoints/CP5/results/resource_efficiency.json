@@ -1,0 +1,63 @@
+{
+  "overall_all_completed_repair_runs": {
+    "diff-sequential": {
+      "run_count": 6,
+      "mean_model_calls": 4.83,
+      "mean_charged_units": 2.0,
+      "mean_correctness_runs": 1.5,
+      "mean_workload_runs": 0.5,
+      "mean_diagnostic_runs": 0.0,
+      "mean_wall_clock_seconds": 394.44,
+      "median_wall_clock_seconds": 427.45,
+      "mean_input_tokens": 18157.7,
+      "mean_output_tokens": 2542.5
+    },
+    "diff-joint": {
+      "run_count": 6,
+      "mean_model_calls": 4.67,
+      "mean_charged_units": 3.0,
+      "mean_correctness_runs": 1.5,
+      "mean_workload_runs": 1.5,
+      "mean_diagnostic_runs": 0.0,
+      "mean_wall_clock_seconds": 299.1,
+      "median_wall_clock_seconds": 237.96,
+      "mean_input_tokens": 18028.7,
+      "mean_output_tokens": 2475.5
+    },
+    "graph-sequential": {
+      "run_count": 6,
+      "mean_model_calls": 5.0,
+      "mean_charged_units": 2.67,
+      "mean_correctness_runs": 2.17,
+      "mean_workload_runs": 0.5,
+      "mean_diagnostic_runs": 0.0,
+      "mean_wall_clock_seconds": 412.23,
+      "median_wall_clock_seconds": 424.83,
+      "mean_input_tokens": 21862.8,
+      "mean_output_tokens": 3448.8
+    },
+    "graph-joint": {
+      "run_count": 6,
+      "mean_model_calls": 3.33,
+      "mean_charged_units": 2.33,
+      "mean_correctness_runs": 1.17,
+      "mean_workload_runs": 1.17,
+      "mean_diagnostic_runs": 0.0,
+      "mean_wall_clock_seconds": 261.03,
+      "median_wall_clock_seconds": 230.09,
+      "mean_input_tokens": 17468.8,
+      "mean_output_tokens": 2356.2
+    }
+  },
+  "matched_successful_pairs_s1_vs_s4": {
+    "pair_count": 0,
+    "s1_conditional": {
+      "run_count": 0
+    },
+    "s4_conditional": {
+      "run_count": 0
+    },
+    "selection_bias_disclosure": "Conditional resource efficiency over jointly successful tasks excludes failed attempts and must not be interpreted independently of repair success rates."
+  },
+  "verified_performance_outcomes": []
+}

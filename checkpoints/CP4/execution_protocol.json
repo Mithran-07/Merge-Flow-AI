@@ -1,0 +1,51 @@
+{
+  "checkpoint": "CP4",
+  "execution_backend": "hardened_trusted_evaluator",
+  "policy": {
+    "container_image": "python@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34",
+    "network_disabled": true,
+    "read_only_root_fs": true,
+    "drop_all_capabilities": true,
+    "no_new_privileges": true,
+    "non_root_user": "65534:65534",
+    "cpu_limit": "1.0",
+    "memory_limit": "256m",
+    "pids_limit": 64,
+    "tmpfs_size": "64m",
+    "timeout_seconds": 15.0,
+    "max_output_bytes": 65536,
+    "max_patch_bytes": 32768,
+    "max_changed_files": 4,
+    "max_changed_lines": 200,
+    "allow_host_fallback": false,
+    "allowed_env_vars": [
+      "PYTHONUNBUFFERED",
+      "PYTHONDONTWRITEBYTECODE",
+      "PYTHONHASHSEED"
+    ]
+  },
+  "ipc_protocol_version": "cp4-exec-proto-v1",
+  "ipc_limits": {
+    "max_message_bytes": 65536,
+    "max_total_bytes": 2097152,
+    "max_requests": 512,
+    "max_resource_requests": 256,
+    "per_operation_timeout_seconds": 10.0,
+    "overall_deadline_seconds": 30.0,
+    "max_stderr_bytes": 65536,
+    "max_nesting_depth": 12
+  },
+  "broker_convention_id": "cp4-broker-query-count-v1",
+  "broker_limits": {
+    "max_sql_bytes": 8192,
+    "max_params": 64,
+    "max_executemany_rows": 256,
+    "max_result_rows": 500,
+    "max_result_bytes": 65536,
+    "max_resource_requests": 256,
+    "query_timeout_seconds": 5.0
+  },
+  "receipt_schema_version": "cp4-verification-receipt-v1",
+  "legacy_cp3_compatibility_flag": "--execution-backend legacy-cp3",
+  "protocol_sha256": "50aa6719f82783d87bfc55544df66f75ca090132d509a8c4c79586714e2330d9"
+}

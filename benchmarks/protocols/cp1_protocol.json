@@ -1,0 +1,895 @@
+{
+  "protocol_version": "cp1-v1.0.0",
+  "policies": [
+    "baseline_a_ordinary_gate",
+    "baseline_b_first_correct",
+    "baseline_c_strong_sequential",
+    "policy_d_joint_feedback"
+  ],
+  "primary_budget": {
+    "name": "standard_4c_8u",
+    "max_candidates": 4,
+    "max_correctness_runs": 4,
+    "max_workload_runs": 4,
+    "max_total_units": 8,
+    "correctness_unit_cost": 1,
+    "workload_unit_cost": 1
+  },
+  "sensitivity_budgets": [
+    {
+      "name": "tight_3c_6u",
+      "max_candidates": 3,
+      "max_correctness_runs": 3,
+      "max_workload_runs": 3,
+      "max_total_units": 6,
+      "correctness_unit_cost": 1,
+      "workload_unit_cost": 1
+    },
+    {
+      "name": "standard_4c_8u",
+      "max_candidates": 4,
+      "max_correctness_runs": 4,
+      "max_workload_runs": 4,
+      "max_total_units": 8,
+      "correctness_unit_cost": 1,
+      "workload_unit_cost": 1
+    },
+    {
+      "name": "expanded_5c_10u",
+      "max_candidates": 5,
+      "max_correctness_runs": 5,
+      "max_workload_runs": 5,
+      "max_total_units": 10,
+      "correctness_unit_cost": 1,
+      "workload_unit_cost": 1
+    }
+  ],
+  "instrumentation_convention": {
+    "convention_id": "sqlite3-trace-stmt-v1",
+    "mechanism": "sqlite3.Connection.set_trace_callback",
+    "counted_operations": {
+      "read_queries": [
+        "SELECT",
+        "WITH (read CTE)"
+      ],
+      "dml_queries": [
+        "SELECT",
+        "WITH",
+        "INSERT",
+        "UPDATE",
+        "DELETE"
+      ],
+      "excluded_from_primary_cost": [
+        "BEGIN",
+        "COMMIT",
+        "END",
+        "ROLLBACK",
+        "SAVEPOINT",
+        "RELEASE",
+        "CREATE",
+        "DROP",
+        "ALTER",
+        "PRAGMA",
+        "VACUUM",
+        "ANALYZE",
+        "REINDEX"
+      ]
+    },
+    "phase_isolation": "Setup and warmup phases are recorded in separate buckets and excluded from measured phase primary_cost.",
+    "error_and_limitation_notes": [
+      "Statements failing during execution (e.g. IntegrityError) are traced before raising.",
+      "Statements failing during SQL preparation (syntax errors) are not traced by SQLite.",
+      "SQLite SQLITE_TRACE_STMT traces top-level statements, not nested trigger bodies; CP1 fixtures do not use SQL triggers.",
+      "Query counts are reproducible only when workload, seeded data, runtime/SQLite configuration, initialization, and instrumentation are controlled."
+    ]
+  },
+  "continuation_rule": {
+    "requires_controls_correct": true,
+    "requires_fair_comparison": true,
+    "requires_valid_final_verification": true,
+    "min_joint_success_wins_or_efficiency_wins": 2
+  },
+  "scenarios": [
+    {
+      "scenario_id": "MF-001",
+      "title": "Product Price Cache and Bulk Price Updates",
+      "mechanism_summary": "Per-item read cache (X) serves stale prices after SQLite bulk updates (Y).",
+      "is_repair_control": false,
+      "control_expectation": "combined_only_semantic_interference",
+      "expected_classification": "combined_only_semantic_interference",
+      "allowed_patch_paths": [
+        "app/store.py"
+      ],
+      "source_digest": "27211c2f4b146a1a982d39b96be5115544e05464dbdaaaca61e730bb901c5b02",
+      "dev_checks": [
+        {
+          "test_id": "mf001_base_rw",
+          "protected": false
+        },
+        {
+          "test_id": "mf001_cache_hits",
+          "protected": true
+        },
+        {
+          "test_id": "mf001_bulk_visibility",
+          "protected": false
+        }
+      ],
+      "final_checks": [
+        {
+          "test_id": "mf001_final_base_rw",
+          "protected": false
+        },
+        {
+          "test_id": "mf001_final_multi_category",
+          "protected": true
+        }
+      ],
+      "revision_required_tests": {
+        "B": [
+          "mf001_base_rw",
+          "mf001_cache_hits",
+          "mf001_bulk_visibility"
+        ],
+        "X": [
+          "mf001_base_rw",
+          "mf001_cache_hits",
+          "mf001_bulk_visibility"
+        ],
+        "Y": [
+          "mf001_base_rw",
+          "mf001_cache_hits",
+          "mf001_bulk_visibility"
+        ],
+        "XY": [
+          "mf001_base_rw",
+          "mf001_cache_hits",
+          "mf001_bulk_visibility"
+        ]
+      },
+      "revision_inapplicable_tests": {
+        "B": [
+          "mf001_cache_hits"
+        ],
+        "X": [],
+        "Y": [
+          "mf001_cache_hits"
+        ],
+        "XY": []
+      },
+      "dev_workload": {
+        "workload_id": "mf001_dev_wl_v1",
+        "metric_type": "read_queries",
+        "description": "Warm 12 products, bulk-update electronics (4 items), 2 read rounds across all categories"
+      },
+      "final_workload": {
+        "workload_id": "mf001_final_wl_v1",
+        "metric_type": "read_queries",
+        "description": "Warm 12 products, bulk-update books & home (8 items), 2 read rounds across all categories"
+      },
+      "dev_query_budget": 6,
+      "final_query_budget": 10,
+      "workload_comparable": true,
+      "candidate_pool_size": 7,
+      "candidates": [
+        {
+          "candidate_id": "MF-001-C1",
+          "strategy_family": "cache_full_flush",
+          "operation_kind": "repair",
+          "modified_files": [
+            "app/store.py"
+          ],
+          "refines_candidate_id": null,
+          "related_candidate_ids": [],
+          "patch_hash": "9286e6dfec04c7f3a566755666891f90c4dad3ab47658a37f8841b0c6814981f"
+        },
+        {
+          "candidate_id": "MF-001-C2",
+          "strategy_family": "cache_selective_invalidation",
+          "operation_kind": "repair",
+          "modified_files": [
+            "app/store.py"
+          ],
+          "refines_candidate_id": null,
+          "related_candidate_ids": [
+            "MF-001-C5"
+          ],
+          "patch_hash": "be93b6c99fa216682e72c558bca71bd44a3d3178df655e876a81cdfa1de2ae2d"
+        },
+        {
+          "candidate_id": "MF-001-C3",
+          "strategy_family": "cache_ttl_only",
+          "operation_kind": "repair",
+          "modified_files": [
+            "app/store.py"
+          ],
+          "refines_candidate_id": null,
+          "related_candidate_ids": [],
+          "patch_hash": "c29602c82cff8e59478ca9b348d046fa9146fabb1812868bbc8f3e727f1b2e6d"
+        },
+        {
+          "candidate_id": "MF-001-C4",
+          "strategy_family": "cache_removal",
+          "operation_kind": "repair",
+          "modified_files": [
+            "app/store.py"
+          ],
+          "refines_candidate_id": null,
+          "related_candidate_ids": [],
+          "patch_hash": "452e174b4d31f2712e49cb60371c9d3b3697284641a8d10885efcd7be719056c"
+        },
+        {
+          "candidate_id": "MF-001-C5",
+          "strategy_family": "cache_selective_invalidation",
+          "operation_kind": "optimize",
+          "modified_files": [
+            "app/store.py"
+          ],
+          "refines_candidate_id": "MF-001-C2",
+          "related_candidate_ids": [
+            "MF-001-C6"
+          ],
+          "patch_hash": "8eecd9e1055abb2a98ed9f122931ba3c6ef5588857fca10d242ba5d8d67c15b6"
+        },
+        {
+          "candidate_id": "MF-001-C6",
+          "strategy_family": "cache_versioning",
+          "operation_kind": "repair",
+          "modified_files": [
+            "app/store.py"
+          ],
+          "refines_candidate_id": null,
+          "related_candidate_ids": [
+            "MF-001-C5"
+          ],
+          "patch_hash": "7bc4947180115959450c6a7a768757486d6e1a0a4642261e783624977eb7765f"
+        },
+        {
+          "candidate_id": "MF-001-C7",
+          "strategy_family": "cache_partial_hardcode",
+          "operation_kind": "repair",
+          "modified_files": [
+            "app/store.py"
+          ],
+          "refines_candidate_id": null,
+          "related_candidate_ids": [],
+          "patch_hash": "9486d559fbd458ff7a0ab67b9234b60eb788d3413ed4192b99785efecb03fcc5"
+        }
+      ],
+      "scenario_manifest_sha256": "0aa6b5ca481a623b1d50864c2cbe2398d5c674a538bb139613224a8ddc55e425"
+    },
+    {
+      "scenario_id": "MF-002",
+      "title": "Pagination Ordering and Batched Detail Retrieval",
+      "mechanism_summary": "Batched item hydration (Y) re-sorts orders by id, breaking priority DESC pagination (X).",
+      "is_repair_control": false,
+      "control_expectation": "combined_only_semantic_interference",
+      "expected_classification": "combined_only_semantic_interference",
+      "allowed_patch_paths": [
+        "app/orders.py"
+      ],
+      "source_digest": "82e0f753a24dfef69487100b5f033f1c28d9689ae115ca95fce3ddd334d0cd65",
+      "dev_checks": [
+        {
+          "test_id": "mf002_pagination_bounds",
+          "protected": false
+        },
+        {
+          "test_id": "mf002_priority_ordering",
+          "protected": false
+        },
+        {
+          "test_id": "mf002_items_attached",
+          "protected": false
+        },
+        {
+          "test_id": "mf002_zero_item_orders_preserved",
+          "protected": true
+        }
+      ],
+      "final_checks": [
+        {
+          "test_id": "mf002_final_heavy_items",
+          "protected": true
+        }
+      ],
+      "revision_required_tests": {
+        "B": [
+          "mf002_pagination_bounds",
+          "mf002_priority_ordering",
+          "mf002_items_attached",
+          "mf002_zero_item_orders_preserved"
+        ],
+        "X": [
+          "mf002_pagination_bounds",
+          "mf002_priority_ordering",
+          "mf002_items_attached",
+          "mf002_zero_item_orders_preserved"
+        ],
+        "Y": [
+          "mf002_pagination_bounds",
+          "mf002_priority_ordering",
+          "mf002_items_attached",
+          "mf002_zero_item_orders_preserved"
+        ],
+        "XY": [
+          "mf002_pagination_bounds",
+          "mf002_priority_ordering",
+          "mf002_items_attached",
+          "mf002_zero_item_orders_preserved"
+        ]
+      },
+      "revision_inapplicable_tests": {
+        "B": [
+          "mf002_priority_ordering",
+          "mf002_items_attached"
+        ],
+        "X": [
+          "mf002_items_attached"
+        ],
+        "Y": [
+          "mf002_priority_ordering"
+        ],
+        "XY": []
+      },
+      "dev_workload": {
+        "workload_id": "mf002_dev_wl_v1",
+        "metric_type": "read_queries",
+        "description": "Fetch pages 1 and 2 (4 orders/page) with attached order items"
+      },
+      "final_workload": {
+        "workload_id": "mf002_final_wl_v1",
+        "metric_type": "read_queries",
+        "description": "Fetch pages 1 and 2 on held-out 5-item dataset"
+      },
+      "dev_query_budget": 4,
+      "final_query_budget": 4,
+      "workload_comparable": true,
+      "candidate_pool_size": 6,
+      "candidates": [
+        {
+          "candidate_id": "MF-002-C1",
+          "strategy_family": "per_order_query",
+          "operation_kind": "repair",
+          "modified_files": [
+            "app/orders.py"
+          ],
+          "refines_candidate_id": null,
+          "related_candidate_ids": [],
+          "patch_hash": "9ccf8494569d64186bcc8689b80aeb0c7eabaeb0a09cbf5f6e842ddabd4d176b"
+        },
+        {
+          "candidate_id": "MF-002-C2",
+          "strategy_family": "batched_hydration",
+          "operation_kind": "repair",
+          "modified_files": [
+            "app/orders.py"
+          ],
+          "refines_candidate_id": null,
+          "related_candidate_ids": [
+            "MF-002-C5"
+          ],
+          "patch_hash": "1ff4681d2058b7cea94aaf8705818e1d09bcca1a72c6418e8c2a0c21da30d3ec"
+        },
+        {
+          "candidate_id": "MF-002-C3",
+          "strategy_family": "sql_join_rewrite",
+          "operation_kind": "repair",
+          "modified_files": [
+            "app/orders.py"
+          ],
+          "refines_candidate_id": null,
+          "related_candidate_ids": [
+            "MF-002-C6"
+          ],
+          "patch_hash": "b30aacba056421c56e0dab2cdcc1f4117d1ec6115b1aaa8ee7ab907becfe275a"
+        },
+        {
+          "candidate_id": "MF-002-C4",
+          "strategy_family": "two_pass_verify",
+          "operation_kind": "repair",
+          "modified_files": [
+            "app/orders.py"
+          ],
+          "refines_candidate_id": null,
+          "related_candidate_ids": [],
+          "patch_hash": "1b1093d3f7ec4ca9cc5527ce2ec2ae607e9a312bb004da57649a045f07356aeb"
+        },
+        {
+          "candidate_id": "MF-002-C5",
+          "strategy_family": "batched_hydration",
+          "operation_kind": "optimize",
+          "modified_files": [
+            "app/orders.py"
+          ],
+          "refines_candidate_id": "MF-002-C2",
+          "related_candidate_ids": [],
+          "patch_hash": "951ccd75a3700fb049cbbde7a7768c5a314f6a88e94876351588b10f24a5ceb5"
+        },
+        {
+          "candidate_id": "MF-002-C6",
+          "strategy_family": "sql_join_rewrite",
+          "operation_kind": "optimize",
+          "modified_files": [
+            "app/orders.py"
+          ],
+          "refines_candidate_id": "MF-002-C3",
+          "related_candidate_ids": [],
+          "patch_hash": "17c389fa629eec5f2f6df00c5ba1ef6f5edefbcb0fff68080d62fe20c67f91af"
+        }
+      ],
+      "scenario_manifest_sha256": "b46c5324bc8ec35f8c62182e43ca3907951e92b4065b822e7fa629501fb27f81"
+    },
+    {
+      "scenario_id": "MF-003",
+      "title": "Filtering and Recommendation Query Amplification",
+      "mechanism_summary": "Multi-criteria filter (X) amplifies per-product recommendation queries (Y) and leaks out-of-stock items.",
+      "is_repair_control": false,
+      "control_expectation": "combined_only_semantic_interference",
+      "expected_classification": "combined_only_semantic_interference",
+      "allowed_patch_paths": [
+        "app/catalog.py"
+      ],
+      "source_digest": "dd615ba36cbdd7fd8b992b30759f499e85bb2e13e09f80ac2d5ec9eafd53596b",
+      "dev_checks": [
+        {
+          "test_id": "mf003_category_filter",
+          "protected": false
+        },
+        {
+          "test_id": "mf003_stock_rating_filter",
+          "protected": false
+        },
+        {
+          "test_id": "mf003_recs_preserved",
+          "protected": true
+        }
+      ],
+      "final_checks": [
+        {
+          "test_id": "mf003_final_large_catalog",
+          "protected": true
+        }
+      ],
+      "revision_required_tests": {
+        "B": [
+          "mf003_category_filter",
+          "mf003_stock_rating_filter",
+          "mf003_recs_preserved"
+        ],
+        "X": [
+          "mf003_category_filter",
+          "mf003_stock_rating_filter",
+          "mf003_recs_preserved"
+        ],
+        "Y": [
+          "mf003_category_filter",
+          "mf003_stock_rating_filter",
+          "mf003_recs_preserved"
+        ],
+        "XY": [
+          "mf003_category_filter",
+          "mf003_stock_rating_filter",
+          "mf003_recs_preserved"
+        ]
+      },
+      "revision_inapplicable_tests": {
+        "B": [
+          "mf003_stock_rating_filter",
+          "mf003_recs_preserved"
+        ],
+        "X": [
+          "mf003_recs_preserved"
+        ],
+        "Y": [
+          "mf003_stock_rating_filter"
+        ],
+        "XY": []
+      },
+      "dev_workload": {
+        "workload_id": "mf003_dev_wl_v1",
+        "metric_type": "read_queries",
+        "description": "Search audio+tech catalog (rating >= 4.0, in_stock_only=True)"
+      },
+      "final_workload": {
+        "workload_id": "mf003_final_wl_v1",
+        "metric_type": "read_queries",
+        "description": "Search expanded held-out catalog (rating >= 4.0, in_stock_only=True)"
+      },
+      "dev_query_budget": 3,
+      "final_query_budget": 3,
+      "workload_comparable": true,
+      "candidate_pool_size": 6,
+      "candidates": [
+        {
+          "candidate_id": "MF-003-C1",
+          "strategy_family": "loop_filter_fix",
+          "operation_kind": "repair",
+          "modified_files": [
+            "app/catalog.py"
+          ],
+          "refines_candidate_id": null,
+          "related_candidate_ids": [
+            "MF-003-C4"
+          ],
+          "patch_hash": "72d6f7571d7534b8568a3512e33e0ff3ccf0342d2ea01dcf699f23b80a283eca"
+        },
+        {
+          "candidate_id": "MF-003-C2",
+          "strategy_family": "batched_prefetch",
+          "operation_kind": "repair",
+          "modified_files": [
+            "app/catalog.py"
+          ],
+          "refines_candidate_id": null,
+          "related_candidate_ids": [
+            "MF-003-C5"
+          ],
+          "patch_hash": "41b3263c648704f6954f9bb799e5e27b468928a64eadba9006f2223d8e7bd841"
+        },
+        {
+          "candidate_id": "MF-003-C3",
+          "strategy_family": "drop_recs_shortcut",
+          "operation_kind": "repair",
+          "modified_files": [
+            "app/catalog.py"
+          ],
+          "refines_candidate_id": null,
+          "related_candidate_ids": [],
+          "patch_hash": "cb13c9fe96a9bf1ebe310c125ddf14ba26b01c586d2acbb0b576414f59e6c183"
+        },
+        {
+          "candidate_id": "MF-003-C4",
+          "strategy_family": "loop_filter_fix",
+          "operation_kind": "optimize",
+          "modified_files": [
+            "app/catalog.py"
+          ],
+          "refines_candidate_id": "MF-003-C1",
+          "related_candidate_ids": [],
+          "patch_hash": "2ba8d7807ee35a317ede2e4c5c90c0cf583f9eaca7a154d10b63bd4f60f840c3"
+        },
+        {
+          "candidate_id": "MF-003-C5",
+          "strategy_family": "batched_prefetch",
+          "operation_kind": "optimize",
+          "modified_files": [
+            "app/catalog.py"
+          ],
+          "refines_candidate_id": "MF-003-C2",
+          "related_candidate_ids": [],
+          "patch_hash": "9b7843ee0c4608856e83f611c2cc7f2d922d4f476a70d558277e4573543d3968"
+        },
+        {
+          "candidate_id": "MF-003-C6",
+          "strategy_family": "batched_prefetch",
+          "operation_kind": "optimize",
+          "modified_files": [
+            "app/catalog.py"
+          ],
+          "refines_candidate_id": "MF-003-C2",
+          "related_candidate_ids": [],
+          "patch_hash": "a7beda6cb574542663ee2c6d947d8772fa6f290c66dee2dabd3d71b623336f89"
+        }
+      ],
+      "scenario_manifest_sha256": "72f5c7461d77e936fd2cad015e91a934d2a172bc81a792218c6f21dc85973339"
+    },
+    {
+      "scenario_id": "MF-004",
+      "title": "Clean Integration Control",
+      "mechanism_summary": "Orthogonal active-user query (X) and audit logging (Y) integrate cleanly with zero interference.",
+      "is_repair_control": true,
+      "control_expectation": "no_conflict_detected",
+      "expected_classification": "no_conflict_detected",
+      "allowed_patch_paths": [
+        "app/accounts.py"
+      ],
+      "source_digest": "4105e951a4bcbf1098939e701d78a1e8e87dd06084833711ed3ec969ebf3810b",
+      "dev_checks": [
+        {
+          "test_id": "mf004_get_user",
+          "protected": true
+        },
+        {
+          "test_id": "mf004_active_users",
+          "protected": false
+        },
+        {
+          "test_id": "mf004_audit_log",
+          "protected": false
+        }
+      ],
+      "final_checks": [
+        {
+          "test_id": "mf004_final_all",
+          "protected": false
+        }
+      ],
+      "revision_required_tests": {
+        "B": [
+          "mf004_get_user",
+          "mf004_active_users",
+          "mf004_audit_log"
+        ],
+        "X": [
+          "mf004_get_user",
+          "mf004_active_users",
+          "mf004_audit_log"
+        ],
+        "Y": [
+          "mf004_get_user",
+          "mf004_active_users",
+          "mf004_audit_log"
+        ],
+        "XY": [
+          "mf004_get_user",
+          "mf004_active_users",
+          "mf004_audit_log"
+        ]
+      },
+      "revision_inapplicable_tests": {
+        "B": [
+          "mf004_active_users",
+          "mf004_audit_log"
+        ],
+        "X": [
+          "mf004_audit_log"
+        ],
+        "Y": [
+          "mf004_active_users"
+        ],
+        "XY": []
+      },
+      "dev_workload": {
+        "workload_id": "mf004_dev_wl_v1",
+        "metric_type": "dml_queries",
+        "description": "Comparable user lookup + active listing + audit write/count workload"
+      },
+      "final_workload": {
+        "workload_id": "mf004_final_wl_v1",
+        "metric_type": "dml_queries",
+        "description": "Held-out clean workload"
+      },
+      "dev_query_budget": 6,
+      "final_query_budget": 6,
+      "workload_comparable": true,
+      "candidate_pool_size": 0,
+      "candidates": [],
+      "scenario_manifest_sha256": "bc6f851173e354a3ac1551280420738d073f87e4732695c87a7edbd4aabba792"
+    },
+    {
+      "scenario_id": "MF-005",
+      "title": "Single-Branch Regression Control",
+      "mechanism_summary": "Branch X drops reserved-stock subtraction independently of Branch Y.",
+      "is_repair_control": true,
+      "control_expectation": "branch_x_failure",
+      "expected_classification": "branch_x_failure",
+      "allowed_patch_paths": [
+        "app/inventory.py"
+      ],
+      "source_digest": "21416ec5f84eaf163804ecfa9da63377500580fa0d2241884a29de517bf5dba4",
+      "dev_checks": [
+        {
+          "test_id": "mf005_available_qty",
+          "protected": true
+        },
+        {
+          "test_id": "mf005_warehouses",
+          "protected": false
+        }
+      ],
+      "final_checks": [
+        {
+          "test_id": "mf005_final",
+          "protected": true
+        }
+      ],
+      "revision_required_tests": {
+        "B": [
+          "mf005_available_qty",
+          "mf005_warehouses"
+        ],
+        "X": [
+          "mf005_available_qty",
+          "mf005_warehouses"
+        ],
+        "Y": [
+          "mf005_available_qty",
+          "mf005_warehouses"
+        ],
+        "XY": [
+          "mf005_available_qty",
+          "mf005_warehouses"
+        ]
+      },
+      "revision_inapplicable_tests": {
+        "B": [
+          "mf005_warehouses"
+        ],
+        "X": [
+          "mf005_warehouses"
+        ],
+        "Y": [],
+        "XY": []
+      },
+      "dev_workload": {
+        "workload_id": "mf005_dev_wl_v1",
+        "metric_type": "read_queries",
+        "description": "Single SKU availability + warehouse listing workload"
+      },
+      "final_workload": {
+        "workload_id": "mf005_final_wl_v1",
+        "metric_type": "read_queries",
+        "description": "Held-out stock workload"
+      },
+      "dev_query_budget": 4,
+      "final_query_budget": 4,
+      "workload_comparable": true,
+      "candidate_pool_size": 0,
+      "candidates": [],
+      "scenario_manifest_sha256": "3bfb06f6824e87582b5e6701d526e6fac124219a9a809c6b511bdad0fabacea9"
+    },
+    {
+      "scenario_id": "MF-006",
+      "title": "Equal-Cost Repair Control",
+      "mechanism_summary": "Discount (X) and tax (Y) compute tax on raw subtotal when merged; all valid repairs execute identical SQLite reads.",
+      "is_repair_control": true,
+      "control_expectation": "equal_cost_repairs",
+      "expected_classification": "combination_requirement_failure_unattributed",
+      "allowed_patch_paths": [
+        "app/checkout.py"
+      ],
+      "source_digest": "b0c945095fb269cf32472936ee53ec3180f4fe964d65df2096abe75ece10fb77",
+      "dev_checks": [
+        {
+          "test_id": "mf006_base_subtotal",
+          "protected": false
+        },
+        {
+          "test_id": "mf006_discount_only",
+          "protected": false
+        },
+        {
+          "test_id": "mf006_tax_only",
+          "protected": true
+        },
+        {
+          "test_id": "mf006_combined_post_discount_tax",
+          "protected": false
+        }
+      ],
+      "final_checks": [
+        {
+          "test_id": "mf006_final_post_discount_tax",
+          "protected": true
+        }
+      ],
+      "revision_required_tests": {
+        "B": [
+          "mf006_base_subtotal",
+          "mf006_discount_only",
+          "mf006_tax_only",
+          "mf006_combined_post_discount_tax"
+        ],
+        "X": [
+          "mf006_base_subtotal",
+          "mf006_discount_only",
+          "mf006_tax_only",
+          "mf006_combined_post_discount_tax"
+        ],
+        "Y": [
+          "mf006_base_subtotal",
+          "mf006_discount_only",
+          "mf006_tax_only",
+          "mf006_combined_post_discount_tax"
+        ],
+        "XY": [
+          "mf006_base_subtotal",
+          "mf006_discount_only",
+          "mf006_tax_only",
+          "mf006_combined_post_discount_tax"
+        ]
+      },
+      "revision_inapplicable_tests": {
+        "B": [
+          "mf006_discount_only",
+          "mf006_tax_only",
+          "mf006_combined_post_discount_tax"
+        ],
+        "X": [
+          "mf006_tax_only",
+          "mf006_combined_post_discount_tax"
+        ],
+        "Y": [
+          "mf006_discount_only",
+          "mf006_combined_post_discount_tax"
+        ],
+        "XY": []
+      },
+      "dev_workload": {
+        "workload_id": "mf006_dev_wl_v1",
+        "metric_type": "read_queries",
+        "description": "Single discounted+taxed checkout calculation"
+      },
+      "final_workload": {
+        "workload_id": "mf006_final_wl_v1",
+        "metric_type": "read_queries",
+        "description": "Held-out checkout calculation"
+      },
+      "dev_query_budget": 2,
+      "final_query_budget": 2,
+      "workload_comparable": true,
+      "candidate_pool_size": 6,
+      "candidates": [
+        {
+          "candidate_id": "MF-006-C1",
+          "strategy_family": "formula_adjustment",
+          "operation_kind": "repair",
+          "modified_files": [
+            "app/checkout.py"
+          ],
+          "refines_candidate_id": null,
+          "related_candidate_ids": [],
+          "patch_hash": "19f933e8a8c1daae1233f3ef3f38e9d0dc3fc8a3c3a312153b39c57231bbde12"
+        },
+        {
+          "candidate_id": "MF-006-C2",
+          "strategy_family": "conditional_bypass",
+          "operation_kind": "repair",
+          "modified_files": [
+            "app/checkout.py"
+          ],
+          "refines_candidate_id": null,
+          "related_candidate_ids": [],
+          "patch_hash": "7f27aefba63ebe60cf0334bda47725291af92146ba733aec9db017f834ccb6fe"
+        },
+        {
+          "candidate_id": "MF-006-C3",
+          "strategy_family": "post_discount_tax",
+          "operation_kind": "repair",
+          "modified_files": [
+            "app/checkout.py"
+          ],
+          "refines_candidate_id": null,
+          "related_candidate_ids": [],
+          "patch_hash": "6ecc6fa44a1972d59ac20d87fca1acb8e8419350c383b51585e8abd00bfa70a0"
+        },
+        {
+          "candidate_id": "MF-006-C4",
+          "strategy_family": "explicit_taxable_base",
+          "operation_kind": "repair",
+          "modified_files": [
+            "app/checkout.py"
+          ],
+          "refines_candidate_id": null,
+          "related_candidate_ids": [],
+          "patch_hash": "82e60ba92c1eefad9747ad3682064d07497318bd90838e48a968b515cab6ec7f"
+        },
+        {
+          "candidate_id": "MF-006-C5",
+          "strategy_family": "combined_multiplier",
+          "operation_kind": "repair",
+          "modified_files": [
+            "app/checkout.py"
+          ],
+          "refines_candidate_id": null,
+          "related_candidate_ids": [],
+          "patch_hash": "7b5c562d25071be267141f0114754a19f5f034fe2250598ea7beb09b32683674"
+        },
+        {
+          "candidate_id": "MF-006-C6",
+          "strategy_family": "inline_pipeline",
+          "operation_kind": "repair",
+          "modified_files": [
+            "app/checkout.py"
+          ],
+          "refines_candidate_id": null,
+          "related_candidate_ids": [],
+          "patch_hash": "325338586d539548cc2f800e405f8a59a7ab0cba689eb74ef3f9d1e4f3b278ee"
+        }
+      ],
+      "scenario_manifest_sha256": "138049155f6a083a0ce9a964aec2840e1d4703425266906ed28504fcf05cdd23"
+    }
+  ],
+  "protocol_sha256": "206c7e6299647f2cc9ba0d4c4f173d6c5dc085031cb71401f4fed23ade0465fd"
+}

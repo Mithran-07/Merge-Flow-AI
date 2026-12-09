@@ -1,0 +1,48 @@
+{
+  "author_exposure_note": "Calibration task authored for runtime-agent parameter calibration.",
+  "authorized_production_paths": [
+    "app/ledger.py"
+  ],
+  "dataset_split": "calibration",
+  "development_check_identity": [
+    "mf007_base_transfer",
+    "mf007_fee_audit",
+    "mf007_atomic_rollback",
+    "mf007_account_summary"
+  ],
+  "development_resource_budget": 4,
+  "development_workload_identity": "mf007_dev_wl_v1",
+  "development_workload_metric": "read_queries",
+  "difficulty_label": "medium",
+  "execution_adapter": "adapter_mf007_ledger",
+  "is_negative_control": false,
+  "is_repair_eligible": true,
+  "known_limitations": [
+    "Single-connection SQLite transaction boundary without concurrency."
+  ],
+  "measurement_convention": "cp4-broker-query-count-v1",
+  "mechanism_summary": "Branch X adds fee logging with a premature commit inside debit_sender; Branch Y adds transactional batch rollback and an N+1 account summary loop.",
+  "protected_final_resource_budget_identity": "protected-final-budget:7a24d08959fbd221",
+  "protected_final_spec_identity": "protected-final-spec:05c497b3c6bc5eb4",
+  "protected_final_workload_identity": "mf007_final_wl_v1",
+  "revisions": {
+    "base": "1da2f76b6993ee2647d8c64f6e341557455f7e56",
+    "branch_x": "5ea8be18fb86cb1bdabf6f76f39d565674813466",
+    "branch_y": "73ffa0f343a135d81a9bf6cb7b11e038b3f7a095",
+    "merged": "00705f5facab2a45fda2af3df08f5da39c68da73"
+  },
+  "scenario_classification": "COMBINED_SEMANTIC_AND_PERFORMANCE_INTERFERENCE",
+  "supported_execution_backends": [
+    "hardened-docker"
+  ],
+  "task_family": "transaction_atomic_transfer",
+  "task_id": "MF-007",
+  "task_version": "1.0.0",
+  "title": "Atomic Batch Transfer and Ledger Summary",
+  "visible_feature_requirements": [
+    "mf007_base_transfer: Basic transfer updates balances",
+    "mf007_fee_audit: Transfer records 25-cent fee log",
+    "mf007_atomic_rollback: Failed batch rolls back debits and transfer logs",
+    "mf007_account_summary: Summary reports balances and transfer_count"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": "cp7-frontend-packaging-v1",
+  "package_version": "0.1.0-rc.1",
+  "node_version": "v24.22.1",
+  "npm_ci_passed": true,
+  "lint_passed": true,
+  "typecheck_passed": true,
+  "vitest_passed": 6,
+  "route_lazy_splitting_enabled": true,
+  "js_chunks_count": 17,
+  "js_total_bytes": 894757,
+  "largest_js_chunk": {
+    "name": "index-CV9ywz9U.js",
+    "bytes": 629242
+  },
+  "css_total_bytes": 82981,
+  "font_assets_count": 83,
+  "unintended_font_or_localhost_urls": []
+}

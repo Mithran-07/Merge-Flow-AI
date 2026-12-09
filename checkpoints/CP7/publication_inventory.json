@@ -1,0 +1,199 @@
+{
+  "schema_version": "cp7-publication-inventory-v1",
+  "note": "Local classification inventory only; zero git add or push performed.",
+  "protected_benchmark_module_conflict": "src/mergeflow/bench/{protected_specs,tasks_extra}.py and src/mergeflow/pilot/scenarios.py store final grading assertions and reference patches inside the installable package so host TrustedEvaluator works cleanly; stripping them without a separate sealed package would break CLI validation.",
+  "entries": [
+    {
+      "path": ".env.example",
+      "kind": "file",
+      "size_bytes": 570,
+      "classification": "PROPOSED_PUBLIC",
+      "rationale": "Clean project source, documentation, sanitized task specs, tests, CI, or lockfiles.",
+      "license_note": "PENDING_DEVELOPER_DECISION"
+    },
+    {
+      "path": ".github",
+      "kind": "dir",
+      "size_bytes": 2550,
+      "classification": "PROPOSED_PUBLIC",
+      "rationale": "Clean project source, documentation, sanitized task specs, tests, CI, or lockfiles.",
+      "license_note": "PENDING_DEVELOPER_DECISION"
+    },
+    {
+      "path": ".gitignore",
+      "kind": "file",
+      "size_bytes": 1065,
+      "classification": "PROPOSED_PUBLIC",
+      "rationale": "Clean project source, documentation, sanitized task specs, tests, CI, or lockfiles.",
+      "license_note": "PENDING_DEVELOPER_DECISION"
+    },
+    {
+      "path": ".mergeflow_studio",
+      "kind": "dir",
+      "size_bytes": 1179955,
+      "classification": "GENERATED_EXCLUDED",
+      "rationale": "Local runtime/build cache excluded via .gitignore.",
+      "license_note": "N/A"
+    },
+    {
+      "path": ".pytest_cache",
+      "kind": "dir",
+      "size_bytes": 17720,
+      "classification": "GENERATED_EXCLUDED",
+      "rationale": "Local runtime/build cache excluded via .gitignore.",
+      "license_note": "N/A"
+    },
+    {
+      "path": ".ruff_cache",
+      "kind": "dir",
+      "size_bytes": 15782,
+      "classification": "GENERATED_EXCLUDED",
+      "rationale": "Local runtime/build cache excluded via .gitignore.",
+      "license_note": "N/A"
+    },
+    {
+      "path": ".venv",
+      "kind": "dir",
+      "size_bytes": 81735463,
+      "classification": "GENERATED_EXCLUDED",
+      "rationale": "Local runtime/build cache excluded via .gitignore.",
+      "license_note": "N/A"
+    },
+    {
+      "path": "AGENTS.md",
+      "kind": "file",
+      "size_bytes": 5803,
+      "classification": "PROPOSED_PUBLIC",
+      "rationale": "Clean project source, documentation, sanitized task specs, tests, CI, or lockfiles.",
+      "license_note": "PENDING_DEVELOPER_DECISION"
+    },
+    {
+      "path": "README.md",
+      "kind": "file",
+      "size_bytes": 10133,
+      "classification": "PROPOSED_PUBLIC",
+      "rationale": "Clean project source, documentation, sanitized task specs, tests, CI, or lockfiles.",
+      "license_note": "PENDING_DEVELOPER_DECISION"
+    },
+    {
+      "path": "apps",
+      "kind": "dir",
+      "size_bytes": 221309216,
+      "classification": "PROPOSED_PUBLIC",
+      "rationale": "Clean project source, documentation, sanitized task specs, tests, CI, or lockfiles.",
+      "license_note": "PENDING_DEVELOPER_DECISION"
+    },
+    {
+      "path": "benchmarks",
+      "kind": "dir",
+      "size_bytes": 100352,
+      "classification": "PROPOSED_PUBLIC",
+      "rationale": "Clean project source, documentation, sanitized task specs, tests, CI, or lockfiles.",
+      "license_note": "PENDING_DEVELOPER_DECISION"
+    },
+    {
+      "path": "build",
+      "kind": "dir",
+      "size_bytes": 2046079,
+      "classification": "GENERATED_EXCLUDED",
+      "rationale": "Local runtime/build cache excluded via .gitignore.",
+      "license_note": "N/A"
+    },
+    {
+      "path": "checkpoints",
+      "kind": "dir",
+      "size_bytes": 18037621,
+      "classification": "DEVELOPER_APPROVAL_REQUIRED",
+      "rationale": "Historical CP0\u2013CP7 empirical logs, receipts, runs, and screenshots; review sensitivity before public git push.",
+      "license_note": "Original project data"
+    },
+    {
+      "path": "dist",
+      "kind": "dir",
+      "size_bytes": 975171,
+      "classification": "GENERATED_EXCLUDED",
+      "rationale": "Local runtime/build cache excluded via .gitignore.",
+      "license_note": "N/A"
+    },
+    {
+      "path": "docs",
+      "kind": "dir",
+      "size_bytes": 5050300,
+      "classification": "PROPOSED_PUBLIC",
+      "rationale": "Clean project source, documentation, sanitized task specs, tests, CI, or lockfiles.",
+      "license_note": "PENDING_DEVELOPER_DECISION"
+    },
+    {
+      "path": "pyproject.toml",
+      "kind": "file",
+      "size_bytes": 1053,
+      "classification": "PROPOSED_PUBLIC",
+      "rationale": "Clean project source, documentation, sanitized task specs, tests, CI, or lockfiles.",
+      "license_note": "PENDING_DEVELOPER_DECISION"
+    },
+    {
+      "path": "requirements",
+      "kind": "dir",
+      "size_bytes": 1796,
+      "classification": "PROPOSED_PUBLIC",
+      "rationale": "Clean project source, documentation, sanitized task specs, tests, CI, or lockfiles.",
+      "license_note": "PENDING_DEVELOPER_DECISION"
+    },
+    {
+      "path": "scripts",
+      "kind": "dir",
+      "size_bytes": 835,
+      "classification": "PROPOSED_PUBLIC",
+      "rationale": "Clean project source, documentation, sanitized task specs, tests, CI, or lockfiles.",
+      "license_note": "PENDING_DEVELOPER_DECISION"
+    },
+    {
+      "path": "src",
+      "kind": "dir",
+      "size_bytes": 4502333,
+      "classification": "PROPOSED_PUBLIC",
+      "rationale": "Clean project source, documentation, sanitized task specs, tests, CI, or lockfiles.",
+      "license_note": "PENDING_DEVELOPER_DECISION"
+    },
+    {
+      "path": "tests",
+      "kind": "dir",
+      "size_bytes": 1716234,
+      "classification": "PROPOSED_PUBLIC",
+      "rationale": "Clean project source, documentation, sanitized task specs, tests, CI, or lockfiles.",
+      "license_note": "PENDING_DEVELOPER_DECISION"
+    },
+    {
+      "path": "tmp",
+      "kind": "dir",
+      "size_bytes": 25278852,
+      "classification": "GENERATED_EXCLUDED",
+      "rationale": "Local runtime/build cache excluded via .gitignore.",
+      "license_note": "N/A"
+    },
+    {
+      "path": "src/mergeflow/bench/protected_specs.py",
+      "kind": "file",
+      "size_bytes": 48811,
+      "classification": "PROTECTED_RESEARCH",
+      "rationale": "Contains benchmark reference patches and final grading checks required by local TrustedEvaluator; developer must choose public-release vs blind-eval split before pushing.",
+      "license_note": "PENDING_DEVELOPER_DECISION"
+    },
+    {
+      "path": "src/mergeflow/bench/tasks_extra.py",
+      "kind": "file",
+      "size_bytes": 170320,
+      "classification": "PROTECTED_RESEARCH",
+      "rationale": "Contains benchmark reference patches and final grading checks required by local TrustedEvaluator; developer must choose public-release vs blind-eval split before pushing.",
+      "license_note": "PENDING_DEVELOPER_DECISION"
+    },
+    {
+      "path": "src/mergeflow/pilot/scenarios.py",
+      "kind": "file",
+      "size_bytes": 95705,
+      "classification": "PROTECTED_RESEARCH",
+      "rationale": "Contains benchmark reference patches and final grading checks required by local TrustedEvaluator; developer must choose public-release vs blind-eval split before pushing.",
+      "license_note": "PENDING_DEVELOPER_DECISION"
+    }
+  ]
+}

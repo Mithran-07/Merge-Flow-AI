@@ -1,0 +1,1125 @@
+{
+  "schema_version": "cp2-graph-v1",
+  "representation": "unified_revision_aware_directed_graph",
+  "summary": {
+    "node_count": 17,
+    "edge_count": 16,
+    "removed_in_branch_edge_count": 0,
+    "nodes_by_type": {
+      "BRANCH_CHANGE": 2,
+      "FILE": 1,
+      "MODULE": 3,
+      "REVISION": 4,
+      "SQL_RESOURCE": 1,
+      "SYMBOL": 6
+    },
+    "edges_by_type": {
+      "CHANGES": 4,
+      "CONTAINS": 6,
+      "DEFINES": 1,
+      "IMPORTS": 2,
+      "READS": 3
+    },
+    "edges_by_provenance": {
+      "direct_ast_or_git": 11,
+      "statically_resolved": 5
+    }
+  },
+  "nodes": [
+    {
+      "node_id": "branch_change:X",
+      "node_type": "BRANCH_CHANGE",
+      "label": "Branch X Changes",
+      "revisions": [
+        "e12face2d6c4402aac620ac2a25a09cc24906d31"
+      ],
+      "branches": [
+        "X"
+      ],
+      "path": null,
+      "location": null,
+      "resolution_status": "resolved",
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "node_id": "branch_change:Y",
+      "node_type": "BRANCH_CHANGE",
+      "label": "Branch Y Changes",
+      "revisions": [
+        "3f78083c3ceb971ccb6391aae283cd00906d78fd"
+      ],
+      "branches": [
+        "Y"
+      ],
+      "path": null,
+      "location": null,
+      "resolution_status": "resolved",
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "node_id": "file:app/inventory.py",
+      "node_type": "FILE",
+      "label": "app/inventory.py",
+      "revisions": [
+        "3f78083c3ceb971ccb6391aae283cd00906d78fd",
+        "824adb85bb878d97d3ab24b3e2b63b2df867bb13",
+        "bf3b54fefd7de08ff74a4eaf8769a80486a78068",
+        "e12face2d6c4402aac620ac2a25a09cc24906d31"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "path": "app/inventory.py",
+      "location": null,
+      "resolution_status": "resolved",
+      "uncertainty": "",
+      "metadata": {
+        "change_type": "modified",
+        "is_binary": false
+      }
+    },
+    {
+      "node_id": "mod:__future__.annotations",
+      "node_type": "MODULE",
+      "label": "__future__.annotations",
+      "revisions": [
+        "3f78083c3ceb971ccb6391aae283cd00906d78fd",
+        "824adb85bb878d97d3ab24b3e2b63b2df867bb13",
+        "bf3b54fefd7de08ff74a4eaf8769a80486a78068",
+        "e12face2d6c4402aac620ac2a25a09cc24906d31"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "path": null,
+      "location": null,
+      "resolution_status": "external",
+      "uncertainty": "External library import boundary (not parsed statically).",
+      "metadata": {}
+    },
+    {
+      "node_id": "mod:app.inventory",
+      "node_type": "MODULE",
+      "label": "app.inventory",
+      "revisions": [
+        "3f78083c3ceb971ccb6391aae283cd00906d78fd",
+        "824adb85bb878d97d3ab24b3e2b63b2df867bb13",
+        "bf3b54fefd7de08ff74a4eaf8769a80486a78068",
+        "e12face2d6c4402aac620ac2a25a09cc24906d31"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "path": "app/inventory.py",
+      "location": null,
+      "resolution_status": "resolved",
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "node_id": "mod:sqlite3",
+      "node_type": "MODULE",
+      "label": "sqlite3",
+      "revisions": [
+        "3f78083c3ceb971ccb6391aae283cd00906d78fd",
+        "824adb85bb878d97d3ab24b3e2b63b2df867bb13",
+        "bf3b54fefd7de08ff74a4eaf8769a80486a78068",
+        "e12face2d6c4402aac620ac2a25a09cc24906d31"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "path": null,
+      "location": null,
+      "resolution_status": "external",
+      "uncertainty": "External library import boundary (not parsed statically).",
+      "metadata": {}
+    },
+    {
+      "node_id": "rev:B:824adb85bb87",
+      "node_type": "REVISION",
+      "label": "B@824adb85bb87",
+      "revisions": [
+        "824adb85bb878d97d3ab24b3e2b63b2df867bb13"
+      ],
+      "branches": [
+        "B"
+      ],
+      "path": null,
+      "location": null,
+      "resolution_status": "resolved",
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "node_id": "rev:X:e12face2d6c4",
+      "node_type": "REVISION",
+      "label": "X@e12face2d6c4",
+      "revisions": [
+        "e12face2d6c4402aac620ac2a25a09cc24906d31"
+      ],
+      "branches": [
+        "X"
+      ],
+      "path": null,
+      "location": null,
+      "resolution_status": "resolved",
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "node_id": "rev:XY:bf3b54fefd7d",
+      "node_type": "REVISION",
+      "label": "XY@bf3b54fefd7d",
+      "revisions": [
+        "bf3b54fefd7de08ff74a4eaf8769a80486a78068"
+      ],
+      "branches": [
+        "XY"
+      ],
+      "path": null,
+      "location": null,
+      "resolution_status": "resolved",
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "node_id": "rev:Y:3f78083c3ceb",
+      "node_type": "REVISION",
+      "label": "Y@3f78083c3ceb",
+      "revisions": [
+        "3f78083c3ceb971ccb6391aae283cd00906d78fd"
+      ],
+      "branches": [
+        "Y"
+      ],
+      "path": null,
+      "location": null,
+      "resolution_status": "resolved",
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "node_id": "sql:sql_table:stock",
+      "node_type": "SQL_RESOURCE",
+      "label": "sql_table:stock",
+      "revisions": [
+        "3f78083c3ceb971ccb6391aae283cd00906d78fd",
+        "824adb85bb878d97d3ab24b3e2b63b2df867bb13",
+        "bf3b54fefd7de08ff74a4eaf8769a80486a78068",
+        "e12face2d6c4402aac620ac2a25a09cc24906d31"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "path": null,
+      "location": null,
+      "resolution_status": "resolved",
+      "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped.",
+      "metadata": {
+        "database_context": "unresolved_connection:self.conn"
+      }
+    },
+    {
+      "node_id": "sym:app.inventory.InventoryService",
+      "node_type": "SYMBOL",
+      "label": "app.inventory.InventoryService",
+      "revisions": [
+        "3f78083c3ceb971ccb6391aae283cd00906d78fd",
+        "824adb85bb878d97d3ab24b3e2b63b2df867bb13",
+        "bf3b54fefd7de08ff74a4eaf8769a80486a78068",
+        "e12face2d6c4402aac620ac2a25a09cc24906d31"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "path": "app/inventory.py",
+      "location": {
+        "path": "app/inventory.py",
+        "start_line": 22,
+        "end_line": 40,
+        "start_col": 1,
+        "end_col": 79
+      },
+      "resolution_status": "resolved",
+      "uncertainty": "",
+      "metadata": {
+        "kind": "class"
+      }
+    },
+    {
+      "node_id": "sym:app.inventory.InventoryService.__init__",
+      "node_type": "SYMBOL",
+      "label": "app.inventory.InventoryService.__init__",
+      "revisions": [
+        "3f78083c3ceb971ccb6391aae283cd00906d78fd",
+        "824adb85bb878d97d3ab24b3e2b63b2df867bb13",
+        "bf3b54fefd7de08ff74a4eaf8769a80486a78068",
+        "e12face2d6c4402aac620ac2a25a09cc24906d31"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "path": "app/inventory.py",
+      "location": {
+        "path": "app/inventory.py",
+        "start_line": 23,
+        "end_line": 24,
+        "start_col": 5,
+        "end_col": 25
+      },
+      "resolution_status": "resolved",
+      "uncertainty": "",
+      "metadata": {
+        "kind": "method"
+      }
+    },
+    {
+      "node_id": "sym:app.inventory.InventoryService.available_qty",
+      "node_type": "SYMBOL",
+      "label": "app.inventory.InventoryService.available_qty",
+      "revisions": [
+        "3f78083c3ceb971ccb6391aae283cd00906d78fd",
+        "824adb85bb878d97d3ab24b3e2b63b2df867bb13",
+        "bf3b54fefd7de08ff74a4eaf8769a80486a78068",
+        "e12face2d6c4402aac620ac2a25a09cc24906d31"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "path": "app/inventory.py",
+      "location": {
+        "path": "app/inventory.py",
+        "start_line": 26,
+        "end_line": 33,
+        "start_col": 5,
+        "end_col": 41
+      },
+      "resolution_status": "resolved",
+      "uncertainty": "",
+      "metadata": {
+        "change_kind": "modified",
+        "kind": "method"
+      }
+    },
+    {
+      "node_id": "sym:app.inventory.InventoryService.count_skus",
+      "node_type": "SYMBOL",
+      "label": "app.inventory.InventoryService.count_skus",
+      "revisions": [
+        "3f78083c3ceb971ccb6391aae283cd00906d78fd",
+        "824adb85bb878d97d3ab24b3e2b63b2df867bb13",
+        "bf3b54fefd7de08ff74a4eaf8769a80486a78068",
+        "e12face2d6c4402aac620ac2a25a09cc24906d31"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "path": "app/inventory.py",
+      "location": {
+        "path": "app/inventory.py",
+        "start_line": 35,
+        "end_line": 37,
+        "start_col": 5,
+        "end_col": 27
+      },
+      "resolution_status": "resolved",
+      "uncertainty": "",
+      "metadata": {
+        "kind": "method"
+      }
+    },
+    {
+      "node_id": "sym:app.inventory.InventoryService.list_warehouses",
+      "node_type": "SYMBOL",
+      "label": "app.inventory.InventoryService.list_warehouses",
+      "revisions": [
+        "3f78083c3ceb971ccb6391aae283cd00906d78fd",
+        "824adb85bb878d97d3ab24b3e2b63b2df867bb13",
+        "bf3b54fefd7de08ff74a4eaf8769a80486a78068",
+        "e12face2d6c4402aac620ac2a25a09cc24906d31"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "path": "app/inventory.py",
+      "location": {
+        "path": "app/inventory.py",
+        "start_line": 39,
+        "end_line": 40,
+        "start_col": 5,
+        "end_col": 79
+      },
+      "resolution_status": "resolved",
+      "uncertainty": "",
+      "metadata": {
+        "change_kind": "modified",
+        "kind": "method"
+      }
+    },
+    {
+      "node_id": "sym:app.inventory.init_schema",
+      "node_type": "SYMBOL",
+      "label": "app.inventory.init_schema",
+      "revisions": [
+        "3f78083c3ceb971ccb6391aae283cd00906d78fd",
+        "824adb85bb878d97d3ab24b3e2b63b2df867bb13",
+        "bf3b54fefd7de08ff74a4eaf8769a80486a78068",
+        "e12face2d6c4402aac620ac2a25a09cc24906d31"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "path": "app/inventory.py",
+      "location": {
+        "path": "app/inventory.py",
+        "start_line": 8,
+        "end_line": 19,
+        "start_col": 1,
+        "end_col": 18
+      },
+      "resolution_status": "resolved",
+      "uncertainty": "",
+      "metadata": {
+        "kind": "function"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "edge_id": "CHANGES:branch_change:X->file:app/inventory.py",
+      "source_id": "branch_change:X",
+      "target_id": "file:app/inventory.py",
+      "edge_type": "CHANGES",
+      "provenance": "direct_ast_or_git",
+      "resolution_status": "resolved",
+      "revisions": [
+        "e12face2d6c4402aac620ac2a25a09cc24906d31"
+      ],
+      "branches": [
+        "X",
+        "XY"
+      ],
+      "removed_in_branches": [],
+      "evidence": [],
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "edge_id": "CHANGES:branch_change:X->sym:app.inventory.InventoryService.available_qty",
+      "source_id": "branch_change:X",
+      "target_id": "sym:app.inventory.InventoryService.available_qty",
+      "edge_type": "CHANGES",
+      "provenance": "direct_ast_or_git",
+      "resolution_status": "resolved",
+      "revisions": [
+        "e12face2d6c4402aac620ac2a25a09cc24906d31"
+      ],
+      "branches": [
+        "X",
+        "XY"
+      ],
+      "removed_in_branches": [],
+      "evidence": [
+        {
+          "revision_sha": "e12face2d6c4402aac620ac2a25a09cc24906d31",
+          "branch": "X",
+          "path": "app/inventory.py",
+          "location": {
+            "path": "app/inventory.py",
+            "start_line": 26,
+            "end_line": 33,
+            "start_col": 5,
+            "end_col": 27
+          },
+          "extraction_method": "git_hunk_ast_fingerprint",
+          "summary": "modified: app.inventory.InventoryService.available_qty",
+          "resolution_status": "resolved",
+          "uncertainty": ""
+        }
+      ],
+      "uncertainty": "",
+      "metadata": {
+        "structural_changed": true
+      }
+    },
+    {
+      "edge_id": "CHANGES:branch_change:Y->file:app/inventory.py",
+      "source_id": "branch_change:Y",
+      "target_id": "file:app/inventory.py",
+      "edge_type": "CHANGES",
+      "provenance": "direct_ast_or_git",
+      "resolution_status": "resolved",
+      "revisions": [
+        "3f78083c3ceb971ccb6391aae283cd00906d78fd"
+      ],
+      "branches": [
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [],
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "edge_id": "CHANGES:branch_change:Y->sym:app.inventory.InventoryService.list_warehouses",
+      "source_id": "branch_change:Y",
+      "target_id": "sym:app.inventory.InventoryService.list_warehouses",
+      "edge_type": "CHANGES",
+      "provenance": "direct_ast_or_git",
+      "resolution_status": "resolved",
+      "revisions": [
+        "3f78083c3ceb971ccb6391aae283cd00906d78fd"
+      ],
+      "branches": [
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [
+        {
+          "revision_sha": "3f78083c3ceb971ccb6391aae283cd00906d78fd",
+          "branch": "Y",
+          "path": "app/inventory.py",
+          "location": {
+            "path": "app/inventory.py",
+            "start_line": 39,
+            "end_line": 43,
+            "start_col": 5,
+            "end_col": 41
+          },
+          "extraction_method": "git_hunk_ast_fingerprint",
+          "summary": "modified: app.inventory.InventoryService.list_warehouses",
+          "resolution_status": "resolved",
+          "uncertainty": ""
+        }
+      ],
+      "uncertainty": "",
+      "metadata": {
+        "structural_changed": true
+      }
+    },
+    {
+      "edge_id": "CONTAINS:mod:app.inventory->sym:app.inventory.InventoryService",
+      "source_id": "mod:app.inventory",
+      "target_id": "sym:app.inventory.InventoryService",
+      "edge_type": "CONTAINS",
+      "provenance": "direct_ast_or_git",
+      "resolution_status": "resolved",
+      "revisions": [
+        "3f78083c3ceb971ccb6391aae283cd00906d78fd",
+        "824adb85bb878d97d3ab24b3e2b63b2df867bb13",
+        "bf3b54fefd7de08ff74a4eaf8769a80486a78068",
+        "e12face2d6c4402aac620ac2a25a09cc24906d31"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [],
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "edge_id": "CONTAINS:mod:app.inventory->sym:app.inventory.init_schema",
+      "source_id": "mod:app.inventory",
+      "target_id": "sym:app.inventory.init_schema",
+      "edge_type": "CONTAINS",
+      "provenance": "direct_ast_or_git",
+      "resolution_status": "resolved",
+      "revisions": [
+        "3f78083c3ceb971ccb6391aae283cd00906d78fd",
+        "824adb85bb878d97d3ab24b3e2b63b2df867bb13",
+        "bf3b54fefd7de08ff74a4eaf8769a80486a78068",
+        "e12face2d6c4402aac620ac2a25a09cc24906d31"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [],
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "edge_id": "CONTAINS:sym:app.inventory.InventoryService->sym:app.inventory.InventoryService.__init__",
+      "source_id": "sym:app.inventory.InventoryService",
+      "target_id": "sym:app.inventory.InventoryService.__init__",
+      "edge_type": "CONTAINS",
+      "provenance": "direct_ast_or_git",
+      "resolution_status": "resolved",
+      "revisions": [
+        "3f78083c3ceb971ccb6391aae283cd00906d78fd",
+        "824adb85bb878d97d3ab24b3e2b63b2df867bb13",
+        "bf3b54fefd7de08ff74a4eaf8769a80486a78068",
+        "e12face2d6c4402aac620ac2a25a09cc24906d31"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [],
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "edge_id": "CONTAINS:sym:app.inventory.InventoryService->sym:app.inventory.InventoryService.available_qty",
+      "source_id": "sym:app.inventory.InventoryService",
+      "target_id": "sym:app.inventory.InventoryService.available_qty",
+      "edge_type": "CONTAINS",
+      "provenance": "direct_ast_or_git",
+      "resolution_status": "resolved",
+      "revisions": [
+        "3f78083c3ceb971ccb6391aae283cd00906d78fd",
+        "824adb85bb878d97d3ab24b3e2b63b2df867bb13",
+        "bf3b54fefd7de08ff74a4eaf8769a80486a78068",
+        "e12face2d6c4402aac620ac2a25a09cc24906d31"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [],
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "edge_id": "CONTAINS:sym:app.inventory.InventoryService->sym:app.inventory.InventoryService.count_skus",
+      "source_id": "sym:app.inventory.InventoryService",
+      "target_id": "sym:app.inventory.InventoryService.count_skus",
+      "edge_type": "CONTAINS",
+      "provenance": "direct_ast_or_git",
+      "resolution_status": "resolved",
+      "revisions": [
+        "3f78083c3ceb971ccb6391aae283cd00906d78fd",
+        "824adb85bb878d97d3ab24b3e2b63b2df867bb13",
+        "bf3b54fefd7de08ff74a4eaf8769a80486a78068",
+        "e12face2d6c4402aac620ac2a25a09cc24906d31"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [],
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "edge_id": "CONTAINS:sym:app.inventory.InventoryService->sym:app.inventory.InventoryService.list_warehouses",
+      "source_id": "sym:app.inventory.InventoryService",
+      "target_id": "sym:app.inventory.InventoryService.list_warehouses",
+      "edge_type": "CONTAINS",
+      "provenance": "direct_ast_or_git",
+      "resolution_status": "resolved",
+      "revisions": [
+        "3f78083c3ceb971ccb6391aae283cd00906d78fd",
+        "824adb85bb878d97d3ab24b3e2b63b2df867bb13",
+        "bf3b54fefd7de08ff74a4eaf8769a80486a78068",
+        "e12face2d6c4402aac620ac2a25a09cc24906d31"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [],
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "edge_id": "DEFINES:file:app/inventory.py->mod:app.inventory",
+      "source_id": "file:app/inventory.py",
+      "target_id": "mod:app.inventory",
+      "edge_type": "DEFINES",
+      "provenance": "direct_ast_or_git",
+      "resolution_status": "resolved",
+      "revisions": [
+        "3f78083c3ceb971ccb6391aae283cd00906d78fd",
+        "824adb85bb878d97d3ab24b3e2b63b2df867bb13",
+        "bf3b54fefd7de08ff74a4eaf8769a80486a78068",
+        "e12face2d6c4402aac620ac2a25a09cc24906d31"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [],
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "edge_id": "IMPORTS:mod:app.inventory->mod:__future__.annotations",
+      "source_id": "mod:app.inventory",
+      "target_id": "mod:__future__.annotations",
+      "edge_type": "IMPORTS",
+      "provenance": "statically_resolved",
+      "resolution_status": "external",
+      "revisions": [
+        "3f78083c3ceb971ccb6391aae283cd00906d78fd",
+        "824adb85bb878d97d3ab24b3e2b63b2df867bb13",
+        "bf3b54fefd7de08ff74a4eaf8769a80486a78068",
+        "e12face2d6c4402aac620ac2a25a09cc24906d31"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [
+        {
+          "revision_sha": "824adb85bb878d97d3ab24b3e2b63b2df867bb13",
+          "branch": "B",
+          "path": "app/inventory.py",
+          "location": {
+            "path": "app/inventory.py",
+            "start_line": 3,
+            "end_line": 3,
+            "start_col": 1,
+            "end_col": 35
+          },
+          "extraction_method": "python_ast_import",
+          "summary": "Import binding annotations -> __future__.annotations",
+          "resolution_status": "external",
+          "uncertainty": "External library import boundary (not parsed statically)."
+        },
+        {
+          "revision_sha": "e12face2d6c4402aac620ac2a25a09cc24906d31",
+          "branch": "X",
+          "path": "app/inventory.py",
+          "location": {
+            "path": "app/inventory.py",
+            "start_line": 3,
+            "end_line": 3,
+            "start_col": 1,
+            "end_col": 35
+          },
+          "extraction_method": "python_ast_import",
+          "summary": "Import binding annotations -> __future__.annotations",
+          "resolution_status": "external",
+          "uncertainty": "External library import boundary (not parsed statically)."
+        },
+        {
+          "revision_sha": "bf3b54fefd7de08ff74a4eaf8769a80486a78068",
+          "branch": "XY",
+          "path": "app/inventory.py",
+          "location": {
+            "path": "app/inventory.py",
+            "start_line": 3,
+            "end_line": 3,
+            "start_col": 1,
+            "end_col": 35
+          },
+          "extraction_method": "python_ast_import",
+          "summary": "Import binding annotations -> __future__.annotations",
+          "resolution_status": "external",
+          "uncertainty": "External library import boundary (not parsed statically)."
+        },
+        {
+          "revision_sha": "3f78083c3ceb971ccb6391aae283cd00906d78fd",
+          "branch": "Y",
+          "path": "app/inventory.py",
+          "location": {
+            "path": "app/inventory.py",
+            "start_line": 3,
+            "end_line": 3,
+            "start_col": 1,
+            "end_col": 35
+          },
+          "extraction_method": "python_ast_import",
+          "summary": "Import binding annotations -> __future__.annotations",
+          "resolution_status": "external",
+          "uncertainty": "External library import boundary (not parsed statically)."
+        }
+      ],
+      "uncertainty": "External library import boundary (not parsed statically).",
+      "metadata": {}
+    },
+    {
+      "edge_id": "IMPORTS:mod:app.inventory->mod:sqlite3",
+      "source_id": "mod:app.inventory",
+      "target_id": "mod:sqlite3",
+      "edge_type": "IMPORTS",
+      "provenance": "statically_resolved",
+      "resolution_status": "external",
+      "revisions": [
+        "3f78083c3ceb971ccb6391aae283cd00906d78fd",
+        "824adb85bb878d97d3ab24b3e2b63b2df867bb13",
+        "bf3b54fefd7de08ff74a4eaf8769a80486a78068",
+        "e12face2d6c4402aac620ac2a25a09cc24906d31"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [
+        {
+          "revision_sha": "824adb85bb878d97d3ab24b3e2b63b2df867bb13",
+          "branch": "B",
+          "path": "app/inventory.py",
+          "location": {
+            "path": "app/inventory.py",
+            "start_line": 5,
+            "end_line": 5,
+            "start_col": 1,
+            "end_col": 15
+          },
+          "extraction_method": "python_ast_import",
+          "summary": "Import binding sqlite3 -> sqlite3",
+          "resolution_status": "external",
+          "uncertainty": "External library import boundary (not parsed statically)."
+        },
+        {
+          "revision_sha": "e12face2d6c4402aac620ac2a25a09cc24906d31",
+          "branch": "X",
+          "path": "app/inventory.py",
+          "location": {
+            "path": "app/inventory.py",
+            "start_line": 5,
+            "end_line": 5,
+            "start_col": 1,
+            "end_col": 15
+          },
+          "extraction_method": "python_ast_import",
+          "summary": "Import binding sqlite3 -> sqlite3",
+          "resolution_status": "external",
+          "uncertainty": "External library import boundary (not parsed statically)."
+        },
+        {
+          "revision_sha": "bf3b54fefd7de08ff74a4eaf8769a80486a78068",
+          "branch": "XY",
+          "path": "app/inventory.py",
+          "location": {
+            "path": "app/inventory.py",
+            "start_line": 5,
+            "end_line": 5,
+            "start_col": 1,
+            "end_col": 15
+          },
+          "extraction_method": "python_ast_import",
+          "summary": "Import binding sqlite3 -> sqlite3",
+          "resolution_status": "external",
+          "uncertainty": "External library import boundary (not parsed statically)."
+        },
+        {
+          "revision_sha": "3f78083c3ceb971ccb6391aae283cd00906d78fd",
+          "branch": "Y",
+          "path": "app/inventory.py",
+          "location": {
+            "path": "app/inventory.py",
+            "start_line": 5,
+            "end_line": 5,
+            "start_col": 1,
+            "end_col": 15
+          },
+          "extraction_method": "python_ast_import",
+          "summary": "Import binding sqlite3 -> sqlite3",
+          "resolution_status": "external",
+          "uncertainty": "External library import boundary (not parsed statically)."
+        }
+      ],
+      "uncertainty": "External library import boundary (not parsed statically).",
+      "metadata": {}
+    },
+    {
+      "edge_id": "READS:sym:app.inventory.InventoryService.available_qty->sql:sql_table:stock",
+      "source_id": "sym:app.inventory.InventoryService.available_qty",
+      "target_id": "sql:sql_table:stock",
+      "edge_type": "READS",
+      "provenance": "statically_resolved",
+      "resolution_status": "resolved",
+      "revisions": [
+        "3f78083c3ceb971ccb6391aae283cd00906d78fd",
+        "824adb85bb878d97d3ab24b3e2b63b2df867bb13",
+        "bf3b54fefd7de08ff74a4eaf8769a80486a78068",
+        "e12face2d6c4402aac620ac2a25a09cc24906d31"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [
+        {
+          "revision_sha": "824adb85bb878d97d3ab24b3e2b63b2df867bb13",
+          "branch": "B",
+          "path": "app/inventory.py",
+          "location": {
+            "path": "app/inventory.py",
+            "start_line": 27,
+            "end_line": 30,
+            "start_col": 15,
+            "end_col": 10
+          },
+          "extraction_method": "conservative_static_sql",
+          "summary": "SELECT on sql_table:stock (in_loop=False)",
+          "resolution_status": "resolved",
+          "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+        },
+        {
+          "revision_sha": "e12face2d6c4402aac620ac2a25a09cc24906d31",
+          "branch": "X",
+          "path": "app/inventory.py",
+          "location": {
+            "path": "app/inventory.py",
+            "start_line": 27,
+            "end_line": 30,
+            "start_col": 15,
+            "end_col": 10
+          },
+          "extraction_method": "conservative_static_sql",
+          "summary": "SELECT on sql_table:stock (in_loop=False)",
+          "resolution_status": "resolved",
+          "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+        },
+        {
+          "revision_sha": "bf3b54fefd7de08ff74a4eaf8769a80486a78068",
+          "branch": "XY",
+          "path": "app/inventory.py",
+          "location": {
+            "path": "app/inventory.py",
+            "start_line": 27,
+            "end_line": 30,
+            "start_col": 15,
+            "end_col": 10
+          },
+          "extraction_method": "conservative_static_sql",
+          "summary": "SELECT on sql_table:stock (in_loop=False)",
+          "resolution_status": "resolved",
+          "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+        },
+        {
+          "revision_sha": "3f78083c3ceb971ccb6391aae283cd00906d78fd",
+          "branch": "Y",
+          "path": "app/inventory.py",
+          "location": {
+            "path": "app/inventory.py",
+            "start_line": 27,
+            "end_line": 30,
+            "start_col": 15,
+            "end_col": 10
+          },
+          "extraction_method": "conservative_static_sql",
+          "summary": "SELECT on sql_table:stock (in_loop=False)",
+          "resolution_status": "resolved",
+          "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+        }
+      ],
+      "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped.",
+      "metadata": {
+        "in_loop": false,
+        "operation": "SELECT"
+      }
+    },
+    {
+      "edge_id": "READS:sym:app.inventory.InventoryService.count_skus->sql:sql_table:stock",
+      "source_id": "sym:app.inventory.InventoryService.count_skus",
+      "target_id": "sql:sql_table:stock",
+      "edge_type": "READS",
+      "provenance": "statically_resolved",
+      "resolution_status": "resolved",
+      "revisions": [
+        "3f78083c3ceb971ccb6391aae283cd00906d78fd",
+        "824adb85bb878d97d3ab24b3e2b63b2df867bb13",
+        "bf3b54fefd7de08ff74a4eaf8769a80486a78068",
+        "e12face2d6c4402aac620ac2a25a09cc24906d31"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [
+        {
+          "revision_sha": "824adb85bb878d97d3ab24b3e2b63b2df867bb13",
+          "branch": "B",
+          "path": "app/inventory.py",
+          "location": {
+            "path": "app/inventory.py",
+            "start_line": 36,
+            "end_line": 36,
+            "start_col": 15,
+            "end_col": 62
+          },
+          "extraction_method": "conservative_static_sql",
+          "summary": "SELECT on sql_table:stock (in_loop=False)",
+          "resolution_status": "resolved",
+          "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+        },
+        {
+          "revision_sha": "e12face2d6c4402aac620ac2a25a09cc24906d31",
+          "branch": "X",
+          "path": "app/inventory.py",
+          "location": {
+            "path": "app/inventory.py",
+            "start_line": 36,
+            "end_line": 36,
+            "start_col": 15,
+            "end_col": 62
+          },
+          "extraction_method": "conservative_static_sql",
+          "summary": "SELECT on sql_table:stock (in_loop=False)",
+          "resolution_status": "resolved",
+          "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+        },
+        {
+          "revision_sha": "bf3b54fefd7de08ff74a4eaf8769a80486a78068",
+          "branch": "XY",
+          "path": "app/inventory.py",
+          "location": {
+            "path": "app/inventory.py",
+            "start_line": 36,
+            "end_line": 36,
+            "start_col": 15,
+            "end_col": 62
+          },
+          "extraction_method": "conservative_static_sql",
+          "summary": "SELECT on sql_table:stock (in_loop=False)",
+          "resolution_status": "resolved",
+          "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+        },
+        {
+          "revision_sha": "3f78083c3ceb971ccb6391aae283cd00906d78fd",
+          "branch": "Y",
+          "path": "app/inventory.py",
+          "location": {
+            "path": "app/inventory.py",
+            "start_line": 36,
+            "end_line": 36,
+            "start_col": 15,
+            "end_col": 62
+          },
+          "extraction_method": "conservative_static_sql",
+          "summary": "SELECT on sql_table:stock (in_loop=False)",
+          "resolution_status": "resolved",
+          "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+        }
+      ],
+      "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped.",
+      "metadata": {
+        "in_loop": false,
+        "operation": "SELECT"
+      }
+    },
+    {
+      "edge_id": "READS:sym:app.inventory.InventoryService.list_warehouses->sql:sql_table:stock",
+      "source_id": "sym:app.inventory.InventoryService.list_warehouses",
+      "target_id": "sql:sql_table:stock",
+      "edge_type": "READS",
+      "provenance": "statically_resolved",
+      "resolution_status": "resolved",
+      "revisions": [
+        "3f78083c3ceb971ccb6391aae283cd00906d78fd",
+        "bf3b54fefd7de08ff74a4eaf8769a80486a78068"
+      ],
+      "branches": [
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [
+        {
+          "revision_sha": "bf3b54fefd7de08ff74a4eaf8769a80486a78068",
+          "branch": "XY",
+          "path": "app/inventory.py",
+          "location": {
+            "path": "app/inventory.py",
+            "start_line": 40,
+            "end_line": 42,
+            "start_col": 16,
+            "end_col": 10
+          },
+          "extraction_method": "conservative_static_sql",
+          "summary": "SELECT on sql_table:stock (in_loop=False)",
+          "resolution_status": "resolved",
+          "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+        },
+        {
+          "revision_sha": "3f78083c3ceb971ccb6391aae283cd00906d78fd",
+          "branch": "Y",
+          "path": "app/inventory.py",
+          "location": {
+            "path": "app/inventory.py",
+            "start_line": 40,
+            "end_line": 42,
+            "start_col": 16,
+            "end_col": 10
+          },
+          "extraction_method": "conservative_static_sql",
+          "summary": "SELECT on sql_table:stock (in_loop=False)",
+          "resolution_status": "resolved",
+          "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+        }
+      ],
+      "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped.",
+      "metadata": {
+        "in_loop": false,
+        "operation": "SELECT"
+      }
+    }
+  ]
+}

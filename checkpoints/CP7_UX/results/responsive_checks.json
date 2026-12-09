@@ -1,0 +1,42 @@
+{
+  "schema_version": "cp7-ux-responsive-v1",
+  "all_passed": true,
+  "viewports": [
+    {
+      "width": 1920,
+      "height": 1080,
+      "horizontal_overflow": false,
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "horizontal_overflow": false,
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "height": 800,
+      "horizontal_overflow": false,
+      "pass": true
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "horizontal_overflow": false,
+      "pass": true
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "horizontal_overflow": false,
+      "pass": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "horizontal_overflow": false,
+      "pass": true
+    }
+  ]
+}

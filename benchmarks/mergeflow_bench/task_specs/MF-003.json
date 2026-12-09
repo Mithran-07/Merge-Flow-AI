@@ -1,0 +1,46 @@
+{
+  "author_exposure_note": "CP1 development task preserved; inspected during prompt development.",
+  "authorized_production_paths": [
+    "app/catalog.py"
+  ],
+  "dataset_split": "development",
+  "development_check_identity": [
+    "mf003_category_filter",
+    "mf003_stock_rating_filter",
+    "mf003_recs_preserved"
+  ],
+  "development_resource_budget": 3,
+  "development_workload_identity": "mf003_dev_wl_v1",
+  "development_workload_metric": "read_queries",
+  "difficulty_label": "medium",
+  "execution_adapter": "builtin_mf003_catalog",
+  "is_negative_control": false,
+  "is_repair_eligible": true,
+  "known_limitations": [
+    "Synthetic Python+SQLite single-connection fixture."
+  ],
+  "measurement_convention": "cp4-broker-query-count-v1",
+  "mechanism_summary": "Multi-criteria filter (X) amplifies per-product recommendation queries (Y) and leaks out-of-stock items.",
+  "protected_final_resource_budget_identity": "protected-final-budget:2773d9df38d0cf8d",
+  "protected_final_spec_identity": "protected-final-spec:c7986281d3c2ea91",
+  "protected_final_workload_identity": "mf003_final_wl_v1",
+  "revisions": {
+    "base": "2e6f49fdc90112f32793147a869517e72548f1d5",
+    "branch_x": "cff83380e49b780d51de24340670af72fab21ede",
+    "branch_y": "1e8507bd51541449c6869d364f49d7f335e208ca",
+    "merged": "fdd4a58621f04163ec9035c76435d2520772e779"
+  },
+  "scenario_classification": "COMBINED_SEMANTIC_AND_PERFORMANCE_INTERFERENCE",
+  "supported_execution_backends": [
+    "hardened-docker"
+  ],
+  "task_family": "filtering_recommendation_amplification",
+  "task_id": "MF-003",
+  "task_version": "1.0.0",
+  "title": "Filtering and Recommendation Query Amplification",
+  "visible_feature_requirements": [
+    "mf003_category_filter: Category filter selects requested categories",
+    "mf003_stock_rating_filter: Stock and rating filters hold across products and recommendations",
+    "mf003_recs_preserved: In-stock recommendations remain populated"
+  ]
+}

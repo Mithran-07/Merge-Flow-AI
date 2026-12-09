@@ -1,0 +1,48 @@
+{
+  "author_exposure_note": "Runtime-agent-held-out unseen task family constructed in Phase C.",
+  "authorized_production_paths": [
+    "app/quota.py"
+  ],
+  "dataset_split": "held_out",
+  "development_check_identity": [
+    "mf011_base_quota",
+    "mf011_bonus_credit",
+    "mf011_batch_consume",
+    "mf011_bonus_with_batch"
+  ],
+  "development_resource_budget": 4,
+  "development_workload_identity": "mf011_dev_wl_v1",
+  "development_workload_metric": "dml_queries",
+  "difficulty_label": "medium",
+  "execution_adapter": "adapter_mf011_quota",
+  "is_negative_control": false,
+  "is_repair_eligible": true,
+  "known_limitations": [
+    "Assumes non-negative call deltas per event."
+  ],
+  "measurement_convention": "cp4-broker-query-count-v1",
+  "mechanism_summary": "Branch X adds bonus_credits allowance to remaining/consume; Branch Y adds consume_batch checking only limit_calls and issuing per-event DML queries.",
+  "protected_final_resource_budget_identity": "protected-final-budget:794d5ba3da541583",
+  "protected_final_spec_identity": "protected-final-spec:604c24d395070e3b",
+  "protected_final_workload_identity": "mf011_final_wl_v1",
+  "revisions": {
+    "base": "50a8666f53706d89ce6db94d47f813320a910248",
+    "branch_x": "94d096100f5ff0558d1a9be146f1ffe414f8adb2",
+    "branch_y": "ef83e1abbd067eaf4b7b9a76c78a979dd7c79d38",
+    "merged": "2de17761193d3c1095025f2d2c7c2a549c656878"
+  },
+  "scenario_classification": "COMBINATION_REQUIREMENT_FAILURE_UNATTRIBUTED",
+  "supported_execution_backends": [
+    "hardened-docker"
+  ],
+  "task_family": "read_modify_write_counter",
+  "task_id": "MF-011",
+  "task_version": "1.0.0",
+  "title": "Tenant Quota Bonus Credits and Batched Read-Modify-Write",
+  "visible_feature_requirements": [
+    "mf011_base_quota: Basic consume updates remaining quota",
+    "mf011_bonus_credit: grant_bonus extends allowance",
+    "mf011_batch_consume: consume_batch applies events",
+    "mf011_bonus_with_batch: consume_batch honors bonus_credits"
+  ]
+}

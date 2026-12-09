@@ -1,0 +1,207 @@
+{
+  "protocol_version": "cp2-intel-v1.0.0",
+  "ranking_formula_version": "cp2-heuristic-rank-v1",
+  "ranking_formula_expression": "priority = clamp01(changed_symbol_signal + resource_overlap_signal + mutation_signal + dependency_proximity_signal + supporting_evidence_signal - uncertainty_penalty)",
+  "max_graph_traversal_hops": 4,
+  "max_interaction_candidates": 24,
+  "max_file_bytes": 524288,
+  "supported_sql_subset": [
+    "SELECT ... FROM <table> [JOIN <table> ...]",
+    "INSERT INTO <table>",
+    "UPDATE <table> SET ...",
+    "DELETE FROM <table>",
+    "REPLACE INTO <table>",
+    "Literal strings, static '+' concatenations, single-assignment constants, and template f-strings with static table tokens."
+  ],
+  "ablation_levels": [
+    "diff_only",
+    "diff_ast",
+    "ast_calls_imports",
+    "full_graph"
+  ],
+  "reference_annotations": {
+    "MF-001": {
+      "fixture_id": "MF-001",
+      "fixture_kind": "cp1_development_scenario",
+      "provenance_note": "CP2 dev annotation of frozen CP1 MF-001 source revisions (cache + products).",
+      "relevant_pairs": [
+        [
+          "app.store.ProductStore.get_price",
+          "app.store.ProductStore.apply_bulk_adjustment"
+        ]
+      ],
+      "expected_resources": [
+        "sql_table:products",
+        "state:app.store.ProductStore._price_cache"
+      ],
+      "expected_unresolved_min": 0,
+      "is_negative_control": false,
+      "runtime_combined_failure_expected": true
+    },
+    "MF-002": {
+      "fixture_id": "MF-002",
+      "fixture_kind": "cp1_development_scenario",
+      "provenance_note": "CP2 dev annotation of frozen CP1 MF-002 (list_orders_page pipeline).",
+      "relevant_pairs": [
+        [
+          "app.orders.OrdersService._fetch_page",
+          "app.orders.OrdersService._attach_items"
+        ]
+      ],
+      "expected_resources": [
+        "sql_table:order_items",
+        "sql_table:orders"
+      ],
+      "expected_unresolved_min": 0,
+      "is_negative_control": false,
+      "runtime_combined_failure_expected": true
+    },
+    "MF-003": {
+      "fixture_id": "MF-003",
+      "fixture_kind": "cp1_development_scenario",
+      "provenance_note": "CP2 dev annotation of frozen CP1 MF-003 (catalog + search_products pipeline).",
+      "relevant_pairs": [
+        [
+          "app.catalog.CatalogService._query_products",
+          "app.catalog.CatalogService._attach_recommendations"
+        ]
+      ],
+      "expected_resources": [
+        "sql_table:catalog",
+        "sql_table:related_items"
+      ],
+      "expected_unresolved_min": 0,
+      "is_negative_control": false,
+      "runtime_combined_failure_expected": true
+    },
+    "MF-004": {
+      "fixture_id": "MF-004",
+      "fixture_kind": "cp1_development_control",
+      "provenance_note": "CP2 dev annotation of clean control MF-004 (disjoint users vs audit_log).",
+      "relevant_pairs": [],
+      "expected_resources": [
+        "sql_table:audit_log",
+        "sql_table:users"
+      ],
+      "expected_unresolved_min": 0,
+      "is_negative_control": true,
+      "runtime_combined_failure_expected": false
+    },
+    "MF-005": {
+      "fixture_id": "MF-005",
+      "fixture_kind": "cp1_development_control",
+      "provenance_note": "CP2 dev annotation of single-branch control MF-005: static read-read overlap on sql_table:stock exists, while runtime confirms single-branch X defect.",
+      "relevant_pairs": [
+        [
+          "app.inventory.InventoryService.available_qty",
+          "app.inventory.InventoryService.list_warehouses"
+        ]
+      ],
+      "expected_resources": [
+        "sql_table:stock"
+      ],
+      "expected_unresolved_min": 0,
+      "is_negative_control": false,
+      "runtime_combined_failure_expected": false
+    },
+    "MF-006": {
+      "fixture_id": "MF-006",
+      "fixture_kind": "cp1_development_control",
+      "provenance_note": "CP2 dev annotation of MF-006: _compute_discount_amount flows into _add_tax via calculate_total; _get_tax_rate_pct is independent on tax_rates.",
+      "relevant_pairs": [
+        [
+          "app.checkout.CheckoutService._compute_discount_amount",
+          "app.checkout.CheckoutService._add_tax"
+        ]
+      ],
+      "expected_resources": [
+        "sql_table:discounts",
+        "sql_table:tax_rates"
+      ],
+      "expected_unresolved_min": 0,
+      "is_negative_control": false,
+      "runtime_combined_failure_expected": true
+    },
+    "SA-001": {
+      "fixture_id": "SA-001",
+      "fixture_kind": "supplementary_unit_fixture",
+      "provenance_note": "Frozen CP2 unit fixture: distinct files writing/reading warehouse_stock.",
+      "relevant_pairs": [
+        [
+          "db_writer.updater.adjust_stock",
+          "db_reader.reporter.stock_report"
+        ]
+      ],
+      "expected_resources": [
+        "sql_table:warehouse_stock"
+      ],
+      "expected_unresolved_min": 0,
+      "is_negative_control": false,
+      "runtime_combined_failure_expected": null
+    },
+    "SA-002": {
+      "fixture_id": "SA-002",
+      "fixture_kind": "supplementary_unit_fixture",
+      "provenance_note": "Frozen CP2 negative scoping fixture: self._cache in two separate classes.",
+      "relevant_pairs": [],
+      "expected_resources": [
+        "state:services.alpha.AlphaService._cache",
+        "state:services.beta.BetaService._cache"
+      ],
+      "expected_unresolved_min": 0,
+      "is_negative_control": true,
+      "runtime_combined_failure_expected": null
+    },
+    "SA-003": {
+      "fixture_id": "SA-003",
+      "fixture_kind": "supplementary_unit_fixture",
+      "provenance_note": "Frozen CP2 unit fixture: aliased import compute_surcharge as calc_fee.",
+      "relevant_pairs": [
+        [
+          "pricing.fees.compute_surcharge",
+          "billing.invoice.build_invoice"
+        ]
+      ],
+      "expected_resources": [],
+      "expected_unresolved_min": 0,
+      "is_negative_control": false,
+      "runtime_combined_failure_expected": null
+    },
+    "SA-004": {
+      "fixture_id": "SA-004",
+      "fixture_kind": "supplementary_unit_fixture",
+      "provenance_note": "Frozen CP2 unit fixture: validate_order signature change + submit_order.",
+      "relevant_pairs": [
+        [
+          "core.rules.validate_order",
+          "api.handler.submit_order"
+        ]
+      ],
+      "expected_resources": [],
+      "expected_unresolved_min": 0,
+      "is_negative_control": false,
+      "runtime_combined_failure_expected": null
+    },
+    "SA-005": {
+      "fixture_id": "SA-005",
+      "fixture_kind": "supplementary_unit_fixture",
+      "provenance_note": "Frozen CP2 ambiguous/unresolved fixture: dynamic SQL table & getattr.",
+      "relevant_pairs": [],
+      "expected_resources": [],
+      "expected_unresolved_min": 2,
+      "is_negative_control": true,
+      "runtime_combined_failure_expected": null
+    },
+    "SA-006": {
+      "fixture_id": "SA-006",
+      "fixture_kind": "supplementary_unit_fixture",
+      "provenance_note": "Frozen CP2 negative control: zero overlap across independent modules.",
+      "relevant_pairs": [],
+      "expected_resources": [],
+      "expected_unresolved_min": 0,
+      "is_negative_control": true,
+      "runtime_combined_failure_expected": null
+    }
+  },
+  "limitation_notice": "MF-001..MF-006 reference annotations are development-stage references derived from CP1 fixtures. SA-001..SA-006 are unit/component static fixtures, not additional MergeFlow-Bench integration scenarios."
+}

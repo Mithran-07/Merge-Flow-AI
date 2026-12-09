@@ -1,0 +1,58 @@
+{
+  "errors": [],
+  "family_overlap": {
+    "calibration_vs_held_out": [],
+    "development_vs_calibration": [],
+    "development_vs_held_out": []
+  },
+  "held_out_control_or_unsupported_ids": [
+    "MF-016",
+    "MF-017",
+    "MF-018"
+  ],
+  "held_out_repair_eligible_ids": [
+    "MF-010",
+    "MF-011",
+    "MF-012",
+    "MF-013",
+    "MF-014",
+    "MF-015"
+  ],
+  "honest_blindness_note": "Benchmark tasks were authored in the same implementation workspace as CP5; splits are strictly 'runtime-agent-held-out' and 'development-separated', not independently third-party authored blind tasks.",
+  "separation_classification": "strict_unseen_family_separation",
+  "split_counts": {
+    "calibration": 3,
+    "development": 6,
+    "held_out": 9
+  },
+  "split_task_ids": {
+    "calibration": [
+      "MF-007",
+      "MF-008",
+      "MF-009"
+    ],
+    "development": [
+      "MF-001",
+      "MF-002",
+      "MF-003",
+      "MF-004",
+      "MF-005",
+      "MF-006"
+    ],
+    "held_out": [
+      "MF-010",
+      "MF-011",
+      "MF-012",
+      "MF-013",
+      "MF-014",
+      "MF-015",
+      "MF-016",
+      "MF-017",
+      "MF-018"
+    ]
+  },
+  "total_tasks": 18,
+  "unique_task_families": 18,
+  "valid": true,
+  "zero_family_overlap": true
+}

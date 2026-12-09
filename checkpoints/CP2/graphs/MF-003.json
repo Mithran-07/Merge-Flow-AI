@@ -1,0 +1,1471 @@
+{
+  "schema_version": "cp2-graph-v1",
+  "representation": "unified_revision_aware_directed_graph",
+  "summary": {
+    "node_count": 19,
+    "edge_count": 20,
+    "removed_in_branch_edge_count": 0,
+    "nodes_by_type": {
+      "BRANCH_CHANGE": 2,
+      "FILE": 1,
+      "MODULE": 3,
+      "REVISION": 4,
+      "SQL_RESOURCE": 2,
+      "SYMBOL": 7
+    },
+    "edges_by_type": {
+      "CALLS": 2,
+      "CHANGES": 4,
+      "CONTAINS": 7,
+      "DEFINES": 1,
+      "IMPORTS": 2,
+      "READS": 4
+    },
+    "edges_by_provenance": {
+      "direct_ast_or_git": 12,
+      "heuristically_inferred": 1,
+      "statically_resolved": 7
+    }
+  },
+  "nodes": [
+    {
+      "node_id": "branch_change:X",
+      "node_type": "BRANCH_CHANGE",
+      "label": "Branch X Changes",
+      "revisions": [
+        "ef0ac8c0cdc85d53ea86e2eabb756f77a728fd57"
+      ],
+      "branches": [
+        "X"
+      ],
+      "path": null,
+      "location": null,
+      "resolution_status": "resolved",
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "node_id": "branch_change:Y",
+      "node_type": "BRANCH_CHANGE",
+      "label": "Branch Y Changes",
+      "revisions": [
+        "9a89a8a2f96a9c827c911e40e769baf72da282c6"
+      ],
+      "branches": [
+        "Y"
+      ],
+      "path": null,
+      "location": null,
+      "resolution_status": "resolved",
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "node_id": "file:app/catalog.py",
+      "node_type": "FILE",
+      "label": "app/catalog.py",
+      "revisions": [
+        "297ee8a53e142952ed8aa901f5d7c1c68fcf4af0",
+        "8192630638ae58825ea0a6b8d37fb181a49fb828",
+        "9a89a8a2f96a9c827c911e40e769baf72da282c6",
+        "ef0ac8c0cdc85d53ea86e2eabb756f77a728fd57"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "path": "app/catalog.py",
+      "location": null,
+      "resolution_status": "resolved",
+      "uncertainty": "",
+      "metadata": {
+        "change_type": "modified",
+        "is_binary": false
+      }
+    },
+    {
+      "node_id": "mod:__future__.annotations",
+      "node_type": "MODULE",
+      "label": "__future__.annotations",
+      "revisions": [
+        "297ee8a53e142952ed8aa901f5d7c1c68fcf4af0",
+        "8192630638ae58825ea0a6b8d37fb181a49fb828",
+        "9a89a8a2f96a9c827c911e40e769baf72da282c6",
+        "ef0ac8c0cdc85d53ea86e2eabb756f77a728fd57"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "path": null,
+      "location": null,
+      "resolution_status": "external",
+      "uncertainty": "External library import boundary (not parsed statically).",
+      "metadata": {}
+    },
+    {
+      "node_id": "mod:app.catalog",
+      "node_type": "MODULE",
+      "label": "app.catalog",
+      "revisions": [
+        "297ee8a53e142952ed8aa901f5d7c1c68fcf4af0",
+        "8192630638ae58825ea0a6b8d37fb181a49fb828",
+        "9a89a8a2f96a9c827c911e40e769baf72da282c6",
+        "ef0ac8c0cdc85d53ea86e2eabb756f77a728fd57"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "path": "app/catalog.py",
+      "location": null,
+      "resolution_status": "resolved",
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "node_id": "mod:sqlite3",
+      "node_type": "MODULE",
+      "label": "sqlite3",
+      "revisions": [
+        "297ee8a53e142952ed8aa901f5d7c1c68fcf4af0",
+        "8192630638ae58825ea0a6b8d37fb181a49fb828",
+        "9a89a8a2f96a9c827c911e40e769baf72da282c6",
+        "ef0ac8c0cdc85d53ea86e2eabb756f77a728fd57"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "path": null,
+      "location": null,
+      "resolution_status": "external",
+      "uncertainty": "External library import boundary (not parsed statically).",
+      "metadata": {}
+    },
+    {
+      "node_id": "rev:B:297ee8a53e14",
+      "node_type": "REVISION",
+      "label": "B@297ee8a53e14",
+      "revisions": [
+        "297ee8a53e142952ed8aa901f5d7c1c68fcf4af0"
+      ],
+      "branches": [
+        "B"
+      ],
+      "path": null,
+      "location": null,
+      "resolution_status": "resolved",
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "node_id": "rev:X:ef0ac8c0cdc8",
+      "node_type": "REVISION",
+      "label": "X@ef0ac8c0cdc8",
+      "revisions": [
+        "ef0ac8c0cdc85d53ea86e2eabb756f77a728fd57"
+      ],
+      "branches": [
+        "X"
+      ],
+      "path": null,
+      "location": null,
+      "resolution_status": "resolved",
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "node_id": "rev:XY:8192630638ae",
+      "node_type": "REVISION",
+      "label": "XY@8192630638ae",
+      "revisions": [
+        "8192630638ae58825ea0a6b8d37fb181a49fb828"
+      ],
+      "branches": [
+        "XY"
+      ],
+      "path": null,
+      "location": null,
+      "resolution_status": "resolved",
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "node_id": "rev:Y:9a89a8a2f96a",
+      "node_type": "REVISION",
+      "label": "Y@9a89a8a2f96a",
+      "revisions": [
+        "9a89a8a2f96a9c827c911e40e769baf72da282c6"
+      ],
+      "branches": [
+        "Y"
+      ],
+      "path": null,
+      "location": null,
+      "resolution_status": "resolved",
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "node_id": "sql:sql_table:catalog",
+      "node_type": "SQL_RESOURCE",
+      "label": "sql_table:catalog",
+      "revisions": [
+        "297ee8a53e142952ed8aa901f5d7c1c68fcf4af0",
+        "8192630638ae58825ea0a6b8d37fb181a49fb828",
+        "9a89a8a2f96a9c827c911e40e769baf72da282c6",
+        "ef0ac8c0cdc85d53ea86e2eabb756f77a728fd57"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "path": null,
+      "location": null,
+      "resolution_status": "resolved",
+      "uncertainty": "SQL filter/placeholder clause contains dynamic interpolation. SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped.",
+      "metadata": {
+        "database_context": "unresolved_connection:self.conn"
+      }
+    },
+    {
+      "node_id": "sql:sql_table:related_items",
+      "node_type": "SQL_RESOURCE",
+      "label": "sql_table:related_items",
+      "revisions": [
+        "8192630638ae58825ea0a6b8d37fb181a49fb828",
+        "9a89a8a2f96a9c827c911e40e769baf72da282c6"
+      ],
+      "branches": [
+        "XY",
+        "Y"
+      ],
+      "path": null,
+      "location": null,
+      "resolution_status": "resolved",
+      "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped.",
+      "metadata": {
+        "database_context": "unresolved_connection:self.conn"
+      }
+    },
+    {
+      "node_id": "sym:app.catalog.CatalogService",
+      "node_type": "SYMBOL",
+      "label": "app.catalog.CatalogService",
+      "revisions": [
+        "297ee8a53e142952ed8aa901f5d7c1c68fcf4af0",
+        "8192630638ae58825ea0a6b8d37fb181a49fb828",
+        "9a89a8a2f96a9c827c911e40e769baf72da282c6",
+        "ef0ac8c0cdc85d53ea86e2eabb756f77a728fd57"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "path": "app/catalog.py",
+      "location": {
+        "path": "app/catalog.py",
+        "start_line": 32,
+        "end_line": 89,
+        "start_col": 1,
+        "end_col": 63
+      },
+      "resolution_status": "resolved",
+      "uncertainty": "",
+      "metadata": {
+        "kind": "class"
+      }
+    },
+    {
+      "node_id": "sym:app.catalog.CatalogService.__init__",
+      "node_type": "SYMBOL",
+      "label": "app.catalog.CatalogService.__init__",
+      "revisions": [
+        "297ee8a53e142952ed8aa901f5d7c1c68fcf4af0",
+        "8192630638ae58825ea0a6b8d37fb181a49fb828",
+        "9a89a8a2f96a9c827c911e40e769baf72da282c6",
+        "ef0ac8c0cdc85d53ea86e2eabb756f77a728fd57"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "path": "app/catalog.py",
+      "location": {
+        "path": "app/catalog.py",
+        "start_line": 33,
+        "end_line": 34,
+        "start_col": 5,
+        "end_col": 25
+      },
+      "resolution_status": "resolved",
+      "uncertainty": "",
+      "metadata": {
+        "kind": "method"
+      }
+    },
+    {
+      "node_id": "sym:app.catalog.CatalogService._attach_recommendations",
+      "node_type": "SYMBOL",
+      "label": "app.catalog.CatalogService._attach_recommendations",
+      "revisions": [
+        "297ee8a53e142952ed8aa901f5d7c1c68fcf4af0",
+        "8192630638ae58825ea0a6b8d37fb181a49fb828",
+        "9a89a8a2f96a9c827c911e40e769baf72da282c6",
+        "ef0ac8c0cdc85d53ea86e2eabb756f77a728fd57"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "path": "app/catalog.py",
+      "location": {
+        "path": "app/catalog.py",
+        "start_line": 83,
+        "end_line": 89,
+        "start_col": 5,
+        "end_col": 63
+      },
+      "resolution_status": "resolved",
+      "uncertainty": "",
+      "metadata": {
+        "change_kind": "modified",
+        "kind": "method"
+      }
+    },
+    {
+      "node_id": "sym:app.catalog.CatalogService._query_products",
+      "node_type": "SYMBOL",
+      "label": "app.catalog.CatalogService._query_products",
+      "revisions": [
+        "297ee8a53e142952ed8aa901f5d7c1c68fcf4af0",
+        "8192630638ae58825ea0a6b8d37fb181a49fb828",
+        "9a89a8a2f96a9c827c911e40e769baf72da282c6",
+        "ef0ac8c0cdc85d53ea86e2eabb756f77a728fd57"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "path": "app/catalog.py",
+      "location": {
+        "path": "app/catalog.py",
+        "start_line": 36,
+        "end_line": 63,
+        "start_col": 5,
+        "end_col": 10
+      },
+      "resolution_status": "resolved",
+      "uncertainty": "",
+      "metadata": {
+        "change_kind": "modified",
+        "kind": "method"
+      }
+    },
+    {
+      "node_id": "sym:app.catalog.CatalogService.count_catalog",
+      "node_type": "SYMBOL",
+      "label": "app.catalog.CatalogService.count_catalog",
+      "revisions": [
+        "297ee8a53e142952ed8aa901f5d7c1c68fcf4af0",
+        "8192630638ae58825ea0a6b8d37fb181a49fb828",
+        "9a89a8a2f96a9c827c911e40e769baf72da282c6",
+        "ef0ac8c0cdc85d53ea86e2eabb756f77a728fd57"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "path": "app/catalog.py",
+      "location": {
+        "path": "app/catalog.py",
+        "start_line": 65,
+        "end_line": 67,
+        "start_col": 5,
+        "end_col": 27
+      },
+      "resolution_status": "resolved",
+      "uncertainty": "",
+      "metadata": {
+        "kind": "method"
+      }
+    },
+    {
+      "node_id": "sym:app.catalog.CatalogService.search_products",
+      "node_type": "SYMBOL",
+      "label": "app.catalog.CatalogService.search_products",
+      "revisions": [
+        "297ee8a53e142952ed8aa901f5d7c1c68fcf4af0",
+        "8192630638ae58825ea0a6b8d37fb181a49fb828",
+        "9a89a8a2f96a9c827c911e40e769baf72da282c6",
+        "ef0ac8c0cdc85d53ea86e2eabb756f77a728fd57"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "path": "app/catalog.py",
+      "location": {
+        "path": "app/catalog.py",
+        "start_line": 69,
+        "end_line": 81,
+        "start_col": 5,
+        "end_col": 83
+      },
+      "resolution_status": "resolved",
+      "uncertainty": "",
+      "metadata": {
+        "kind": "method"
+      }
+    },
+    {
+      "node_id": "sym:app.catalog.init_schema",
+      "node_type": "SYMBOL",
+      "label": "app.catalog.init_schema",
+      "revisions": [
+        "297ee8a53e142952ed8aa901f5d7c1c68fcf4af0",
+        "8192630638ae58825ea0a6b8d37fb181a49fb828",
+        "9a89a8a2f96a9c827c911e40e769baf72da282c6",
+        "ef0ac8c0cdc85d53ea86e2eabb756f77a728fd57"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "path": "app/catalog.py",
+      "location": {
+        "path": "app/catalog.py",
+        "start_line": 8,
+        "end_line": 29,
+        "start_col": 1,
+        "end_col": 18
+      },
+      "resolution_status": "resolved",
+      "uncertainty": "",
+      "metadata": {
+        "kind": "function"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "edge_id": "CALLS:sym:app.catalog.CatalogService.search_products->sym:app.catalog.CatalogService._attach_recommendations",
+      "source_id": "sym:app.catalog.CatalogService.search_products",
+      "target_id": "sym:app.catalog.CatalogService._attach_recommendations",
+      "edge_type": "CALLS",
+      "provenance": "statically_resolved",
+      "resolution_status": "resolved",
+      "revisions": [
+        "297ee8a53e142952ed8aa901f5d7c1c68fcf4af0",
+        "8192630638ae58825ea0a6b8d37fb181a49fb828",
+        "9a89a8a2f96a9c827c911e40e769baf72da282c6",
+        "ef0ac8c0cdc85d53ea86e2eabb756f77a728fd57"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [
+        {
+          "revision_sha": "297ee8a53e142952ed8aa901f5d7c1c68fcf4af0",
+          "branch": "B",
+          "path": "app/catalog.py",
+          "location": {
+            "path": "app/catalog.py",
+            "start_line": 81,
+            "end_line": 81,
+            "start_col": 16,
+            "end_col": 83
+          },
+          "extraction_method": "python_ast_call",
+          "summary": "app.catalog.CatalogService.search_products calls app.catalog.CatalogService._attach_recommendations",
+          "resolution_status": "resolved",
+          "uncertainty": ""
+        },
+        {
+          "revision_sha": "ef0ac8c0cdc85d53ea86e2eabb756f77a728fd57",
+          "branch": "X",
+          "path": "app/catalog.py",
+          "location": {
+            "path": "app/catalog.py",
+            "start_line": 84,
+            "end_line": 84,
+            "start_col": 16,
+            "end_col": 83
+          },
+          "extraction_method": "python_ast_call",
+          "summary": "app.catalog.CatalogService.search_products calls app.catalog.CatalogService._attach_recommendations",
+          "resolution_status": "resolved",
+          "uncertainty": ""
+        },
+        {
+          "revision_sha": "8192630638ae58825ea0a6b8d37fb181a49fb828",
+          "branch": "XY",
+          "path": "app/catalog.py",
+          "location": {
+            "path": "app/catalog.py",
+            "start_line": 84,
+            "end_line": 84,
+            "start_col": 16,
+            "end_col": 83
+          },
+          "extraction_method": "python_ast_call",
+          "summary": "app.catalog.CatalogService.search_products calls app.catalog.CatalogService._attach_recommendations",
+          "resolution_status": "resolved",
+          "uncertainty": ""
+        },
+        {
+          "revision_sha": "9a89a8a2f96a9c827c911e40e769baf72da282c6",
+          "branch": "Y",
+          "path": "app/catalog.py",
+          "location": {
+            "path": "app/catalog.py",
+            "start_line": 81,
+            "end_line": 81,
+            "start_col": 16,
+            "end_col": 83
+          },
+          "extraction_method": "python_ast_call",
+          "summary": "app.catalog.CatalogService.search_products calls app.catalog.CatalogService._attach_recommendations",
+          "resolution_status": "resolved",
+          "uncertainty": ""
+        }
+      ],
+      "uncertainty": "",
+      "metadata": {
+        "in_loop": false
+      }
+    },
+    {
+      "edge_id": "CALLS:sym:app.catalog.CatalogService.search_products->sym:app.catalog.CatalogService._query_products",
+      "source_id": "sym:app.catalog.CatalogService.search_products",
+      "target_id": "sym:app.catalog.CatalogService._query_products",
+      "edge_type": "CALLS",
+      "provenance": "statically_resolved",
+      "resolution_status": "resolved",
+      "revisions": [
+        "297ee8a53e142952ed8aa901f5d7c1c68fcf4af0",
+        "8192630638ae58825ea0a6b8d37fb181a49fb828",
+        "9a89a8a2f96a9c827c911e40e769baf72da282c6",
+        "ef0ac8c0cdc85d53ea86e2eabb756f77a728fd57"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [
+        {
+          "revision_sha": "297ee8a53e142952ed8aa901f5d7c1c68fcf4af0",
+          "branch": "B",
+          "path": "app/catalog.py",
+          "location": {
+            "path": "app/catalog.py",
+            "start_line": 76,
+            "end_line": 80,
+            "start_col": 20,
+            "end_col": 10
+          },
+          "extraction_method": "python_ast_call",
+          "summary": "app.catalog.CatalogService.search_products calls app.catalog.CatalogService._query_products",
+          "resolution_status": "resolved",
+          "uncertainty": ""
+        },
+        {
+          "revision_sha": "ef0ac8c0cdc85d53ea86e2eabb756f77a728fd57",
+          "branch": "X",
+          "path": "app/catalog.py",
+          "location": {
+            "path": "app/catalog.py",
+            "start_line": 79,
+            "end_line": 83,
+            "start_col": 20,
+            "end_col": 10
+          },
+          "extraction_method": "python_ast_call",
+          "summary": "app.catalog.CatalogService.search_products calls app.catalog.CatalogService._query_products",
+          "resolution_status": "resolved",
+          "uncertainty": ""
+        },
+        {
+          "revision_sha": "8192630638ae58825ea0a6b8d37fb181a49fb828",
+          "branch": "XY",
+          "path": "app/catalog.py",
+          "location": {
+            "path": "app/catalog.py",
+            "start_line": 79,
+            "end_line": 83,
+            "start_col": 20,
+            "end_col": 10
+          },
+          "extraction_method": "python_ast_call",
+          "summary": "app.catalog.CatalogService.search_products calls app.catalog.CatalogService._query_products",
+          "resolution_status": "resolved",
+          "uncertainty": ""
+        },
+        {
+          "revision_sha": "9a89a8a2f96a9c827c911e40e769baf72da282c6",
+          "branch": "Y",
+          "path": "app/catalog.py",
+          "location": {
+            "path": "app/catalog.py",
+            "start_line": 76,
+            "end_line": 80,
+            "start_col": 20,
+            "end_col": 10
+          },
+          "extraction_method": "python_ast_call",
+          "summary": "app.catalog.CatalogService.search_products calls app.catalog.CatalogService._query_products",
+          "resolution_status": "resolved",
+          "uncertainty": ""
+        }
+      ],
+      "uncertainty": "",
+      "metadata": {
+        "in_loop": false
+      }
+    },
+    {
+      "edge_id": "CHANGES:branch_change:X->file:app/catalog.py",
+      "source_id": "branch_change:X",
+      "target_id": "file:app/catalog.py",
+      "edge_type": "CHANGES",
+      "provenance": "direct_ast_or_git",
+      "resolution_status": "resolved",
+      "revisions": [
+        "ef0ac8c0cdc85d53ea86e2eabb756f77a728fd57"
+      ],
+      "branches": [
+        "X",
+        "XY"
+      ],
+      "removed_in_branches": [],
+      "evidence": [],
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "edge_id": "CHANGES:branch_change:X->sym:app.catalog.CatalogService._query_products",
+      "source_id": "branch_change:X",
+      "target_id": "sym:app.catalog.CatalogService._query_products",
+      "edge_type": "CHANGES",
+      "provenance": "direct_ast_or_git",
+      "resolution_status": "resolved",
+      "revisions": [
+        "ef0ac8c0cdc85d53ea86e2eabb756f77a728fd57"
+      ],
+      "branches": [
+        "X",
+        "XY"
+      ],
+      "removed_in_branches": [],
+      "evidence": [
+        {
+          "revision_sha": "ef0ac8c0cdc85d53ea86e2eabb756f77a728fd57",
+          "branch": "X",
+          "path": "app/catalog.py",
+          "location": {
+            "path": "app/catalog.py",
+            "start_line": 36,
+            "end_line": 66,
+            "start_col": 5,
+            "end_col": 10
+          },
+          "extraction_method": "git_hunk_ast_fingerprint",
+          "summary": "modified: app.catalog.CatalogService._query_products",
+          "resolution_status": "resolved",
+          "uncertainty": ""
+        }
+      ],
+      "uncertainty": "",
+      "metadata": {
+        "structural_changed": true
+      }
+    },
+    {
+      "edge_id": "CHANGES:branch_change:Y->file:app/catalog.py",
+      "source_id": "branch_change:Y",
+      "target_id": "file:app/catalog.py",
+      "edge_type": "CHANGES",
+      "provenance": "direct_ast_or_git",
+      "resolution_status": "resolved",
+      "revisions": [
+        "9a89a8a2f96a9c827c911e40e769baf72da282c6"
+      ],
+      "branches": [
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [],
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "edge_id": "CHANGES:branch_change:Y->sym:app.catalog.CatalogService._attach_recommendations",
+      "source_id": "branch_change:Y",
+      "target_id": "sym:app.catalog.CatalogService._attach_recommendations",
+      "edge_type": "CHANGES",
+      "provenance": "direct_ast_or_git",
+      "resolution_status": "resolved",
+      "revisions": [
+        "9a89a8a2f96a9c827c911e40e769baf72da282c6"
+      ],
+      "branches": [
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [
+        {
+          "revision_sha": "9a89a8a2f96a9c827c911e40e769baf72da282c6",
+          "branch": "Y",
+          "path": "app/catalog.py",
+          "location": {
+            "path": "app/catalog.py",
+            "start_line": 83,
+            "end_line": 113,
+            "start_col": 5,
+            "end_col": 24
+          },
+          "extraction_method": "git_hunk_ast_fingerprint",
+          "summary": "modified: app.catalog.CatalogService._attach_recommendations",
+          "resolution_status": "resolved",
+          "uncertainty": ""
+        }
+      ],
+      "uncertainty": "",
+      "metadata": {
+        "structural_changed": true
+      }
+    },
+    {
+      "edge_id": "CONTAINS:mod:app.catalog->sym:app.catalog.CatalogService",
+      "source_id": "mod:app.catalog",
+      "target_id": "sym:app.catalog.CatalogService",
+      "edge_type": "CONTAINS",
+      "provenance": "direct_ast_or_git",
+      "resolution_status": "resolved",
+      "revisions": [
+        "297ee8a53e142952ed8aa901f5d7c1c68fcf4af0",
+        "8192630638ae58825ea0a6b8d37fb181a49fb828",
+        "9a89a8a2f96a9c827c911e40e769baf72da282c6",
+        "ef0ac8c0cdc85d53ea86e2eabb756f77a728fd57"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [],
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "edge_id": "CONTAINS:mod:app.catalog->sym:app.catalog.init_schema",
+      "source_id": "mod:app.catalog",
+      "target_id": "sym:app.catalog.init_schema",
+      "edge_type": "CONTAINS",
+      "provenance": "direct_ast_or_git",
+      "resolution_status": "resolved",
+      "revisions": [
+        "297ee8a53e142952ed8aa901f5d7c1c68fcf4af0",
+        "8192630638ae58825ea0a6b8d37fb181a49fb828",
+        "9a89a8a2f96a9c827c911e40e769baf72da282c6",
+        "ef0ac8c0cdc85d53ea86e2eabb756f77a728fd57"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [],
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "edge_id": "CONTAINS:sym:app.catalog.CatalogService->sym:app.catalog.CatalogService.__init__",
+      "source_id": "sym:app.catalog.CatalogService",
+      "target_id": "sym:app.catalog.CatalogService.__init__",
+      "edge_type": "CONTAINS",
+      "provenance": "direct_ast_or_git",
+      "resolution_status": "resolved",
+      "revisions": [
+        "297ee8a53e142952ed8aa901f5d7c1c68fcf4af0",
+        "8192630638ae58825ea0a6b8d37fb181a49fb828",
+        "9a89a8a2f96a9c827c911e40e769baf72da282c6",
+        "ef0ac8c0cdc85d53ea86e2eabb756f77a728fd57"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [],
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "edge_id": "CONTAINS:sym:app.catalog.CatalogService->sym:app.catalog.CatalogService._attach_recommendations",
+      "source_id": "sym:app.catalog.CatalogService",
+      "target_id": "sym:app.catalog.CatalogService._attach_recommendations",
+      "edge_type": "CONTAINS",
+      "provenance": "direct_ast_or_git",
+      "resolution_status": "resolved",
+      "revisions": [
+        "297ee8a53e142952ed8aa901f5d7c1c68fcf4af0",
+        "8192630638ae58825ea0a6b8d37fb181a49fb828",
+        "9a89a8a2f96a9c827c911e40e769baf72da282c6",
+        "ef0ac8c0cdc85d53ea86e2eabb756f77a728fd57"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [],
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "edge_id": "CONTAINS:sym:app.catalog.CatalogService->sym:app.catalog.CatalogService._query_products",
+      "source_id": "sym:app.catalog.CatalogService",
+      "target_id": "sym:app.catalog.CatalogService._query_products",
+      "edge_type": "CONTAINS",
+      "provenance": "direct_ast_or_git",
+      "resolution_status": "resolved",
+      "revisions": [
+        "297ee8a53e142952ed8aa901f5d7c1c68fcf4af0",
+        "8192630638ae58825ea0a6b8d37fb181a49fb828",
+        "9a89a8a2f96a9c827c911e40e769baf72da282c6",
+        "ef0ac8c0cdc85d53ea86e2eabb756f77a728fd57"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [],
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "edge_id": "CONTAINS:sym:app.catalog.CatalogService->sym:app.catalog.CatalogService.count_catalog",
+      "source_id": "sym:app.catalog.CatalogService",
+      "target_id": "sym:app.catalog.CatalogService.count_catalog",
+      "edge_type": "CONTAINS",
+      "provenance": "direct_ast_or_git",
+      "resolution_status": "resolved",
+      "revisions": [
+        "297ee8a53e142952ed8aa901f5d7c1c68fcf4af0",
+        "8192630638ae58825ea0a6b8d37fb181a49fb828",
+        "9a89a8a2f96a9c827c911e40e769baf72da282c6",
+        "ef0ac8c0cdc85d53ea86e2eabb756f77a728fd57"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [],
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "edge_id": "CONTAINS:sym:app.catalog.CatalogService->sym:app.catalog.CatalogService.search_products",
+      "source_id": "sym:app.catalog.CatalogService",
+      "target_id": "sym:app.catalog.CatalogService.search_products",
+      "edge_type": "CONTAINS",
+      "provenance": "direct_ast_or_git",
+      "resolution_status": "resolved",
+      "revisions": [
+        "297ee8a53e142952ed8aa901f5d7c1c68fcf4af0",
+        "8192630638ae58825ea0a6b8d37fb181a49fb828",
+        "9a89a8a2f96a9c827c911e40e769baf72da282c6",
+        "ef0ac8c0cdc85d53ea86e2eabb756f77a728fd57"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [],
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "edge_id": "DEFINES:file:app/catalog.py->mod:app.catalog",
+      "source_id": "file:app/catalog.py",
+      "target_id": "mod:app.catalog",
+      "edge_type": "DEFINES",
+      "provenance": "direct_ast_or_git",
+      "resolution_status": "resolved",
+      "revisions": [
+        "297ee8a53e142952ed8aa901f5d7c1c68fcf4af0",
+        "8192630638ae58825ea0a6b8d37fb181a49fb828",
+        "9a89a8a2f96a9c827c911e40e769baf72da282c6",
+        "ef0ac8c0cdc85d53ea86e2eabb756f77a728fd57"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [],
+      "uncertainty": "",
+      "metadata": {}
+    },
+    {
+      "edge_id": "IMPORTS:mod:app.catalog->mod:__future__.annotations",
+      "source_id": "mod:app.catalog",
+      "target_id": "mod:__future__.annotations",
+      "edge_type": "IMPORTS",
+      "provenance": "statically_resolved",
+      "resolution_status": "external",
+      "revisions": [
+        "297ee8a53e142952ed8aa901f5d7c1c68fcf4af0",
+        "8192630638ae58825ea0a6b8d37fb181a49fb828",
+        "9a89a8a2f96a9c827c911e40e769baf72da282c6",
+        "ef0ac8c0cdc85d53ea86e2eabb756f77a728fd57"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [
+        {
+          "revision_sha": "297ee8a53e142952ed8aa901f5d7c1c68fcf4af0",
+          "branch": "B",
+          "path": "app/catalog.py",
+          "location": {
+            "path": "app/catalog.py",
+            "start_line": 3,
+            "end_line": 3,
+            "start_col": 1,
+            "end_col": 35
+          },
+          "extraction_method": "python_ast_import",
+          "summary": "Import binding annotations -> __future__.annotations",
+          "resolution_status": "external",
+          "uncertainty": "External library import boundary (not parsed statically)."
+        },
+        {
+          "revision_sha": "ef0ac8c0cdc85d53ea86e2eabb756f77a728fd57",
+          "branch": "X",
+          "path": "app/catalog.py",
+          "location": {
+            "path": "app/catalog.py",
+            "start_line": 3,
+            "end_line": 3,
+            "start_col": 1,
+            "end_col": 35
+          },
+          "extraction_method": "python_ast_import",
+          "summary": "Import binding annotations -> __future__.annotations",
+          "resolution_status": "external",
+          "uncertainty": "External library import boundary (not parsed statically)."
+        },
+        {
+          "revision_sha": "8192630638ae58825ea0a6b8d37fb181a49fb828",
+          "branch": "XY",
+          "path": "app/catalog.py",
+          "location": {
+            "path": "app/catalog.py",
+            "start_line": 3,
+            "end_line": 3,
+            "start_col": 1,
+            "end_col": 35
+          },
+          "extraction_method": "python_ast_import",
+          "summary": "Import binding annotations -> __future__.annotations",
+          "resolution_status": "external",
+          "uncertainty": "External library import boundary (not parsed statically)."
+        },
+        {
+          "revision_sha": "9a89a8a2f96a9c827c911e40e769baf72da282c6",
+          "branch": "Y",
+          "path": "app/catalog.py",
+          "location": {
+            "path": "app/catalog.py",
+            "start_line": 3,
+            "end_line": 3,
+            "start_col": 1,
+            "end_col": 35
+          },
+          "extraction_method": "python_ast_import",
+          "summary": "Import binding annotations -> __future__.annotations",
+          "resolution_status": "external",
+          "uncertainty": "External library import boundary (not parsed statically)."
+        }
+      ],
+      "uncertainty": "External library import boundary (not parsed statically).",
+      "metadata": {}
+    },
+    {
+      "edge_id": "IMPORTS:mod:app.catalog->mod:sqlite3",
+      "source_id": "mod:app.catalog",
+      "target_id": "mod:sqlite3",
+      "edge_type": "IMPORTS",
+      "provenance": "statically_resolved",
+      "resolution_status": "external",
+      "revisions": [
+        "297ee8a53e142952ed8aa901f5d7c1c68fcf4af0",
+        "8192630638ae58825ea0a6b8d37fb181a49fb828",
+        "9a89a8a2f96a9c827c911e40e769baf72da282c6",
+        "ef0ac8c0cdc85d53ea86e2eabb756f77a728fd57"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [
+        {
+          "revision_sha": "297ee8a53e142952ed8aa901f5d7c1c68fcf4af0",
+          "branch": "B",
+          "path": "app/catalog.py",
+          "location": {
+            "path": "app/catalog.py",
+            "start_line": 5,
+            "end_line": 5,
+            "start_col": 1,
+            "end_col": 15
+          },
+          "extraction_method": "python_ast_import",
+          "summary": "Import binding sqlite3 -> sqlite3",
+          "resolution_status": "external",
+          "uncertainty": "External library import boundary (not parsed statically)."
+        },
+        {
+          "revision_sha": "ef0ac8c0cdc85d53ea86e2eabb756f77a728fd57",
+          "branch": "X",
+          "path": "app/catalog.py",
+          "location": {
+            "path": "app/catalog.py",
+            "start_line": 5,
+            "end_line": 5,
+            "start_col": 1,
+            "end_col": 15
+          },
+          "extraction_method": "python_ast_import",
+          "summary": "Import binding sqlite3 -> sqlite3",
+          "resolution_status": "external",
+          "uncertainty": "External library import boundary (not parsed statically)."
+        },
+        {
+          "revision_sha": "8192630638ae58825ea0a6b8d37fb181a49fb828",
+          "branch": "XY",
+          "path": "app/catalog.py",
+          "location": {
+            "path": "app/catalog.py",
+            "start_line": 5,
+            "end_line": 5,
+            "start_col": 1,
+            "end_col": 15
+          },
+          "extraction_method": "python_ast_import",
+          "summary": "Import binding sqlite3 -> sqlite3",
+          "resolution_status": "external",
+          "uncertainty": "External library import boundary (not parsed statically)."
+        },
+        {
+          "revision_sha": "9a89a8a2f96a9c827c911e40e769baf72da282c6",
+          "branch": "Y",
+          "path": "app/catalog.py",
+          "location": {
+            "path": "app/catalog.py",
+            "start_line": 5,
+            "end_line": 5,
+            "start_col": 1,
+            "end_col": 15
+          },
+          "extraction_method": "python_ast_import",
+          "summary": "Import binding sqlite3 -> sqlite3",
+          "resolution_status": "external",
+          "uncertainty": "External library import boundary (not parsed statically)."
+        }
+      ],
+      "uncertainty": "External library import boundary (not parsed statically).",
+      "metadata": {}
+    },
+    {
+      "edge_id": "READS:sym:app.catalog.CatalogService._attach_recommendations->sql:sql_table:catalog",
+      "source_id": "sym:app.catalog.CatalogService._attach_recommendations",
+      "target_id": "sql:sql_table:catalog",
+      "edge_type": "READS",
+      "provenance": "statically_resolved",
+      "resolution_status": "resolved",
+      "revisions": [
+        "8192630638ae58825ea0a6b8d37fb181a49fb828",
+        "9a89a8a2f96a9c827c911e40e769baf72da282c6"
+      ],
+      "branches": [
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [
+        {
+          "revision_sha": "8192630638ae58825ea0a6b8d37fb181a49fb828",
+          "branch": "XY",
+          "path": "app/catalog.py",
+          "location": {
+            "path": "app/catalog.py",
+            "start_line": 101,
+            "end_line": 104,
+            "start_col": 27,
+            "end_col": 18
+          },
+          "extraction_method": "conservative_static_sql",
+          "summary": "SELECT on sql_table:catalog (in_loop=True)",
+          "resolution_status": "resolved",
+          "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+        },
+        {
+          "revision_sha": "9a89a8a2f96a9c827c911e40e769baf72da282c6",
+          "branch": "Y",
+          "path": "app/catalog.py",
+          "location": {
+            "path": "app/catalog.py",
+            "start_line": 98,
+            "end_line": 101,
+            "start_col": 27,
+            "end_col": 18
+          },
+          "extraction_method": "conservative_static_sql",
+          "summary": "SELECT on sql_table:catalog (in_loop=True)",
+          "resolution_status": "resolved",
+          "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+        }
+      ],
+      "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped.",
+      "metadata": {
+        "in_loop": true,
+        "operation": "SELECT"
+      }
+    },
+    {
+      "edge_id": "READS:sym:app.catalog.CatalogService._attach_recommendations->sql:sql_table:related_items",
+      "source_id": "sym:app.catalog.CatalogService._attach_recommendations",
+      "target_id": "sql:sql_table:related_items",
+      "edge_type": "READS",
+      "provenance": "statically_resolved",
+      "resolution_status": "resolved",
+      "revisions": [
+        "8192630638ae58825ea0a6b8d37fb181a49fb828",
+        "9a89a8a2f96a9c827c911e40e769baf72da282c6"
+      ],
+      "branches": [
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [
+        {
+          "revision_sha": "8192630638ae58825ea0a6b8d37fb181a49fb828",
+          "branch": "XY",
+          "path": "app/catalog.py",
+          "location": {
+            "path": "app/catalog.py",
+            "start_line": 94,
+            "end_line": 98,
+            "start_col": 24,
+            "end_col": 14
+          },
+          "extraction_method": "conservative_static_sql",
+          "summary": "SELECT on sql_table:related_items (in_loop=True)",
+          "resolution_status": "resolved",
+          "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+        },
+        {
+          "revision_sha": "9a89a8a2f96a9c827c911e40e769baf72da282c6",
+          "branch": "Y",
+          "path": "app/catalog.py",
+          "location": {
+            "path": "app/catalog.py",
+            "start_line": 91,
+            "end_line": 95,
+            "start_col": 24,
+            "end_col": 14
+          },
+          "extraction_method": "conservative_static_sql",
+          "summary": "SELECT on sql_table:related_items (in_loop=True)",
+          "resolution_status": "resolved",
+          "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+        }
+      ],
+      "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped.",
+      "metadata": {
+        "in_loop": true,
+        "operation": "SELECT"
+      }
+    },
+    {
+      "edge_id": "READS:sym:app.catalog.CatalogService._query_products->sql:sql_table:catalog",
+      "source_id": "sym:app.catalog.CatalogService._query_products",
+      "target_id": "sql:sql_table:catalog",
+      "edge_type": "READS",
+      "provenance": "heuristically_inferred",
+      "resolution_status": "resolved",
+      "revisions": [
+        "297ee8a53e142952ed8aa901f5d7c1c68fcf4af0",
+        "8192630638ae58825ea0a6b8d37fb181a49fb828",
+        "9a89a8a2f96a9c827c911e40e769baf72da282c6",
+        "ef0ac8c0cdc85d53ea86e2eabb756f77a728fd57"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [
+        {
+          "revision_sha": "297ee8a53e142952ed8aa901f5d7c1c68fcf4af0",
+          "branch": "B",
+          "path": "app/catalog.py",
+          "location": {
+            "path": "app/catalog.py",
+            "start_line": 45,
+            "end_line": 49,
+            "start_col": 20,
+            "end_col": 14
+          },
+          "extraction_method": "conservative_static_sql",
+          "summary": "SELECT on sql_table:catalog (in_loop=False)",
+          "resolution_status": "partial",
+          "uncertainty": "SQL filter/placeholder clause contains dynamic interpolation. SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+        },
+        {
+          "revision_sha": "297ee8a53e142952ed8aa901f5d7c1c68fcf4af0",
+          "branch": "B",
+          "path": "app/catalog.py",
+          "location": {
+            "path": "app/catalog.py",
+            "start_line": 51,
+            "end_line": 53,
+            "start_col": 20,
+            "end_col": 14
+          },
+          "extraction_method": "conservative_static_sql",
+          "summary": "SELECT on sql_table:catalog (in_loop=False)",
+          "resolution_status": "resolved",
+          "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+        },
+        {
+          "revision_sha": "ef0ac8c0cdc85d53ea86e2eabb756f77a728fd57",
+          "branch": "X",
+          "path": "app/catalog.py",
+          "location": {
+            "path": "app/catalog.py",
+            "start_line": 52,
+            "end_line": 56,
+            "start_col": 16,
+            "end_col": 10
+          },
+          "extraction_method": "conservative_static_sql",
+          "summary": "SELECT on sql_table:catalog (in_loop=False)",
+          "resolution_status": "partial",
+          "uncertainty": "SQL filter/placeholder clause contains dynamic interpolation. SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+        },
+        {
+          "revision_sha": "8192630638ae58825ea0a6b8d37fb181a49fb828",
+          "branch": "XY",
+          "path": "app/catalog.py",
+          "location": {
+            "path": "app/catalog.py",
+            "start_line": 52,
+            "end_line": 56,
+            "start_col": 16,
+            "end_col": 10
+          },
+          "extraction_method": "conservative_static_sql",
+          "summary": "SELECT on sql_table:catalog (in_loop=False)",
+          "resolution_status": "partial",
+          "uncertainty": "SQL filter/placeholder clause contains dynamic interpolation. SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+        },
+        {
+          "revision_sha": "9a89a8a2f96a9c827c911e40e769baf72da282c6",
+          "branch": "Y",
+          "path": "app/catalog.py",
+          "location": {
+            "path": "app/catalog.py",
+            "start_line": 45,
+            "end_line": 49,
+            "start_col": 20,
+            "end_col": 14
+          },
+          "extraction_method": "conservative_static_sql",
+          "summary": "SELECT on sql_table:catalog (in_loop=False)",
+          "resolution_status": "partial",
+          "uncertainty": "SQL filter/placeholder clause contains dynamic interpolation. SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+        },
+        {
+          "revision_sha": "9a89a8a2f96a9c827c911e40e769baf72da282c6",
+          "branch": "Y",
+          "path": "app/catalog.py",
+          "location": {
+            "path": "app/catalog.py",
+            "start_line": 51,
+            "end_line": 53,
+            "start_col": 20,
+            "end_col": 14
+          },
+          "extraction_method": "conservative_static_sql",
+          "summary": "SELECT on sql_table:catalog (in_loop=False)",
+          "resolution_status": "resolved",
+          "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+        }
+      ],
+      "uncertainty": "SQL filter/placeholder clause contains dynamic interpolation. SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped.",
+      "metadata": {
+        "in_loop": false,
+        "operation": "SELECT"
+      }
+    },
+    {
+      "edge_id": "READS:sym:app.catalog.CatalogService.count_catalog->sql:sql_table:catalog",
+      "source_id": "sym:app.catalog.CatalogService.count_catalog",
+      "target_id": "sql:sql_table:catalog",
+      "edge_type": "READS",
+      "provenance": "statically_resolved",
+      "resolution_status": "resolved",
+      "revisions": [
+        "297ee8a53e142952ed8aa901f5d7c1c68fcf4af0",
+        "8192630638ae58825ea0a6b8d37fb181a49fb828",
+        "9a89a8a2f96a9c827c911e40e769baf72da282c6",
+        "ef0ac8c0cdc85d53ea86e2eabb756f77a728fd57"
+      ],
+      "branches": [
+        "B",
+        "X",
+        "XY",
+        "Y"
+      ],
+      "removed_in_branches": [],
+      "evidence": [
+        {
+          "revision_sha": "297ee8a53e142952ed8aa901f5d7c1c68fcf4af0",
+          "branch": "B",
+          "path": "app/catalog.py",
+          "location": {
+            "path": "app/catalog.py",
+            "start_line": 66,
+            "end_line": 66,
+            "start_col": 15,
+            "end_col": 64
+          },
+          "extraction_method": "conservative_static_sql",
+          "summary": "SELECT on sql_table:catalog (in_loop=False)",
+          "resolution_status": "resolved",
+          "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+        },
+        {
+          "revision_sha": "ef0ac8c0cdc85d53ea86e2eabb756f77a728fd57",
+          "branch": "X",
+          "path": "app/catalog.py",
+          "location": {
+            "path": "app/catalog.py",
+            "start_line": 69,
+            "end_line": 69,
+            "start_col": 15,
+            "end_col": 64
+          },
+          "extraction_method": "conservative_static_sql",
+          "summary": "SELECT on sql_table:catalog (in_loop=False)",
+          "resolution_status": "resolved",
+          "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+        },
+        {
+          "revision_sha": "8192630638ae58825ea0a6b8d37fb181a49fb828",
+          "branch": "XY",
+          "path": "app/catalog.py",
+          "location": {
+            "path": "app/catalog.py",
+            "start_line": 69,
+            "end_line": 69,
+            "start_col": 15,
+            "end_col": 64
+          },
+          "extraction_method": "conservative_static_sql",
+          "summary": "SELECT on sql_table:catalog (in_loop=False)",
+          "resolution_status": "resolved",
+          "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+        },
+        {
+          "revision_sha": "9a89a8a2f96a9c827c911e40e769baf72da282c6",
+          "branch": "Y",
+          "path": "app/catalog.py",
+          "location": {
+            "path": "app/catalog.py",
+            "start_line": 66,
+            "end_line": 66,
+            "start_col": 15,
+            "end_col": 64
+          },
+          "extraction_method": "conservative_static_sql",
+          "summary": "SELECT on sql_table:catalog (in_loop=False)",
+          "resolution_status": "resolved",
+          "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped."
+        }
+      ],
+      "uncertainty": "SQLite connection unresolved_connection:self.conn target database identity is unresolved; table identity assumes single logical DB unless scoped.",
+      "metadata": {
+        "in_loop": false,
+        "operation": "SELECT"
+      }
+    }
+  ]
+}

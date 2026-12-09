@@ -1,0 +1,49 @@
+{
+  "schema_version": "cp7-ux-frontend-tests-v1",
+  "checkpoint": "CP7-UX",
+  "frontend_package_version": "0.1.0-rc.2",
+  "eslint": {
+    "command": "cd apps/studio-web && npm run lint",
+    "returncode": 0,
+    "errors": 0
+  },
+  "typescript": {
+    "command": "cd apps/studio-web && npm run typecheck",
+    "returncode": 0,
+    "errors": 0
+  },
+  "vitest": {
+    "command": "cd apps/studio-web && npm run test",
+    "returncode": 0,
+    "test_files_passed": 2,
+    "tests_passed": 12,
+    "tests_failed": 0,
+    "tests_skipped": 0,
+    "breakdown": {
+      "src/test/studio.test.tsx": 6,
+      "src/test/ux_redesign.test.tsx": 6
+    },
+    "duration_seconds": 1.35
+  },
+  "vite_build": {
+    "command": "cd apps/studio-web && npm run build",
+    "returncode": 0,
+    "duration_seconds": 2.95,
+    "js_chunks_and_css": {
+      "index_js_bytes": 174780,
+      "vendor_index_js_bytes": 772970,
+      "react_three_fiber_js_bytes": 823790,
+      "orbit_controls_js_bytes": 35670,
+      "index_css_bytes": 98010
+    }
+  },
+  "playwright_e2e": {
+    "command": "run_cp7_ux_browser.py (npx playwright test --reporter=json)",
+    "returncode": 0,
+    "specs_expected": 2,
+    "specs_unexpected": 0,
+    "specs_skipped": 0,
+    "flows_covered": ["Flow A..J across 10 routes + Dark/Light + Unavailable + Reduced Motion + 6 viewports"],
+    "duration_seconds": 14.99
+  }
+}

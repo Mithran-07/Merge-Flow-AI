@@ -1,0 +1,27 @@
+{
+  "schema_version": "cp6-e2e-tests-v1",
+  "command": "npx playwright test",
+  "passed": 2,
+  "failed": 0,
+  "cases": [
+    {
+      "title": "Flows A\u2013E + Responsive + Light/Dark Screenshots against live production server",
+      "status": "passed",
+      "duration_ms": 7812
+    },
+    {
+      "title": "Flow F: Unavailable Runtime Server disables live execution while keeping static views active",
+      "status": "passed",
+      "duration_ms": 987
+    }
+  ],
+  "flows_covered": [
+    "Flow A (Overview/Nav)",
+    "Flow B (Repo/CP2 Analysis)",
+    "Flow C (Mock Run/SSE/Repairs)",
+    "Flow D (Performance/Verification Review)",
+    "Flow E (Dry-Run Plan/Receipt Verify/Download)",
+    "Flow F (Simulated Unavailable Blocking)"
+  ],
+  "screenshots_count": 13
+}

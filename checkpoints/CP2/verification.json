@@ -1,0 +1,277 @@
+{
+  "checkpoint": "CP2",
+  "title": "Shared Change Intelligence and Cross-Branch Dependency Analysis Engine",
+  "protocol_version": "cp2-intel-v1.0.0",
+  "engineering_verdict": "CP2 PASS",
+  "research_evaluation_verdict": "PROMISING",
+  "research_verdict_scope_note": "Observed on 12 controlled development and supplementary unit fixtures (statistically unvalidated against large independent repositories; autonomous CP3 repair benefit remains untested).",
+  "independent_audit_status": "Deferred (implemented in Antigravity; OpenAI Codex comprehensive audit remains reserved for post-development; CP2 bounded self-review does not substitute for Codex audit).",
+  "repository_git_state": {
+    "main_project_committed": false,
+    "main_project_pushed": false,
+    "origin_remote": "https://github.com/Mithran-07/Merge-Flow-AI.git"
+  },
+  "environment": {
+    "os": "macOS 27.0.1 (arm64)",
+    "python_version": "3.11.15",
+    "sqlite_version": "3.53.4",
+    "git_version": "git version 2.54.0 (Apple Git-157)",
+    "runtime_dependencies_count": 0
+  },
+  "verification_summary": {
+    "pytest_total": 61,
+    "pytest_passed": 61,
+    "pytest_failed": 0,
+    "pytest_skipped": 0,
+    "ruff_check": "All checks passed!",
+    "ruff_format_files_checked": 70,
+    "gates_total": 40,
+    "gates_passed": 40,
+    "gates_failed": 0,
+    "gates_not_verified": 0,
+    "reproducibility_runs": 2,
+    "reproducibility_deterministic_match": true
+  },
+  "gates": [
+    {
+      "gate_id": "G01",
+      "requirement": "CP0 and CP1 foundations preserved",
+      "status": "PASS",
+      "evidence": "All CP0 and CP1 files preserved; SHA-256 verification against checkpoints/CP2/source_manifest.json showed zero drifted files under checkpoints/CP0/ and checkpoints/CP1/."
+    },
+    {
+      "gate_id": "G02",
+      "requirement": "Existing regression tests passing",
+      "status": "PASS",
+      "evidence": "Pre-edit baseline pytest passed 40/40; isolated CP1 pilot reproduction (tmp/cp2_cp1_repro) matched 6/6 frozen CP1 artifacts identically (checkpoints/CP2/results/cp1_regression.json); post-edit full pytest suite retains and passes all 40 existing CP0/CP1 tests."
+    },
+    {
+      "gate_id": "G03",
+      "requirement": "Local recoverable pre-CP2 snapshot created",
+      "status": "PASS",
+      "evidence": "Recoverable pre-CP2 copy stored in ignored tmp/cp1_backup/ with 58-file SHA-256 inventory in checkpoints/CP2/source_manifest.json."
+    },
+    {
+      "gate_id": "G04",
+      "requirement": "Essential CP1 fairness self-review completed",
+      "status": "PASS",
+      "evidence": "Executed bounded self-review & 10-seed supplementary robustness experiments (40 trials per condition) documented in checkpoints/CP2/results/cp1_robustness.json (random order: Joint 0.600 vs Sequential 0.575; stripped links+families: 1/4 vs 1/4 frozen order)."
+    },
+    {
+      "gate_id": "G05",
+      "requirement": "Real immutable Git diff extraction",
+      "status": "PASS",
+      "evidence": "diff_analyzer.py uses git diff --raw -z -M -C, --numstat -z, -U0, and git cat-file blob; tested in tests/test_diff_analyzer.py."
+    },
+    {
+      "gate_id": "G06",
+      "requirement": "File-change classifications functioning",
+      "status": "PASS",
+      "evidence": "Added, deleted, modified, renamed, copied, binary, and spaced file paths classified accurately in test_diff_analyzer.py and diff_analysis.json."
+    },
+    {
+      "gate_id": "G07",
+      "requirement": "Python AST parsing functioning",
+      "status": "PASS",
+      "evidence": "ast_analyzer.py extracts modules, classes, sync/async functions & methods, nested defs, decorators, params, globals/nonlocals, calls, dataflow, and explicit syntax/decode/oversized diagnostics (tests/test_ast_analyzer.py)."
+    },
+    {
+      "gate_id": "G08",
+      "requirement": "Qualified symbol indexing functioning",
+      "status": "PASS",
+      "evidence": "symbol_index.py assigns dotted repository-relative qualified IDs preventing cross-module/cross-class name collisions (test_ast_analyzer.py, symbol_analysis.json)."
+    },
+    {
+      "gate_id": "G09",
+      "requirement": "Changed-symbol localization functioning",
+      "status": "PASS",
+      "evidence": "Localizes added, removed, modified, formatting-only, module top-level, and potentially renamed leaf symbols without double-counting untouched siblings or parent classes (tests/test_symbol_index.py)."
+    },
+    {
+      "gate_id": "G10",
+      "requirement": "Import dependency extraction functioning",
+      "status": "PASS",
+      "evidence": "Resolves local, aliased, and relative imports while classifying stdlib/third-party external boundaries and broken local imports as unresolved (tests/test_dependency_analyzer.py, SA-003)."
+    },
+    {
+      "gate_id": "G11",
+      "requirement": "Supported call dependency extraction functioning",
+      "status": "PASS",
+      "evidence": "Resolves same-module, imported/aliased, self/cls method, and module-qualified calls plus intra-procedural pipeline dataflow (tests/test_dependency_analyzer.py, MF-002, MF-003, SA-003, SA-004)."
+    },
+    {
+      "gate_id": "G12",
+      "requirement": "Unresolved dependencies explicitly represented",
+      "status": "PASS",
+      "evidence": "Dynamic calls (getattr), unknown receivers, broken imports, and dynamic SQL emit explicit UNRESOLVED status, UNRESOLVED_RESOURCE nodes, and AnalysisDiagnostics (SA-005 unresolved=3; test_dependency_analyzer.py, test_resource_analyzer.py)."
+    },
+    {
+      "gate_id": "G13",
+      "requirement": "Shared-state extraction functioning",
+      "status": "PASS",
+      "evidence": "Tracks init, read, write, mutate (+=), collection_update, clear, and delete on class attrs and globals while isolating DB handles (test_dependency_analyzer.py, dependency_analysis.json)."
+    },
+    {
+      "gate_id": "G14",
+      "requirement": "Supported SQL resource extraction functioning",
+      "status": "PASS",
+      "evidence": "Conservative SQLite extractor handles SELECT, JOIN, INSERT, UPDATE, DELETE, REPLACE, SQL comments/whitespace, literal concatenations, partial f-strings, and unresolved dynamic SQL diagnostics (tests/test_resource_analyzer.py)."
+    },
+    {
+      "gate_id": "G15",
+      "requirement": "Cache-resource extraction functioning",
+      "status": "PASS",
+      "evidence": "Detects lookup, populate, invalidate, and clear operations and creates POSSIBLE_DATA_DEPENDENCY edges between SQL reads and cache writes (test_resource_analyzer.py, MF-001)."
+    },
+    {
+      "gate_id": "G16",
+      "requirement": "Resource identities appropriately scoped",
+      "status": "PASS",
+      "evidence": "Shared state scoped to state:<scope>.<attr> (SA-002 Alpha._cache vs Beta._cache yields 0 collisions) and SQL tables scoped to literal sqlite3.connect paths where present (tests/test_resource_analyzer.py)."
+    },
+    {
+      "gate_id": "G17",
+      "requirement": "Shared Change-Impact Graph implemented",
+      "status": "PASS",
+      "evidence": "graph.py implements stdlib directed typed graph with all 9 node types, 12 edge types, dedup, evidence aggregation, subgraph extraction, and JSON serialization (tests/test_change_graph.py, checkpoints/CP2/graphs/MF-001..006.json)."
+    },
+    {
+      "gate_id": "G18",
+      "requirement": "Revision and branch provenance preserved",
+      "status": "PASS",
+      "evidence": "Nodes and edges retain revision SHAs, branch attributions, and removed_in_branches; Base edges deleted by Branch Y (3 in MF-001, 1 in MF-006) are excluded from active XY paths (tests/test_change_graph.py)."
+    },
+    {
+      "gate_id": "G19",
+      "requirement": "Bounded graph traversal functioning",
+      "status": "PASS",
+      "evidence": "find_bounded_paths enforces max_hops=4, cycle detection, and explicit truncated flag (tests/test_change_graph.py)."
+    },
+    {
+      "gate_id": "G20",
+      "requirement": "Cross-branch interaction discovery functioning",
+      "status": "PASS",
+      "evidence": "Detects cache consistency, DB read-write/write-write/read-read, caller-callee, imports, shared state, data transformation pipelines, and indirect paths with per-pair duplicate suppression (tests/test_interaction_detector.py)."
+    },
+    {
+      "gate_id": "G21",
+      "requirement": "Explainable deterministic ranking functioning",
+      "status": "PASS",
+      "evidence": "ranking.py applies frozen cp2-heuristic-rank-v1 additive weights minus uncertainty penalty with zero scenario/outcome inputs (tests/test_interaction_detector.py)."
+    },
+    {
+      "gate_id": "G22",
+      "requirement": "Structured investigation hypotheses generated",
+      "status": "PASS",
+      "evidence": "Template-based hypotheses and unexecuted suggested diagnostic probes (executed=False) generated from graph evidence (checkpoints/CP2/results/interaction_rankings.json)."
+    },
+    {
+      "gate_id": "G23",
+      "requirement": "Static suspicion distinguished from confirmed failure",
+      "status": "PASS",
+      "evidence": "Static engine always outputs POTENTIAL_INTERACTION; CP1 runtime reconciliation (--with-runtime) separates RUNTIME_CONFIRMED_FAILURE, RUNTIME_REJECTED_HYPOTHESIS (MF-005), and INCONCLUSIVE_HYPOTHESIS."
+    },
+    {
+      "gate_id": "G24",
+      "requirement": "Investigation Context Builder functioning",
+      "status": "PASS",
+      "evidence": "context_builder.py produces provider-independent cp2-investigation-context-v1 payloads saved in checkpoints/CP2/contexts/MF-001..006.json."
+    },
+    {
+      "gate_id": "G25",
+      "requirement": "Context limits and truncation functioning",
+      "status": "PASS",
+      "evidence": "Item caps and hard max_serialized_bytes compaction verified on MF-001 (16233/16384 default truncated=True) and tight 2200-byte cap in tests/test_context_builder.py."
+    },
+    {
+      "gate_id": "G26",
+      "requirement": "Hidden evaluation information excluded",
+      "status": "PASS",
+      "evidence": "Excludes .env*, secrets, personal absolute filesystem paths, hidden final checks/workloads, and full-pool candidate histories while tagging code as UNTRUSTED_REPOSITORY_SOURCE_DATA (tests/test_context_builder.py, test_intelligence_integration.py)."
+    },
+    {
+      "gate_id": "G27",
+      "requirement": "Repository source analysis does not execute code",
+      "status": "PASS",
+      "evidence": "Verified via ast.parse + git cat-file blob design and explicit import-time sentinel file side-effect test in tests/test_intelligence_integration.py."
+    },
+    {
+      "gate_id": "G28",
+      "requirement": "All six existing scenarios analyzed",
+      "status": "PASS",
+      "evidence": "MF-001 through MF-006 analyzed end-to-end strictly from Git revisions without scenario-ID leakage (graphs/, contexts/, intelligence_evaluation.json, test_intelligence_integration.py)."
+    },
+    {
+      "gate_id": "G29",
+      "requirement": "Negative and ambiguous analysis cases evaluated",
+      "status": "PASS",
+      "evidence": "Evaluated MF-004 (0 interactions), MF-005 (static read overlap rejected at runtime), SA-002 (identical _cache attr in separate classes -> 0), SA-005 (dynamic SQL/getattr -> 3 unresolved), SA-006 (unrelated -> 0)."
+    },
+    {
+      "gate_id": "G30",
+      "requirement": "Diff-only comparison completed",
+      "status": "PASS",
+      "evidence": "Matched candidate-universe comparison across 12 fixtures shows Full Graph micro-precision 0.7273 / recall 1.0 vs Diff-Only 0.4545 / 0.625 (checkpoints/CP2/results/intelligence_evaluation.json)."
+    },
+    {
+      "gate_id": "G31",
+      "requirement": "Graph ablation or documented equivalent completed",
+      "status": "PASS",
+      "evidence": "4-level ablation (diff_only, diff_ast, ast_calls_imports, full_graph) completed identically in checkpoints/CP2/results/graph_ablation.json and summary.csv."
+    },
+    {
+      "gate_id": "G32",
+      "requirement": "Reproducibility checks executed",
+      "status": "PASS",
+      "evidence": "2 repeated scenario analyses matched deterministically across all 6 CP1 scenarios (deterministic_match=true in checkpoints/CP2/results/reproducibility.json)."
+    },
+    {
+      "gate_id": "G33",
+      "requirement": "Actual overhead and output sizes recorded",
+      "status": "PASS",
+      "evidence": "Stage timings (git_diff_ms, ast_symbol_ms, dependency_resource_ms, graph_build_ms, interaction_ranking_ms, context_build_ms, total_ms ~143-229 ms), graph nodes/edges, and JSON bytes recorded in intelligence_evaluation.json."
+    },
+    {
+      "gate_id": "G34",
+      "requirement": "CLI executes real analysis",
+      "status": "PASS",
+      "evidence": "mergeflow analyze, graph, context, and intelligence evaluate executed real Git+AST+graph pipelines in CLI verification and tests/test_intelligence_integration.py."
+    },
+    {
+      "gate_id": "G35",
+      "requirement": "New and existing automated tests passing",
+      "status": "PASS",
+      "evidence": ".venv/bin/python -m pytest -q passed all 61/61 tests (40 existing CP0/CP1 + 21 new CP2 tests across 9 modules)."
+    },
+    {
+      "gate_id": "G36",
+      "requirement": "Ruff lint and formatting passing",
+      "status": "PASS",
+      "evidence": ".venv/bin/python -m ruff check . and .venv/bin/python -m ruff format --check . exited 0 across all 70 Python and JSON files."
+    },
+    {
+      "gate_id": "G37",
+      "requirement": "Machine-readable evidence generated",
+      "status": "PASS",
+      "evidence": "Generated valid JSON/CSV artifacts under checkpoints/CP2/ including source_manifest, analysis_protocol, cp1_regression, cp1_robustness, diff/symbol/dependency/resource/ranking/eval/ablation/repro JSON, summary.csv, graphs/, contexts/, verification.json."
+    },
+    {
+      "gate_id": "G38",
+      "requirement": "Project documentation updated",
+      "status": "PASS",
+      "evidence": "Updated README.md, docs/ARCHITECTURE.md, docs/PROJECT_STATUS.md, docs/DECISION_LOG.md (ADR-019..023, HYP-001/002), docs/MASTER_SPECIFICATION.md, benchmarks/README.md while preserving CP0/CP1 history."
+    },
+    {
+      "gate_id": "G39",
+      "requirement": "No unauthorized CP3 implementation",
+      "status": "PASS",
+      "evidence": "Zero LLM SDKs, LangGraph, mini-swe-agent, autonomous patch generation, FastAPI, React, Neo4j, or Docker sandbox runners added; dependencies = [] unchanged."
+    },
+    {
+      "gate_id": "G40",
+      "requirement": "No main-project commit or push",
+      "status": "PASS",
+      "evidence": "git rev-parse HEAD confirms no commits exist in main workspace and origin https://github.com/Mithran-07/Merge-Flow-AI.git remains unpushed; developer Git identity left unset."
+    }
+  ]
+}
